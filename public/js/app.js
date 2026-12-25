@@ -1310,14 +1310,23 @@
         handleSelectionEvent(ev);
       }, 15);
     });
+    mainEl.addEventListener('touchend', function (ev) {
+      // Let mobile long-press word selection settle before checking selection range
+      setTimeout(function () {
+        handleSelectionEvent(ev);
+      }, 180);
+    }, { passive: true });
 
-    document.addEventListener('mousedown', function (ev) {
+    function handleOutsideDismiss(ev) {
       const pop = document.getElementById('word-popover');
       if (!pop || pop.classList.contains('hidden')) return;
       if (!pop.contains(ev.target) && !ev.target.closest('#global-word-search-form')) {
         closeWordPopover();
       }
-    });
+    }
+
+    document.addEventListener('mousedown', handleOutsideDismiss);
+    document.addEventListener('touchstart', handleOutsideDismiss, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -1600,6 +1609,7 @@
     // Sidebar navigation buttons
     document.querySelectorAll('#sidebar .nav-item').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        closeMobileSidebar();
         const view = btn.getAttribute('data-view');
         if (view) navigate(view);
       });
@@ -1609,6 +1619,7 @@
     const nbBtn = document.getElementById('sidebar-notebook-btn');
     if (nbBtn) {
       nbBtn.addEventListener('click', function () {
+        closeMobileSidebar();
         navigate('vocab', { tab: 'notebook' });
       });
     }

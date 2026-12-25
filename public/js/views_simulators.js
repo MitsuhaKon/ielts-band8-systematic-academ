@@ -1858,7 +1858,7 @@
             '<button type="button" class="btn btn-ghost btn-sm" style="color:#fca5a5;" id="ls-stop-btn" title="停止播放">⏹ 停止</button>' +
           '</div>' +
 
-          '<div style="flex:1;min-width:210px;">' +
+          '<div style="flex:1 1 200px;min-width:0;">' +
             '<div class="flex-between text-xs mb-xs" style="color:#dbeafe;">' +
               '<span id="ls-current-speaker">' + esc(curTurn.speaker ? (curTurn.speaker + ' (' + formatAccentBadge(curTurn.accent) + ')') : '准备就绪') + '</span>' +
               '<strong id="ls-turn-counter">Turn ' + (transcript.length ? state.currentTurnIdx + 1 : 0) + ' / ' + transcript.length + '</strong>' +
@@ -3892,7 +3892,7 @@
             '<div class="card mb-md no-lookup">' +
               '<div class="card-body" style="padding:14px 18px;">' +
                 '<div class="flex-between flex-wrap gap-sm">' +
-                  '<div style="flex:1;min-width:240px;">' +
+                  '<div style="flex:1 1 220px;min-width:0;">' +
                     '<label class="text-xs font-bold text-muted" for="sp-topic-select">选择当季高频全真模考套题 (Part 1 → Part 2 → Part 3 完整串联，共 ' + topicSets.length + ' 套)：</label>' +
                     '<select id="sp-topic-select" class="select mt-xs">' +
                       topicSets.map(function (item, idx) {

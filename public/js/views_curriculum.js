@@ -304,8 +304,8 @@
         '<div class="card mb-md">' +
           '<div class="card-body" style="padding:15px 20px;">' +
             '<div class="flex-between flex-wrap gap-md">' +
-              '<div style="flex:1;min-width:260px;">' +
-                '<div class="flex items-center gap-xs mb-xs">' +
+              '<div style="flex:1 1 240px;min-width:0;">' +
+                '<div class="flex items-center flex-wrap gap-xs mb-xs">' +
                   '<span class="badge badge-navy">' + esc(currentStageMeta.code || ('STAGE ' + activeStageId)) + '</span>' +
                   '<strong>' + esc(stageDetail.title || currentStageMeta.title || '') + '</strong>' +
                   '<span class="text-xs text-muted">（双击讲义内任意英文单词可秒查音标与同义升格词）</span>' +
@@ -541,7 +541,7 @@
         readerHtml =
           '<article class="card" id="lesson-reader-top">' +
             '<div class="card-header" style="align-items:flex-start;">' +
-              '<div style="flex:1;min-width:240px;">' +
+              '<div style="flex:1 1 220px;min-width:0;">' +
                 '<div class="text-xs text-muted font-bold mb-xs">' +
                   esc((currentStageMeta.code || ('STAGE ' + activeStageId)) + ' · ' + (currentEntry.moduleTitle || '')) +
                 '</div>' +

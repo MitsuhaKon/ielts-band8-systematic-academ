@@ -57,9 +57,23 @@ window.Views = window.Views || {};
     style.textContent = `
       .vocab-summary-strip {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px;
         margin-bottom: 18px;
+      }
+      @media (max-width: 1100px) {
+        .vocab-summary-strip {
+          grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+      }
+      @media (max-width: 680px) {
+        .vocab-summary-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .vocab-summary-strip .stat-card:first-child {
+          grid-column: 1 / -1;
+        }
       }
       .vocab-stage-section {
         margin-bottom: 26px;
@@ -68,6 +82,7 @@ window.Views = window.Views || {};
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 12px;
         padding: 13px 18px;
         background: var(--bg-surface-alt);
@@ -102,7 +117,7 @@ window.Views = window.Views || {};
       .mastery-seg-due { background: var(--rose); height: 100%; transition: width 0.3s ease; }
       .vocab-word-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 315px), 1fr));
         gap: 14px;
       }
       .vocab-word-card {
@@ -263,6 +278,11 @@ window.Views = window.Views || {};
         border-radius: var(--radius-md);
         padding: 10px 13px;
         font-size: 13.5px;
+      }
+      @media (max-width: 680px) {
+        .flashcard-word-hero { font-size: 28px; }
+        .dictation-diff-box { font-size: 18px; padding: 10px 12px; }
+        .syn-band-tag { min-width: 72px; font-size: 11px; }
       }
     `;
     document.head.appendChild(style);
@@ -901,9 +921,9 @@ window.Views = window.Views || {};
                     <span class="badge badge-gold">目标 ${esc(book.targetBand || '7.0+')}</span>
                   </div>
                   <h3 class="card-title mb-sm" style="font-size:17.5px;">${esc(book.title)}</h3>
-                  <div class="mb-sm">
+                  <div class="flex flex-wrap gap-xs mb-sm">
                     <span class="badge badge-outline" title="开源词库数据来源">${esc(book.sourceRepo || 'GitHub Open-Source')}</span>
-                    <span class="badge badge-navy" style="margin-left:4px;">共 ${st.total.toLocaleString()} 词</span>
+                    <span class="badge badge-navy">共 ${st.total.toLocaleString()} 词</span>
                   </div>
                   <p style="font-size:13.5px;color:var(--text-secondary);min-height:42px;">
                     ${esc(book.description || '')}
@@ -1053,7 +1073,7 @@ window.Views = window.Views || {};
             </div>
 
             <div class="flex-between flex-wrap gap-sm">
-              <form id="exp-search-form" class="flex gap-xs" style="flex:1;min-width:260px;max-width:460px;">
+              <form id="exp-search-form" class="flex gap-xs" style="flex:1 1 240px;min-width:0;max-width:460px;">
                 <input
                   type="text"
                   id="exp-search-input"
@@ -2085,7 +2105,7 @@ window.Views = window.Views || {};
           : '';
 
         workspaceEl.innerHTML = `
-          <div class="grid-2" style="grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); align-items:start;">
+          <div class="dictation-workspace-grid">
             <div class="dictation-panel">
               <div class="flex-between flex-wrap gap-xs mb-md no-lookup">
                 <span class="badge badge-navy">第 ${dictIdx + 1} / ${dictDeck.length} 词</span>
@@ -2120,12 +2140,12 @@ window.Views = window.Views || {};
                   autocomplete="off"
                   ${dictPhase === 'checked' ? 'readonly' : ''}
                 />
-                <div class="flex-center gap-sm mt-md">
+                <div class="flex-center flex-wrap gap-sm mt-md">
                   ${
                     dictPhase === 'typing'
-                      ? `<button type="submit" class="btn btn-emerald btn-lg" style="min-width:220px;justify-content:center;">✓ 提交核对拼写 (Enter)</button>
+                      ? `<button type="submit" class="btn btn-emerald btn-lg" style="width:100%;max-width:250px;justify-content:center;">✓ 提交核对拼写 (Enter)</button>
                          <button type="button" class="btn btn-ghost btn-sm" id="dict-dontknow-btn">不会拼，直接看答案</button>`
-                      : `<button type="submit" class="btn btn-primary btn-lg" style="min-width:240px;justify-content:center;">下一词 → (按 Enter 继续)</button>`
+                      : `<button type="submit" class="btn btn-primary btn-lg" style="width:100%;max-width:250px;justify-content:center;">下一词 → (按 Enter 继续)</button>`
                   }
                 </div>
               </form>
@@ -2473,7 +2493,7 @@ window.Views = window.Views || {};
       bodyArea.innerHTML = `
         <div class="card mb-md no-lookup">
           <div class="card-body flex-between flex-wrap gap-sm">
-            <form id="syn-search-form" class="flex gap-xs" style="flex:1;min-width:250px;max-width:440px;">
+            <form id="syn-search-form" class="flex gap-xs" style="flex:1 1 230px;min-width:0;max-width:440px;">
               <input type="text" id="syn-search-inp" class="input" value="${esc(state.synSearch)}" placeholder="搜索基础词、8.5高分替换词、中文或真题短语..." />
               <button type="submit" class="btn btn-primary">检索</button>
               ${state.synSearch ? '<button type="button" class="btn btn-ghost" id="syn-clear-btn">清除</button>' : ''}
