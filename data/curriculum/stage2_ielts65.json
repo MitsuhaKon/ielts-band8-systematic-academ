@@ -1,0 +1,983 @@
+{
+  "stageId": 2,
+  "title": "Stage 2：雅思破冰与规则精通期",
+  "overview": "告别盲目刷题与学生时代的死记硬背！本阶段专为重拾英语的成年学习者量身定制：先彻底摸清雅思 8.0 的科学配分算术与四科考官评分潜规则，再系统掌握听力 Part 1-2 满分预判与地图题坐标体系、阅读平行定位雷达与 T/F/NG 证据铁律、大小作文高分学术骨架，以及成年人口语自然展开与 8 大万能故事母题，稳稳打穿 6.0 → 6.5 核心实战关。",
+  "modules": [
+    {
+      "moduleId": "s2_m1",
+      "title": "模块一：雅思 8.0 全局战略与听力前两篇稳拿满分",
+      "lessons": [
+        {
+          "lessonId": "s2_m1_l1",
+          "title": "第1课：知己知彼百战不殆——雅思 8.0 科学配分算术与四科官方评分标准全解密",
+          "durationMinutes": 40,
+          "skill": "strategy",
+          "summary": "揭秘雅思 0.25 进位制红利与听读写说四维官方评分潜规则，帮成年学习者制定投入产出比最高的 8.0 分作战蓝图。",
+          "plainExplanation": "很多离开校园多年的朋友一听“目标雅思 8.0”，第一反应就是倒吸一口凉气：“满分才 9 分，考 8 分岂不是要求我写文章像莎士比亚、说话像 BBC 播音员？”其实这完全是对雅思规则的误解！雅思总分采用极其友好的“0.25 进位制”——四科平均分只要达到 7.75 分，成绩单总分就会自动进位成 8.0！更关键的是，我们中国成年考生擅长逻辑与专注输入，只要把听力和阅读拉到 8.5 分，写作和口语根本不需要拼命冲 8.0，稳稳拿到 7.0~7.5 分就能完美撞线。今天第一课，我们就把考官手里的评分底牌彻底翻开，让你每一分钟的努力都精准砸在得分点上。",
+          "sections": [
+            {
+              "heading": "1. 雅思 8.0 不是四科全考 8 分：0.25 进位制红利与黄金配分算术",
+              "contentMarkdown": "雅思考试由**听力（Listening）、阅读（Reading）、写作（Writing）、口语（Speaking）**四科组成，每科按 0~9 分（最小刻度 0.5 分）独立打分，最终总分（Overall Band Score）取四科算术平均数。\n\n官方进位铁律非常清晰：**小数尾数满 0.25 进为 0.5，满 0.75 直接进为下一档整数分！**这意味着四科总和只要达到 **31 分**（`31 ÷ 4 = 7.75`），你的官方总分就是货真价实的 **8.0 分**！\n\n| 冲 8.0 战略路径 | 听力 (L) | 阅读 (R) | 写作 (W) | 口语 (S) | 四科总和 / 平均分 | 适用人群与性价比评估 |\n| :--- | :---: | :---: | :---: | :---: | :---: | :--- |\n| **黄金稳健路径（强烈推荐）** | **8.5** | **8.5** | **7.0** | **7.0** | 31.0 / 7.75 → **8.0** | **性价比之王**，无需死磕输出项 7.5+，发挥中国考生输入项优势 |\n| **均衡高阶路径（名校单科线）** | **8.5** | **8.5** | **7.5** | **7.5** | 32.0 / 8.00 → **8.0** | 满足顶尖学府“总分 8.0 且小分不低于 7.5”的严苛要求 |\n| **极致输入保底路径** | **9.0** | **8.5** | **7.0** | **6.5** | 31.0 / 7.75 → **8.0** | 口语开口较晚但听读专注度极强的理工科或职场人士 |\n\n> [!IMPORTANT] **战略定心丸：把力气花在刀刃上**\n> 听力与阅读是**客观题**，答案唯一、提分斜率极陡，只要掌握定位与同义替换，从 6.0 提至 8.5 完全可控；而写作与口语是**主观输出题**，从 7.0 跨越到 8.0 往往需要数倍时间。因此，**“听读冲 8.5 保底，写说稳 7.0 冲 7.5”**是成年人弯道超车的最优解！",
+              "examples": [
+                {
+                  "en": "To secure an Overall Band 8.0, you only need a four-skill average of 7.75, such as 8.5 in Listening and Reading paired with 7.0 in Writing and Speaking.",
+                  "zh": "要拿下总分 8.0，你只需要四科平均分达到 7.75，例如听力和阅读各拿 8.5 分，搭配写作和口语各 7.0 分。（吃透规则立省半年盲目苦功）",
+                  "ttsText": "To secure an Overall Band 8.0, you only need a four-skill average of 7.75, such as 8.5 in Listening and Reading paired with 7.0 in Writing and Speaking."
+                },
+                {
+                  "en": "Maximising your objective scores in Listening and Reading creates a crucial safety buffer for the subjective Writing and Speaking tests.",
+                  "zh": "把听力和阅读这两门客观题的分数最大化，能为写作和口语两门主观测试留出至关重要的容错安全垫。",
+                  "ttsText": "Maximising your objective scores in Listening and Reading creates a crucial safety buffer for the subjective Writing and Speaking tests."
+                }
+              ]
+            },
+            {
+              "heading": "2. 听力与阅读 40 题原始分换算表与考场容错红线",
+              "contentMarkdown": "雅思听力（4 个 Part，共 40 题）与学术类 A 类阅读（3 篇长文，共 40 题）每题均为 1 分，答错不倒扣分（因此考场上绝不能留白！）。了解原始答对题数与等级分的换算关系，能帮你在平时练习时精准把控“容错红线”：\n\n| 目标分数档位 | 听力答对题数（共 40 题） | A类阅读答对题数（共 40 题） | 考场实战容错策略 |\n| :---: | :---: | :---: | :--- |\n| **6.0 分（合格起步线）** | 23 ~ 25 题 | 23 ~ 26 题 | 允许错 14~17 题，把基础填空与简单判断抓牢即可 |\n| **6.5 分（破冰分水岭）** | 26 ~ 29 题 | 27 ~ 29 题 | 听力 Part 1-2 错题控制在 3 个以内，阅读保前两篇 |\n| **7.5 分（进阶高分线）** | 32 ~ 34 题 | 33 ~ 34 题 | 全卷最多只能错 6~8 题，必须攻克同义替换与多选难题 |\n| **8.5 分（冲8核心引擎）** | **37 ~ 38 题** | **37 ~ 38 题** | **全卷仅允许失误 2~3 题**，Part 1-2 必须零失误满分！ |\n\n> [!TIP] **成年人做题心态法则：学会战略性止损**\n> 哪怕你的单科目标是 8.5 分，整张卷子依然有 **2~3 道题的容错空间**！考场上如果遇到某一道极端生僻的听力多选或阅读乱序匹配，千万不要恋战卡壳，果断先盲猜标记、保住后面十道题的节奏，这才是成熟考生的全局观。",
+              "examples": [
+                {
+                  "en": "Never leave any blank spaces on your answer sheet, because there is no penalty for incorrect guesses in IELTS Listening and Reading.",
+                  "zh": "答题卡上绝对不要留任何空白，因为雅思听力和阅读答错不倒扣分。",
+                  "ttsText": "Never leave any blank spaces on your answer sheet, because there is no penalty for incorrect guesses in IELTS Listening and Reading."
+                },
+                {
+                  "en": "Aiming for Band 8.5 in Listening means treating Part 1 and Part 2 as zero-error zones while allowing at most two slips in Parts 3 and 4.",
+                  "zh": "听力冲击 8.5 分意味着把 Part 1 和 Part 2 当作“零失误区”，把仅有的两三个容错名额留给高难度的 Part 3 和 Part 4。",
+                  "ttsText": "Aiming for Band 8.5 in Listening means treating Part 1 and Part 2 as zero-error zones while allowing at most two slips in Parts 3 and 4."
+                }
+              ]
+            },
+            {
+              "heading": "3. 写作与口语官方四维评分标准的“大白话人话翻译表”",
+              "contentMarkdown": "为什么很多考生背了几百个高级生僻词、套了无数华丽句式，写作和口语却死死卡在 **5.5 或 6.0 分**？因为雅思考官根本不是按“好词好句数量”给分的，而是严格按**四项各占 25% 权重**的官方维度逐项核对木桶短板：\n\n| 科目 | 官方评分维度（各占 25%） | 给成年人的大白话核心翻译 | 6.0 分典型卡壳病灶 → 7.5 分破局关键 |\n| :---: | :--- | :--- | :--- |\n| **写作** | **TR / TA**（任务回应度） | 题目问啥你答啥了吗？论证讲清因果了吗？ | 小作文漏写总体趋势 Overview；大作文喊口号跳跃推理 → **用 PEEL 链把“为什么”推演透彻** |\n| **写作** | **CC**（连贯与衔接） | 句子之间有逻辑粘合剂吗？分段合理吗？ | 每句开头机械堆砌 `Firstly, Secondly, Moreover` → **善用 `This trend / Such measures` 指代衔接** |\n| **写作/口语** | **LR**（词汇资源） | 词伙搭配地道吗？能用不同说法换着表达吗？ | 硬塞生僻大词但动宾搭配全错 → **追求准确地道的学术/生活词伙（Collocations）** |\n| **写作/口语** | **GRA**（语法广度与准确度） | 简单句与复合句交替自然吗？低级硬伤多吗？ | 为炫技强写五层从句导致主谓不一致 → **确保超过半数句子完全零语法错误（Error-free）** |\n| **口语** | **FC**（流利度与连贯性） | 说话顺畅不死机吗？会用自然过渡词吗？ | 背稿太快被考官打断，或忘词后死寂 `um...` 5秒 → **像聊天一样自然展开，忘词会用英文解释** |\n| **口语** | **P**（发音表现） | 考官听着费不费劲？有重弱读起伏和语调吗？ | 逐词蹦字像机器人，纠结英音美音口音 → **口音不扣分！重在清晰度（Intelligibility）与意群节奏** |\n\n> [!WARNING] **破除口音焦虑！官方白纸黑字规定**\n> 雅思口语评分表中明确指出：**带地方或母语口音（Accent）完全不影响拿 8.0 甚至 9.0 分**，只要你的元音饱满、重音位置准确、语调有自然高低起伏，让考官毫不费力听懂（Easy to understand throughout），发音项就能稳拿 7.5+！",
+              "examples": [
+                {
+                  "en": "Examiners reward natural collocations such as 'alleviate traffic congestion' far more than obscure words used in awkward combinations.",
+                  "zh": "相比生搬硬套冷僻词导致搭配别扭，考官远更青睐像 alleviate traffic congestion（缓解交通拥堵）这样自然地道的词伙。",
+                  "ttsText": "Examiners reward natural collocations such as alleviate traffic congestion far more than obscure words used in awkward combinations."
+                },
+                {
+                  "en": "In IELTS Speaking, having a slight Chinese accent will not lower your score as long as your rhythm, stress, and intonation remain clear.",
+                  "zh": "在雅思口语中，只要你的节奏、重音和语调清晰自然，带一点中国口音绝不会拉低你的分数。",
+                  "ttsText": "In IELTS Speaking, having a slight Chinese accent will not lower your score as long as your rhythm, stress, and intonation remain clear."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "8.0 进位黄金算式：（听 8.5 + 读 8.5 + 写 7.0 + 说 7.0）÷ 4 = 7.75 → 官方成绩单直接进位 8.0！",
+            "听读 8.5 容错铁律：40 道题至少答对 37 题；前两篇基础区追求零失误，遇到个别怪题果断止损不恋战。",
+            "写作四维木桶法则：TR（审题与因果链）+ CC（自然指代衔接）+ LR（地道词伙）+ GRA（过半句子零错误）各占 25%。",
+            "口语高分底层心法：流利沟通高于背诵华丽辞藻，清晰节奏高于模仿播音口音，逻辑自洽高于观点标新立异。"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "认为考雅思 8.0 必须买一本两万词的生僻大词典从 A 背到 Z，写作文每句都塞三个从没见过的长难词。",
+              "right": "聚焦高频核心词的“精准词伙搭配（Collocations）”与“剑桥同义替换”，用熟词地道组合拿稳 LR 7.5+。",
+              "why": "官方 LR 7 分以上标准极度看重“对常见搭配与语体色彩的意识（Awareness of style and collocation）”；生僻词一旦搭配错位，反而直接暴露 5.5~6.0 分的生硬痕迹。"
+            },
+            {
+              "wrong": "四科平均用力，每天花大量时间死磕口语英音模仿，却忽视了听力和阅读的精准定位训练。",
+              "right": "坚定执行“输入带输出”战略：先把听读客观题推上 8.5 分建立巨大分差优势，同时吸收听读真题里的地道表达反哺写说。",
+              "why": "中国成年学习者的逻辑分析力远强于幼年语感模仿，听读提 1.5 分的周期往往不到写说提 1.5 分的三分之一。"
+            },
+            {
+              "wrong": "以为口语考官会审核自己的观点政治正确或深刻与否，被问到问题先在脑海里憋一个“高大上的标准答案”。",
+              "right": "雅思是语言能力测试而非公务员面试！哪怕你说“我周末就喜欢在沙发上躺平放空”，只要解释自然、细节生动照样拿 8.0。",
+              "why": "憋“深刻观点”会导致大脑中译英过载，引发超过 3 秒的死寂停顿，直接重创流利度（FC）得分。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m1_l1_q1",
+              "question": "根据雅思官方 0.25 进位制计分规则，以下哪一组四科单科成绩最终能拿到 Overall Band 8.0？",
+              "options": [
+                "听力 8.0、阅读 8.0、写作 7.0、口语 7.0",
+                "听力 8.5、阅读 8.0、写作 7.0、口语 7.0",
+                "听力 8.5、阅读 8.5、写作 7.0、口语 7.0",
+                "听力 8.5、阅读 8.0、写作 6.5、口语 7.5"
+              ],
+              "answerIndex": 2,
+              "explanation": "计算四科总和与平均分：A项总和 30.0（平均 7.5）；B项与D项总和均为 30.5（平均 7.625，进位后为 7.5）；只有 C 项总和达到 31.0（31 ÷ 4 = 7.75），触发 0.75 向上进位规则，最终总分定格为 8.0！"
+            },
+            {
+              "qId": "s2_m1_l1_q2",
+              "question": "如果将雅思听力与 A 类阅读的目标定在 8.5 分，40 道题的大致容错上限是多少？",
+              "options": [
+                "最多只能错 2~3 题（需答对 37~38 题）",
+                "可以错 6~7 题（需答对 33~34 题）",
+                "一题都不能错（必须 40 题全对）",
+                "可以错 10 题左右（需答对 30 题）"
+              ],
+              "answerIndex": 0,
+              "explanation": "在剑桥雅思标准评分换算中，答对 30 题约为 7.0 分，33~34 题约为 7.5 分，35~36 题约为 8.0 分，37~38 题对应 8.5 分，39~40 题对应满分 9.0 分。因此冲击 8.5 分意味着全卷仅允许失误 2~3 题。"
+            },
+            {
+              "qId": "s2_m1_l1_q3",
+              "question": "关于雅思口语与写作的官方四维评分标准，下列说法完全正确的是哪一项？",
+              "options": [
+                "口语带有明显的中国口音会直接导致发音（Pronunciation）项无法超过 6.0 分",
+                "写作每段开头都用 Firstly, Secondly, Thirdly 能让连贯与衔接（CC）稳拿 8.0 分",
+                "写作和口语的四项评分维度各占 25% 权重，地道准确的词伙搭配比生搬硬套冷僻大词得分更高",
+                "只要文章全部使用长达四五十词的多重从句，哪怕每句都有点小语法错误，GRA 也能拿高分"
+              ],
+              "answerIndex": 2,
+              "explanation": "官方评分标准中四项权重严格均等（各 25%）。A 项错误：口音不影响拿高分，可理解度与语调重音才是核心；B 项错误：机械滥用序列连接词属于典型 6.0 分模板特征；D 项错误：GRA 7.5~8.0 要求绝大多数句子为完全无语法错误的 Error-free sentences。"
+            }
+          ]
+        },
+        {
+          "lessonId": "s2_m1_l2",
+          "title": "第2课：听力 Part 1 & Part 2 满分基石——审题预判黄金30秒与地图题方位坐标体系",
+          "durationMinutes": 45,
+          "skill": "listening",
+          "summary": "掌握听力前两篇零失误审题预判 SOP、自我修正干扰信号识别，以及地图题“锁起点+方位字典”满分破局法。",
+          "plainExplanation": "如果说雅思听力是一座金矿，那么 Part 1（双人日常咨询对话）和 Part 2（单人生活导览独白）就是摆在地面上的纯金块！这两部分不考深奥学术理论，全是租房、报名俱乐部、酒店预订、公园导览等成年人最熟悉的生活实景。很多朋友在这儿丢分，真不是耳朵不好使，而是吃了两个暗亏：一是录音播放前那宝贵的 30 秒光顾着发呆看题目翻译，没预判空格的词性和陷阱；二是一碰到地图题就左右不分、晕头转向。今天这一课，我们把审题预判做成肌肉记忆 SOP，再给你配上一套“GPS 级地图方位字典”，让前 20 道题稳稳成为你的满分基本盘！",
+          "sections": [
+            {
+              "heading": "1. 字数指令铁律与审题黄金 30 秒“三步预判 SOP”",
+              "contentMarkdown": "录音说 `Now turn to Part 1. First you have some time to look at questions 1 to 5` 时，这 **30 秒**直接决定了你听录音时是“守株待兔”还是“盲人摸象”。请严格执行以下三步 SOP：\n\n- **第一步（1秒扫红线）**：圈出大标题下方的黑体字数上限！一字越界直接判零分：\n  - `ONE WORD ONLY`：只能填 **1 个纯单词**（即使听到阿拉伯数字 `15`，也绝不能填 `15 words`，若答案就是数字本身通常指令会带 `AND/OR A NUMBER`）。\n  - `ONE WORD AND/OR A NUMBER`：最常见指令！可填 **1个词**（如 `passport`）、**1个数字**（如 `19.50`），或 **1个词+1个数字**（如 `14 October` 或 `Bus 42`）。\n  - `NO MORE THAN TWO WORDS`：最多填 **2 个词**（注意：带连字符的合成词如 `check-in`、`part-time` 按 **1 个词**计算！）。\n- **第二步（划空前空后锚点）**：划出空格前后的实义名词、动词和介词。介词是极强的信号灯——看到 `at / on / in / by / from` 立刻警觉时间、地点或价格！\n- **第三步（预判词性、单复数与场景答案）**：看空前是否有冠词 `a / an`！**如果空前没有 `a / an`，填可数名词时十有八九要加复数 `-s`！**\n\n> [!WARNING] **拼写与大小写生死线**\n> 听力填空题只要拼错一个字母（比如把 `accommodation` 少写一个 `m`，或把星期三写成 `Wensday`）即得 0 分！专有名词（人名、街名、月份、星期）首字母请务必大写；机考或纸笔考试中若拿不准大小写，**全大写填写（如 `GREENWOOD STREET`）也是官方完全认可的安全做法**。",
+              "examples": [
+                {
+                  "en": "Instruction: ONE WORD AND/OR A NUMBER. Prompt: Minimum deposit required: £ ______. Spoken audio: Normally we ask for two hundred pounds, though for weekend bookings it drops to 150.",
+                  "zh": "审题看到英镑符号 £ 立刻预判填纯数字；听到 Normally 先别急着定稿，后面 though 转折针对周末预订降为 150（结合题干上下文锁定最终数字 150）。",
+                  "ttsText": "Normally we ask for two hundred pounds, though for weekend bookings it drops to one hundred and fifty."
+                },
+                {
+                  "en": "Prompt: Guests should bring their own ______ for the swimming pool. Spoken audio: Towels are provided free of charge, so just remember to pack flip-flops or pool sandals.",
+                  "zh": "空前 own 后无冠词 a，预判填复数名词或不可数名词！录音先抛出免费提供 towels（干扰项），再用 remember to pack 引出真正需要自带的物品。",
+                  "ttsText": "Towels are provided free of charge, so just remember to pack flip-flops or pool sandals."
+                }
+              ]
+            },
+            {
+              "heading": "2. 识破剑桥出题人最爱的“先给假信息再自我修正”陷阱",
+              "contentMarkdown": "Part 1 对话之所以能刷掉大批粗心考生，核心套路只有一个：**说话人故意先报一个错误的时间、价格、邮编或选择，紧接着话锋一转进行口头更正！**\n\n| 干扰陷阱类型 | 录音高频反转信号词（听到立刻握紧笔！） | 真题级反转套路还原 |\n| :--- | :--- | :--- |\n| **口误当场自我更正** | `Oh, sorry, wait a minute` / `Actually, my mistake` / `No, hang on` | 先报邮编 `SW13 8TG`，接着说 `Oh, sorry, it's 9TG, not 8TG.` |\n| **对方否决并改期/改价** | `I'm afraid that's fully booked` / `How about... instead?` | 顾客想订周四，客服说周四满了，改约周五并获双方确认 `Friday works for me.` |\n| **今昔对比陷阱** | `We used to..., but recently...` / `Up until last month...` | 题目问**当前**会费：录音先说去年是 45 镑，紧接着 `but it went up to 55 this spring.` |\n| **让步排除局部干扰** | `I thought about..., though in the end...` | 讨论交通方式：原本考虑坐火车，`though in the end driving turned out cheaper.` |\n\n> [!TIP] **数字听音避坑口诀：“十几重音在后，几十重音在前”**\n> 区分 `14 (fourTEEN)` 与 `40 (FORty)` 不能光听尾音 `/n/`（快读时鼻音很轻），核心听**重音落在哪一拍**！`four-TEEN` 第二拍拉长上扬，`FOR-ty` 第一拍重砸短促。遇到电话号码中的 `0` 常读作英式字母音 **`oh`**，连续相同数字用 `double` / `triple`。",
+              "examples": [
+                {
+                  "en": "Let me take down your postcode. Is that MK4 7PB? — Almost! It's actually MK4 7DP, D for Delta, P for Papa.",
+                  "zh": "经典邮编反转：对方先核对 7PB，回答者用 Almost! It's actually... 更正为 7DP，并用通讯字母确认，务必等说完再落笔！",
+                  "ttsText": "Let me take down your postcode. Is that M K 4, 7 P B? Almost! It's actually M K 4, 7 D P, D for Delta, P for Papa."
+                },
+                {
+                  "en": "The museum used to close at four thirty in winter, but starting this month we stay open until five fifteen.",
+                  "zh": "经典今昔时间陷阱：used to close at 4:30 是过去旧规，but starting this month 后的 5:15 才是现行闭馆时间。",
+                  "ttsText": "The museum used to close at four thirty in winter, but starting this month we stay open until five fifteen."
+                }
+              ]
+            },
+            {
+              "heading": "3. 听力地图题（Map Labelling）满分破局：锁起点 + GPS 方位坐标字典",
+              "contentMarkdown": "Part 2 经常出现平面地图配对题（在图上 A~I 字母中选出图书馆、咖啡厅、礼品店等设施的位置）。只要做好**听前 15 秒三件事**，地图题就是送分题：\n\n- **① 找罗盘定方向**：看图角是否有指北针 `N`！有指北针按**上北 `north`、下南 `south`、左西 `west`、右东 `east`**；无指北针按**上下左右 `top / bottom / left / right`**。\n- **② 死锁唯一起点**：用粗圈标出 `You are here` / `Main Entrance` / `Reception`！注意：**每讲完一个建筑，导游往往会拉回起点重新出发**（听到 `Back at the main entrance...` 笔尖必须立刻瞬移回大门口！）。\n- **③ 默读图上已有路名与地标**：图上印好的 `Pond`、`Bridge`、`Oak Avenue` 就是录音用来给你指路的参照物，先在嘴里默念一遍发音！\n\n| 方位场景 | 剑桥听力地图题高频必背英文表达 | 图上动作精准映射 |\n| :--- | :--- | :--- |\n| **直行与穿过** | `go straight ahead` / `walk past the pond` / `cross the footbridge` | 沿路往前推，路过池塘（不停），过桥到对岸 |\n| **路口与转弯** | `take the first turning on the left` / `at the T-junction` / `bend` | 在第一个左岔口拐进去 / 丁字路口 / 道路弧形弯曲处 |\n| **对面与毗邻** | `directly opposite` / `facing` / `right next to` / `adjacent to` | 隔路正对面 / 紧挨着隔壁 |\n| **角落与尽头** | `in the far north-east corner` / `at the dead end of the path` | 最右上角（东北角） / 小路尽头封口处 |\n| **环绕与夹角** | `surrounded by trees` / `just beyond the car park` / `between A and B` | 被树林包围的建筑 / 越过停车场再往前一点 / 夹在 A 与 B 中间 |",
+              "examples": [
+                {
+                  "en": "From the main entrance, walk straight past the lily pond until you reach the T-junction, and the café is the building directly facing you.",
+                  "zh": "地图题标准指路链：从正门出发 → 直行走过荷花池 → 走到丁字路口 → 正对着你的那栋建筑就是咖啡馆（丁字路口横杠正上方的字母）。",
+                  "ttsText": "From the main entrance, walk straight past the lily pond until you reach the T-junction, and the cafe is the building directly facing you."
+                },
+                {
+                  "en": "If you go back to the reception desk and take the footpath heading north-west, you'll spot the cycle hire shed tucked into the far corner just beyond the tennis courts.",
+                  "zh": "注意回拉信号 go back to the reception desk（笔尖退回前台）→ 沿西北小路走 → 越过网球场（just beyond）最角落里的建筑就是租车棚。",
+                  "ttsText": "If you go back to the reception desk and take the footpath heading north-west, you'll spot the cycle hire shed tucked into the far corner just beyond the tennis courts."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "审题黄金30秒三步法：一圈黑体字数红线 → 二划空前介词与实词锚点 → 三判词性单复数（空前无 a/an 高度警惕复数 -s！）。",
+            "防反转铁律：先听到的第一个数字或选项往往是烟雾弹，听到 actually / sorry / though / used to 之后确认的信息才是真金。",
+            "十几与几十秒辨法：不赌模糊尾音 /n/，专听重音锤在哪一拍——fourTEEN（后重长扬）vs FORty（前重短促）。",
+            "地图题四步定乾坤：看指北针 → 重圈起点 Entrance → 默念已知地标音 → 笔尖紧跟录音走（听到 back at 瞬间归零回起点）。"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "题目要求 ONE WORD ONLY，听到录音说 twenty-five percent discount，顺手填上 25% 或 two words。",
+              "right": "严格核对指令！ONE WORD ONLY 只能填一个英文单词（此时往往答案是 discount 旁边的核心词如 students），绝不越界多写一个词。",
+              "why": "机考与人工阅卷对字数限制执行“零容忍机械判分”，多写冠词 a/the 或超出词数上限，哪怕核心词拼对也直接判 0 分。"
+            },
+            {
+              "wrong": "做地图题时眼睛死盯选项列表里的待选建筑名称，等听到建筑名了才慌忙去图上找字母。",
+              "right": "由于地图题是严格按题号顺序（如 11→12→13→14→15）出题的，眼睛应死盯地图上的路线推进，余光扫当前题号名称即可！",
+              "why": "录音通常是“先指路铺垫方位，最后半句才揭晓建筑名字”，如果先盯题干不盯图，等听到名字时路线早已讲完，根本来不及回溯。"
+            },
+            {
+              "wrong": "空前没有冠词，听到复数名词时漏掉了词尾轻读的 /s/ 或 /z/（如把 facilities 写成 facility）。",
+              "right": "听中抓尾音 + 听后 2 分钟检查语法自洽：如果是可数名词单数裸奔且前面没有 a/an/the/my，95% 必须补上复数后缀！",
+              "why": "英语流利口语中词尾复数 /s/ 遇到后词辅音极易弱化，必须靠“语法单复数防线”为耳朵做双重保险。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m1_l2_q1",
+              "question": "当听力填空题指令为 ONE WORD AND/OR A NUMBER 时，以下哪一种填写方式是【不符合】字数规定、会被直接判零分的？",
+              "options": [
+                "15 October",
+                "part-time",
+                "credit card",
+                "24.50"
+              ],
+              "answerIndex": 2,
+              "explanation": "指令要求“最多一个单词 和/或 一个数字”。A项是“1个数字 + 1个词”（合规）；B项带连字符的合成词 part-time 按 1 个词计（合规）；D项是 1 个纯数字（合规）；唯独 C 项 credit card 是两个独立单词且不含数字，违反了 ONE WORD 上限！"
+            },
+            {
+              "qId": "s2_m1_l2_q2",
+              "question": "在地图题录音中听到：“Once you cross the stone bridge, the gift shop is just beyond the rose garden on your right.” 请问礼品店位于哪里？",
+              "options": [
+                "过石桥之前的右手边，玫瑰园前面",
+                "过石桥之后，玫瑰园的正对面（左手边）",
+                "过石桥之后，越过玫瑰园再往前一点的右手边",
+                "被玫瑰园四面环绕的正中央位置"
+              ],
+              "answerIndex": 2,
+              "explanation": "拆解方位链：cross the stone bridge（过桥到对岸）→ just beyond the rose garden（关键介词 beyond 表示“越过某参照物再往远处走一点”）→ on your right（右手边），精准锁定 C 项位置。"
+            },
+            {
+              "qId": "s2_m1_l2_q3",
+              "question": "题目为空格：Annual membership fee: £ ______。录音对话为：“So is the annual fee still £85 like last year?” — “Well, that's our off-peak rate now; full annual access went up to £110 in January, though students get it for £70.” 若前文已说明咨询者是在职全职会计师，正确答案应填多少？",
+              "options": [
+                "85",
+                "110",
+                "70",
+                "195"
+              ],
+              "answerIndex": 1,
+              "explanation": "经典的“三重价格干扰”：85 镑是去年旧价及现在的非高峰卡价格；70 镑仅限学生（咨询者是在职会计师，身份不符）；真正匹配在职人士全年全时段会籍（full annual access）的现行价格是 110！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s2_m2",
+      "title": "模块二：阅读定位雷达与两大基础题型SOP",
+      "lessons": [
+        {
+          "lessonId": "s2_m2_l1",
+          "title": "第3课：不做无头苍蝇——“平行阅读法”实战SOP与三级定位词雷达",
+          "durationMinutes": 45,
+          "skill": "reading",
+          "summary": "彻底戒掉逐词通读全文的低效习惯，建立 A/B/C 三级定位词雷达与多题型同步破案的“平行阅读法”标准流程。",
+          "plainExplanation": "很多成年朋友打开雅思阅读试卷，第一眼就被吓住了：三篇学术长文加起来近 3000 词，讲的还是古埃及水利、珊瑚白化或神经心理学，60 分钟连通读一遍都费劲，更别提做完 40 道题了！其实，雅思考官从一开始就没打算让你把文章从头到尾精读翻译一遍。你可以把雅思阅读想象成“去超市仓库按购物清单找货”——只有傻瓜才会把仓库十万件商品全看一遍再去核对清单；聪明人都是先看清单上写着“3号货架、1984年产、红色铁盒茶叶”，然后直奔坐标拿货走人！这套“先拆清单定坐标、多张清单打包一次扫货”的绝技，就是大名鼎鼎的“平行阅读法”。",
+          "sections": [
+            {
+              "heading": "1. 破除阅读时间危机：为什么“先通读全文再做题”必败无疑？",
+              "contentMarkdown": "我们先算一笔残酷的时间账：A 类阅读共 **60 分钟**（注意：**阅读没有额外的 10 分钟誊写答题卡时间！**），包含 3 篇文章（每篇约 850~1000 词，配 13~14 道题）。扣除审题与填涂时间，平均每篇文章只有 **18~19 分钟**。\n\n如果你沿用高中时代“先花 10 分钟从头到尾读懂全文，再翻过来看第 1 题”的习惯，会遭遇三重灾难：\n\n1. **短时记忆清零**：读到第 8 段时，前 3 段的细节早已忘光，看题后还得重新回原文大海捞针，等于同一篇文章读了三遍。\n2. **无效生词内耗**：原文里至少有 **40% 的段落细节根本没有出题**！你在没出题的生僻学术术语上纠结半天，纯属白白浪费生命。\n3. **Passage 3 崩盘**：前两篇磨蹭掉 48 分钟，最后一篇只能靠掷硬币蒙答案。\n\n> [!IMPORTANT] **雅思阅读第一性原理：本质是“定位 + 同义替换匹配”**\n> 你不需要成为海洋生物学家或考古学家！只要用题干里的**显眼路标（定位词）**锁死原文对应的那 **1~2 句话**，只精读那两句话并核对同义改写，90% 的题目都能在 60 秒内精准拿下！",
+              "examples": [
+                {
+                  "en": "Instead of reading a 950-word academic passage from start to finish, scan directly for the exact sentence triggered by the question's anchor words.",
+                  "zh": "不要把 950 词的学术长文从头读到尾，而是利用题干锚点词直接扫读锁定出题的那一句话。",
+                  "ttsText": "Instead of reading a nine-hundred-and-fifty-word academic passage from start to finish, scan directly for the exact sentence triggered by the question's anchor words."
+                },
+                {
+                  "en": "Time management rule for IELTS Reading: 17 minutes for Passage 1, 20 minutes for Passage 2, and 23 minutes for Passage 3.",
+                  "zh": "阅读考场黄金时间分配铁律：第一篇 17 分钟，第二篇 20 分钟，最难的第三篇留足 23 分钟（随做随填卡！）。",
+                  "ttsText": "Time management rule for IELTS Reading: seventeen minutes for Passage 1, twenty minutes for Passage 2, and twenty-three minutes for Passage 3."
+                }
+              ]
+            },
+            {
+              "heading": "2. 三级定位词雷达体系：一眼看穿哪些词在原文“改不了”",
+              "contentMarkdown": "拿到题干后，千万别拿整篇文章的**全文主题词**去定位（比如文章标题就叫 *The History of Tea*，你划 `tea` 当定位词，全文每一行都是 `tea`，毫无定位价值！）。我们要按“抗改写能力”从高到低挑选 **A / B / C 三级定位词**：\n\n| 定位词等级 | 具体包含类别 | 为什么好用（抗替换指数） | 题干实战划词示范 |\n| :---: | :--- | :--- | :--- |\n| **A级：绝对路标词** | 大写专有名词（人名/地名/机构）、年代数字、百分比、特殊印刷体（斜体/引号/连字符） | **★★★★★（原文 100% 原样照搬，扫一眼就能看到！）** | `Dr. Sarah Jenkins`、`1970s`、`35%`、`*Homo erectus*` |\n| **B级：具象低频名词** | 具体的实物名词、学科专有术语（非全文主题词） | **★★★★☆（很难被换掉，顶多换成上下义词）** | `limestone`（石灰岩）、`beehives`（蜂箱）、`fertiliser`（化肥） |\n| **C级：逻辑与考点信号词** | 最高级/唯一词、否定词、比较级、因果动词 | **★★★☆☆（决定答案对错的考点核验词，常发生同义替换）** | `the first`、`rarely`、`more effective than`、`stemmed from` |\n\n> [!TIP] **黄金双词定位法则：“A/B级名词定坐标，C级逻辑词判生死”**\n> 划题干时永远保持**两手抓**：用圆圈圈出 **A/B级名词**去原文快速扫读找句子位置；用横线划出 **C级谓语动词、形容词或比较级**，找到句子后专门比对这一部分是否与原文意思吻合！",
+              "examples": [
+                {
+                  "en": "Question: In the late 1990s, trials in Queensland showed that cane toads avoided traps containing recordings of male calls.",
+                  "zh": "划词示范：A级绝对路标 [1990s] + [Queensland] 秒锁段落；B级具象名词 [traps] + [recordings] 锁死原句；C级考点词 [avoided] + [male calls] 用来核对真假！",
+                  "ttsText": "In the late nineteen nineties, trials in Queensland showed that cane toads avoided traps containing recordings of male calls."
+                },
+                {
+                  "en": "Never choose the passage's central topic word as your scanning keyword; pick concrete nouns like 'bamboo fibres' or 'thermal insulation' instead.",
+                  "zh": "绝不要选全文中心主题词当扫读定位词；要挑像 bamboo fibres（竹纤维）或 thermal insulation（隔热层）这样具体的低频名词。",
+                  "ttsText": "Never choose the passage's central topic word as your scanning keyword; pick concrete nouns like bamboo fibres or thermal insulation instead."
+                }
+              ]
+            },
+            {
+              "heading": "3. “平行阅读法”五步实战 SOP：多题型打包一次扫读破案",
+              "contentMarkdown": "每篇阅读的 13 道题通常分为 **2~3 种大题型**（例如：第 1~6 题是 T/F/NG 判断题，第 7~13 题是 Summary 填空题或人名观点配对题）。如果做完 1~6 题再从头读文章做 7~13 题，又读了两遍文章！\n\n只要分清题型的**顺序性规律**，就能像多核处理器一样一次推进：\n\n- **严格顺序题型（答案在原文按题号先后依次出现）**：T/F/NG（及 Y/N/NG）判断题、无词库 Summary 局部填空、句子填空、简答题、四选一单选题。\n- **乱序题型（答案散布全文各段）**：段落信息匹配题（`Which paragraph contains...`）、人名/理论配对题（人名在文中出现顺序固定，但观点选项乱序）、段落小标题（`List of Headings`）。\n\n**平行阅读五步标准 SOP：**\n1. **读标题知大意（15秒）**：扫一眼文章主副标题，知道文章讲什么领域即可。\n2. **给各大题型分组立规矩（30秒）**：看清有几组题，哪些是顺序题，哪些是人名/段落乱序题。\n3. **亮出“首题侦察兵”（1分钟）**：同时划出**第一组顺序题的前 2 题**定位词 + **第二组题的前 2 题（若是人名配对则圈出所有人名列表）**定位词，把这几个“待抓目标”同时装进脑海雷达。\n4. **逐段往下扫读，遇谁杀谁**：从第一段开始扫读，一旦撞见第 1 题的定位词就停下精读做第 1 题，随即把第 3 题补进雷达；如果同一段顺便撞见了第二组题的人名 `Dr. Smith` 或填空定位词，**顺手把第二组对应题目一并解决**！\n5. **夹逼回溯捡漏**：顺序题如果在第 2 段解出了 Q1、在第 4 段解出了 Q3，那么 **Q2 的答案 100% 夹在第 2 段后半截到第 4 段前半截之间**，回去精准夹逼即可！",
+              "examples": [
+                {
+                  "en": "If Question 1 appears in Paragraph B and Question 3 appears in Paragraph D, the evidence for Question 2 must lie squarely between those two points.",
+                  "zh": "顺序题“夹逼定理”：如果第 1 题在 B 段找到、第 3 题在 D 段找到，那么第 2 题的证据 100% 夹在这两个坐标之间，绝不用漫无目的地全文乱找！",
+                  "ttsText": "If Question 1 appears in Paragraph B and Question 3 appears in Paragraph D, the evidence for Question 2 must lie squarely between those two points."
+                },
+                {
+                  "en": "While scanning Paragraph C for a True-False-Not-Given statement, keep an eye out for capitalised researcher names needed in the matching task below.",
+                  "zh": "平行阅读精髓：在 C 段扫读判断题定位词的同时，顺带留意大写学者姓名，把下面的人名观点配对题同步一网打尽。",
+                  "ttsText": "While scanning Paragraph C for a True, False, Not Given statement, keep an eye out for capitalised researcher names needed in the matching task below."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "阅读时间铁三角：P1 限 17 分钟 + P2 限 20 分钟 + P3 限 23 分钟 = 60 分钟（做完一篇立刻填涂一篇，无额外誊卡时间！）。",
+            "三级定位词优先级：A级（大写/年代/数字/斜体）> B级（具象实物低频名词）> C级（最高级/否定/比较考点词）；坚决不用全文主题词定位。",
+            "顺序题夹逼定律：第 N 题找不到先跳过看第 N+1 题，锁定 N-1 与 N+1 的原文坐标后，中间夹心层就是 N 的藏身之地（若夹心层无此话题则常为 NG）。",
+            "平行阅读双核口诀：各组首题齐上膛，逐段扫读遇谁办谁，解完一题递补下一题，一遍扫完两三组题。"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "看到原文有一长串不认识的拉丁文动植物学名或化学物质名就心慌卡壳，反复猜它到底是什么动物。",
+              "right": "把生僻专有术语直接当成代号“动物 X”或“物质 Y”！雅思阅读从不考它的中文学名叫啥，只考它和别的变量之间是什么逻辑关系。",
+              "why": "剑桥真题故意保留学术期刊里的专业名词来测试考生的抗干扰能力，甚至贴心地在括号里给出解释或在题干原词重现，纠结词义纯属自乱阵脚。"
+            },
+            {
+              "wrong": "把 40 道题全做在试卷草稿上，打算留最后 3 分钟统一抄到答题卡上（误以为和听力一样有 10 分钟誊写时间）。",
+              "right": "纸笔考每做完一篇文章（13~14 题）立刻填入答题卡；机考直接边定位边点击作答，并用 Flag 功能标记存疑题。",
+              "why": "阅读考试 60 分钟一到监考员立刻喊停收卡，多写一笔都会被警告取消成绩，每年都有大批考生因来不及抄卡痛失 2.0 分！"
+            },
+            {
+              "wrong": "一口气把 13 道题的题干全部读完划完定位词再去读文章，结果读文章时前面划的 11 道题早忘光了。",
+              "right": "人脑工作记忆上限只有 3~4 个锚点！每次只激活每组题当前待解的 1~2 道题定位词，解掉一题再往后递补一题。",
+              "why": "一次性塞入 13 道题干会导致大脑定位雷达严重过载串台，反而丧失扫读敏感度。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m2_l1_q1",
+              "question": "在一篇主题为《The Global Decline of Honeybees（全球蜜蜂数量锐减）》的阅读文章中，面对题干：“Research conducted in 2018 by Ghent University linked neonicotinoid pesticides to impaired navigation in bees.” 最适合选作【A/B级快速扫读定位词】的是哪一组？",
+              "options": [
+                "Global, Decline, Honeybees, bees",
+                "Research, conducted, linked, impaired",
+                "2018, Ghent University, neonicotinoid pesticides",
+                "in, by, to, in"
+              ],
+              "answerIndex": 2,
+              "explanation": "A 项全是全文主题词（每段都会出现 bees），毫无区分度；B 项是常见学术动词，极易被全面同义替换；D 项是虚词；C 项包含了年代数字 2018、大写机构专有名词 Ghent University（A级绝对路标）以及专有低频化学名词 neonicotinoid pesticides（B级硬核路标），能在 5 秒内锁死原文出题句！"
+            },
+            {
+              "qId": "s2_m2_l1_q2",
+              "question": "以下哪一组雅思阅读题型在原文中的答案分布遵循【严格顺序原则】，非常适合使用“前后题夹逼定位法”？",
+              "options": [
+                "Which paragraph contains the following information（段落细节信息匹配题）",
+                "TRUE / FALSE / NOT GIVEN 判断题 与 无选项词库的局部 Summary 填空题",
+                "List of Headings（给全文各段选小标题）的选项顺序",
+                "人名观点配对题中的观点选项 A~G 出现顺序"
+              ],
+              "answerIndex": 1,
+              "explanation": "T/F/NG（及 Y/N/NG）判断题、无词库 Summary 填空题、单选题和简答题是雅思阅读最经典的“严格顺序题型”，题号 1→2→3→4 在原文中的出处基本严格由前向后排列，最适合夹逼定位！"
+            },
+            {
+              "qId": "s2_m2_l1_q3",
+              "question": "关于雅思阅读考场时间管理与作答规则，下列做法最科学的是哪一项？",
+              "options": [
+                "先花 25 分钟把三篇文章通读并标注段落大意，再用剩下 35 分钟统一做题",
+                "阅读和听力一样在 60 分钟结束后会额外给 10 分钟填涂答题卡，所以先把答案写在题册上即可",
+                "使用平行阅读法将同篇的顺序题与配对题同步推进，按 17min / 20min / 23min 严控三篇节奏并随做随填卡",
+                "第一篇最简单，应该花 30 分钟精雕细琢确保全对，第三篇来不及就全部选 C"
+              ],
+              "answerIndex": 2,
+              "explanation": "阅读考试绝无额外 10 分钟抄卡时间（B 错）；先通读三篇再做题会导致严重遗忘超时（A 错）；第一篇耗费 30 分钟会直接挤垮后两篇（D 错）。按梯度分配 17/20/23 分钟、平行扫读并随做随填卡才是 8.5 分标准节奏。"
+            }
+          ]
+        },
+        {
+          "lessonId": "s2_m2_l2",
+          "title": "第4课：彻底戒掉“我觉得”——T/F/NG 判断题逻辑三分法与 Summary 填空双预判",
+          "durationMinutes": 45,
+          "skill": "reading",
+          "summary": "用“法庭证据三分法”彻底攻克 FALSE 与 NOT GIVEN 混淆顽疾，并用语法+语义双预判秒杀 Summary 摘要填空题。",
+          "plainExplanation": "做雅思阅读，十个中国考生里有九个最怕一件事：明明定位到了原文那句话，单词也差不多认识，结果在 FALSE（错）和 NOT GIVEN（未提及）之间纠结半天，最后完美避开正确答案！为什么年纪越成熟、社会阅历越丰富的成年人反而越容易在这儿栽跟头？因为我们太习惯动用生活常识去“替作者把话补全”了——看到原文说“这家工厂引进了自动化机器”，题干写“这家工厂裁减了工人”，成年人脑子一转：“机器都上了，那肯定裁员了呀，选 TRUE！”又或者看到原文只说“A产品很贵”，题干写“A产品比B产品贵”，心里一想：“根本没说比B贵嘛，瞎编的，选 FALSE！”打住！从今天起，请你化身只认白纸黑字物证的法官，彻底戒掉“我觉得”！",
+          "sections": [
+            {
+              "heading": "1. T/F/NG（及 Y/N/NG）法庭证据三分法：精准划清 FALSE 与 NOT GIVEN 楚河汉界",
+              "contentMarkdown": "首先注意格式细节：题干要求写 `TRUE / FALSE / NOT GIVEN`（考客观事实）还是 `YES / NO / NOT GIVEN`（考作者观点态度），**答题时必须严格按题目要求的词组填写，绝不能混写（把 YES 写成 TRUE 在严苛判分下会吃亏）！**\n\n区分三者的唯一标准，不是生活常识，而是**假设原文为 100% 绝对真理时，原文与题干是否存在逻辑互斥**：\n\n| 判定结果 | 法庭证据级判定标准 | 剑桥真题高频设置套路 | 一句话速判心法 |\n| :---: | :--- | :--- | :--- |\n| **TRUE / YES** | 原文句子的**同义转述**，或两句话相加得出的**100% 必然逻辑推论** | 换近义词、主动改被动、具体数字归入对应区间（原文 `28%` → 题干 `over a quarter`） | **原文能实锤证明题干是对的！** |\n| **FALSE / NO** | 原文与题干**直接矛盾、极性相反或范围互斥**（两句话不可能同时为真！） | 反义词替换（`boost` vs `hinder`）；绝对化冲突（原文 `some/occasionally` vs 题干 `all/only/never`） | **原文能实锤证明题干撒谎了！** |\n| **NOT GIVEN** | 原文**既不能证明题干对，也不能证明题干错**（两者完全可以同时成立！） | ① 核心谓语/宾语未提及；② **强加比较**；③ **强加因果或主观目的**；④ 未来预测 vs 当前事实 | **原文压根没往那个方向聊，纯属脑补！** |\n\n> [!WARNING] **破解 FALSE vs NOT GIVEN 终极试金石：“反问互斥测试”**\n> 当你犹豫选 F 还是 NG 时，把题干**反过来念一遍**，看原文能不能证明反面成立！\n> 比如原文说：“张教授在伦敦生活了十年。”题干说：“张教授最喜欢的城市是伦敦。”\n> - 若选 `FALSE`，意味着原文实锤了“张教授最喜欢的城市**不是**伦敦”——原文说了吗？没有！既然正反都无法实锤，**100% 选 `NOT GIVEN`！**",
+              "examples": [
+                {
+                  "en": "Passage: While solar panels functioned reliably in desert regions, maintenance costs proved unexpectedly steep. | Statement: Maintaining solar panels in desert areas was inexpensive. -> FALSE",
+                  "zh": "原文说维护成本出乎意料地高昂（unexpectedly steep），题干说维护很便宜（inexpensive），“高昂”与“便宜”正面互斥不可共存，铁证如山选 FALSE！",
+                  "ttsText": "While solar panels functioned reliably in desert regions, maintenance costs proved unexpectedly steep."
+                },
+                {
+                  "en": "Passage: Both timber and recycled plastic were tested in the bridge prototype. | Statement: Timber proved more durable than recycled plastic in the prototype tests. -> NOT GIVEN",
+                  "zh": "原文仅陈述木材和再生塑料都参与了测试（A and B），题干强行捏造比较级（more durable than），原文既没说谁更耐用也没说一样耐用，必选 NOT GIVEN！",
+                  "ttsText": "Both timber and recycled plastic were tested in the bridge prototype."
+                }
+              ]
+            },
+            {
+              "heading": "2. 成年考生脑补重灾区：四大高频 NOT GIVEN 预警信号词",
+              "contentMarkdown": "剑桥命题专家深知成年阅读者喜欢靠经验联想，因此专门在题干里埋设以下**四大类高危陷阱词**。只要题干里出现它们，你的大脑必须立刻亮起黄灯，去原文逐字核查该逻辑关系是否真实存在：\n\n- **① 比较级与最高级（`more / less ... than`、`better`、`the most important`、`the main reason`）**：原文并列提到了原因 A、原因 B、原因 C，却**没有给它们排座次比大小**；题干一旦写 `A is the primary cause...` 或 `A had a greater impact than B`，只要原文没排高低，一律是 **NOT GIVEN**（注意：只有当原文明确说“B 才是首要原因”时，说“A 是首要原因”才构成直接冲突选 FALSE！）。\n- **② 主观目的与意图（`aim to`、`in order to`、`designed to`、`deliberately`）**：原文只客观记录了结果（“修筑水坝后，下游农田得到了灌溉”），题干偷换成主观目的（“修筑水坝**是为了**灌溉下游农田”）。客观结果不等于当初的主观动机，没提动机就是 **NOT GIVEN**！\n- **③ 因果强加（`because of`、`led to`、`resulted from`）**：原文只说先后发生了两件事（“1950年气温上升，同年该物种数量下降”），未说明两者有因果关联，题干强加因果即为 **NOT GIVEN**。\n- **④ 绝对排他词（`only`、`solely`、`exclusively`、`all`、`never`）**：若原文说 `several methods including X`，题干说 `only method X was used` → 范围直接冲突，选 **FALSE**；若原文只讲了“X 方法被使用了”，只字未提有没有用别的方法，题干说 `only method X was used` → 无法证伪，结合上下文无排他依据则为 **NOT GIVEN**！",
+              "examples": [
+                {
+                  "en": "Passage: Staff turnover dropped by 18% after flexible hours and subsidised lunches were introduced. | Statement: Flexible hours contributed more to reducing staff turnover than subsidised lunches did. -> NOT GIVEN",
+                  "zh": "原文把弹性工时和午餐补贴并列作为背景，根本没拆开比较谁的贡献更大（contributed more... than），属于最典型的“并列转比较” NOT GIVEN 陷阱！",
+                  "ttsText": "Staff turnover dropped by eighteen percent after flexible hours and subsidised lunches were introduced."
+                },
+                {
+                  "en": "Passage: Only licensed marine biologists were permitted to collect coral samples from the inner reef. | Statement: Amateur divers were allowed to gather coral samples from the inner reef. -> FALSE",
+                  "zh": "原文明确用了排他词 Only licensed marine biologists（唯有持证海洋生物学家获准采集），直接排除了业余潜水员获准的可能性，正面矛盾选 FALSE！",
+                  "ttsText": "Only licensed marine biologists were permitted to collect coral samples from the inner reef."
+                }
+              ]
+            },
+            {
+              "heading": "3. Summary 摘要填空题“语法词性 + 语义色彩”双预判 SOP",
+              "contentMarkdown": "Summary 填空题是阅读中**最容易拿满分**的基础题型！它通常是对原文连续 **1~3 个自然段**（极少跨全文）的浓缩改写，分为**无选项填空（直接抄原文原词）**和**有词库选词填空（选 A~J 字母，常考同义词替换）**两种。\n\n请按以下四步 SOP 稳准狠拿分：\n\n- **第一步：利用 Summary 小标题锁死原文起止段落**。Summary 上方通常自带一个小标题（如 *The Production of Silk Glass*），去原文找专门讲这个子话题的段落，把搜索圈从 10 段瞬间缩小到 2 段！\n- **第二步：语法槽位词性预判**。看空格前后的语法结构：\n  - `a / an / the + [形容词] + ______` → 必填**名词**（看 `an` 还要锁元音开头！看谓语 `was / were` 锁单复数！）；\n  - `to + ______` 或情态动词 `can / may + ______` → 必填**动词原形**；\n  - `more / very / extremely + ______` 或系动词 `remained + ______` → 常填**形容词**。\n- **第三步：语义正负色彩与搭配预判**。看句子里有 `although / despite / however` 还是 `and / as well as`，提前判断空格填的是“好词（积极增长/保护）”还是“坏词（破坏/匮乏/昂贵）”。\n- **第四步：原词照抄零变形铁律（针对无词库填空）**！凡是从原文找词填空的题，**原文是什么形态就一模一样抄下来，绝不需要你自己改词性或改单复数**——如果你觉得抄过来语法不通，说明你找错词了！",
+              "examples": [
+                {
+                  "en": "Summary prompt: Early glassmakers struggled because local sand contained an excessive amount of ______. | Original passage: Craftsmen faced constant defects owing to high levels of iron oxide in regional sand.",
+                  "zh": "双预判破案：an amount of 后必填不可数名词，且 struggled 提示该物质属于造成麻烦的杂质；回原文锁定 owing to (= because)，high levels of (= an excessive amount of)，原词照抄 iron oxide！",
+                  "ttsText": "Craftsmen faced constant defects owing to high levels of iron oxide in regional sand."
+                },
+                {
+                  "en": "If the word you picked from the passage makes the Summary sentence grammatically awkward, do not alter its spelling—keep scanning nearby for the true noun or adjective.",
+                  "zh": "如果从原文挑的词填进空格后语法别扭，千万别自己动手改词形——说明真凶就在这句前后不远处，继续找词性完全严丝合缝的那个原词！",
+                  "ttsText": "If the word you picked from the passage makes the Summary sentence grammatically awkward, do not alter its spelling. Keep scanning nearby for the true noun or adjective."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "T/F/NG 证据铁律：同义改写或必然推论 = TRUE；正面矛盾不能共存 = FALSE；正反皆无法由原文实锤 = NOT GIVEN。",
+            "F 与 NG 终极试金石：把题干加“不”字反过来说一遍，如果原文连反面也证明不了，毫不犹豫选 NOT GIVEN！",
+            "四大 NG 黄灯词：无中生有比大小（more than / main）、客观结果变主观动机（aim to）、时间先后强加因果、未提及未来预测。",
+            "无词库填空铁律：先看空前语法槽位定词性，再看逻辑连词定褒贬，原文原词原样照搬（绝不自行改写词尾！）。"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "题目明确写着 Write YES, NO or NOT GIVEN，考生习惯性地在答题卡上写了 TRUE / FALSE / NOT GIVEN（或简写成 T / F / NG 的混搭）。",
+              "right": "严格看清题干指令！问事实写 TRUE / FALSE / NOT GIVEN，问作者观点写 YES / NO / NOT GIVEN，建议拼写完整单词不偷懒。",
+              "why": "机考与标准化阅卷对 T/F 与 Y/N 区分严格，因为指令混淆而白白丢掉原本做对的 5 道题，是考场上最冤枉的失分没有之一。"
+            },
+            {
+              "wrong": "有词库（A~J 选项框）的 Summary 题，选出单词后把英文单词本身抄上了答题卡，而不是填对应的字母代号（如 G）。",
+              "right": "凡是带选项框 A~J 的配对型 Summary，答题卡上【只能填大写字母代号 A~J】；无选项框的才填原文英文单词！",
+              "why": "带词库的题型本质是多项选择配对题，判分系统只识别字母代码，写单词直接按格式错误判 0 分。"
+            },
+            {
+              "wrong": "做了一组 6 道判断题，发现自己选了 3 个 TRUE、3 个 FALSE、一个 NOT GIVEN 都没有，心想“无所谓，可能这组刚好没 NG”。",
+              "right": "高度警觉！剑桥真题一组 5~7 道 T/F/NG 题中，几乎 99% 都会同时覆盖 T、F、NG 三种答案（极少缺某一种）。若一个 NG 都没选出来，大概率你把其中 1~2 个 NG 错判成了 FALSE！",
+              "why": "命题规范要求测试考生区分三种逻辑关系的能力，利用这一整体分布规律回头复查自己选的 FALSE 题，往往能瞬间挽救 1~2 分。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m2_l2_q1",
+              "question": "阅读原文：“Dr. Miller studied sleep patterns among night-shift nurses in Manchester and Tokyo.” 题干：“Dr. Miller found that night-shift nurses in Tokyo suffered worse sleep deprivation than those in Manchester.” 该题应判定为什么？",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN",
+                "既可以选 FALSE 也可以选 NOT GIVEN"
+              ],
+              "answerIndex": 2,
+              "explanation": "原文只说明米勒博士研究了曼彻斯特和东京两地夜班护士的睡眠模式（A and B 并列），完全没有公布两地谁的睡眠剥夺更严重（worse... than）。用“反问测试”：原文能证明东京护士睡眠不比曼彻斯特差吗？也不能！正反均无证据，100% 选 NOT GIVEN。"
+            },
+            {
+              "qId": "s2_m2_l2_q2",
+              "question": "阅读原文：“Contrary to popular belief, adult elephants rarely sleep for more than two hours a day in the wild.” 题干：“Wild adult elephants typically sleep for at least four hours every day.” 该题应判定为什么？",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN",
+                "YES"
+              ],
+              "answerIndex": 1,
+              "explanation": "原文明确指出野生大象每天睡眠极少超过 2 小时（rarely more than 2 hours，即通常 ≤ 2 小时），而题干声称每天通常至少睡 4 小时（at least 4 hours，即 ≥ 4 小时）。两个数值区间正面冲突、绝不可能同时成立，且注意题干选项为 T/F/NG 体系，故必选 FALSE！"
+            },
+            {
+              "qId": "s2_m2_l2_q3",
+              "question": "在无选项词库的 Summary 填空题（指令：ONE WORD ONLY）中，题干为：“The ancient aqueduct was coated with a thin layer of ______ to prevent water leakage.” 原文对应句为：“Engineers applied waterproof mortar across the inner channel so that water could not seep out.” 空格应填入什么？",
+              "options": [
+                "waterproof mortar",
+                "mortar",
+                "mortars",
+                "waterproof"
+              ],
+              "answerIndex": 1,
+              "explanation": "三重检验：第一，指令限填 ONE WORD ONLY，排除两个词的 A 项；第二，语法槽位 a layer of ______ 后面必须接核心名词，waterproof 是形容词（排除 D），核心不可数物质名词是 mortar（灰浆/砂浆）；第三，无词库填空原词原形照搬，绝不自行加 s（排除 C），精准填入 mortar！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s2_m3",
+      "title": "模块三：大小作文标准学术骨架搭建",
+      "lessons": [
+        {
+          "lessonId": "s2_m3_l1",
+          "title": "第5课：小作文（Task 1）20分钟稳拿7+——动态图、静态图、流程图与地图四大模板逻辑",
+          "durationMinutes": 45,
+          "skill": "writing",
+          "summary": "用“四段式骨架+灵魂 Overview”守住小作文 7.0+ 基本盘，一次吃透动态趋势、静态倍数、工序流程与地图变迁四大句库。",
+          "plainExplanation": "很多多年没写过英文作文的朋友一看到雅思小作文（Task 1）的折线图、饼图或地图就发怵，不知道从哪儿下笔，最后写成了流水账：“1990年是10%，1995年是15%，2000年是22%……”写得手酸不说，分数还死死卡在 5.5 分！其实，小作文根本不是考你的文采，它就像你在公司给领导汇报一张业务报表——领导最烦你把表格里的 20 个数字挨个念一遍（他自己有眼睛会看表！）；领导最想先听两句话的“全局总结（Overview）”：“老板，过去十年线上销量一路暴涨反超了线下，而实体店一路萎缩。”然后再挑最高点、转折点和倍数差距报几个关键数据佐证。抓住了这个“高管汇报思维”，小作文 20 分钟稳拿 7.0+ 简直轻而易举！",
+          "sections": [
+            {
+              "heading": "1. 小作文不丢分生命线：20 分钟四段式铁律与“灵魂 Overview”",
+              "contentMarkdown": "在整场 60 分钟的写作考试中，小作文（Task 1）要求至少 **150 词**（实战黄金字数 **170~190 词**），占写作总分的 **1/3 权重**。因此你必须严守 **20 分钟交卷死线**，绝不能挤占大作文（占 2/3 权重）的 40 分钟！\n\n无论考官出什么图，统一采用无懈可击的**“四段式学术汇报骨架”**：\n\n| 段落名称 | 建议句数与字数 | 段落核心使命 | 考官扣分高压红线 |\n| :--- | :---: | :--- | :--- |\n| **第1段：改写题干（Introduction）** | 1 句（25~30词） | 用同义词+句式转换改写题目背景（对象、地点、时间跨度） | 严禁整句照抄原题干（照抄部分不计入有效字数！） |\n| **第2段：总体概述（Overview）** | **2 句（35~45词）** | **全文灵魂！提炼最宏观的 2 个核心特征（总趋势/极值霸主/总工序数）** | **无 Overview 则 TA 项最高锁死 5.0 分！且本段严禁罗列具体百分比或数字！** |\n| **第3段：特征分组细节 1（Body 1）** | 3~4 句（50~60词） | 按逻辑归类汇报第一组（如：上升组 / 占比最大的前三项 / 改造前布局） | 必须有**数据支撑 + 横纵向对比**，拒绝机械报账 |\n| **第4段：特征分组细节 2（Body 2）** | 3~4 句（50~60词） | 汇报第二组对比项（如：下降与平稳组 / 占比垫底项 / 改造后新设施） | **严禁写主观原因臆测或总结段**（千万别写“因为经济发展所以销量上升”！） |\n\n> [!IMPORTANT] **考官潜规则第一条：小作文不需要写第 5 段结尾（Conclusion），但绝对不能没有 Overview！**\n> 把 `Overall, it is immediately apparent that...` 单独放在**第 2 段**写是最聪明的考场策略——哪怕最后第 4 段少写了一句数据，你的核心宏观总结早已稳稳呈现给考官，直接锁定 TA 7.0+ 的入场券！",
+              "examples": [
+                {
+                  "en": "Overall, it is immediately apparent that renewable energy consumption experienced a substantial upward trajectory over the two decades, whereas coal usage declined steadily, despite remaining the dominant power source throughout.",
+                  "zh": "满分动态图 Overview 示范：不带任何一个具体百分比，却一针见血点出两大宏观洞察——“可再生能源大幅走高 vs 煤炭稳步下滑（尽管全程仍居首位）”，直接锁定 TA 7.5+！",
+                  "ttsText": "Overall, it is immediately apparent that renewable energy consumption experienced a substantial upward trajectory over the two decades, whereas coal usage declined steadily, despite remaining the dominant power source throughout."
+                },
+                {
+                  "en": "The line graph compares the proportion of households owning electric vehicles across four European nations between 2010 and 2022.",
+                  "zh": "第1段题干改写万能句：把原题的 shows the percentage of families with EVs in four countries from 2010 to 2022 丝滑替换为 compares the proportion of households owning... between... and...",
+                  "ttsText": "The line graph compares the proportion of households owning electric vehicles across four European nations between twenty ten and twenty twenty-two."
+                }
+              ]
+            },
+            {
+              "heading": "2. 数据图双雄：动态图（抓趋势拐点）vs 静态图（抓极值倍数差距）",
+              "contentMarkdown": "拿到柱状图、折线图、饼图或表格，先看**有没有随时间推移的多个年份**！有时间轴的是**动态图**，只有一个时间点（或不标年份）的是**静态图**，两者的核心武器库截然不同：\n\n| 图表属性 | 汇报核心视角 | 7.5+ 黄金高分句式与词伙工具箱 | 分组（Body 1 vs Body 2）秘诀 |\n| :--- | :--- | :--- | :--- |\n| **动态图**（2个及以上时间点） | **起终点变化、大幅暴涨暴跌、反超交叉点、平台期** | 动词流：`surged / climbed steadily / plummeted / levelled off at`；名词流：`witnessed a dramatic threefold increase from X to Y`；反超点：`overtook A in 2015 to become the leading category` | 按**趋势走向**分组：上升猛增的归 Body 1，下滑或持平波动的归 Body 2 |\n| **静态图**（单一时间横截面） | **冠亚军极值、倍数关系、组间悬殊反差、相似项合并** | 占比流：`accounted for the lion's share (42%), followed closely by...`；倍数流：`stood at 36%, roughly three times as high as that of...`；对比流：`By stark contrast, a mere 4% of respondents opted for...` | 按**数值梯队或类别反差**分组：差距悬殊的核心大项归 Body 1，次要/相似小项打包归 Body 2 |\n\n> [!WARNING] **静态图头号语法大忌：千万别在没有时间变化的地方乱用“增长 / 下降”！**\n> 如果一张图只统计了 2020 年五个年龄段喝咖啡的比例（20岁占 15%，40岁占 45%），这叫**人群之间的差异（was three times higher than）**，绝不能写成 `increased from 15% to 45%`——20岁的人并没有在这一年里变老成 40 岁！",
+              "examples": [
+                {
+                  "en": "Starting at just 12% in 2005, online grocery sales climbed modestly over the first five years before surging more than threefold to peak at 41% in 2020.",
+                  "zh": "动态图高分长句公式：Starting at [起点], 主语 + [前段缓变] + before V-ing [后段猛增] to peak at [顶点]，一句话浓缩 15 年三段节奏，彻底告别逐年流水账！",
+                  "ttsText": "Starting at just twelve percent in two thousand and five, online grocery sales climbed modestly over the first five years before surging more than threefold to peak at forty-one percent in twenty twenty."
+                },
+                {
+                  "en": "Housing expenditure accounted for the largest proportion of total household budgets at 38%, nearly double the figure allocated to transport (20%).",
+                  "zh": "静态图高分对比公式：主项 accounted for the largest proportion at [极值], nearly double the figure allocated to [次项 (数据)]，既有极值又有倍数对比！",
+                  "ttsText": "Housing expenditure accounted for the largest proportion of total household budgets at thirty-eight percent, nearly double the figure allocated to transport at twenty percent."
+                }
+              ]
+            },
+            {
+              "heading": "3. 非数据图急救包：流程图（被动工序链）与地图变迁题（方位改造库）",
+              "contentMarkdown": "每四五场考试就会突袭一次**流程图（Process Diagram）**或**地图变迁题（Maps）**。没准备过的考生当场懵圈，准备过这套急救句库的考生反而笑开花——因为根本不用算数字，套上固定框架就能拿 7.5 分！\n\n#### 工业与自然流程图三大法宝\n\n1. **Overview 固定写法**：点明**总共有多少个步骤（`comprises eight distinct linear stages` 或 `is a cyclical process`）** + **从什么原材料开始（`beginning with...`），到什么最终成品结束（`and culminating in...`）**。\n2. **全程一般现在时被动语态**：因为关注的是“原料被怎么处理”，主语设为原料：`Raw clay is dug up → is crushed by metal rollers → is heated in a kiln at 1,000°C`。\n3. **工序衔接路标词**：`Initially` → `Subsequently` → `Once filtered, the liquid is...` → `In the penultimate stage` → `Finally`。\n\n#### 地图今昔变迁题三大法宝\n\n1. **Overview 固定写法**：概括该区域整体发生了什么性质的转型（如：从农业小渔村转型为现代化商业旅游区 `transformed from a rural agricultural village into a modernised tourist hub`），提一下变化最剧烈的方位。\n2. **空间罗盘定位框**：`in the north-western corner`、`along the eastern bank of the river`、`adjacent to the railway line`。\n3. **四大改造动作被动动词表**：拆除推平让位用 `was demolished / knocked down / cleared to make way for...`；改建转型用 `was converted / repurposed into...`；扩建延伸用 `was substantially expanded / doubled in size / extended southward`；原封不动保留用 `remained intact / stayed unchanged`。",
+              "examples": [
+                {
+                  "en": "Overall, the manufacturing of recycled glass bottles is a six-stage linear process, beginning with the collection of used glass and culminating in the delivery of sterilised bottles to supermarkets.",
+                  "zh": "流程图万能满分 Overview：点明“六步线性流程 + 起点收集废玻璃 + 终点消毒装运至超市”，简洁严密。",
+                  "ttsText": "Overall, the manufacturing of recycled glass bottles is a six-stage linear process, beginning with the collection of used glass and culminating in the delivery of sterilised bottles to supermarkets."
+                },
+                {
+                  "en": "Over the thirty-year period, the farmland in the north-east was cleared to make way for a residential complex, while the old warehouse by the harbour was converted into a seafood restaurant.",
+                  "zh": "地图变迁题高分双句对比：东北角农田被清理让位于住宅区（was cleared to make way for），而港口旁旧仓库被改建成了海鲜餐厅（was converted into）。",
+                  "ttsText": "Over the thirty-year period, the farmland in the north-east was cleared to make way for a residential complex, while the old warehouse by the harbour was converted into a seafood restaurant."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "小作文20分钟四段铁律：P1 同义改写题干（1句）→ P2 宏观灵魂 Overview（2句，不写具体数字！）→ P3 特征组一 → P4 特征组二。",
+            "动态图浓缩长句公式：Starting at [起点], S + V [前段变化], before V-ing [后段转折/暴涨] to reach/peak at [终点/极值].",
+            "静态图极值倍数公式：A accounted for the largest share at [数据], roughly twice/three times as high as the figure for B ([数据]).",
+            "流程图与地图万能密码：流程图 = 总步数起终点 Overview + 被动语态 + Once V-ed 衔接；地图题 = 整体功能转型 Overview + 东南西北 + demolished/converted/expanded/remained intact。"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "在小作文结尾专门加一段自我发挥的原因分析：“综上所述，私家车数量暴涨是因为人民收入提高以及政府修了很多高速公路。”",
+              "right": "绝对禁止主观臆测图表之外的原因！只客观汇报并对比图上肉眼可见的趋势、极值与差异。",
+              "why": "雅思小作文官方指令是 Summarise the information by selecting and reporting the main features。任何图表未提供的背景原因解释均属 Irrelevant detail（无关脑补），会直接拉低 TA 分数。"
+            },
+            {
+              "wrong": "把 Overview 写成了第一段题干改写的重复（如：“总体来看，这张图展示了四个国家从2000到2020年的汽车销量变化”）。",
+              "right": "真正的 Overview 必须给出读图后的【实质结论】（如：“总体来看，除日本销量下滑外，其余三国汽车销量均显著上升，其中中国涨幅最大”）。",
+              "why": "重复题干标签没有任何实质信息增量（No substantive overview），考官会判定未有效提炼主要趋势，导致 TA 卡在 5.0~5.5 分。"
+            },
+            {
+              "wrong": "数据主体段偷懒不给具体数字，通篇只写 A increased a lot, B dropped slightly，全篇一个百分比或数值都没有。",
+              "right": "Overview 段不写具体数字，但 Body 1 和 Body 2 两个细节段【必须】用括号 `at 45%` / `(from 12 million to 29 million)` 精准锚定关键极值与起终点数据！",
+              "why": "官方评分标准规定：主体段若缺少关键数据支撑（No data to support the description），TA 同样最高只能拿 5.0 分！"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m3_l1_q1",
+              "question": "在雅思学术类小作文（Task 1）中，以下哪一种失误会直接触发官方评分标准的硬性红线，导致任务完成度（Task Achievement）最高只能拿 5.0 分？",
+              "options": [
+                "全篇只写了四段，没有单独写第五段 Conclusion",
+                "全文没有写出提炼宏观主要特征/总体趋势的 Overview 段，或者主体段完全没有引用任何具体数据支撑",
+                "全文总字数为 175 词，没有超过 200 词",
+                "没有把表格里的全部 24 个数字一个不落地全部写进文章里"
+              ],
+              "answerIndex": 1,
+              "explanation": "对照官方 Task 1 评分标准 Band 5 描述：‘recounts detail mechanically with no clear overview; there may be no data to support the description’。小作文无需第 5 段结尾（A 不扣分），170~190 词是黄金字数（C 极佳），更不需要罗列所有数字（D 反而扣分）；唯有缺失有效 Overview 或细节段缺失数据支撑会死锁 5.0 分！"
+            },
+            {
+              "qId": "s2_m3_l1_q2",
+              "question": "面对一张仅统计了【2023年单一年份】五个国家居民每周平均阅读时长的静态柱状图（印度 10.5 小时，英国 5.2 小时），以下哪句英文汇报最准确地道？",
+              "options": [
+                "Weekly reading time plummeted sharply from 10.5 hours in India to 5.2 hours in the UK.",
+                "Readers in India spent an average of 10.5 hours per week on books, roughly double the figure recorded in the UK (5.2 hours).",
+                "This dramatic difference occurred because mobile internet is much cheaper in India than in Britain.",
+                "From India to the UK, reading hours experienced a steady downward trend over the period."
+              ],
+              "answerIndex": 1,
+              "explanation": "这是一张没有时间跨度的【静态图】！A 项和 D 项把不同国家的横向差异写成了随时间暴跌（plummeted / downward trend），属于典型的静态图动态化硬伤；C 项犯了主观编造图表外原因的大忌；只有 B 项精准使用静态数值与倍数对比（roughly double the figure recorded in...），符合 8.0 分学术规范！"
+            },
+            {
+              "qId": "s2_m3_l1_q3",
+              "question": "在地图今昔变迁题中，若想表达“1995年位于西北角的旧工厂被拆除了，原地新建了一座市民公园”，最地道的 7.5+ 学术表达是哪一句？",
+              "options": [
+                "People killed the old factory in the left top corner and born a public park.",
+                "The old factory in the north-western corner was demolished to make way for a new public park.",
+                "The old factory increased into a public park in the north-west.",
+                "We can look at the north-west, the factory disappeared because it polluted the air."
+              ],
+              "answerIndex": 1,
+              "explanation": "地图题标准高分公式：[原建筑 + 方位罗盘词 in the north-western corner] + [被动拆除词伙 was demolished / knocked down] + [让位目的短语 to make way for + 新设施]，客观凝练、地道学术！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s2_m3_l2",
+          "title": "第6课：大作文（Task 2）不跑题铁律——五大母题审题拆解与 PEEL 主体段黄金论证法",
+          "durationMinutes": 50,
+          "skill": "writing",
+          "summary": "掌握占写作总分 2/3 的大作文五大母题四段式布局表，并用 PEEL 因果链闭环论证法彻底消灭“中式喊口号跳跃推理”。",
+          "plainExplanation": "大作文（Task 2）占整个写作总分的 2/3，可以说是决定你能不能拿 7.0~7.5 分的生死主战场！很多成年朋友平时工作里写中文报告逻辑挺好，可一写英文议论文就容易掉进两个大坑：第一是没看清英文提问指令的细微差别，人家让你“讨论双方观点并给个人看法”，你上来就只骂其中一方，结果审题偏题直接掉回 5.5 分；第二是习惯用中文的“排比喊口号”代替严密的因果推演——写一句“远程办公能保护环境”，紧接着下一句就跳到“此外，远程办公还能促进家庭和谐”，中间到底是怎么一步步保护环境的？考官看了一头雾水！今天我们用一张“五大母题布局表”锁死全篇结构，再用“PEEL 剥洋葱因果链”手把手教你写出让考官频频点头的 7.5+ 主体段。",
+          "sections": [
+            {
+              "heading": "1. 审题错一步全盘皆输：大作文五大母题识别与四段式黄金布局",
+              "contentMarkdown": "大作文要求在 **40 分钟**内写出至少 **250 词**（实战黄金篇幅 **270~295 词**，全文分 **4 段**最稳妥高效）。不管题库里几百道社会话题怎么变，考官的提问方式永远跳不出以下**五大母题**，每一种母题的段落任务必须精准对号入座：\n\n| 五大母题类型（看题目最后一句指令！） | 开头段（2句：背景改写+亮明立场） | 主体段 1（Body 1：约 95 词） | 主体段 2（Body 2：约 95 词） | 结尾段（1~2句：重申总结） |\n| :--- | :--- | :--- | :--- | :--- |\n| **① Agree or Disagree**（同不同意？） | 明确表态（推荐**有条件同意/反对**，如总体赞同但需补充边界） | 核心理由 1（或让步承认反方局部合理性并反驳） | 核心支撑理由 2（层层递进强化主立场） | 换词重申总立场，绝不引入新论点 |\n| **② Discuss Both Views & Opinion**（双边讨论+观点） | 概述双方分歧 + **直接亮明你倾向哪一方（或融合立场）** | **客观充分论证甲方观点**为什么有道理（用 `Proponents argue that...`） | **论证乙方观点（即你支持的一方）**为何更具说服力 | 总结双方并再次落锤你的明确立场 |\n| **③ Outweigh 利弊权衡**（利大于弊吗？） | 明确回答：**利远大于弊**（或弊大于利，绝不和稀泥说五五开！） | **先写较弱的一方**（如：诚然存在 1~2 个现实弊端，注意必须是复数！） | **重笔浓墨写占优的一方**（为什么这 2 个核心好处足以压倒上述弊端） | 重申利大于弊（或弊大于利）的权衡结论 |\n| **④ Causes/Problems & Solutions**（原因/问题+对策） | 改写现象背景 + 预告本文将剖析核心成因并提出针对性举措 | 深入剖析 **2 个核心成因**（或该现象引发的 2 个严峻后果，看清问的是 cause 还是 problem！） | 提出与前段**一一对应的 2 条落地解决方案**（政府/企业/个人主体明确） | 总结唯有双管齐下才能化解该困局 |\n| **⑤ Two-Part Question**（双问号综合题） | 改写背景 + **一句话同时正面简答两个问题** | 集中深度回答**第一个问号** | 集中深度回答**第二个问号** | 简明收束两个问题的核心答案 |\n\n> [!WARNING] **官方 TR 评分高压线：看清复数与双问号！**\n> 如果题目问 `Do the advantages outweigh the disadvantages?`（注意两边都是复数 `-s`！），理想稳妥的做法是让步段至少点出两点弊端（或一主一次），主段充分展开两大优势，否则极易被严苛考官抓“仅回应了单数利/弊”的把柄！",
+              "examples": [
+                {
+                  "en": "While remote working can admittedly blur the boundary between professional duties and personal life, I firmly believe that its benefits—namely reduced commuting stress and greater operational flexibility—far outweigh the drawbacks.",
+                  "zh": "利弊权衡题（Outweigh）满分开头段表态句：用 While admittedly... 先轻巧点出弊端，再用 I firmly believe that its benefits—namely A and B—far outweigh the drawbacks 亮剑核心利大于弊立场，结构清晰如刀刻！",
+                  "ttsText": "While remote working can admittedly blur the boundary between professional duties and personal life, I firmly believe that its benefits, namely reduced commuting stress and greater operational flexibility, far outweigh the drawbacks."
+                },
+                {
+                  "en": "In a 'Discuss both views' essay, failing to give equal analytical respect to the side you disagree with will cap your Task Response score at Band 6.0.",
+                  "zh": "在“讨论双方观点”题型中，如果你对自己不赞同的那一方只敷衍写一句话就开骂，没有客观解释人家为什么那么想，TR 项最高只能拿 6.0 分！",
+                  "ttsText": "In a discuss both views essay, failing to give equal analytical respect to the side you disagree with will cap your Task Response score at Band 6.0."
+                }
+              ]
+            },
+            {
+              "heading": "2. 拆解审题隐形地雷：绝对词、限定词与因果命题",
+              "contentMarkdown": "动笔前的 **3~5 分钟审题列提纲时间**绝对不能省！很多文章语言写到了 7.5 分，却因为没看清题干里的“隐形限定词”导致整篇跑题。审题时请必查以下三颗地雷：\n\n- **① 绝对化修饰词（`the best way`、`the only solution`、`completely replace`、`no longer necessary`）**：例如真题 `Increasing the price of petrol is the best way to solve growing traffic and pollution problems.` 如果你光写“提高油价确实能减少开车、保护环境”，你就跑题了一半！焦点在于 **`the best way`（是不是最佳手段）**——最犀利的高分破题是：“诚然涨油价短期能抑制部分非刚需出行，但它**绝非最佳手段**，因为缺乏公交替代方案时 commuters 只能被迫买单，真正治本之道是扩建绿色公共交通与普及新能源车。”\n- **② 人群或范围限定词（`children vs university students`、`rural areas`、`government funding for arts`）**：题目讨论“政府是否该资助艺术馆”，你通篇只写“艺术对人类心灵很重要”，却只字不提**为什么需要政府财政掏钱（而不是完全靠门票市场化运作）**，这就叫擦边偏题！\n- **③ A 导致 B 的因果判断句**：看清题目让你评价的是“A 好不好”，还是“A 会不会导致 B”！",
+              "examples": [
+                {
+                  "en": "Raising fuel taxes alone cannot be regarded as the optimal remedy for congestion, unless affordable public transit alternatives are simultaneously expanded.",
+                  "zh": "精准狙击题干绝对词 the best way (= the optimal remedy)：不笼统谈油价，而是直接论证为什么单靠涨油税算不上“最优解”。",
+                  "ttsText": "Raising fuel taxes alone cannot be regarded as the optimal remedy for congestion, unless affordable public transit alternatives are simultaneously expanded."
+                },
+                {
+                  "en": "Public subsidies are indispensable for museums and classical theatres because pure box-office revenue rarely covers their preservation costs.",
+                  "zh": "紧扣限定词 government funding（= public subsidies）：解释为什么市场票房养不活博物馆，因此政府拨款不可或缺，刀刀切在题眼上！",
+                  "ttsText": "Public subsidies are indispensable for museums and classical theatres because pure box-office revenue rarely covers their preservation costs."
+                }
+              ]
+            },
+            {
+              "heading": "3. 主体段 PEEL 因果链闭环公式：把一个论点挖深三层胜过堆砌四个口号",
+              "contentMarkdown": "6.0 分考生的主体段像“撒芝麻”——一段罗列 3~4 个干瘪的点，每个点只有一句话；**7.5~8.0 分考生的主体段像“钻深井”**——一段只聚焦 **1 个核心主论点（或 2 个紧密关联的平行点）**，严格按 **PEEL 四步闭环公式**往深处推演 4~5 句话（约 90~105 词）：\n\n- **P — Point（开门见山中心句，1句）**：本段第一句直接亮明核心分论点，让考官一眼看懂这段要证什么。\n- **E — Explain（底层机理因果推演，1~2句）**：**拿 7.5 分的核心引擎！**不断追问自己“**A 到底是怎么一步步导致 C 的？中间的桥梁 B 是什么？**”（用 `This is primarily because... / Specifically, when..., individuals tend to..., which in turn...` 把逻辑链条扣死）。\n- **E — Example（具象现实场景实证，1句）**：把抽象道理落回真实生活或行业现象（用 `For instance, ... / A prime example of this can be seen in...`）。\n- **L — Link（结果升华回扣题干，1句）**：用 `Consequently, ... / Therefore, ...` 点明上述推演如何有力支撑了你的总立场。\n\n> [!CAUTION] **严禁编造假学术调查数据！这是官方明令反感的低分模板重灾区！**\n> 千万不要在作文里编造诸如 `According to a recent survey by Harvard University, 87.6% of teenagers...` 这种一眼假的伪造统计数据！剑桥官方考官培训指南明确指出，背诵虚假统计百分比属于生硬套模板，远不如写一个**真实的行业常识或生活普遍场景**（如：“例如，在一线大都市的互联网企业中，允许员工每周居家办公两天显著降低了员工通勤流失率”）自然得体、令人信服！",
+              "examples": [
+                {
+                  "en": "[Point] The primary advantage of congestion charges lies in their immediate ability to curb non-essential car journeys during rush hours. [Explain] When drivers face a tangible daily fee to enter city centres, price-sensitive commuters naturally reconsider driving alone and shift towards metro systems or carpooling. [Example] For instance, following the introduction of central congestion pricing in London, weekday traffic volume dropped noticeably while bus punctuality improved. [Link] Thus, targeted financial disincentives offer a pragmatic tool for relieving urban gridlock.",
+                  "zh": "教科书级 8.0 分 PEEL 完整主体段（77词纯干货）：Point 点明拥堵费能遏制高峰期非刚需驾车 → Explain 推演价格杠杆如何促使通勤者转向地铁拼车 → Example 以伦敦拥堵费真实政策现象佐证 → Link 回扣经济调节手段缓解堵车的有效性，环环相扣、零句废话！",
+                  "ttsText": "The primary advantage of congestion charges lies in their immediate ability to curb non-essential car journeys during rush hours. When drivers face a tangible daily fee to enter city centres, price-sensitive commuters naturally reconsider driving alone and shift towards metro systems or carpooling. For instance, following the introduction of central congestion pricing in London, weekday traffic volume dropped noticeably while bus punctuality improved. Thus, targeted financial disincentives offer a pragmatic tool for relieving urban gridlock."
+                },
+                {
+                  "en": "Never invent fake statistics like 'a survey by Oxford showed 83.4% of people agree'; illustrate your point with relatable real-world phenomena instead.",
+                  "zh": "绝不要捏造“牛津调查显示83.4%的人同意”这类假统计数字；用合情合理的现实普遍场景去实证你的观点。",
+                  "ttsText": "Never invent fake statistics like a survey by Oxford showed eighty-three point four percent of people agree; illustrate your point with relatable real-world phenomena instead."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "大作文时间与结构分配：5分钟审题列提纲 + 30分钟写四段（270~295词）+ 5分钟通读排查主谓一致与单复数硬伤 = 40分钟。",
+            "审题防偏三必查：一查最后一句属五大母题哪一类；二查题干有无 the best / only 绝对词；三查有无特定人群或财政主体限定。",
+            "PEEL 钻石主体段公式：Point（亮分论点）→ Explain（追问 Why/How 补齐 A→B→C 中间桥梁）→ Example（真实行业/生活场景，禁编假百分比）→ Link（回扣题干）。",
+            "立场一致性铁律：开头段、主体段与结尾段的立场必须前后一以贯之，绝不在 Discuss both views 或 Outweigh 题里当“两边都对但没自己主见”的骑墙派。"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "大作文用反问句、感叹号或情绪化口语词（如 Don't you think pollution is terrible?! We must stop it right now!）来增强气势。",
+              "right": "全程保持冷静、克制、客观的学术议论文语体（Academic Register），用陈述句和情态缓和词（tend to / may / can significantly alleviate）讲道理。",
+              "why": "雅思学术写作极其看重语体正式度，感叹号、情绪化反问句以及口语缩写（don't / can't / gonna）都会直接拉低词汇（LR）与语体评分。"
+            },
+            {
+              "wrong": "写 Problem & Solution 题时，主体段1写了“缺乏运动”和“快餐泛滥”两个肥胖原因，主体段2却写了“医院扩建手术室”，对策与成因完全脱节。",
+              "right": "执行“成因与对策一一锚定法则”：成因1是久坐缺运动 → 对策1是推广社区健身与职场工间运动；成因2是高糖快餐营销 → 对策2是征收糖税与规范食品标签。",
+              "why": "成因与对策形成严密闭环，不仅让 TR 论证极具说服力，还能让全篇逻辑连贯性（CC）自然冲上 7.5+。"
+            },
+            {
+              "wrong": "把时间全花在小作文上写了 28 分钟，导致大作文只剩 32 分钟，最后草草收尾只写了 215 词。",
+              "right": "小作文到 20 分钟哪怕最后一句没润色完也必须停笔转战大作文，确保大作文稳稳超过 260 词且拥有完整结尾段！",
+              "why": "大作文分值权重是小作文的 2 倍！大作文字数不足 250 词或没写完结尾段（无完整结论），TR 会遭受重创，损失远超小作文。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m3_l2_q1",
+              "question": "面对大作文真题：“Some people think governments should spend money on railways rather than roads. To what extent do you agree or disagree?” 以下哪一种立场的审题切入最精准、最容易冲击 TR 7.5+？",
+              "options": [
+                "通篇只写火车跑得有多快、坐高铁旅行有多舒服，完全不提公路（roads）和政府预算分配",
+                "紧扣“政府交通财政预算优先级”：承认公路在偏远地区点对点微循环上仍有必要，但论证在城际与大都市通勤骨干网上，铁路运量大、碳排放低，理应获得更高比例的公共财政倾斜",
+                "在开头段说“很难说谁更好，这要看情况”，整篇文章既不同意也不反对，最后说“铁路和公路一样好”",
+                "引用自己编造的数据：“世界银行2025年报告指出，91.8%修铁路的国家GDP都增长了三倍”"
+              ],
+              "answerIndex": 1,
+              "explanation": "题干核心矛盾在于【政府财政资源在铁路 vs 公路之间的分配优先级（spend money on railways rather than roads）】。A 项漏掉了与 roads 的对比及政府支出视角；C 项在 Agree/Disagree 题里拒绝给出明确倾向，立场模糊（Band 5~6）；D 项编造虚假夸张统计数字；B 项既有辩证分寸感，又精准咬住财政投资回报与铁路vs公路对比，属 8.0 分破题思路！"
+            },
+            {
+              "qId": "s2_m3_l2_q2",
+              "question": "在 PEEL 主体段论证法中，为什么【Explain（机理推演）】这一步是跨越 6.0 分进入 7.5 分的核心分水岭？",
+              "options": [
+                "因为 Explain 部分可以堆砌最多的生僻四字成语和感叹句",
+                "因为中国考生常犯“A直接跳到C”的断言式跳跃推理，Explain 负责把“A如何一步步引发B、进而导致C”的因果链条补齐，消除考官阅读时的逻辑断层",
+                "因为只要写了 Explain 就不需要写中心句 Point 了",
+                "因为 Explain 专门用来把中心句用完全一样的意思再重复抄写一遍凑字数"
+              ],
+              "answerIndex": 1,
+              "explanation": "官方 TR 7~8 分要求‘extends and supports main ideas’（充分延展并支撑主论点）。不加推演直接下结论叫未展开的断言（Unexpanded assertion，卡 6.0 分）；通过 Explain 拆解深层因果链条，正是西方学术写作最看重的分析力体现。"
+            },
+            {
+              "qId": "s2_m3_l2_q3",
+              "question": "遇到题干末尾为两个独立问题：“Why is this happening? Is this a positive or negative development?”（Two-Part Question 双问号题），最标准稳健的四段式结构是什么？",
+              "options": [
+                "主体段1分析该现象的正面好处，主体段2分析该现象的负面坏处，不回答为什么发生",
+                "开头段简明回应两问 → 主体段1集中剖析该现象背后的 2 个核心成因（答第一问）→ 主体段2集中论证为何我认为这是积极（或消极）趋势（答第二问）→ 结尾段收束两问",
+                "通篇花三个段落分析为什么发生，在结尾段最后半句话顺便提一句“我觉得这是好事”",
+                "写成五封信的格式向考官提问"
+              ],
+              "answerIndex": 1,
+              "explanation": "双问号题（Two-Part Question）最致命的死法就是“两问偏废其一”（如 C 项第二问仅半句话带过，会导致 TR 判为 Partially addressed 仅得 5.0~6.0 分）。一问对应一个饱满的 PEEL 主体段，对称均衡、一目了然！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s2_m4",
+      "title": "模块四：成年人口语破冰与万能故事母题",
+      "lessons": [
+        {
+          "lessonId": "s2_m4_l1",
+          "title": "第7课：像老朋友喝咖啡聊天——口语 Part 1 “三句半自然展开术”",
+          "durationMinutes": 40,
+          "skill": "speaking",
+          "summary": "告别干瘪蹦单词与机械背书腔，掌握 Part 1 “直接地道表态+具体生活原因+个人微画面”三句半聊天节奏。",
+          "plainExplanation": "很多多年没开口说英语的成年朋友，一坐到外国考官面前就浑身僵硬，把 Part 1（4~5 分钟的日常问答）当成了派出所审讯：考官问“你喜欢喝咖啡吗？”，要么吓得只蹦三个词“Yes, I do.”然后两人大眼瞪小眼陷入尴尬死寂；要么像小学生背课文一样眼珠望天花板背出一大段“Coffee plays an indispensable role in contemporary globalization...”，听得考官满头黑线直接挥手打断！其实，Part 1 就是考官跟你寒暄破冰的小茶话会。想象周五下班和一个外国同事在咖啡馆偶遇，他问你爱不爱喝咖啡，你自然地说三句话：“那必须的，离了它我早上根本醒不过来！我每天到办公室第一件事就是冲杯冰美式，不过下午三点后我就不敢喝了，不然晚上肯定失眠。”瞧，这就是稳稳 7.5 分的“三句半自然展开术”！",
+          "sections": [
+            {
+              "heading": "1. Part 1 黄金长度标尺：“三句半（15~22 秒）”为什么是考官最舒服的节奏？",
+              "contentMarkdown": "Part 1 持续 **4~5 分钟**，考官会围绕 **3 个日常话题**（第1个必考你的**工作/学习 或 居住地/家乡**，后2个随机抽生活小话题如咖啡、周末、公共交通、拍照、睡眠等）连问 **10~12 个小问题**。\n\n回答太短（1句话）无法展示语法与词伙；回答太长（7~8句话滔滔不绝 1 分钟）考官为了控时**必须强行打断你**。最佳节奏是每题说 **3~4 句话（约 15~22 秒）**，严格套用**“三句半自然聊天公式”**：\n\n| 步骤拆解 | 核心动作与话术信号 | 真题示范：*Do you prefer working in the morning or in the afternoon?* |\n| :--- | :--- | :--- |\n| **第1句：地道直接表态**（戒掉干巴巴的 `Yes, I do`！） | 肯定：`Definitely... / Hands down, I'm a...`；否定：`Not really, to be honest...`；看情况：`It kind of depends, actually, though mostly...` | **Hands down, I'm definitely a morning person.**（毫无疑问，我绝对是个早起高效型的人。） |\n| **第2句：给出贴地气的生活原因** | `That's mainly because...` / `I find that...` | **My mind feels way sharper before noon, before my inbox gets flooded with urgent messages.**（中午前在邮箱被紧急消息淹没之前，我脑子清醒得多。） |\n| **第3句 + 半句：补一个微画面或小转折** | `Usually I'll...` / `Mind you, after lunch...` | **So I usually tackle heavy reports first thing at 9 a.m., whereas afternoons are just for routine meetings.**（所以我通常九点一到先啃难写的报告，下午就留给常规开会。） |\n\n> [!TIP] **被考官打断（说 \"Thank you\"）千万别慌！**\n> 很多考生见考官中途抬手说 `Thank you, and do you...` 就以为自己答错了。其实恰恰相反！Part 1 有严格的计时器规定，**考官打断你往往说明你这一题的流利度和展开量已经充分达标了**，他必须抓紧进入下一题，微笑着接着聊就对了！",
+              "examples": [
+                {
+                  "en": "Do you cook often? — Fairly often, actually, at least four or five nights a week. Working at a desk all day makes me crave a hot home-cooked meal, and chopping vegetables actually helps me switch off from work stress.",
+                  "zh": "满分成年人三句半回答：1. Fairly often 地道表态带频率 → 2. 坐办公室一天想吃口热乎家常菜（真实原因）→ 3. 切菜备菜反而能帮我从工作压力中抽离出来（个人微画面感受）！",
+                  "ttsText": "Fairly often, actually, at least four or five nights a week. Working at a desk all day makes me crave a hot home-cooked meal, and chopping vegetables actually helps me switch off from work stress."
+                },
+                {
+                  "en": "Never start a Part 1 answer about hobbies with textbook clichés like 'With the rapid development of modern society'; talk about your own real life right away.",
+                  "zh": "在 Part 1 聊个人爱好时，千万别用“随着现代社会的飞速发展”这种大作文陈词滥调开头；直接聊你自己的真实生活！",
+                  "ttsText": "Never start a Part 1 answer about hobbies with textbook cliches like with the rapid development of modern society; talk about your own real life right away."
+                }
+              ]
+            },
+            {
+              "heading": "2. 成年人四大必考基本盘（职场、居住、休闲、习惯）地道词伙升级表",
+              "contentMarkdown": "Part 1 开场第一组题 95% 会问 **`Do you work or are you a student?`** 或 **`Do you live in a house or an apartment?`**。第一印象直接锚定了考官心里对你的基准分档（6.0 还是 7.5）！把高中干瘪词汇换成以下**母语级生活词伙（Idiomatic Chunks）**，瞬间拉开档次：\n\n| 必考高频场景 | 6.0 分干瘪直译表达 | 7.5~8.0 分成年人地道口语词伙 | 中文意思与适用语境 |\n| :--- | :--- | :--- | :--- |\n| **工作与忙碌** | `My job is very busy and tired.` | `work to tight deadlines` / `have a hectic schedule` / `quite demanding at times` | 赶紧迫的截止日期 / 日程排得满满当当 / 有时相当耗精力 |\n| **居住与周边** | `My flat is near the subway and shops.` | `a cosy two-bedroom flat` / `within easy walking distance of the metro` / `well-connected` | 温馨的两居室公寓 / 步行几分钟就到地铁站 / 交通四通八达 |\n| **下班放松充电** | `I rest at home to feel good again.` | `unwind after a long shift` / `recharge my batteries` / `catch up on sleep` | 忙完一天放松解压 / 给自己充电回血 / 补觉 |\n| **日常喜好程度** | `I like it very much.` / `I don't like it.` | `I'm pretty keen on...` / `have a soft spot for...` vs `It's not really my cup of tea.` | 我挺热衷于…… / 对……情有独钟 vs 这不太对我的胃口 |",
+              "examples": [
+                {
+                  "en": "I work full-time as a project coordinator at a logistics firm. The workload can be quite demanding when we're working to tight deadlines, though I genuinely enjoy the sense of teamwork.",
+                  "zh": "开场第一题满分职场介绍：用 work full-time as... 点明职业，用 demanding + working to tight deadlines 描绘职场节奏，再用 though 转折体现积极心态，自信老练！",
+                  "ttsText": "I work full-time as a project coordinator at a logistics firm. The workload can be quite demanding when we're working to tight deadlines, though I genuinely enjoy the sense of teamwork."
+                },
+                {
+                  "en": "I live in a cosy apartment on the outskirts of the city. It's a bit far from downtown, yet everything I need is within easy walking distance, including a lovely riverside park.",
+                  "zh": "居住题高分回答：on the outskirts（在市区外围/近郊）、within easy walking distance（步行即达），画面感十足。",
+                  "ttsText": "I live in a cosy apartment on the outskirts of the city. It's a bit far from downtown, yet everything I need is within easy walking distance, including a lovely riverside park."
+                }
+              ]
+            },
+            {
+              "heading": "3. 遇到冷门怪题（如观星、香水、镜子、野生鸟类）的“诚实否定破局术”",
+              "contentMarkdown": "很多考生最怕抽到自己完全没经历过的冷门怪题，比如：*`Do you like looking at the stars?`*、*`Do you often wear perfume?`*、*`Have you ever collected coins?`*。有些同学硬着头皮现场瞎编“我非常热爱天文学”，结果连星座、望远镜用英文怎么说都不知道，说到第二句就原地卡死！\n\n请记住：**说“不经常 / 不太懂”不仅完全不扣分，而且是成年人最自然的高分自救通道！**直接套用**“诚实否定三步公式”**：\n\n1. **坦诚笑答没怎么关注过**：`To be completely honest, it's not something I pay much attention to.` 或 `Hardly ever, if I'm honest.`\n2. **用成年人工作繁忙或城市环境解释原因（万能百搭！）**：`Living in a brightly lit city with a busy nine-to-five job, I rarely get the chance (or light pollution makes it almost impossible to see much).`\n3. **顺手勾连唯一一次沾边的微记忆（或假设愿望）**：`That said, when I visited the countryside last autumn, looking up at a clear night sky was genuinely breathtaking.`",
+              "examples": [
+                {
+                  "en": "Do you often go stargazing? — Hardly ever, if I'm honest. Living in a densely populated city with heavy light pollution, you can barely spot more than a couple of stars at night. That said, whenever I travel to rural mountain areas, I do love gazing up at the night sky for a few quiet minutes.",
+                  "zh": "面对冷门题“观星”的满分诚实回答：根本不需要懂任何天文专业词汇！一句 Hardly ever + 城市光污染看不到星星 + 去山区旅游时偶尔抬头看几分钟很惬意，流利自然直冲 8.0！",
+                  "ttsText": "Hardly ever, if I'm honest. Living in a densely populated city with heavy light pollution, you can barely spot more than a couple of stars at night. That said, whenever I travel to rural mountain areas, I do love gazing up at the night sky for a few quiet minutes."
+                },
+                {
+                  "en": "Are you interested in robots? — Not massively, to tell you the truth—I'm nowhere near a tech geek. However, I did buy a robotic vacuum cleaner last year, and it's been an absolute lifesaver on busy weekdays!",
+                  "zh": "面对“机器人”话题：坦承自己不是科技迷（nowhere near a tech geek），顺势拉回家里买的扫地机器人（robotic vacuum cleaner）简直是工作日救星（an absolute lifesaver），既幽默又接地气！",
+                  "ttsText": "Not massively, to tell you the truth. I'm nowhere near a tech geek. However, I did buy a robotic vacuum cleaner last year, and it's been an absolute lifesaver on busy weekdays!"
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "Part 1 三句半黄金节奏（15~22秒）：1. 地道直接表态（戒掉裸奔 Yes/No）+ 2. 真实生活原因 + 3. 个人微画面或小对比。",
+            "职场与生活百搭词伙：hectic schedule（繁忙日程）、working to tight deadlines（赶工期）、unwind and recharge my batteries（放松回血）、within walking distance（步行可达）。",
+            "冷门怪题诚实自救公式：坦承不常接触（Hardly ever, if I'm honest）→ 归因城市环境或朝九晚五工作忙 → 勾连一个最接地气的生活擦边细节（如扫地机器人/旅游夜空）。",
+            "语体分界红线：口语 Part 1 多用自然缩略（I'm / it's / I'd）与鲜活小副词（actually / genuinely / hands down），严禁背诵大作文书面套话！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "考官问 Do you like parks? 回答：Yes, I like parks very much. 把考官原句里的每一个单词原封不动抄回来当第一句。",
+              "right": "立刻换用同义程度表达切入：Definitely, I'm a big fan of urban green spaces, especially the riverside park near my flat.",
+              "why": "机械复读题干原词（Parroting the question）是词汇匮乏的典型标志，换用 big fan of / green spaces 能在开口前3秒立刻激活 LR（词汇资源）加分！"
+            },
+            {
+              "wrong": "为了显得语法高级，在聊自己每天早饭吃什么时强行背诵定语从句套被动语态：Noodles are consumed by me every morning which is beneficial to my physical health.",
+              "right": "用鲜活自然的口语主动表达：I usually grab a quick bowl of warm noodles on my way to the office—it really hits the spot on cold mornings!",
+              "why": "口语 LR 高度看重 Idiomatic language（地道习语与口语感），在买早饭这种话题上硬上僵硬被动语态不仅不加分，反而因语体违和（Inappropriate register）显得像机器翻译。"
+            },
+            {
+              "wrong": "说错了一个单复数或时态（比如把 went 说成了 go），当场吓得停住3秒、皱眉拍大腿连说 Sorry! Sorry! My grammar is bad!",
+              "right": "像母语者一样轻巧带过顺手改口（如 I go—well, went there last weekend），或者干脆继续往下保持流利沟通，绝不道歉自爆！",
+              "why": "连连道歉不仅人为制造了流利度断崖，还把考官原本可能忽略的小口误放大了十倍；流利自然地自我微调完全不影响拿 7.5~8.0 分。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m4_l1_q1",
+              "question": "在雅思口语 Part 1 中，考官提问：“Do you prefer travelling alone or with friends?” 以下哪一个回答最符合 7.5~8.0 分“三句半自然展开术”的评分口味？",
+              "options": [
+                "With friends. Because it is very good and happy.",
+                "With the rapid development of tourism economy, travelling plays a vital role in human civilization. Firstly, group travel reduces financial expenditure. Secondly, safety is guaranteed...",
+                "It kind of depends on my mood, though mostly I prefer travelling with one or two close friends. Sharing local street food and splitting hotel costs makes the trip more fun, plus there's always someone to laugh with if we get lost!",
+                "Yes, I prefer travelling alone or with friends."
+              ],
+              "answerIndex": 2,
+              "explanation": "A 项过短且词汇停留在小学阶段（5.0 分）；D 项没听懂选择疑问句直接复读（4.5 分）；B 项背诵大作文八股套话，毫无个人交流感，考官会立刻打断并判背模板；C 项先用地道口语表态，再给“拼美食均摊房费+迷路有人一起笑”的鲜活生活微画面，自然亲切稳拿 7.5~8.0 分！"
+            },
+            {
+              "qId": "s2_m4_l1_q2",
+              "question": "当考官在 Part 1 问到一个你完全不感兴趣也没研究过的话题（例如：“Do you know much about wild birds?”）时，最聪明的应对策略是什么？",
+              "options": [
+                "硬着头皮谎称自己是鸟类学专家，现场试图编造五种鸟类的英文学名",
+                "沉默十秒钟，然后用中文问考官能不能换一道题",
+                "坦诚自然地说自己其实不太懂（Not really, if I'm honest），用住在大城市平时忙于工作解释原因，再顺带提一句阳台或公园里常见的麻雀鸽子给人带来的轻松感",
+                "只回答两个字：No, never."
+              ],
+              "answerIndex": 2,
+              "explanation": "口语考官从不按“你懂不懂鸟类学”打分，只按你能否用自然连贯的英语表达真实想法打分！诚实否定 + 城市/职场生活归因 + 身边最简单的小画面，无需任何专业术语就能展现极高的语言掌控力。"
+            },
+            {
+              "qId": "s2_m4_l1_q3",
+              "question": "如果你在回答 Part 1 某道题说了约 20 秒后，考官微笑着插话说：“Thank you. Now let's talk about weekend activities...” 这通常意味着什么？",
+              "options": [
+                "你的刚才那题完全跑题了，被判了零分",
+                "你的发音太差考官听不下去了",
+                "这是极其正常的考场控时流程！说明你刚才的展开长度与流利度已足够考官取样，只需保持微笑顺畅切入下一个话题即可",
+                "你应该立刻严厉制止考官：“Please let me finish my last three points!”"
+              ],
+              "answerIndex": 2,
+              "explanation": "Part 1 严格限时 4~5 分钟且需覆盖约 10~12 个问题，考官在考生已充分展示句子能力后礼貌切题是官方标准操作规程（SOP），往往反而是流利度良好的积极信号！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s2_m4_l2",
+          "title": "第8课：成年人的降维打击——口语 Part 2 “8大万能故事母题（Story Anchors）”串讲50+题卡",
+          "durationMinutes": 45,
+          "skill": "speaking",
+          "summary": "用成年人真实人生阅历打磨 8 个有温度的锚点故事，配合 1 分钟十字象限速记法与“嫁接剪裁术”，以不变应万变通杀当季 50+ 题卡。",
+          "plainExplanation": "口语 Part 2（个人 2 分钟独白）是很多人的噩梦：给你一张话题卡（Cue Card），准备 1 分钟，然后一口气说满 1分半到 2 分钟。每个换题季市面上有 50 多张不同的题卡，难道我们要死记硬背 50 篇英文演讲稿吗？千万别干那种傻事！一方面成年人下班后哪有精力背 50 篇稿子，另一方面背稿的眼神和机械语调考官三秒就能识破。好消息是：我们成年人有一样大学生做梦都羡慕的核武器——真实、厚重、有细节的人生与职场阅历！今天这堂课，我教你精选自己人生中真实的“8个万能故事锚点（Story Anchors）”，学会像裁缝改衣服领口一样“一材多用嫁接剪裁”，只打磨好这 8 个真实故事，就能降维通杀 50 多道题卡，而且说起来真情流露、绝对不卡壳！",
+          "sections": [
+            {
+              "heading": "1. 8 大万能故事母题（Story Anchors）全景串题矩阵：以 8 敌 50+",
+              "contentMarkdown": "雅思 Part 2 的所有题卡无非分为四大类：**人物题（People）、事件经历题（Events）、地点场所题（Places）、物品与技能传媒题（Objects / Media / Skills）**。只要提前用你自己的真实经历打磨好以下 **8 个有血有肉的故事母题**，95% 的考场题卡都能瞬间无缝套入：\n\n| 故事锚点编号与核心原型 | 建议成年人选取的真实素材方向 | 一鱼多吃可无缝串讲的常见 Part 2 题卡（7~8 张/每个） |\n| :--- | :--- | :--- |\n| **锚点1：一位敬佩的引路人** | 职场带过你的老领导 / 乐观坚韧的家中长辈 / 跨文化老友 | 敬佩的长辈、乐于助人的人、擅长沟通的人、聪明决定者、工作伙伴、给你好建议的人 |\n| **锚点2：一次硬仗破局经历** | 职场紧急救火搞定棘手项目 / 跨行适应新岗位 / 备考重拾英语 | 克服困难的经历、倍感自豪的时刻、团队合作经历、承受巨大压力的时刻、迟到或计划突发变更、做出重要决定 |\n| **锚点3：一处安静治愈角落** | 加班后常去散步的江边步道 / 社区老图书馆 / 街角独立书店咖啡馆 | 安静的地方、常去放松的地方、免费的好去处、水边之地、阅读好地方、城市里的绿色公园 |\n| **锚点4：一部破壁认知书影** | 一本时间管理或心理学非虚构好书 / 一部触动人心的职场传记电影 | 改变看法的书、想再看一遍的电影、学到新知识的读物、激发灵感的艺术作品、和朋友热烈讨论的话题 |\n| **锚点5：一件承载岁月的旧物** | 父亲送的机械老手表 / 第一份工资买的相机 / 外婆留下的老菜谱笔记本 | 珍贵的家庭旧物、保存多年的礼物、坏了又修好的东西、不用电脑手机的传统物件、拍照纪念物 |\n| **锚点6：一项成年实用新技能** | 学做几道拿手好菜 / 零基础学游泳或摄影 / 学 Excel 数据自动化或公开演讲 | 想学或刚学的实用技能、省钱的好办法、对健康有益的习惯、花很长时间才学会的事、教别人做过的事 |\n| **锚点7：一次意外却难忘的远行** | 避开热门景点的古镇自驾 / 航班延误误入当地早市的惊喜之旅 | 难忘的旅行、想再去一次的异地城市、交通受阻经历、品尝地道美食之旅、与家人共度的美好周末 |\n| **锚点8：一次社区/环保微行动** | 参与小区旧书衣物断舍离漂流 / 自带保温杯与骑行低碳通勤实践 | 保护环境的日常行动、帮助邻里社区的小事、一次省钱又不浪费的消费、学校公司应该推广的好习惯 |",
+              "examples": [
+                {
+                  "en": "One single authentic story about handling an urgent project crisis at work can easily cover cue cards on teamwork, overcoming a challenge, feeling proud, or making a tough decision.",
+                  "zh": "一个真实的“职场紧急项目救火”故事，只需微调开头和结尾两句话，就能同时搞定团队合作、克服挑战、自豪时刻、艰难决定等七八张题卡！",
+                  "ttsText": "One single authentic story about handling an urgent project crisis at work can easily cover cue cards on teamwork, overcoming a challenge, feeling proud, or making a tough decision."
+                },
+                {
+                  "en": "Examiners listen to twenty students reciting fake textbook stories every day; your genuine adult life experience immediately stands out as refreshing and credible.",
+                  "zh": "考官每天听二十个学生背一模一样的假教材故事早已审美疲劳；你真实的成年职场与生活故事一开口就让人耳目一新、真诚可信。",
+                  "ttsText": "Examiners listen to twenty students reciting fake textbook stories every day; your genuine adult life experience immediately stands out as refreshing and credible."
+                }
+              ]
+            },
+            {
+              "heading": "2. 黄金 1 分钟十字象限速记法：绝不写完整句子，只写“动词+感官触发词”",
+              "contentMarkdown": "考官递给你纸笔说 `You have one minute to prepare` 时，**千万别在草稿纸上狂写完整的英文长句！**1 分钟顶多写出两句半，念完这两句半后低头一看纸上没字了，大脑瞬间空白当场死机！\n\n请在草稿纸上飞快画一个 **`+` 字十字架**，分成四个时间线格子（每格对应说 **25~30 秒**，轻松撑满 2 分钟！），每格只写 **3 个英文关键词 + 注意时态标记**：\n\n1. **左上格（0~25秒：Hook 点题与故事背景）**：一句话直接点明你要讲谁/哪件事 + 当时的时间、地点、你处于什么人生阶段（`3 yrs ago / newly promoted / overwhelmed`）。\n2. **右上格（25~60秒：冲突或鲜活画面细节）**：**拿高分的血肉区！**写出当时的具体障碍或五感细节（`client changed specs overnight / team panicked / stayed up till 11 p.m. sorting spreadsheets`）。\n3. **左下格（60~90秒：转折破局行动 Turning Point）**：关键是怎么解决的，或者这个地方/物品最特别的一幕（`broke tasks into chunks / honest call with client / delivered right on schedule`）。\n4. **右下格（90~120秒：成年人复盘感悟 Reflection）**：这件事直到今天给你留下了什么改变与余温（`boosted my confidence / taught me calm communication under fire`）。\n\n> [!IMPORTANT] **Part 2 语法生死线：讲过去经历务必盯紧“一般过去时 + 过去进行时”！**\n> 很多考生一紧张，讲三年前的旅行全程用 `I go... I see... I feel...`，这会让 GRA（语法项）直接掉回 5.5 分！在十字架中央大重写一个 **`PAST (-ed)`** 提醒自己：背景铺垫用过去进行时 `I was working on...`，核心动作用一般过去时 `stepped in / figured out / breathed a sigh of relief`！",
+              "examples": [
+                {
+                  "en": "At the time, I had just stepped into a team leader role and was feeling completely out of my depth when our key supplier suddenly delayed delivery.",
+                  "zh": "故事开篇高分时态组合示范：过去完成时 had just stepped into + 过去进行时 was feeling out of my depth（感到力不从心）+ 一般过去时 delayed，三个时态自然交织，GRA 直接拉满 8.0！",
+                  "ttsText": "At the time, I had just stepped into a team leader role and was feeling completely out of my depth when our key supplier suddenly delayed delivery."
+                },
+                {
+                  "en": "Looking back, that hectic week was a real turning point for me, because it proved that staying level-headed matters far more than panicking when plans fall apart.",
+                  "zh": "右下格“成年人复盘升华”万能高分收尾句：Looking back, that... was a real turning point for me（回首望去，那是真正的转折点），沉稳深刻！",
+                  "ttsText": "Looking back, that hectic week was a real turning point for me, because it proved that staying level-headed matters far more than panicking when plans fall apart."
+                }
+              ]
+            },
+            {
+              "heading": "3. “嫁接剪裁术（Tailoring）”实战：如何同一个故事换顶帽子绝不跑题？",
+              "contentMarkdown": "一材多用最核心的技术叫**“首尾扣帽子，中间保血肉”**——千万不能生硬照搬连题目关键词都不提！不管抽到哪张变形题卡，在 **第1句开场** 和 **最后1句收尾** 必须精准嵌入**当前题卡的核心限定词**，并在中间微调侧重点：\n\n以**【锚点3：江边安静木栈道与小书吧】**为例，看它如何无缝变形嫁接三张完全不同的题卡：\n\n| 抽到的考场真题卡 | 开场“扣帽子”定制句（前 15 秒） | 中间保留的 70% 核心血肉 | 收尾“锁题眼”定制句（最后 15 秒） |\n| :--- | :--- | :--- | :--- |\n| **题卡A：一个安静的地方**（*A quiet place*） | 重点强调它**远离主干道车流喧嚣**（`tucked away from roaring traffic, remarkably peaceful`） | 江风拂面、古树遮阴、捧杯热茶看夕阳和轮渡 | 所以每当我想逃离城市噪音独处静心时，这片**静谧角落**永远是首选 |\n| **题卡B：不花钱的好去处**（*A place you enjoy visiting that costs nothing*） | 重点点明它是**完全免费向市民开放的市政滨江绿道**（`completely free of charge—you don't spend a single penny`） | 江风拂面、古树遮阴、自带保温杯看夕阳和轮渡（微调：把买咖啡改成自带茶杯！） | 它让我明白最治愈的享受未必昂贵，**零成本**照样拥有顶级风景 |\n| **题卡C：水边的一个地方**（*A place near water*） | 重点点明它**紧贴长江/黄浦江岸线而建**（`stretches right along the riverbank overlooking the water`） | **强化水面描写**：波光粼粼（`rippling water`）、货船鸣笛缓缓驶过 | 看着开阔**流动的江水**，心里的焦虑烦恼仿佛也跟着水流散去了 |",
+              "examples": [
+                {
+                  "en": "What I love most about this riverside walkway is that it doesn't cost a single penny—you just bring your own thermos of tea, find a wooden bench under the trees, and watch the ferries glide past.",
+                  "zh": "完美嫁接“不花钱的好去处 + 水边之地”双题卡：doesn't cost a single penny（一分钱不花）+ bring your own thermos（自带保温杯）+ watch the ferries glide past（看渡轮滑过江面），细节真实得像电影镜头！",
+                  "ttsText": "What I love most about this riverside walkway is that it doesn't cost a single penny. You just bring your own thermos of tea, find a wooden bench under the trees, and watch the ferries glide past."
+                },
+                {
+                  "en": "Cue Card bullet points are helpful prompts rather than a rigid checklist; examiners grade your overall 2-minute narrative coherence, not whether you ticked off bullet number three in exact order.",
+                  "zh": "官方评分揭秘：题卡上的 4 个小问题（You should say: where / when / who / why）只是帮你打开话匣子的提示，并不是按点计分的死板填空题！只要紧扣大标题自然讲满两分钟，顺序完全可以按故事脉络自由融合。",
+                  "ttsText": "Cue Card bullet points are helpful prompts rather than a rigid checklist; examiners grade your overall two-minute narrative coherence, not whether you ticked off bullet number three in exact order."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "8大成年人故事锚点：1位引路人 + 1次职场破局 + 1处治愈角落 + 1部破壁书影 + 1件岁月旧物 + 1项实用技能 + 1次意外远行 + 1次低碳社区微行动。",
+            "1分钟十字四格速记法：左上[点题与当时处境] → 右上[冲突困难与五感细节] → 左下[破局行动转折点] → 右下[今日复盘感悟]（每格只写3个词，中央标 PAST 时态！）。",
+            "串题嫁接六字真言：“首尾扣帽，中间微调”——开头前15秒与结尾后15秒必须死死咬住当前题卡独有的限定词，中间复刻打磨成熟的血肉画面。",
+            "2分钟控时黄金法则：只要考官没喊停就顺着感悟和未来打算继续聊，一直说到考官微笑抬手说 Thank you，安全感与流利度直接拉满！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "照着题卡上的 4 个小提示机械问答：“Where it is: It is in Shanghai. Who I went with: I went with my wife. What I did: We walked. Why I like it: Because it is good.” 四句话总共说了 22 秒就停下来干瞪眼看考官！",
+              "right": "把 4 个小提示融合成有起因、经过、细节和感悟的完整故事弧线（Narrative Arc），稳稳说满 1分40秒 ~ 2分钟！",
+              "why": "Part 2 的核心考查目标是 Long turn（长段连贯独白能力）。如果不到 1 分钟就词穷停下，考官会用眼神示意你继续说，反复停顿冷场会重创 FC（流利度）得分。"
+            },
+            {
+              "wrong": "在网上买通用“满分口语模板稿”一字不差背诵，上考场眼神发直、语速飙到每分钟200词且毫无停顿重音。",
+              "right": "用自己的真实人事物写成“关键词提纲”，每次练习都用自己的话重新组织句子讲出来（允许每次措辞略有不同！）。",
+              "why": "雅思考官受过严格的反背诵识别训练，一旦判定为 Memorised script（背诵预制稿），不仅 Part 2 分数打折，考官还会在紧接着的 Part 3 连续追问刁钻问题直接击穿真实水平。"
+            },
+            {
+              "wrong": "串题时生搬硬套不改细节：抽到“不花钱的好去处”，结果直接照搬原本准备的咖啡馆故事，里面还大谈“我每次去都点一杯45块钱的手冲拿铁”。",
+              "right": "串题必须过一遍“逻辑自洽筛子”！嫁接到免费场所题时，立刻把“花45块买拿铁”微调为“自己在家泡好热茶装进保温杯带去江边长椅喝”。",
+              "why": "自相矛盾的细节会瞬间暴露“生套其他题背诵稿”的破绽，导致话题相关性与自然交流感双双受损。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s2_m4_l2_q1",
+              "question": "在口语 Part 2 的 1 分钟准备时间里，最高效、最防考场卡壳的草稿纸记录方式是哪一种？",
+              "options": [
+                "奋笔疾书把开头前三句话一字不漏地完整默写在纸上",
+                "先在纸上写满中文段落，说的时候看着中文现场逐字口译成英文",
+                "画十字四象限（背景→细节/冲突→转折行动→感悟），每格只记 2~3 个英文触发词与感官动词，并在中心醒目标注时态（如 PAST）",
+                "什么都不写，闭上眼睛祈祷考官少听一会儿"
+              ],
+              "answerIndex": 2,
+              "explanation": "A 项 1 分钟顶多写两三句完整句，念完立刻断片；B 项边看中文边实时口译会导致大脑双语转换严重卡顿、时态百出；C 项利用十字四格把 2 分钟切成 4 个 30 秒模块，靠英文动词触发画面，既不死板又能稳稳撑满全场！"
+            },
+            {
+              "qId": "s2_m4_l2_q2",
+              "question": "如果你提前打磨了【锚点2：职场紧急接手棘手项目并带团队熬夜破局】的故事，当考场抽到题卡 *Describe a time when your plan changed suddenly（一次计划突然改变的经历）* 时，应该如何运用“嫁接剪裁术”？",
+              "options": [
+                "完全不用改，从头到尾一字不提“原计划是什么、为什么突然变了”，直接讲项目多成功",
+                "放弃这个熟练故事，当场现编一个自己从来没经历过的荒岛求生故事",
+                "首尾精准扣帽：开头先铺垫“我原本计划那个周五下班带家人去周边度假（original weekend getaway plan），结果周四傍晚客户突然紧急改需求，计划瞬间泡汤被迫留守救火”；中间讲成熟的破局血肉；结尾感慨“虽然旅行计划泡汤了，但这次突发应变让我收获了宝贵的危机处理底气”",
+                "告诉考官“我的人生一切尽在掌握，从来没有任何计划改变过”"
+              ],
+              "answerIndex": 2,
+              "explanation": "这就是教科书级的“首尾扣帽，中间保血肉”！开头只需加 15 秒铺垫原定周末出游计划被突发项目打乱，瞬间 100% 切中题眼 plan changed suddenly，中间 70% 依然是你最滚瓜烂熟的高分职场细节！"
+            },
+            {
+              "qId": "s2_m4_l2_q3",
+              "question": "关于口语 Part 2 题卡下方的四个小提示点（You should say: who / when / what / and explain why...），下列理解符合官方评分规则的是哪一项？",
+              "options": [
+                "必须严格按照 1→2→3→4 的先后顺序逐一报点作答，漏掉任何一个小点立刻扣 2 分",
+                "这四个小点只是辅助拓展思路的脚手架，考官是按整段 2 分钟独白的流利连贯度、词汇语法与话题整体契合度综合打分的，按自然叙事脉络灵活融合即可",
+                "每个小点只能说一句话，总共说四句话就必须停止",
+                "必须把题卡上的每一个疑问句先大声朗读一遍再回答"
+              ],
+              "answerIndex": 1,
+              "explanation": "官方考官评分准则明确规定：题卡下方的 bullet points 属于可选引导提示（prompts to help candidates structure their talk），并非逐项计分的采分表。千万不要先念题干再干巴巴答一句（C、D 大忌），自然流畅讲满 1.5~2 分钟完整故事才是王道！"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

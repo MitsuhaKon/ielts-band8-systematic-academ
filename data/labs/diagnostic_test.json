@@ -1,0 +1,495 @@
+{
+  "title": "雅思 8.0 起点摸底与全维能力诊断测试",
+  "description": "专为多年未碰英语、高中起点重塑至雅思 8.0 的学习者设计。涵盖 A2 高中唤醒、B1 四级桥梁、B2 雅思 6.0、C1 雅思 7.0、C2 雅思 8.0 五大梯度共 30 道精选诊断题，全方位扫描词汇辨析、核心语法、长难句主干、同义替换与学术阅读逻辑。",
+  "durationMinutes": 20,
+  "sourceAttribution": "Adapted & curated from open-source IELTS grammar & reading materials (xyli0805/ielts-materials & LuchoBazz/ielts-ai-dataset, CC BY 4.0)",
+  "questions": [
+    {
+      "id": "diag_01",
+      "tier": "A2_HighSchool",
+      "dimension": "vocabulary",
+      "question": "请选择最符合句意的词汇填空：\nFree Wi-Fi and quiet study rooms are ______ to all registered readers in the central library.",
+      "options": [
+        "expensive",
+        "available",
+        "traditional",
+        "strict"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】这句话说的是：市中心图书馆的所有注册读者都“可以使用/获取”免费 Wi-Fi 和安静自习室。\n【学术解析】available 是雅思听力 Part 1 和阅读高频生存词，固定搭配 be available to sb. 表示“对某人开放、可供某人使用”。expensive（昂贵的）、traditional（传统的）、strict（严格的）均不符合语境。\n【诊断维度】高中核心词汇唤醒——考察日常公共服务场景高频形容词。"
+    },
+    {
+      "id": "diag_02",
+      "tier": "A2_HighSchool",
+      "dimension": "vocabulary",
+      "question": "多年未碰英语最容易混淆形近词。请选出正确的一项：\nMoving to a rainy northern city was difficult at first, but she quickly ______ to the cold weather.",
+      "options": [
+        "adopted",
+        "admired",
+        "adapted",
+        "advised"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】搬去多雨的北方城市一开始很难，但她很快就“适应”了寒冷天气。记住口诀：中间是 a（adapt）代表“适应环境”；中间是 o（adopt）代表“收养孩子、采纳建议”。\n【学术解析】adapt to sth. 为不及物动词固定搭配，意为“适应（新环境或变化）”。adopted（采纳/收养）、admired（钦佩）、advised（建议）皆为高频形近干扰项。\n【诊断维度】高中核心形近动词辨析（adapt vs adopt）。"
+    },
+    {
+      "id": "diag_03",
+      "tier": "A2_HighSchool",
+      "dimension": "grammar",
+      "question": "请选择正确的时态与语态填空：\nOver the past decade, three new community hospitals ______ in this district to serve elderly residents.",
+      "options": [
+        "have been built",
+        "built",
+        "are building",
+        "will build"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】看到“过去十年来（Over the past decade）”，说明动作从过去持续到现在并对现在产生影响；而且“医院”不会自己盖自己，只能“被建造”！\n【学术解析】时间状语 over the past decade 是现在完成时（have/has + done）的标志信号词（也是雅思小作文动态图必考表达）；主语 hospitals 与 build 之间为被动关系，故需用现在完成时的被动语态 have been built。\n【诊断维度】基础核心语法——现在完成时与被动语态的结合。"
+    },
+    {
+      "id": "diag_04",
+      "tier": "A2_HighSchool",
+      "dimension": "long_sentence",
+      "question": "请找出下面句子的核心主句想要表达的重点：\n\"Although the museum ticket was fairly pricey, hundreds of local families still waited outside in the rain for the morning exhibition.\"",
+      "options": [
+        "博物馆门票太贵导致没人去",
+        "下大雨迫使早上的展览取消了",
+        "当地家庭希望博物馆降低票价",
+        "大批当地家庭依然冒雨排队看展"
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】英语里只要看到“虽然（Although）……”，前半句往往只是铺垫或退一步说话，逗号后面“依然/还是……”的主句才是作者真正想告诉你的核心事实！\n【学术解析】Although 引导让步状语从句（次要背景信息），主句主干为 hundreds of local families waited（数百户家庭仍在等候）。快速抓主句、略次要从句是雅思阅读提速的第一步。\n【诊断维度】初级复合句主次信息识别（主句 vs 让步从句）。"
+    },
+    {
+      "id": "diag_05",
+      "tier": "A2_HighSchool",
+      "dimension": "paraphrase",
+      "question": "在雅思听力中，“答案永远在同义替换里”。请问短语 \"book seats in advance\" 与下列哪项意思最接近？",
+      "options": [
+        "return books on time",
+        "reserve tickets beforehand",
+        "pay the full price in cash",
+        "choose seats near the exit"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】book 除了当名词“书”，当动词时意思是“预订”；in advance 就是“提前”。所以“提前订座”换个马甲就是 reserve tickets beforehand！\n【学术解析】book (v.) = reserve（预订），in advance = beforehand / ahead of time（提前）。这是雅思听力 Part 1 订票、订酒店场景出现率最高的初级同义替换链。\n【诊断维度】日常高频短语同义替换识别。"
+    },
+    {
+      "id": "diag_06",
+      "tier": "A2_HighSchool",
+      "dimension": "reading_logic",
+      "question": "请阅读下面这则简短通知并做出准确推断：\n\"The botanical garden opens at 8:30 a.m. daily except Mondays. Visitors holding a valid student card can enter without charge, while other adults pay £12.\"\n根据通知，下列哪项陈述一定是正确的？",
+      "options": [
+        "植物园每周七天都对外开放",
+        "所有成年游客都必须支付 12 英镑",
+        "持有效学生证的游客周二入园无需买票",
+        "学生只能在每天上午 8:30 之前免费入园"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】通知说了两件事：① 除了周一，每天早上 8:30 开门（所以周二正常开门）；② 有有效学生证就能免费进（without charge = free）。合起来看，持有效学生证周二去肯定免票！\n【学术解析】except Mondays 排除了“每周七天开放”；other adults 指“除持学生证以外的其他成年人”，排除了“所有成年人必交费”；8:30 a.m. 是开门时间而非免费截止时间。\n【诊断维度】基础细节检索与限定条件推理。"
+    },
+    {
+      "id": "diag_07",
+      "tier": "B1_CET4",
+      "dimension": "vocabulary",
+      "question": "请选择最恰当的四级桥梁词组填空：\nRegular physical exercise and a balanced diet ______ lower stress levels and better sleep quality.",
+      "options": [
+        "contribute to",
+        "distribute to",
+        "subscribe to",
+        "object to"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】规律运动和均衡饮食会“促成/有助于”降低压力并改善睡眠质量。\n【学术解析】contribute to 既可表示“做贡献”，在雅思阅读与写作中更常用来替代 lead to / help cause（促成、导致、有助于），后接名词短语。distribute（分发）、subscribe to（订阅/赞同）、object to（反对）均与因果逻辑不符。\n【诊断维度】四级桥梁核心动词短语与因果表达。"
+    },
+    {
+      "id": "diag_08",
+      "tier": "B1_CET4",
+      "dimension": "grammar",
+      "question": "非谓语动词（doing vs done）是拆解长句的关键。请选出正确的形式：\nThe Roman silver coins ______ near the island last century are now displayed in the national museum.",
+      "options": [
+        "discovering",
+        "to discover",
+        "have discovered",
+        "discovered"
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】一句话不能有两个没有连词连接的“真动词（谓语）”！这句话真正的谓语动词已经是后面的 are displayed（被展出），所以前面的“上世纪在岛屿附近被发现的”只能当修饰语（后置定语）。硬币是“被发现”，直接用过去分词 discovered！\n【学术解析】discovered near the island last century 相当于定语从句 which were discovered... 的省略形式，过去分词作后置定语表被动与完成。若填 have discovered 会导致双谓语语法错误。\n【诊断维度】核心语法——非谓语动词（过去分词作后置定语）。"
+    },
+    {
+      "id": "diag_09",
+      "tier": "B1_CET4",
+      "dimension": "grammar",
+      "question": "定语从句关系词辨析（which vs where）：\nMany young families prefer settling in neighbourhoods ______ public parks and medical clinics are within walking distance.",
+      "options": [
+        "which",
+        "where",
+        "what",
+        "whom"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】很多同学一看到先行词是“地点（neighbourhoods 社区）”就纠结选 which 还是 where。秘诀超简单：看后面那半句缺不缺主语或宾语！后面“公园和诊所都在步行距离内”主系表齐全、啥都不缺，所以填表示“在那里（= in which）”的 where！\n【学术解析】关系副词 where 在定语从句中作地点状语；关系代词 which 必须在从句中充当主语或宾语；what 不能引导有先行词的定语从句。\n【诊断维度】核心语法——定语从句关系代词与关系副词的精准区分。"
+    },
+    {
+      "id": "diag_10",
+      "tier": "B1_CET4",
+      "dimension": "long_sentence",
+      "question": "请找出下列句子中真正充当“主句谓语动词（Main Verb）”的词：\n\"A nationwide survey conducted among two thousand recent university graduates last autumn reveals a strong preference for hybrid working arrangements.\"",
+      "options": [
+        "conducted",
+        "graduates",
+        "reveals",
+        "working"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】新手读长句最容易被第一个出现的“像动词的词”骗走！这里的 conducted（被开展的）没有助动词配对，只是修饰 survey 的“小跟班”；真正带第三人称单数 -s、统治全句的大老板动词是 reveals（揭示了）！\n【学术解析】句子主干为 A nationwide survey reveals a strong preference（一项全国调查揭示了强烈偏好）。conducted among... last autumn 为过去分词短语作后置定语；graduates 为名词（毕业生）；working 为分词作定语。\n【诊断维度】长难句主干识别——排除后置分词干扰锁定真谓语。"
+    },
+    {
+      "id": "diag_11",
+      "tier": "B1_CET4",
+      "dimension": "paraphrase",
+      "question": "下列哪一项最准确地同义替换了画线部分？\nMany rural towns have experienced **a sharp decline in population** over the last twenty years.",
+      "options": [
+        "a dramatic drop in the number of residents",
+        "a steady rise in local living expenses",
+        "a temporary shortage of agricultural workers",
+        "a gradual improvement in housing conditions"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】sharp decline 就是“急剧下降”，population 就是“居住人口”。换成 a dramatic drop in the number of residents，每个词都穿了新马甲，意思分毫不差！\n【学术解析】sharp = dramatic / steep（急剧的），decline = drop / fall / decrease（下降），population = the number of residents / inhabitants（居民数量）。这是雅思阅读填空题与图表小作文的双料核心替换。\n【诊断维度】四级至雅思过渡核心趋势词同义替换。"
+    },
+    {
+      "id": "diag_12",
+      "tier": "B1_CET4",
+      "dimension": "reading_logic",
+      "question": "阅读下方改编自伦敦地铁史的段落，选出最准确的段落大意（Main Idea）：\n\"Opened in 1863, London's Metropolitan Railway was built using the 'cut-and-cover' technique, which required digging huge trenches along existing streets. While hundreds of buildings were demolished and street-level shops suffered heavily during construction, the line was an immediate triumph, carrying 38,000 passengers on its very first day.\"",
+      "options": [
+        "早期地铁因破坏地面商铺而遭到伦敦市民的全面抵制",
+        "明挖回填法（cut-and-cover）是现代地铁建设成本最低的技术",
+        "蒸汽机车在地下隧道中造成了难以解决的空气污染问题",
+        "伦敦首条地铁施工虽造成严重地面干扰，但开通即大获成功"
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】抓段落大意要看完整段话的“天平重心”！第二句用了 While（尽管施工拆了楼、苦了沿街商铺），逗号后面马上反转：the line was an immediate triumph（一开通就大获成功，首日运客 3.8 万人）。既包含施工代价、又点出核心成功结果的只有第 4 项！\n【学术解析】雅思阅读 List of Headings（段落标题匹配题）严忌“以偏概全”或“无中生有”。前两项偏离原文事实或未提及成本对比，第三项（蒸汽烟雾）不在本段讨论范围内。\n【诊断维度】阅读逻辑——利用让步转折结构提炼段落主旨。"
+    },
+    {
+      "id": "diag_13",
+      "tier": "B2_IELTS6",
+      "dimension": "vocabulary",
+      "question": "雅思 6.0→7.0 写作与阅读十分看重地道学术搭配（Collocation）。请选出与 restrictions 搭配最地道的动词：\nSeveral coastal municipalities have decided to ______ strict restrictions on single-use plastics to protect marine wildlife.",
+      "options": [
+        "commit",
+        "happen",
+        "impose",
+        "persuade"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】中文常说“出台/实施严格的限制或禁令”，用英文不能生硬造词，官方最爱用的黄金搭档就是 impose（强制推行、施加）！\n【学术解析】impose restrictions / bans / taxes on sth. 是雅思大作文政府类与环保类话题的满分词伙。commit 常搭配 crime/mistake/resources；happen 为不及物动词；persuade 意为“说服某人”。\n【诊断维度】雅思 6.0+ 学术高频动宾搭配（Collocation）。"
+    },
+    {
+      "id": "diag_14",
+      "tier": "B2_IELTS6",
+      "dimension": "grammar",
+      "question": "让步连词与介词的精准区分是雅思写作减少语法扣分的重点：\n______ the installation of multiple ventilation shafts, the early steam-powered underground tunnels remained choked with dense smoke.",
+      "options": [
+        "Although",
+        "Despite",
+        "Unless",
+        "Whereas"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】“尽管安装了多个通风井，隧道里还是浓烟滚滚。”为什么不选 Although？擦亮眼睛看空格后面：the installation of... 是一串名词短语，里面根本没有动词！Although 后面必须接完整的句子（主+谓），而 Despite 是介词，专门接名词短语！\n【学术解析】Despite / In spite of + 名词/动名词短语；Although / Even though + 完整从句；Unless 表“除非”；Whereas 表对比且需接从句。这是中国雅思考生写作排名前三的高频易错点。\n【诊断维度】雅思核心语法——让步介词（Despite）与连词（Although）的结构区分。"
+    },
+    {
+      "id": "diag_15",
+      "tier": "B2_IELTS6",
+      "dimension": "long_sentence",
+      "question": "请用“剥洋葱法”找出下面句子的核心主干（主语 + 谓语）：\n\"While instant messaging apps have made cross-border communication effortless, the depth of face-to-face conversation, which psychologists regard as essential for empathy, has noticeably declined.\"",
+      "options": [
+        "the depth has declined",
+        "apps have made communication effortless",
+        "psychologists regard conversation as essential",
+        "face-to-face conversation is effortless"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】我们来动三刀：① 第一刀砍掉 While 引导的整个前半句让步从句；② 第二刀砍掉主语后面 of face-to-face conversation 介词修饰；③ 第三刀把两个逗号之间 which... 补充说明的插入定语从句直接抱走！剩下的骨架清清楚楚：the depth ... has noticeably declined（深度显著下降了）！\n【学术解析】主句主语核心词为 the depth，谓语为现在完成时 has declined。两个逗号之间的非限制性定语从句经常故意把主语和谓语隔开十几个词，学会“跳读双逗号”就能瞬间接上主干。\n【诊断维度】雅思 6.0 级多从句嵌套长句主干提取。"
+    },
+    {
+      "id": "diag_16",
+      "tier": "B2_IELTS6",
+      "dimension": "paraphrase",
+      "question": "剑桥雅思阅读真题常把题干与原文进行整组词伙替换。请问 \"financially viable in the long run\" 对应原文的哪一表达？",
+      "options": [
+        "heavily funded by short-term loans",
+        "temporarily profitable during economic booms",
+        "too costly for private investors to afford",
+        "economically sustainable over an extended period"
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】financially = economically（在经济/财务上），viable = sustainable / feasible（可行的、可持续运转的），in the long run = over an extended period（从长远来看）。三个词逐一对应换装，是剑桥阅读最经典的“三连同义替换”！\n【学术解析】viable（切实可行的，能独立维持的）是雅思阅读 C1 高频考点词，常与 sustainable / workable / feasible 互换；in the long run 对应 long-term / over an extended period。\n【诊断维度】剑桥雅思真题级多词组合同义替换。"
+    },
+    {
+      "id": "diag_17",
+      "tier": "B2_IELTS6",
+      "dimension": "paraphrase",
+      "question": "在学术阅读因果关系定位中，题干中的 \"stem primarily from\" 与下列哪项完全等价？",
+      "options": [
+        "gradually give rise to",
+        "have very little in common with",
+        "are largely attributable to",
+        "completely prevent the spread of"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】stem from 极其重要！小心别把因果方向搞反了：A stems from B 的意思是“A 源自于 B（B 是原因，A 是结果）”！所以它等于 A is attributable to B（A 归因于 B），而跟 give rise to（导致，A 是因 B 是果）方向刚好相反！\n【学术解析】stem from = result from = arise from = be attributable to（由……引起/归因于）；primarily = largely / chiefly（主要地）。因果方向颠倒是雅思阅读选择题最隐蔽的陷阱之一。\n【诊断维度】学术因果方向词伙精准替换与反方向避坑。"
+    },
+    {
+      "id": "diag_18",
+      "tier": "B2_IELTS6",
+      "dimension": "reading_logic",
+      "question": "雅思阅读招牌题型 TRUE / FALSE / NOT GIVEN 逻辑诊断：\n【原文】In the 1970s, British science historian Derek de Solla Price used early 2D X-ray imaging to count the internal gear teeth of the Antikythera artefact, proposing that it was an ancient astronomical computer.\n【题干】Derek de Solla Price built a functioning physical replica of the artefact to verify his astronomical hypothesis.\n请问该题干应判定为什么，原因是什么？",
+      "options": [
+        "TRUE —— 因为他成功数清了内部齿轮并提出了天文计算机理论",
+        "NOT GIVEN —— 原文仅提及他用 X 光成像数齿轮并提出假说，未提及是否制作过实体复制品",
+        "FALSE —— 原文明确指出他在 1970 年代制作实体复制品的尝试失败了",
+        "FALSE —— 原文证明该文物只是一尊普通青铜雕像碎片而非计算机"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】很多中国考生最头疼 FALSE 和 NOT GIVEN 的区别！记住黄金铁律：只有原文能直接推出“跟题干对着干、自相矛盾”时才选 FALSE；如果原文压根没提“造没造实体复制品（physical replica）”，既不能证明他造了，也不能证明他没造（用 X 光完全不排斥事后造模型），就必须选 NOT GIVEN，千万别脑补！\n【学术解析】改编自开源题库《安提基特拉机械》真题逻辑。原文手段是 used early 2D X-ray imaging，题干新增概念 built a functioning physical replica 在文中无任何正反依据，属于典型的无中生有（NOT GIVEN）。\n【诊断维度】雅思阅读核心逻辑——FALSE（矛盾驳斥）与 NOT GIVEN（未提及）的边界判定。"
+    },
+    {
+      "id": "diag_19",
+      "tier": "C1_IELTS7",
+      "dimension": "vocabulary",
+      "question": "AWL（学术核心词表）精准词义辨析是冲击 7.0+ 的必经之路：\nRestoring soil biodiversity cannot prevent extreme heatwaves from occurring, yet it can substantially ______ their destructive impact on crop yields.",
+      "options": [
+        "mitigate",
+        "aggravate",
+        "proliferate",
+        "fabricate"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】前半句退了一步说“恢复土壤生物多样性不能阻止极端热浪发生”，yet（但）转折后一定说它能“减轻、缓和”热浪对作物产量的破坏性冲击！\n【学术解析】mitigate（减轻、缓和负面影响）是雅思环境、科技、政策类大作文替代 reduce bad effects 的 7.5+ 核心学术动词，常搭配 mitigate the impact / risk / severity。aggravate 意为“恶化/加重”（反义词），proliferate 意为“激增/扩散”，fabricate 意为“捏造/制造”。\n【诊断维度】C1 级 AWL 学术词汇语义精度与语境逻辑匹配。"
+    },
+    {
+      "id": "diag_20",
+      "tier": "C1_IELTS7",
+      "dimension": "grammar",
+      "question": "分词状语从句简化（Participle Clauses）需要严格匹配主句逻辑主语：\n______ carbon-rich root exudates when crops receive excessive synthetic fertilisers, symbiotic soil fungi eventually starve and collapse.",
+      "options": [
+        "Depriving of",
+        "Having deprived",
+        "To deprive of",
+        "Deprived of"
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】做句首分词题，第一步永远是看逗号后面的主句主语是谁！主句主语是“共生土壤真菌（symbiotic soil fungi）”。真菌是“剥夺别人”还是“被剥夺了根系分泌物”？当然是“被剥夺了养分”才饿死崩溃的！表被动直接选过去分词短语 Deprived of！\n【学术解析】改编自开源阅读《土壤微生物组》语料。be deprived of sth. 意为“被剥夺/缺乏某物”；省略主语和系动词作原因/时间分词状语时保留过去分词 Deprived of...（相当于 Because they are deprived of...）。若用现在分词 Depriving 会造成悬垂分词（真菌主动剥夺）的严重语法错误。\n【诊断维度】C1 高阶语法——句首分词状语与主句逻辑主语的主被动一致性。"
+    },
+    {
+      "id": "diag_21",
+      "tier": "C1_IELTS7",
+      "dimension": "long_sentence",
+      "question": "精读下方 34 词学术长难句，判断其核心主干与因果链条：\n\"Deep mechanical tillage, a standard industrial practice widely employed for seasonal weed control, routinely slices through delicate subterranean fungal networks, thereby compromising the structural integrity that agricultural soils need to retain moisture.\"",
+      "options": [
+        "季节性除草剂的使用提高了农田土壤锁住水分的结构完整性",
+        "深层机械耕作会切断地下脆弱的真菌网络，进而破坏土壤蓄水所需的结构完整性",
+        "地下真菌网络通过主动分泌化学物质来阻止机械耕作造成的侵蚀",
+        "只有彻底放弃除草管理，现代工业化农场才能维持稳定的作物产量"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】这句长难句藏了三层结构：① 两个逗号中间的 a standard industrial practice... 是给主语“深层机械耕作”贴的身份标签（同位语），先跳过；② 核心主干立刻浮现：Deep mechanical tillage slices through... fungal networks（深耕切断了真菌网络）；③ 尾巴上 thereby compromising...（进而破坏了结构完整性）接定语从句“土壤锁水所需要的完整性”。\n【学术解析】主干 SVO（tillage slices through networks）+ 同位语插入语 + thereby doing 结果分词状语 + that 定语从句。这也是雅思 7.5+ 大作文“解释一个负面行为如何引发连锁后果”的教科书级句式。\n【诊断维度】C1 级 35 词学术长难句主干剥离与多层因果链整合。"
+    },
+    {
+      "id": "diag_22",
+      "tier": "C1_IELTS7",
+      "dimension": "long_sentence",
+      "question": "遇到“介词 + which”和破折号同位语从句双嵌套时，请选出理解完全准确的一项：\n\"The philosophical premise upon which retributive justice rests—the assumption that sane individuals consciously author their own actions—faces mounting scrutiny from contemporary neuroscience.\"",
+      "options": [
+        "现代神经科学已经彻底推翻了所有针对犯罪行为的法律惩罚制度",
+        "报复性司法制度严厉批评了神经科学家关于人类自由意志的假设",
+        "报应性司法所赖以建立的哲学前提（即理智个体有意识地主宰自身行为的假设）正面临当代神经科学日益严峻的审视",
+        "只有当个体承认自己有意识地策划了行动时，当代神经科学才能发挥司法作用"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】破折号“— ... —”中间夹着的一大串，其实就是在用大白话解释前面的“哲学前提（philosophical premise）”到底是什么！而 upon which retributive justice rests 还原过来就是 retributive justice rests upon this premise（报应性司法建立在这个前提之上）。剥掉这两层壳，主干只有六个词：The philosophical premise faces mounting scrutiny（这一哲学前提正面临越来越强烈的审视）！\n【学术解析】改编自开源阅读《自由意志的幻觉》。集成了【介词 + which 定语从句（rest upon）】与【双破折号解释性同位语 + that 同位语从句】，属于雅思阅读 Passage 3 典型的 7.5 分级高密度学术句。\n【诊断维度】C1 长难句解剖——介词+关系代词（upon which）与同位语从句嵌套理解。"
+    },
+    {
+      "id": "diag_23",
+      "tier": "C1_IELTS7",
+      "dimension": "paraphrase",
+      "question": "名词化（Nominalization）是从口语化 6.0 迈向学术 7.5+ 的核心跃迁。下列哪句最精准地将口语因果句升级为了 C1 学术名词化表达且逻辑完全一致？\n【原句】Because cities expanded rapidly and factories were poorly regulated, local river ecosystems deteriorated severely.",
+      "options": [
+        "Rapid urban expansion, coupled with inadequate industrial regulation, precipitated severe degradation of local river ecosystems.",
+        "Severe river degradation prevented cities from expanding rapidly and forced factories to adopt strict regulations.",
+        "Despite rapid urban expansion and lax industrial oversight, local river ecosystems remained remarkably resilient.",
+        "The regulation of local river ecosystems largely resulted in the rapid expansion of surrounding industrial cities."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】英语高手写学术文章不喜欢一连用好几个 because + 小短句，而是喜欢把“动词/形容词变成抽象名词”：cities expanded rapidly → Rapid urban expansion；factories were poorly regulated → inadequate industrial regulation；deteriorated severely → severe degradation；再用一个高级因果动词 precipitated（促成/加速导致）一串到底！\n【学术解析】选项 1 完整保留了“双因一果”逻辑并完成了高质量名词化转换；选项 2 和 4 颠倒了因果方向；选项 3 把因果关系篡改成了让步转折（Despite）。\n【诊断维度】C1 抽象名词化（Nominalization）学术改写与逻辑等价识别。"
+    },
+    {
+      "id": "diag_24",
+      "tier": "C1_IELTS7",
+      "dimension": "reading_logic",
+      "question": "学术模糊限制语（Hedging）是判断作者态度题（Writer's Attitude）的风向标。请阅读句子并判断作者对“运动训练假说”的态度：\n\"While the 'Motor Training' hypothesis of animal play appears intuitively plausible, longitudinal field studies of wild meerkats indicate that its physical survival benefits may have been considerably overstated.\"",
+      "options": [
+        "完全赞同，认为野外狐獴研究已经证实了该假说的普遍适用性",
+        "激烈抨击，认为提出该假说的生物学家伪造了早期实验数据",
+        "漠不关心，认为动物玩耍行为没有任何演化生物学的研究价值",
+        "审慎质疑，承认该假说看似合乎直觉，但实证研究显示其作用可能被高估"
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】真正的学者说话很少“一棍子打死”！作者先用 While... appears intuitively plausible 礼貌地承认“这假说乍一听挺有道理”，紧接着亮出长期野外研究数据，并用委婉严谨的学术词 may have been considerably overstated（可能被相当程度地高估了）表达有理有据的质疑。\n【学术解析】改编自开源阅读《动物玩耍的演化之谜》。appears plausible（看似合理）+ 实证反例 + may have been overstated（模糊限制语 Hedging）是剑桥阅读 Passage 3 最偏爱的“客观审慎批判（cautious skepticism）”语调，切忌错选极端绝对化选项。\n【诊断维度】C1 阅读逻辑——通过模糊限制语（Hedging）精准拿捏作者态度。"
+    },
+    {
+      "id": "diag_25",
+      "tier": "C2_IELTS8",
+      "dimension": "vocabulary",
+      "question": "冲击雅思 8.0+ 需要掌握高段位学术形容词词伙：\nTransitioning away from fossil fuels demands public infrastructure investment ______ the sheer scale and urgency of global decarbonisation.",
+      "options": [
+        "oblivious to",
+        "commensurate with",
+        "antithetical to",
+        "complacent about"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】摆脱化石燃料转型，需要投入与全球脱碳的巨大规模和紧迫性“相匹配、成比例”的公共基础设施投资！\n【学术解析】commensurate with sth. 是 C2 级高分学术词伙，意为“与……相称的、成比例的、相匹配的”（相当于 proportionate to / matching the scale of）。oblivious to（对……浑然不觉）、antithetical to（与……截然对立）、complacent about（对……盲目自满）均与句意相反。\n【诊断维度】C2 级（Band 8.0+）地道学术词伙精准运用。"
+    },
+    {
+      "id": "diag_26",
+      "tier": "C2_IELTS8",
+      "dimension": "grammar",
+      "question": "否定结构句首部分倒装（Negative Inversion）是雅思写作 GRA（语法多样性与准确性）冲击 8.0+ 的标志性句型：\nNot until microfocus X-ray tomography penetrated the calcified bronze fragments in 2005 ______ the intricate epicyclic gearing inside the Antikythera Mechanism.",
+      "options": [
+        "researchers uncovered",
+        "uncovered researchers",
+        "did researchers uncover",
+        "had uncovered researchers"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】记住 `Not until` 句首倒装的两步防错口诀：① 紧跟在 Not until 后面的时间从句（penetrated... in 2005）千万别倒装！② 真正要倒装的是后面的**主句**，而且是“部分倒装”——就像变一般疑问句一样，把助动词 did 拎到主语 researchers 前面，后面的动词打回原形 uncover！\n【学术解析】Not until + 时间状语/从句置于句首时，主句须采用“助动词/情态动词 + 主语 + 谓语原形”的部分倒装结构。因时间锚点明确为过去（in 2005），故用一般过去时倒装 did researchers uncover。\n【诊断维度】C2 高阶语法——Not until 句首否定部分倒装与时态控制。"
+    },
+    {
+      "id": "diag_27",
+      "tier": "C2_IELTS8",
+      "dimension": "long_sentence",
+      "question": "深度拆解下方改编自 Band 9《数字人类世注意力经济学》的高密度长难句，选出理解最精准的一项：\n\"By deploying variable-ratio reinforcement schedules that bypass higher-order rational deliberation, algorithmic platforms lock users into compulsive checking loops, effectively transmuting volitional human autonomy into a tradable macroeconomic commodity.\"",
+      "options": [
+        "算法平台利用绕过高级理性思考的随机强化机制将用户锁入强迫性刷新循环，实际上把人类的自主意志转化为了可交易的宏观经济商品",
+        "数字平台通过强化用户的理性审慎思考能力，帮助消费者在宏观经济市场中自主交易个人数据资产",
+        "只要用户保持规律的查看频率，就能有效绕过算法平台的随机推荐机制并夺回个人注意力主权",
+        "宏观经济学研究表明，人类天生的强迫性习惯导致算法平台无法对用户行为进行精准商业预测"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "【先说人话】这句 C2 级句子之所以震撼，是因为它在一句话里严丝合缝地串起了“手段 → 直接后果 → 本质升华”三层逻辑：① 手段（By deploying... that bypass...）：投放绕过理性思考的“可变比率强化机制”（就像老虎机随机掉奖励）；② 核心主干（algorithmic platforms lock users into compulsive checking loops）：算法平台把用户锁进强迫性刷屏死循环；③ 本质升华（effectively transmuting A into B）：实际上把人的自主意志变成了可买卖的经济商品！\n【学术解析】全句融合了【By + V-ing 方式状语 + 定语从句】+【SVO 主干】+【现在分词结果状语 transmuting... into...】，词汇密度与句法层次均代表雅思学术阅读的最高水准。\n【诊断维度】C2 级高密度学术长难句的深层机制与隐喻逻辑解构。"
+    },
+    {
+      "id": "diag_28",
+      "tier": "C2_IELTS8",
+      "dimension": "paraphrase",
+      "question": "高阶句法级同义改写（Syntactic Paraphrase）诊断。请判断下列哪项与原句在语义和逻辑强调点上完全等价：\n【原句】\"Far from being rendered biologically inert by the warm, chaotic cellular environment, quantum coherence is actively harnessed by photosynthetic bacteria to achieve near-perfect energy transfer efficiency.\"",
+      "options": [
+        "Because living cells are warm and chaotic, photosynthetic bacteria must eliminate quantum coherence before transferring solar energy.",
+        "Although photosynthetic bacteria occasionally tolerate quantum states, classical thermodynamics remains the sole driver of their energy efficiency.",
+        "Quantum coherence can only survive inside photosynthetic bacteria when cellular temperatures drop far below normal biological thresholds.",
+        "Rather than destroying quantum coherence as once assumed, the turbulent thermal environment within living cells permits photosynthetic bacteria to exploit it for extraordinarily efficient energy transport."
+      ],
+      "answerIndex": 3,
+      "explanationZh": "【先说人话】原句开头的王牌结构 `Far from being...` 意思是“非但没有被……（反而……）”！传统观点以为温暖混乱的细胞环境会让量子相干性失效（rendered biologically inert = 失去生物活性/被摧毁），但事实恰恰相反——光合细菌非但没让它失效，反而主动利用（actively harnessed = exploit）它实现了近乎完美的能量传输效率！\n【学术解析】改编自开源 Band 9 阅读《量子生物学》。Far from being rendered inert..., X is actively harnessed to achieve near-perfect... 精准对应 Rather than destroying..., ... permits bacteria to exploit it for extraordinarily efficient...。其余三项均曲解了“非但没有……反而……”的反预期递进逻辑。\n【诊断维度】C2 级反预期句式（Far from...）与高阶学术动词（render / harness / exploit）整句同义转换。"
+    },
+    {
+      "id": "diag_29",
+      "tier": "C2_IELTS8",
+      "dimension": "reading_logic",
+      "question": "学术反驳论证逻辑（Counter-argument Critique）诊断。请阅读《自由意志的幻觉》节选：\n\"Neuroscientists using EEG and fMRI demonstrated that unconscious motor-cortex activity precedes a subject's conscious decision to flick a wrist or press a button. Yet philosophical critics contend that extrapolating from arbitrary, consequence-free motor impulses in a scanner to value-laden life decisions—such as choosing a career or committing a premeditated crime—is methodologically unwarranted.\"\n请问哲学批评者攻击的核心方法论漏洞是什么？",
+      "options": [
+        "脑电图（EEG）与核磁共振（fMRI）仪器在测量毫秒级脑电活动时存在严重的硬件误差",
+        "实验室里毫无利害关系的随机按键冲动，不能被不当外推用来解释现实中需要长期权衡价值的复杂人生决策",
+        "受试者在实验过程中故意隐瞒了自己产生按键意图的真实时间点",
+        "神经科学家忽视了遗传基因对人类职业选择与犯罪倾向的决定性影响"
+      ],
+      "answerIndex": 1,
+      "explanationZh": "【先说人话】批评者并没有否认实验仪器测得准不准，而是抓住了实验设计的“以小充大（不当外推 extrapolating from A to B）”漏洞：在核磁共振机里随手按个塑料按钮（arbitrary, consequence-free motor impulses，按左按右毫无后果），跟现实生活中选事业、结婚或预谋犯罪（value-laden life decisions，承载重大价值观和长远后果）完全不是一个维度的脑力活动，怎能混为一谈？\n【学术解析】雅思阅读 Passage 3 选择题压轴题常考“学者反驳的具体依据”。关键词 extrapolating from A to B is methodologically unwarranted（从 A 外推到 B 在方法论上站不住脚）直指实验生态效度（Ecological Validity）局限。\n【诊断维度】C2 学术阅读逻辑——精准识别学术争鸣中的方法论批驳焦点。"
+    },
+    {
+      "id": "diag_30",
+      "tier": "C2_IELTS8",
+      "dimension": "reading_logic",
+      "question": "C2 级精细逻辑边界（必要条件 vs 充分条件）诊断。请阅读《线形埃兰文字破译》节选：\n\"By cross-referencing bilingual royal names on silver beakers, Desset's team unlocked the phonetic values of Linear Elamite signs. Nevertheless, translating the full extant corpus remains an elusive endeavour, because the underlying Elamite tongue is a language isolate with no known linguistic relatives to illuminate its vocabulary or grammar.\"\n根据该段论述，下列哪项推论完全严谨且无过度引申？",
+      "options": [
+        "只要成功破译了一种古代文字每个符号的读音，语言学家就能立即完整翻译该文明留存的所有文献",
+        "由于双语银杯铭文数量过少，德塞团队至今未能确定线形埃兰文字符号的具体发音",
+        "破译文字系统的语音符号并不等同于读懂其语言语义：能拼读出符号发音，仍可能因孤立语言缺乏词汇语法参照而无法通译全文",
+        "线形埃兰语之所以难以翻译，是因为它借用了大量古埃及象形文字与美索不达米亚楔形文字的复杂语法"
+      ],
+      "answerIndex": 2,
+      "explanationZh": "【先说人话】这段话点破了一个极其精妙的语言学反常识真相：“能读出音（unlocked the phonetic values）”不等于“懂它的意思（translating the full corpus）”！就像给你一段用拼音写成的完全陌生的外星孤立语言，你能把每个音节拼读出来，但因为它在地球上没有任何亲属语言做字典参照（language isolate），你依然不知道这些词是什么意思！\n【学术解析】改编自开源 Band 9 阅读《线形埃兰文字的语言学破译》。段落通过 unlocked the phonetic values 与 Nevertheless, translating the full extant corpus remains an elusive endeavour 严格区分了“表音符号破译（必要条件）”与“语料语义通译（未达成的充分条件）”，精准考察考生在 8.0+ 阅读中抵御概念偷换的逻辑定力。\n【诊断维度】C2 巅峰阅读逻辑——区分表层概念与深层充分/必要条件边界。"
+    }
+  ],
+  "bandMapping": [
+    {
+      "minScore": 0,
+      "maxScore": 8,
+      "estimatedBand": "3.5-4.5",
+      "recommendedStage": 0,
+      "recommendedPlanId": "plan_12m_solid",
+      "diagnosisZh": "你目前处于【沉睡基础待唤醒期】。多年未碰英语让你对词形和长句产生了陌生感，但这完全正常——你并非没有潜力，只是地基上的灰尘需要先擦干净。千万不要一上来就盲目硬啃剑桥真题，先把音标连读、说人话的五大句型骨架和高中 3500 核心词稳稳唤醒，你的进步速度会远超预期！",
+      "focusAdvice": [
+        "从 Stage 0《唤醒与地基重塑期》起步，先攻克 48 个国际音标与真实听力连读弱读密码，解决“认识词却听不出”的痛点。",
+        "开启 FSRS 间隔重复词库，每天 25 分钟唤醒《高中核心唤醒词库》(stage0_highschool)，优先激活高频动词与生存形容词。",
+        "在【长难句解剖手术室】专注练习 Stage 1 基础句，养成“先找真谓语动词、再剥从句修饰”的阅读直觉。"
+      ]
+    },
+    {
+      "minScore": 9,
+      "maxScore": 15,
+      "estimatedBand": "5.0-5.5",
+      "recommendedStage": 1,
+      "recommendedPlanId": "plan_9m_steady",
+      "diagnosisZh": "你已具备【高中至四级桥梁基础】，能看懂日常短句和基础词汇，但在面对非谓语动词（doing/done 后置修饰）、定语从句嵌套以及雅思阅读核心“同义替换”时容易卡壳或误判。你现在的首要任务是搭建从普通英语通往学术雅思的语法与词汇桥梁！",
+      "focusAdvice": [
+        "进入 Stage 1 桥梁进阶课程，重点吃透非谓语动词（分词作定语/状语）与三大从句逻辑，彻底告别靠猜词拼凑句意。",
+        "主刷《四级桥梁核心词库》(stage1_cet4) 与《四六级核心短语库》(stage1_phrases)，同步开启【同义替换竞技场】积累初级替换链。",
+        "每天在【长难句解剖手术室】解剖 2 句 Stage 1–2 长句，把阅读理解速度提升 40% 以上。"
+      ]
+    },
+    {
+      "minScore": 16,
+      "maxScore": 21,
+      "estimatedBand": "6.0-6.5",
+      "recommendedStage": 2,
+      "recommendedPlanId": "plan_9m_steady",
+      "diagnosisZh": "你已稳站【雅思 6.0-6.5 分水岭】！基础语法与常见同义替换已经过关，但距离 8.0 黄金配分（听读 8.5 + 写口 7.5）还差两把关键钥匙：一是 C1 级学术词汇搭配与抽象名词化转换，二是 TRUE/FALSE/NOT GIVEN 严密逻辑边界与 35 词以上高密度长难句的一秒切主干能力。",
+      "focusAdvice": [
+        "直奔 Stage 2 雅思核心突破课程，精研阅读四大题型定位法则与听力信号词预判体系，消除 NOT GIVEN 脑补失分。",
+        "切换至《雅思词汇真经核心库》(stage2_ielts_bible) 与《王陆 807 听力核心词》(stage2_listening_807)，强化动宾学术词伙与拼写零失误。",
+        "每周完成 2 篇阅读模考并精析【长难句解剖手术室】Stage 2–3 句型，直接将高分让步句、分词句迁移到写作大作文中。"
+      ]
+    },
+    {
+      "minScore": 22,
+      "maxScore": 26,
+      "estimatedBand": "7.0",
+      "recommendedStage": 3,
+      "recommendedPlanId": "plan_6m_intensive",
+      "diagnosisZh": "恭喜你！你已达到【雅思 7.0 优秀学术水准】，具备扎实的语法功底与清晰的学术阅读敏锐度。要从 7.0 跨越到总分 8.0，你需要把听力阅读推向 8.5+ 容错天花板（吃透学术模糊限制语 Hedging 与复杂方法论反驳），同时在写作口语中用C1/C2 地道词伙、名词化与倒装强调句替代平铺直叙。",
+      "focusAdvice": [
+        "从 Stage 3 高分攻坚期切入，重点打磨 Passage 3 观点态度题、复杂匹配题以及大小作文 7.5 分论证深度（TR & CC）。",
+        "攻克《AWL 学术英语 570 核心词族》(stage3_awl_academic) 与《刘洪波阅读 538 考点词》(stage3_reading_538)，打通阅读考点与写作升格闭环。",
+        "深度演练【长难句解剖手术室】Stage 3–4 的强调句、独立主格与部分倒装句式，并在【写作工坊】用智能诊断引擎逐篇消灭中式平庸表达。"
+      ]
+    },
+    {
+      "minScore": 27,
+      "maxScore": 30,
+      "estimatedBand": "7.5-8.0",
+      "recommendedStage": 4,
+      "recommendedPlanId": "plan_6m_intensive",
+      "diagnosisZh": "惊艳表现！你的词汇精度、高阶句法掌控力与学术逻辑严密度已达到【准 8.0 冲刺水准】！接下来的核心策略不再是盲目铺摊子，而是极致控错与输出打磨：确保听力阅读稳定在 38/40 以上的 8.5-9.0 区间，同时将写作四维（TR/CC/LR/GRA）与口语 Part 3 抽象思辨稳定锁定在 7.5+！",
+      "focusAdvice": [
+        "直接进入 Stage 4 巅峰冲八与全真模考期，严格限时完成 Band 8.0-9.0 高阶学术阅读与多口音学术讲座精听。",
+        "刷透《冲击 8.0 分雅思 7000 高阶词库》(stage4_ielts_7000_adv) 及【同义替换竞技场】Band 8.5 级学术表达。",
+        "专注【写作工坊】三档范文对比与【口语题库】8 分地道串题回答，确保大作文审题严丝合缝、高阶倒装与模糊限制语自然得体。"
+      ]
+    }
+  ]
+}

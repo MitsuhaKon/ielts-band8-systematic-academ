@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS 8.0 学术重塑院 — 高中起点到雅思 8.0 系统化学习平台</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="主导航栏">
+      <div class="sidebar-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#crestGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <path d="M10 12.5L18 8.5L26 12.5L18 16.5L10 12.5Z" fill="#fbbf24"/>
+            <path d="M12.5 15.5V21.5C12.5 23.5 15 25.2 18 25.2C21 25.2 23.5 23.5 23.5 21.5V15.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M25.5 13V20.5" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="crestGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1e3a8a"/>
+                <stop offset="1" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">IELTS 8.0 学术重塑院</div>
+          <div class="brand-subtitle">高中起点 → 雅思 8.0 系统化平台</div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="关闭侧边栏">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="学习模块">
+        <div class="nav-group-label">总控与系统课程</div>
+
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="3" width="7" height="9" rx="1.8"/>
+              <rect x="14" y="3" width="7" height="5" rx="1.8"/>
+              <rect x="14" y="12" width="7" height="9" rx="1.8"/>
+              <rect x="3" y="16" width="7" height="5" rx="1.8"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">学习总控台</span>
+            <span class="nav-caption">Dashboard &amp; 今日行动</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="diagnostic">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">入学摸底与规划</span>
+            <span class="nav-caption">30题定级 &amp; 冲8作息表</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="curriculum">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">六阶系统课程</span>
+            <span class="nav-caption">Stage 0 唤醒 → Stage 5 冲8</span>
+          </span>
+        </button>
+
+        <div class="nav-group-label">词汇底座与长难句</div>
+
+        <button type="button" class="nav-item" data-view="vocab">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">开源词库与记忆中心</span>
+            <span class="nav-caption">13本分级词书 · FSRS · 语料听写</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="sentence-surgery">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="6" cy="6" r="3"/>
+              <circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">长难句手术室</span>
+            <span class="nav-caption">主干剥离 &amp; C1/C2从句拆解</span>
+          </span>
+        </button>
+
+        <div class="nav-group-label">四科真题实训与机考舱</div>
+
+        <button type="button" class="nav-item" data-view="reading">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">阅读真题机考舱</span>
+            <span class="nav-caption">CD-IELTS 双栏同屏 · 8.5分精析</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="listening">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">听力精听与模考舱</span>
+            <span class="nav-caption">Part 1–4 多角色精听与陷阱识别</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="writing-speaking">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">写作8分工坊 &amp; 口语舱</span>
+            <span class="nav-caption">四维智能批改 · 8大万能串题母题</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Score Blueprint + Notebook Badge -->
+      <div class="sidebar-footer">
+        <div class="blueprint-mini-card">
+          <div class="blueprint-mini-header">
+            <span class="blueprint-star">🎯 冲8科学配分蓝图</span>
+            <span class="blueprint-overall">总分 8.0</span>
+          </div>
+          <div class="blueprint-mini-scores">
+            听 <strong>8.5</strong> · 读 <strong>8.5</strong> · 写 <strong>7.5</strong> · 说 <strong>7.5</strong>
+          </div>
+          <button type="button" id="sidebar-notebook-btn" class="sidebar-notebook-badge" title="点击打开生词本与错词本">
+            <span>⭐ 生词 <strong id="sidebar-starred-count">0</strong></span>
+            <span class="sep">|</span>
+            <span>⚠️ 错词 <strong id="sidebar-mistake-count">0</strong></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="workspace-col">
+      <!-- Top Header -->
+      <header id="top-header" class="top-header">
+        <div class="header-left">
+          <button id="sidebar-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="展开侧边栏">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
+              <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
+              <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <form id="global-word-search-form" class="global-search-box no-lookup" autocomplete="off">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <input
+              id="global-word-search"
+              type="text"
+              class="global-search-input"
+              placeholder="输入任意英文单词回车秒查（支持页面双击/划词即查）..."
+              aria-label="全局词典秒查"
+            />
+            <button id="global-word-search-btn" type="submit" class="global-search-submit">查词</button>
+          </form>
+        </div>
+
+        <div class="header-controls no-lookup">
+          <button
+            id="accent-toggle"
+            type="button"
+            class="header-chip accent-chip"
+            title="切换全局朗读口音（英式RP / 美式GA）"
+          >
+            <span id="accent-label">🇬🇧 英音 UK</span>
+          </button>
+
+          <div id="streak-badge" class="header-chip streak-chip" title="每日学习打卡连续天数">
+            🔥 连续学习 <strong id="streak-count">1</strong> 天
+          </div>
+
+          <button
+            id="due-badge"
+            type="button"
+            class="header-chip due-chip"
+            title="点击前往 FSRS 间隔重复复习队列"
+          >
+            📚 待复习 <strong id="due-count">0</strong> 词
+          </button>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="icon-btn theme-btn"
+            aria-label="切换深色/浅色护眼模式"
+            title="切换深色/浅色阅读模式"
+          >
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="hidden">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic View Workspace -->
+      <main id="main-view" class="main-view lookup-enabled" tabindex="-1">
+        <div class="initial-loading">
+          <div class="loading-spinner"></div>
+          <p class="text-muted mt-sm">正在加载本地 IELTS 8.0 学术重塑引擎...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Floating Word-Lookup Popover -->
+  <div id="word-popover" class="word-popover no-lookup hidden" role="dialog" aria-label="即时划词词典卡片">
+    <div id="word-popover-content" class="word-popover-inner"></div>
+  </div>
+
+  <!-- Reusable Application Modal -->
+  <div id="app-modal" class="modal-overlay no-lookup hidden" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
+    <div id="app-modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="app-modal-title" class="modal-title">详情</h3>
+        <button id="app-modal-close" type="button" class="icon-btn" aria-label="关闭弹窗">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="app-modal-body" class="modal-body"></div>
+      <div id="app-modal-footer" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container no-lookup" aria-live="polite"></div>
+
+  <!-- Core & View Scripts (100% Local Offline) -->
+  <script src="/js/app.js"></script>
+  <script src="/js/views_dashboard.js"></script>
+  <script src="/js/views_curriculum.js"></script>
+  <script src="/js/views_vocab.js"></script>
+  <script src="/js/views_simulators.js"></script>
+</body>
+</html>

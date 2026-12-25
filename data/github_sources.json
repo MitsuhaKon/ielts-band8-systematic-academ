@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-25T03:07:24+00:00",
+  "totalUniqueWords": 18324,
+  "totalEntriesAcrossBooks": 39153,
+  "repositories": [
+    {
+      "id": "kylebing-english-vocabulary",
+      "repo": "KyleBing/english-vocabulary",
+      "url": "https://github.com/KyleBing/english-vocabulary",
+      "license": "BSD-3-Clause",
+      "stars": 2335,
+      "usage": "高中、四级、六级、托福词汇精准词性释义与2.3万+经典双语短语搭配核心数据源",
+      "description": "中英文对照结构化英语词库（高中、CET4、CET6、TOEFL JSON词表与高频短语搭配）",
+      "localRawPath": "raw_github/kylebing_vocab"
+    },
+    {
+      "id": "realkai42-qwerty-learner",
+      "repo": "RealKai42/qwerty-learner",
+      "url": "https://github.com/RealKai42/qwerty-learner",
+      "license": "GPL-3.0",
+      "stars": 19200,
+      "usage": "提供英美双音标、王陆807、王陆听力语料库(Ch.3/4/5/11)、刘洪波阅读538考点词、听力场景词、口语900句及雅思7000词底表",
+      "description": "开源键盘肌肉记忆英语学习词库集合，涵盖四六级、雅思专项听说读写核心JSON词典",
+      "localRawPath": "raw_github/qwerty_dicts"
+    },
+    {
+      "id": "lpmi13-machine-readable-wordlists",
+      "repo": "lpmi-13/machine_readable_wordlists",
+      "url": "https://github.com/lpmi-13/machine_readable_wordlists",
+      "license": "CC0-1.0",
+      "stars": 185,
+      "usage": "提供国际标准 AWL (Academic Word List) Sublist 1–10 全部 570 个学术核心词头及完整派生词族结构",
+      "description": "机器可读学术英语标准词表合集（AWL、NAWL、AVL、NGSL 等 JSON/YAML 格式词族库）",
+      "localRawPath": "raw_github/machine_readable_wordlists"
+    },
+    {
+      "id": "lynnshaw-vocabulary-for-ielts",
+      "repo": "LynnShaw/vocabulary_for_ielts",
+      "url": "https://github.com/LynnShaw/vocabulary_for_ielts",
+      "license": "Open Educational (Public GitHub)",
+      "stars": 95,
+      "usage": "提供《雅思词汇真经》Chapter 1 自然地理至 Chapter 22 时间日期全部 22 大主题章节分类标签与音标释义",
+      "description": "按22个主题章节结构化整理的雅思核心词汇 CSV 数据集与在线卡片词表",
+      "localRawPath": "raw_github/vocabulary_for_ielts"
+    },
+    {
+      "id": "pipitang233-wanglu-dictation-app",
+      "repo": "PipiTang233/wanglu-dictation-app",
+      "url": "https://github.com/PipiTang233/wanglu-dictation-app",
+      "license": "Personal Educational / Non-Commercial",
+      "stars": 36,
+      "usage": "交叉校验并补全雅思王听力语料库第 3、4、5、11 章共 32 个细分小节（5,873词）的音标、释义与英美拼写变体规则",
+      "description": "基于剑桥雅思真题词汇的王陆听力语料库分章节听写训练开源数据集与工具",
+      "localRawPath": "raw_github/wanglu-dictation-app"
+    },
+    {
+      "id": "learning-zone-ielts-materials",
+      "repo": "learning-zone/ielts-materials",
+      "url": "https://github.com/learning-zone/ielts-materials",
+      "license": "MIT",
+      "stars": 420,
+      "usage": "提取高分同义替换链、剑桥阅读/写作学术词汇进阶清单及真实学术例句，赋能同义替换库与词库例句增强",
+      "description": "MIT 开源协议的雅思听说读写、语法与高分词汇综合备考资料库",
+      "localRawPath": "raw_github/ielts-materials"
+    },
+    {
+      "id": "luchobazz-ielts-ai-dataset",
+      "repo": "LuchoBazz/ielts-ai-dataset",
+      "url": "https://github.com/LuchoBazz/ielts-ai-dataset",
+      "license": "CC-BY-4.0",
+      "stars": 45,
+      "usage": "开源雅思阅读、听力多角色语音脚本与学术写作训练数据集，支撑平台全真模拟与学术语料实训",
+      "description": "CC-BY-4.0 协议开源的雅思学术阅读、多音色听力与写作模拟测试数据集",
+      "localRawPath": "raw_github/ielts-ai-dataset"
+    },
+    {
+      "id": "adrianfacerr-ielts-speaking-ai-accuracy",
+      "repo": "adrianfacerr/ielts-speaking-ai-accuracy",
+      "url": "https://github.com/adrianfacerr/ielts-speaking-ai-accuracy",
+      "license": "CC-BY-4.0",
+      "stars": 28,
+      "usage": "提供带官方/考官公开评分（Band 5.0–8.5）的真实雅思口语回答样本集，用于口语评分校准与对比",
+      "description": "CC-BY-4.0 开源雅思口语真实评分对照样本数据集",
+      "localRawPath": "raw_github/ielts-speaking-ai-accuracy"
+    }
+  ]
+}

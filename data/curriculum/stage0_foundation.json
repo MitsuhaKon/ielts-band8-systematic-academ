@@ -1,0 +1,1115 @@
+{
+  "stageId": 0,
+  "title": "Stage 0：唤醒与地基重塑期",
+  "overview": "专为离开校园多年、仅有高中模糊英语印象的成年学习者量身定制。本阶段彻底摒弃死记硬背与晦涩语法黑话，先用温暖接地气的大白话帮您重塑48个国际音标口腔肌肉与真实听力连读密码，再用“乐高积木法”搭起受用终身的英语核心语法大厦，配合FSRS科学间隔重复唤醒沉睡的高中3500核心词，稳稳跨出通往雅思8.0的第一步。",
+  "modules": [
+    {
+      "moduleId": "s0_m1",
+      "title": "模块一：国际音标肌肉重塑与真实语流连读密码",
+      "lessons": [
+        {
+          "lessonId": "s0_m1_l1",
+          "title": "第1课：为什么看得懂却听不懂？48个国际音标全景与十大中国考生发音重灾区急救",
+          "durationMinutes": 45,
+          "skill": "phonetics",
+          "summary": "重塑口腔发音肌肉记忆，用“肌肉松紧度”破解长短元音迷思，一次性攻克咬舌音、暗L音、唇齿音等中国考生十大发音与辨音重灾区。",
+          "plainExplanation": "很多工作多年重拾英语的朋友都有同一个委屈：听力录音放完，明明没听出来是什么词，可翻开听力原文一看——天哪，全是高中就认识的简单词！为什么“眼睛认识、耳朵不认识”？核心原因只有一个：当年我们在学校学发音时，习惯用普通话的扁平口型甚至汉字谐音（比如把 thank 读成“三克”）去套英语。一旦你自己读错了，大脑里存的就是一份“错误的音频档案”，老外一发标准音，你的大脑自然对不上号！今天这一课，我们不搞枯燥理论，直接手把手带你摸清嘴唇、舌头和下巴的发力位置，把大脑里的声音档案彻底校准。",
+          "sections": [
+            {
+              "heading": "1. 48个国际音标全景地图与“单元音不是长短，而是肌肉松紧！”",
+              "contentMarkdown": "英语国际音标（IPA）一共 **48 个声音零件**，就像汉语拼音的声母和韵母一样，分为两大阵营：**20 个元音**（气流不受阻碍、声音响亮，相当于句子的灵魂）和 **28 个辅音**（靠唇、齿、舌阻挡气流发出）。其中，20 个元音又分为 **12 个单元音**（口型全程不动）和 **8 个双元音**（口型从前滑向后）。\n\n过去中学老师常说“带两个点 `ː` 的是长元音，拖长一点就行；不带点的是短元音，读短一点就行”——**这是害惨无数中国考生的第一大误区！** 在真实快速的雅思听力语流里，长元音未必有时间拖得很长，母语者真正靠什么区分 `sheep`（绵羊）和 `ship`（轮船）？靠的是 **口腔肌肉的紧绷度（Tense vs Lax）和下巴张开的角度**！\n\n| 易混元音对 | 紧绷音 / 大口音口型秘诀 | 放松音 / 小口音口型秘诀 | 雅思真题高频辨音对比 |\n| :--- | :--- | :--- | :--- |\n| **/iː/ vs /ɪ/** | **/iː/**：嘴角用力向两边咧开呈职业微笑，舌前部紧绷抬高 | **/ɪ/**：嘴唇与脸颊彻底放松，下巴微垂，介于“衣”与“耶”之间短促吐出 | `sheep`（绵羊）vs `ship`（轮船）；`leave`（离开）vs `live`（居住） |\n| **/æ/ vs /e/** | **/æ/**（梅花音）：下巴大幅向下拉低（能塞进两根手指），嘴角同时向两侧拉开 | **/e/**：嘴型只张开一根手指宽度，舌尖轻抵下齿背，轻快短促 | `bad`（坏的）vs `bed`（床）；`pan`（平底锅）vs `pen`（钢笔） |\n| **/uː/ vs /ʊ/** | **/uː/**：双唇用力向前噘圆成小孔，像吹蜡烛一样肌肉紧绷 | **/ʊ/**：双唇微圆但极度松弛，不向前噘，喉部短促发力 | `fool`（傻瓜）vs `full`（满的）；`pool`（泳池）vs `pull`（拉） |\n| **/ɔː/ vs /ɒ/** | **/ɔː/**：双唇收圆向前突出，口腔内部像含了一颗小鸡蛋般竖向撑开 | **/ɒ/**（英音特色）：嘴巴大张但嘴唇略圆，短促干脆（美音常读作大口 `/ɑː/`） | `port`（港口）vs `pot`（锅）；`sport`（运动）vs `spot`（地点） |\n| **/ɜː/ vs /ə/** | **/ɜː/**：舌身平放微抬，嘴唇自然半开，长而沉稳（美音带卷舌 `/ɜːr/`） | **/ə/**（央元音 Schwa）：**英语第一高频音！** 全嘴肌肉完全躺平不发力，轻轻哼出 | `bird`（鸟）vs `about`（关于）词首音；`work`（工作）vs `teacher` 词尾音 |\n\n> [!IMPORTANT] 雅思听力与口语 8 分启示\n> 央元音 **/ə/**（英文名叫 Schwa）虽然看起来不起眼，却是英语听说之王！英语中几乎所有非重读音节都会偷懒退化成这个完全放松的 `/ə/`（例如 `banana` 读作 `/bəˈnɑːnə/`，三个 `a` 里有两个都是 `/ə/`）。学会让非重读音节“肌肉躺平”，你的口语立刻告别生硬的机器人腔！",
+              "examples": [
+                {
+                  "en": "sheep /ʃiːp/ vs ship /ʃɪp/ — Please do not leave the sheep on that big ship, because they live on the green hill.",
+                  "zh": "绵羊 vs 轮船 —— 请不要把绵羊留在那艘大船上，因为它们住在绿色的山丘上。（注意 leave /liːv/ 与 sheep /ʃiːp/ 嘴角紧绷微笑；live /lɪv/、ship /ʃɪp/、big /bɪɡ/、hill /hɪl/ 面部彻底放松！）",
+                  "ttsText": "sheep, ship. Please do not leave the sheep on that big ship, because they live on the green hill."
+                },
+                {
+                  "en": "bad /bæd/ vs bed /bed/ — The man felt bad because he dropped a hot pan right next to his bed.",
+                  "zh": "糟糕的 vs 床 —— 那个男人心情很糟，因为他把一口热平底锅掉在了床边。（man /mæn/、bad /bæd/、pan /pæn/ 下巴必须大张拉低，绝不能和 bed /bed/、next /nekst/ 混成同一个口型！）",
+                  "ttsText": "bad, bed. The man felt bad because he dropped a hot pan right next to his bed."
+                },
+                {
+                  "en": "fool /fuːl/ vs full /fʊl/ — Look, the swimming pool is completely full of cool water.",
+                  "zh": "傻瓜 vs 满的 —— 看，游泳池里装满了凉爽的水。（pool /puːl/ 与 cool /kuːl/ 双唇用力噘圆紧绷；Look /lʊk/ 与 full /fʊl/ 嘴唇松弛短促。）",
+                  "ttsText": "fool, full. Look, the swimming pool is completely full of cool water."
+                }
+              ]
+            },
+            {
+              "heading": "2. 双元音“饱满滑梯法则”——口语从 5.5 分升到 7.5+ 的质感秘密",
+              "contentMarkdown": "什么叫 **双元音（Diphthongs）**？你可以把它想象成 **“坐滑梯”**：发音时口腔必须从 **第一个音的口型，平滑、连贯、不间断地滑向第二个音的口型**，而且遵循 **“前长后短（7:3 黄金比例）”**——前面的起点音饱满响亮占 7 成，后面的终点音轻巧收尾占 3 成。\n\n中国考生在雅思口语里听起来“中式腔重、不够地道”，十有八九是因为 **把双元音偷工减料读成了普通话的单元音**！比如把 `time` `/taɪm/` 读成汉字“太姆”（后半截滑向 `/ɪ/` 的动作被吞掉了），把 `now` `/naʊ/` 读成“闹”，把 `phone` `/fəʊn/` 读成“缝”。\n\n| 双元音家族 | 包含音标 | 滑梯口型动作分解（起点 70% → 终点 30%） | 中国考生常见偷懒误读 vs 标准代表词 |\n| :--- | :--- | :--- | :--- |\n| **滑向 /ɪ/ 家族** | **/eɪ/、/aɪ/、/ɔɪ/** | 从 `/e/`、大口 `/a/`、圆唇 `/ɔ/` 饱满起步，嘴角明显向微笑音 `/ɪ/` 收拢 | 误把 `name /neɪm/` 读成“内姆”、把 `five /faɪv/` 读成“发五”（听力数字题重灾区！）；标准词：`day`、`time`、`choice` |\n| **滑向 /ʊ/ 家族** | **/əʊ/（美 /oʊ/）、/aʊ/** | 从央音 `/ə/` 或大口 `/a/` 起步，双唇明显向内收圆滑向 `/ʊ/` | 误把 `no /nəʊ/` 读成扁嘴“诺”、把 `house /haʊs/` 读成“浩斯”；标准词：`go`、`phone`、`town`、`loud` |\n| **滑向 /ə/ 家族** | **/ɪə/、/eə/、/ʊə/** | 英式发音标志！从 `/ɪ/`、`/e/`、`/ʊ/` 滑向完全放松的央音 `/ə/`（美音则在末尾卷舌加 `/r/`） | 经典代表词：`idea /aɪˈdɪə/`、`care /keə/`、`share /ʃeə/`、`tour /tʊə/` |\n\n> [!TIP] 10秒自测双元音是否达标\n> 对着手机前置摄像头慢速读 `I know my house is near the town.` 如果在读 `I`、`know`、`my`、`house`、`town` 这几个词时，你的下巴和嘴唇几乎没动过，说明你把双元音全读扁了！一定要看到自己嘴巴有清晰的“张开→收拢”滑动轨迹。",
+              "examples": [
+                {
+                  "en": "five /faɪv/ vs nine /naɪn/ — Flight five-nine-eight arrives at gate nineteen on time.",
+                  "zh": "5 vs 9 —— 598次航班准点抵达19号登机口。（雅思听力 Part 1 航班与号码必考句：flight、five、nine、arrives、nineteen、time 全部含有饱满滑向 /ɪ/ 的双元音，读饱满才能一耳朵抓住！）",
+                  "ttsText": "five, nine. Flight five nine eight arrives at gate nineteen on time."
+                },
+                {
+                  "en": "phone /fəʊn/ & house /haʊs/ — Please phone me now if you find a quiet house near the old town.",
+                  "zh": "打电话 & 房子 —— 如果你在老城区附近找到一栋安静的房子，请现在就给我打电话。（phone 和 old 双唇必须收圆收尾；now、house、town 先大张口再向圆唇滑动。）",
+                  "ttsText": "phone, house. Please phone me now if you find a quiet house near the old town."
+                }
+              ]
+            },
+            {
+              "heading": "3. 中国考生十大辅音重灾区肌肉口型急救表",
+              "contentMarkdown": "英语 28 个辅音中，有一大半（如 `/p/ /b/ /t/ /d/ /k/ /g/ /m/ /f/ /s/`）和汉语拼音声母很接近，大家天生就会；但有 **10 组特殊辅音** 在普通话或各地方言里完全不存在！只要把下面这张表里的 10 块肌肉动作练对，你的发音清晰度会瞬间跨越两个档次：\n\n| 重灾区编号与音标 | 错误中式替代 | 正确口腔肌肉定位（手把手动作指令） | 雅思高频测试词 |\n| :--- | :--- | :--- | :--- |\n| **① 咬舌音 /θ/ 与 /ð/** | 读成平舌 `/s/`、`/z/` 或 `/d/`（把 `think` 读成 `sink`） | **舌尖必须伸出上下门牙之间约 2 毫米！** 上齿轻触舌尖，让气流从齿舌缝隙擦出：`/θ/` 只吐气声带不震，`/ð/` 声带震动发麻 | `think /θɪŋk/`、`health /helθ/`、`this /ðɪs/`、`although /ɔːlˈðəʊ/` |\n| **② 咬唇音 /v/ vs 圆唇 /w/** | 北方常把 `/v/` 读成 `/w/`（把 `very` 读成“歪瑞”） | **/v/**：上门牙必须轻轻咬住下嘴唇内侧，声带震动摩擦出气；**/w/**：上门牙绝不碰下唇，双唇噘圆向前滑开 | `very /ˈveri/` vs `well /wel/`；`vet`（兽医）vs `wet`（湿的） |\n| **③ 词尾暗音 Dark /l/** | 直接吞掉（`school` 读成“斯酷”）或读成“欧” | 词首 `/l/`（如 `light`）舌尖弹开；**元音后/词尾的暗 `/l/`**：舌尖必须稳稳顶住上门牙背面的牙龈突起不松开，舌根微抬发出含蓄共鸣 | `school /skuːl/`、`feel /fiːl/`、`milk /mɪlk/`、`world /wɜːld/` |\n| **④ 前后鼻音 /n/ vs /ŋ/** | 不分前后鼻音（`thin` 与 `thing` 读成一样） | **/n/**：嘴巴微张，结束时**舌尖顶死上牙龈**封住口腔；**/ŋ/**：**舌尖悬空绝不碰上牙龈**，靠舌根抬起贴住软腭从鼻腔共鸣 | `win /wɪn/` vs `wing /wɪŋ/`；`ban /bæn/` vs `bank /bæŋk/` |\n| **⑤ 卷舌 /r/ vs 舌边 /l/** | 南方方言常混用 `/r/` 与 `/l/`（`right` 混成 `light`） | **/r/**：**双唇略向前噘圆**，舌尖向上卷起但**绝对不接触口腔顶部任何位置**；**/l/**：嘴唇不噘，**舌尖实打实顶住上牙龈** | `right /raɪt/` vs `light /laɪt/`；`road /rəʊd/` vs `load /ləʊd/` |\n\n除了上面最致命的五组，还要留意另外五个小细节：\n- **⑥ 圆唇摩擦音 `/ʃ/` 与 `/ʒ/`**：双唇必须像嘘声“嘘——”一样微微向前噘成方形喇叭口（如 `she /ʃiː/`、`measure /ˈmeʒə/`、`decision /dɪˈsɪʒn/`），比普通话“西/日”更深沉圆润。\n- **⑦ 破擦音 `/tʃ/` 与 `/dʒ/`**：同样要双唇微噘（如 `church /tʃɜːtʃ/`、`judge /dʒʌdʒ/`），绝不能扁着嘴读成汉语“吃/知”。\n- **⑧ `/tr/` 与 `/dr/`**：双唇先噘圆再爆破（如 `tree /triː/`、`dream /driːm/`）。\n- **⑨ 清浊成对辅音的本质**：摸住喉结！清辅音（如 `/p/ /t/ /k/ /f/ /s/`）只出气流、喉结不震；浊辅音（如 `/b/ /d/ /g/ /v/ /z/`）声带必须嗡嗡震动，**词尾千万别随便在辅音后面多加一个“呃”音**（不要把 `book /bʊk/` 读成“布克”！）。\n- **⑩ 纯气流音 `/h/`**：像冬天往手心哈热气一样，气流直接从敞开的喉咙轻轻呼出（如 `hotel /həʊˈtel/`），不要像普通话“喝水”的“喝”那样刮擦嗓子眼。",
+              "examples": [
+                {
+                  "en": "think /θɪŋk/ vs sink /sɪŋk/ — Both my mother and my brother think that good health is worth more than wealth.",
+                  "zh": "思考 vs 下沉 —— 我母亲和哥哥都认为健康比财富更有价值。（这一句密集训练咬舌音：Both、health、think、worth、wealth 为清音 /θ/；mother、brother、that、than 为浊音 /ð/，读的时候舌尖要像小蜜蜂一样敏捷进出上下齿间！）",
+                  "ttsText": "think, sink. Both my mother and my brother think that good health is worth more than wealth."
+                },
+                {
+                  "en": "very /ˈveri/ vs well /wel/ — The vet worked very well even in the wet winter weather.",
+                  "zh": "非常 vs 好地 —— 这位兽医即使在潮湿的冬季天气里也工作得非常出色。（vet、very 上齿轻咬下唇；worked、well、wet、winter、weather 双唇噘圆不碰牙，同时注意 well 词尾舌尖顶住上牙龈发暗 /l/！）",
+                  "ttsText": "very, well. The vet worked very well even in the wet winter weather."
+                },
+                {
+                  "en": "school /skuːl/ & world /wɜːld/ — All children around the world need warm milk and a safe school.",
+                  "zh": "学校 & 世界 —— 全世界的孩子都需要温牛奶和安全的学校。（All、children、world、milk、school 全都包含暗 /l/ 音，读完每个词时感受舌尖轻轻顶在上门牙后牙龈上的收尾感！）",
+                  "ttsText": "school, world. All children around the world need warm milk and a safe school."
+                }
+              ]
+            },
+            {
+              "heading": "4. 告别谐音注音——每天3分钟居家口腔肌肉唤醒操",
+              "contentMarkdown": "成年人重塑发音，最大的障碍不是“耳朵听不出”，而是 **“口腔肌肉多年只说中文，变懒了”**。中文发声靠口腔前部，嘴唇幅度小；英语发声靠口腔中后部与腹式气息，嘴唇、下巴、舌尖的运动幅度大得多。只要连续坚持 14 天做下面这套 **3 分钟唤醒操**，肌肉记忆就会自动成型：\n\n1. **第 1 分钟：大口梅花音与微笑音拉伸（激活下巴与嘴角）**\n   交替夸张朗读 `see — sat — see — sat`（`/siː/ — /sæt/`），先极度咧嘴微笑，再把下巴用力向下拉到底。\n2. **第 2 分钟：齿唇交替敏捷操（攻克 `/θ/ /ð/` 与 `/v/ /w/`）**\n   慢速到快速跟读例句，刻意放慢 0.75 倍速体会“伸舌尖”和“上门牙触下唇”的物理触感，直到不用想也能自然到位。\n3. **第 3 分钟：最小对立对（Minimal Pairs）盲听分辨**\n   点击本平台双语例句上的 **🇬🇧 英音朗读 / 🇺🇸 美音朗读 / 🐢 慢速** 按钮，闭上眼睛盲听成对词（如 `sheep/ship`、`bad/bed`、`vet/wet`、`thin/thing`），先模仿跟读三遍，再在《高中核心唤醒词库》刷词时严格照着音标拼读出声。\n\n> [!WARNING] 绝对红线：立刻扔掉一切汉字谐音！\n> 哪怕刚开始读音标慢得像小学生拼拼音，也**绝对不要**在任何单词旁边标汉字谐音！汉字只有约 400 个音节且全是开音节（几乎都以元音或 n/ng 结尾），标一次汉字谐音，就在听力与口语之间多砌了一堵墙。坚持拼读国际音标 2 周，你会惊喜地发现：哪怕遇到不认识的生词，看一眼音标就能读出八九不离十的纯正腔调！",
+              "examples": [
+                {
+                  "en": "Minimal pair drill: seat, sit; pan, pen; full, fool; thin, thing; right, light.",
+                  "zh": "五组黄金最小对立对盲听跟读操：座位 vs 坐下；平底锅 vs 钢笔；满的 vs 傻瓜；瘦的 vs 事物；右边 vs 灯光。（建议先点慢速 0.75x 跟读体会肌肉切换，再点常速 1.0x 一气呵成！）",
+                  "ttsText": "seat, sit. pan, pen. full, fool. thin, thing. right, light."
+                },
+                {
+                  "en": "I usually measure my progress by reading thirty sentences aloud every morning.",
+                  "zh": "我通常靠每天早上大声朗读三十个句子来衡量自己的进步。（综合实战句：usually 与 measure 含圆唇浊摩擦音 /ʒ/；thirty 含咬舌音 /θ/；reading 与 morning 含后鼻音 /ŋ/；aloud 含饱满双元音 /aʊ/ 且词尾 /d/ 不拖“得”音！）",
+                  "ttsText": "I usually measure my progress by reading thirty sentences aloud every morning."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "单元音黄金法则：区分 /iː/ 与 /ɪ/、/uː/ 与 /ʊ/ 绝不单靠拖长时间，核心在于“口腔肌肉紧绷 vs 彻底放松”！",
+            "双元音滑梯口诀：前七后三不偷懒，从起点口型平滑收拢到终点口型，嘴巴不动必读扁！",
+            "三大特殊辅音铁律：见 th (/θ/ /ð/) 必伸舌尖入齿间；见 v 必用上牙轻咬下唇；见词尾 l 必把舌尖顶住上牙龈！",
+            "词尾辅音干净收拍：book /bʊk/、good /ɡʊd/、bus /bʌs/ 词尾辅音轻触即止，绝不在后面擅自加“呃/克/得/斯”元音尾巴！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "用汉字谐音记发音，或在词尾辅音后乱加元音（如把 thank 读成“三克”，把 good work 读成“古德沃克”）。",
+              "right": "严格按国际音标口腔位置发力：thank /θæŋk/（伸舌尖+大口梅花音+后鼻音+清爆破 /k/ 干净收尾）；good work /ɡʊd wɜːk/。",
+              "why": "多加一个元音尾巴就会凭空多出一个音节！雅思考官在 Pronunciation（发音评分项）中极看重音节数量与节奏，多加音节不仅会让口语卡在 5.5 分，更会导致你在听力里完全无法匹配母语者干净利落的真实语流。"
+            },
+            {
+              "wrong": "把双元音 /aɪ/ 偷懒读成扁平单元音，导致听力数字 5 (five /faɪv/) 和 9 (nine /naɪn/) 傻傻分不清，或把 8 (eight /eɪt/) 听漏。",
+              "right": "把双元音滑动轨迹读足：five /faɪv/（上齿咬下唇收尾）、nine /naɪn/（舌尖顶上牙龈发鼻音收尾）、eight /eɪt/（从 /e/ 滑向 /ɪ/ 再轻点 /t/）。",
+              "why": "雅思听力 Part 1 必考电话、邮编、航班号。你自己把双元音和尾辅音读到位，耳朵才能捕捉到 five 结尾轻微的唇齿摩擦 /v/ 和 nine 结尾的鼻腔共鸣 /n/。"
+            },
+            {
+              "wrong": "遇到词尾的 l 一律吞掉不读，把 school /skuːl/ 读成“斯酷”，把 feel /fiːl/ 读成 fee /fiː/，把 will 读成 we。",
+              "right": "发完元音后，立刻把舌尖向上抬起稳稳抵住上门牙背面的牙龈（Dark /l/），发出浑厚的舌边共鸣。",
+              "why": "在雅思听力填空题中，漏听 Dark /l/ 会直接导致你把冷门细节如 meal 写成 me、把 towel 写成 tower、把将来时 I'll (/aɪl/) 听成一般现在时 I (/aɪ/)！"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m1_l1_q1",
+              "question": "在真实自然的英语语流中，母语者区分 sheep /ʃiːp/（绵羊）和 ship /ʃɪp/（轮船）最核心的生理依据是什么？",
+              "options": [
+                "纯粹看声音拖得够不够长，只要把“衣”音拉长两秒就是 sheep",
+                "口腔肌肉的紧绷度与舌位高低：/iː/ 嘴角紧绷向两侧微笑拉伸，/ɪ/ 面部与下巴彻底松弛短促",
+                "sheep 的词尾 /p/ 要读成“普”，ship 的词尾 /p/ 不发音",
+                "两者发音其实完全一样，只能靠上下文去猜"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！这是重塑英语耳朵的第一把钥匙。在快速对话中，sheep 未必有时间拖长两秒，但它的元音 /iː/ 是紧元音（Tense vowel），嘴角向两侧紧绷发力；而 ship 中的 /ɪ/ 是松元音（Lax vowel），口型松弛、音色介于“衣”和“耶”之间。靠肌肉松紧度产生的音色差异，即使语速飞快也能一秒听清！"
+            },
+            {
+              "qId": "s0_m1_l1_q2",
+              "question": "想要发准雅思口语与听力高频词 health /helθ/ 和 very /ˈveri/，下面哪组口腔肌肉动作是完全正确的？",
+              "options": [
+                "health 词尾用舌尖抵住下门牙发“斯”；very 双唇噘圆发“歪瑞”",
+                "health 词尾暗 /l/ 省略不读，直接咬舌；very 上下嘴唇紧闭爆破",
+                "health 先将舌尖抵上牙龈发暗 /l/，随后舌尖轻伸出上下齿间吐气发 /θ/；very 用上门牙轻触下嘴唇内侧震动声带发 /v/",
+                "health 的 th 声带要剧烈震动；very 的 v 不震动声带"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！health /helθ/ 兼具两大难点：先发暗 /l/（舌尖顶上牙龈），紧接着舌尖向前滑出上下齿间吐气发清辅音 /θ/（声带不震动）；而 very /ˈveri/ 的 /v/ 是唇齿浊摩擦音，必须用上门牙轻咬下唇内侧并震动声带，绝不能噘嘴读成 /w/（“歪瑞”）。"
+            },
+            {
+              "qId": "s0_m1_l1_q3",
+              "question": "被称为“英语第一高频音”、几乎统治了所有非重读音节的“躺平懒人音”是哪一个？",
+              "options": [
+                "梅花音 /æ/（如 cat）",
+                "央元音 Schwa /ə/（如 about 词首音、teacher 词尾音）",
+                "紧绷长音 /iː/（如 see）",
+                "双元音 /aʊ/（如 now）"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！央元音 /ə/（Schwa）是整个英语语音系统的节奏润滑剂。英语是“重音计时语言”，重读音节清晰饱满，而非重读音节里的 a、e、i、o、u 往往都会弱化为全嘴彻底放松的 /ə/。掌握了它，下一课学“弱读与连读”就会瞬间豁然开朗！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s0_m1_l2",
+          "title": "第2课：揭秘母语者“吞音”真相——连读、弱读、失爆与音变实战密码",
+          "durationMinutes": 40,
+          "skill": "phonetics",
+          "summary": "破译真实雅思听力语流的四大底层密码（辅元连读、虚词弱读、爆破音失爆、击穿与同化音变），彻底打通“看稿全认识、一听全抓瞎”的任督二脉。",
+          "plainExplanation": "如果说第1课帮你认清了单个单词的“证件照”，那么第2课就是要带你认出它们在真实生活里手拉手奔跑时的“动态抓拍照”！很多朋友纳闷：我每个音标都会读了，为什么一听剑桥雅思真题，还是觉得老外嘴里像含了块热豆腐，把好几个词黏成一团、甚至凭空“吞掉”了一半声音？其实老外不是故意为难你，而是因为中文像打麻将——每个汉字都是独立方块的节奏；而英语像海浪——有意义的“实词”被推上浪尖重读，没啥实际画面的“虚词”被压进浪谷一带而过，相邻的词尾和词首还会顺势搭桥连在一起。今天把这4条海浪规律看穿，你的耳朵就像装上了高清解码器！",
+          "sections": [
+            {
+              "heading": "1. 辅元连读（C+V）与元元加音（隐形桥梁 /w/ 与 /j/）",
+              "contentMarkdown": "在同一个意群（没有逗号或停顿的一小句话）里，母语者最遵守的原则叫 **“省力顺滑原则”**。其中最常见、占雅思听力连读现象 **70% 以上** 的就是两大连读规律：\n\n**第一定律：辅音 + 元音连读（Consonant + Vowel，简称 C+V 顺势拼读）**\n当前一个词以 **辅音音素** 结尾（注意：看音标结尾，不是看字母结尾！比如 `make /meɪk/` 字母结尾是 `e`，但音标结尾是辅音 `/k/`），紧接着后一个词以 **元音音素** 开头时，前词的尾辅音会直接“嫁”给后词的首元音，像拼音一样拼成一个新的音节！\n\n**第二定律：元音 + 元音加音连读（Vowel + Vowel，隐形过渡音 `/w/` 或 `/j/`）**\n当前一个词以元音结尾、后一个词又以元音开头时，为了避免两个元音撞车断开，口腔在滑动过程中会自动衍生出一个极轻的过渡半元音：\n\n| 连读类型 | 触发条件（看音标首尾！） | 真实听力里的声音变形揭秘 | 剑桥听力高频真题实例 |\n| :--- | :--- | :--- | :--- |\n| **辅元连读 (C+V)** | 前词尾是辅音 + 后词首是元音 | 前词尾辅音直接作后词的“声母” | `not at all` → 听感像 `no-ta-tall` `/ˌnɒtəˈtɔːl/`；`pick it up` → `pi-ki-tup` |\n| **英音连接 /r/ (Linking R)** | 英音中前词以 `-r` 或 `-re` 结尾 + 后词首是元音 | 原本在英音词尾不发音的 `r` 会复活成 `/r/` 搭桥连读 | `far away` → `fa-ra-way` `/ˌfɑːrəˈweɪ/`；`for example` → `fo-rig-zample` |\n| **元元加 /w/ 桥** | 前词以圆唇音 `/uː/ /ʊ/ /əʊ/ /aʊ/` 结尾 + 后词首是元音 | 双唇从圆变扁时，中间自动滑出极轻的 `/w/` | `go out` → `go-(w)-out`；`do it` → `do-(w)-it`；`too often` → `too-(w)-often` |\n| **元元加 /j/ 桥** | 前词以扁唇音 `/iː/ /ɪ/ /eɪ/ /aɪ/ /ɔɪ/` 结尾 + 后词首是元音 | 舌位从高滑下时，中间自动滑出极轻的 `/j/`（类似“耶”） | `see it` → `see-(y)-it`；`I agree` → `I-(y)-agree`；`the end` → `thee-(y)-end` |\n\n> [!TIP] 破解听力“假生词”幻觉\n> 下次在听力里听到一个从没背过的奇怪单词，比如听到 `anapple` 或 `atall`，千万别慌！先在脑海里把中间的辅音拆回前一个词尾：`a-na-pple` 其实就是 `an apple`，`a-tall` 往往就是 `at all`！",
+              "examples": [
+                {
+                  "en": "not at all & pick it up — Not at all! Let me pick it up and put it in an empty box for you.",
+                  "zh": "一点也不 & 捡起来 —— 别客气！让我帮你把它捡起来放进一个空盒子里。（连读密集轰炸：not-at-all → no-ta-tall；pick-it-up → pi-ki-tup；put-it-in-an-empty → pu-ti-ti-na-nempty！点击慢速与常速按钮对比听感！）",
+                  "ttsText": "Not at all! Let me pick it up and put it in an empty box for you."
+                },
+                {
+                  "en": "go out & I agree — I agree that we should go out far away from the noisy city.",
+                  "zh": "出去 & 我同意 —— 我同意我们应该外出，远离喧嚣的城市。（I-agree 中间自动滑出 /j/ 音；go-out 中间自动滑出 /w/ 音；英音朗读时 far-away 的 r 会复活连成 fa-ra-way！）",
+                  "ttsText": "I agree that we should go out far away from the noisy city."
+                }
+              ]
+            },
+            {
+              "heading": "2. 英语的“重弱呼吸节奏”与高频虚词弱读（Schwa /ə/）清单",
+              "contentMarkdown": "为什么外国人说话像唱歌一样有起伏，而很多中国学习者说英语像机关枪一样“哒哒哒哒”每个词一样重？\n因为英语有一条铁律：**“实词重读唱主角，虚词弱读当配角！”**\n\n- **必须清晰重读的“实词”**（承载核心信息，也是雅思听力填空题的答案词！）：**名词、实义动词、形容词、副词、数词、否定词（如 `not / never / can't`）**。\n- **在句中默认缩水弱读的“虚词”**（只起语法粘连作用）：**介词、冠词、连词、人称代词、助动词**。它们在句中往往会被压缩成第1课学过的央元音 **`/ə/`**！\n\n请务必把下面这张 **“雅思听力八大变形虚词对照表”** 刻进耳朵里——你在字典里背的是左边，但录音里放出来的 95% 都是右边：\n\n| 高频虚词 | 字典单独强读音 | 真实句子里的弱读音（听力真相！） | 真题语流实例与听感拆解 |\n| :--- | :--- | :--- | :--- |\n| **of** | `/ɒv/` | **`/əv/` 甚至辅音前缩成 `/ə/`** | `a cup of tea` → 听起来完全像 `a cuppa tea` `/ə ˈkʌpə ˈtiː/` |\n| **to** | `/tuː/` | **`/tə/`**（元音前为 `/tu/`） | `go to work` → `go tə work`（绝不是重重的“吐”！） |\n| **for** | `/fɔː/` | **`/fə/`**（美音 `/fər/`） | `wait for me` → `wait fə me` |\n| **and** | `/ænd/` | **`/ən/` 或 `/n/`**（吞掉 d，压缩元音） | `fish and chips` → `fish 'n' chips`；`black and white` → `black-ən-white` |\n| **can vs can't** | `/kæn/` vs `/kɑːnt/` | **肯定 `can` 弱读成 `/kən/`；否定 `can't` 重读大口音！** | `I can swim` (`/aɪ kən ˈswɪm/`) vs `I can't swim` (`/aɪ ˈkɑːnt swɪm/`) |\n| **have**（助动词） | `/hæv/` | **`/əv/` 或 `/v/`** | `could have done` → `could-əv done`（千万别误写成 `could of`！） |\n| **from** | `/frɒm/` | **`/frəm/`** | `away from home` → `away frəm home` |\n| **as ... as** | `/æz/` | **`/əz/`** | `as soon as possible` → `əz soon əz possible` |\n\n> [!WARNING] 雅思听力生死考点：到底能不能（can 还是 can't）？\n> 中国考生总想靠听词尾有没有 `/t/` 来区分 `can` 和 `can't`，结果十听九错——因为词尾 `/t/` 经常失爆听不见！**母语者真正靠元音和重音区分**：如果听到轻飘飘一带而过的 `/kən/` 且重音在后面的实义动词上，一定是 **肯定 `can`**；如果听到助动词本身被重重砸出饱满的 `/kɑːn(t)/`（英音大口 `/ɑː/`）或 `/kæn(t)/`（美音紧绷梅花音），一定是 **否定 `can't`**！",
+              "examples": [
+                {
+                  "en": "can vs can't — I can meet you at two, but I can't stay for more than an hour.",
+                  "zh": "能 vs 不能 —— 我两点能见你，但我没法待超过一个小时。（仔细听前半句 can 极轻极快读作 /kən/，重音在 meet 上；后半句 can't 明显重读拉满！同时 at、for、than、an 全部弱读成轻巧的 /ə/。）",
+                  "ttsText": "I can meet you at two, but I can't stay for more than an hour."
+                },
+                {
+                  "en": "a cup of coffee and a piece of cake — Would you like a cup of coffee and a piece of cake from our cafe?",
+                  "zh": "一杯咖啡和一块蛋糕 —— 您想要来一杯我们咖啡馆的咖啡和一块蛋糕吗？（两处 of 都弱化为 /əv/ 或 /ə/，and 弱化为 /ən/，from 弱化为 /frəm/，整句话高低错落如波浪般丝滑。）",
+                  "ttsText": "Would you like a cup of coffee and a piece of cake from our cafe?"
+                }
+              ]
+            },
+            {
+              "heading": "3. 六大爆破音“失爆（吞音）”铁律——只摆口型不吐气！",
+              "contentMarkdown": "英语里有 **六大爆破音（Plosives）**：三对清浊兄弟 **`/p/ /b/`、`/t/ /d/`、`/k/ /g/`**。正常发它们时，需要先憋住气流、再突然松开炸出声音。\n\n但是！**当这六个爆破音中的任何一个，后面紧跟着另一个辅音时**（不管是在同一个词内部如 `doctor`，还是跨词相遇如 `good boy`），前一个爆破音如果完全炸开，嘴巴就会非常累且卡顿。于是母语者采用了 **“失去爆破 / 不完全爆破”**：\n\n> **核心动作秘诀：嘴唇或舌尖照常摆出前一个爆破音的憋气动作，停顿蓄力半拍（约 0.1 秒），但绝对不把气流炸出来，直接滑向后一个辅音！**\n\n| 失爆场景对比 | 原本拼写 | 真实听力里的“半拍留白”效果（括号内只摆口型不出声） | 为什么你以前听不懂？ |\n| :--- | :--- | :--- | :--- |\n| **爆破音 + 爆破音** | `good boy` / `sit down` | `goo(d) boy` / `si(t) down` | 以为读成了 `goo boy`，其实 `good` 与 `boy` 之间有明显的半拍憋气停顿！ |\n| **过去式 -ed + 辅音** | `baked potato` / `asked me` | `bake(d) potato` / `ask(ed) me` | **听力填空头号杀手！** 录音里 `-ed` 的 `/t/` 或 `/d/` 几乎无声，必须靠那个微小顿挫和语法补出 `-ed`！ |\n| **爆破音 + 摩擦/鼻/舌边音** | `next week` / `good night` / `big room` | `nex(t) week` / `goo(d) night` / `bi(g) room` | `next` 里的 `/t/` 藏在 `/s/` 和 `/w/` 中间被省力略过 |\n| **相同辅音叠合** | `black coffee` / `bus stop` | `bla(ck) coffee` / `bu(s) stop` | 两个相同的辅音绝不读两遍，而是合并成一个稍长一点的辅音！ |",
+              "examples": [
+                {
+                  "en": "baked potato & black coffee — I ordered a baked potato and a cup of black coffee at the bus stop.",
+                  "zh": "烤土豆 & 黑咖啡 —— 我在公交车站旁点了一份烤土豆和一杯黑咖啡。（剑桥听力经典考点：baked potato 中的 d 失去爆破只留半拍顿挫，如果只靠耳朵瞎写极易漏掉 d 写成 bake potato 导致零分！black coffee 和 bus stop 同音叠合只发一次！）",
+                  "ttsText": "I ordered a baked potato and a cup of black coffee at the bus stop."
+                },
+                {
+                  "en": "sit down & next week — Please sit down and tell me your good news about next week.",
+                  "zh": "坐下 & 下周 —— 请坐下，告诉我你关于下周的好消息。（sit down、good news、next week 三处失爆，跟读时刻意体会“摆好舌尖憋半拍不吐气”的母语者省力感！）",
+                  "ttsText": "Please sit down and tell me your good news about next week."
+                }
+              ]
+            },
+            {
+              "heading": "4. 击穿音 /h/ 脱落与同化音变（/t/+/j/、/d/+/j/）",
+              "contentMarkdown": "打通真实听力的最后两块拼图，叫做 **“击穿连读”** 和 **“同化音变”**——这也是日常对话（雅思听力 Part 1 和 Part 3）里最接地气的口语现象：\n\n1. **击穿音 `/h/` 脱落**：\n   当 `he / him / his / her / have / has / had` 这些虚词出现在句中非重读位置时，它们开头的气流音 **`/h/` 极其微弱，常常被前面单词的尾辅音直接“击穿”抹掉**，剩下的元音直接跟前词连读！\n   - `tell him` → 击穿 `h` 变成 `tell-(h)im` → 听起来就像 **`tellim` `/ˈtelɪm/`**！\n   - `ask her` → 击穿 `h` 变成 `ask-(h)er` → 听起来就像 **`asker` `/ˈɑːskə/`**！\n   - `must have` → 击穿 `h` 变成 `must-(h)ave` → 听起来就像 **`mustəv` `/ˈmʌstəv/`**！\n\n2. **同化音变（Assimilation：两个音撞在一起擦出新火花）**：\n   当前词结尾的 `/t/`、`/d/`、`/s/`、`/z/` 撞上后词 `you / your / year` 开头的半元音 **`/j/`** 时，舌位互相妥协，合并成了全新的摩擦/破擦音：\n   - **`/t/ + /j/ → /tʃ/`**（啾）：`Nice to meet you` → `mee-chu`；`What you need` → `wha-chu need`；`actually` `/ˈæktʃuəli/`。\n   - **`/d/ + /j/ → /dʒ/`**（居）：`Did you go?` → `di-ju go?`；`Would you mind?` → `wou-ju mind?`；`Could you` → `cou-ju`。\n   - **`/s/ + /j/ → /ʃ/`**（嘘）：`this year` → `thi-shear`；`miss you` → `mi-shoo`。\n\n> [!IMPORTANT] 听说一体的最高机密\n> 在口语考试中，你**不需要刻意炫技把所有词都音变**，只要做好基础的“重弱节奏”和自然的“辅元连读 + 失爆”就已经非常地道；但在**听力考试**中，你必须 100% 熟悉上述击穿与音变，否则录音里一说 `Di-ju ask-er?`，你根本反应不过来原来是 `Did you ask her?`！",
+              "examples": [
+                {
+                  "en": "Did you ask her? — Did you ask her if we could tell him the result this year?",
+                  "zh": "你问她了吗？—— 你问过她我们今年能不能告诉他结果了吗？（一口气集齐四大音变：Did you → di-ju；ask her → asker [击穿 h]；tell him → tellim [击穿 h]；this year → thi-shear！）",
+                  "ttsText": "Did you ask her if we could tell him the result this year?"
+                },
+                {
+                  "en": "Would you & meet you — Would you let me know what time I can meet you outside the library?",
+                  "zh": "你愿意……吗 & 见你 —— 你能告诉我几点可以在图书馆外见你吗？（Would you 读作 wou-ju；what time 同音叠合只发一次 /t/；can 弱读 /kən/；meet you 音变为 mee-chu。）",
+                  "ttsText": "Would you let me know what time I can meet you outside the library?"
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "连读看音不看字：前词音标以辅音结尾 + 后词音标以元音开头 = 无缝拼读（not at all → no-ta-tall）！",
+            "重弱海浪节奏律：名动形副数否定词站浪尖（重读清晰），介冠连代助动词缩浪谷（弱化成懒人音 /ə/）！",
+            "六爆遇辅必失爆：/p/ /b/ /t/ /d/ /k/ /g/ 后面撞上任何辅音，只摆口型蓄力半拍不炸气（bake(d) potato）！",
+            "击穿与音变识别码：句中 him/her 常丢 /h/（tellim / asker）；t+you 变 /tʃ/（mee-chu），d+you 变 /dʒ/（di-ju）！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "听力填空题听到 bake(d) potato 或 use(d) car 时，因为没听到响亮的“得”音，直接写成原形 bake potato 或 use car。",
+              "right": "利用“微顿挫听感 + 语法双保险”补全失爆尾音：名词 potato 前面修饰它的必须是形容词化的过去分词 baked（烤制的）！",
+              "why": "雅思听力官方阅卷对拼写和词尾形态是零容忍的，漏掉一个失爆的 -d 或 -ed 就是 0 分。凡是填空题填在名词前作定语或填谓语动词，写完必须花 1 秒钟检查是否存在失爆的 -ed！"
+            },
+            {
+              "wrong": "只盯着词尾有没有 /t/ 去听某人“能去（can）”还是“不能去（can't）”，结果在选择题里选反。",
+              "right": "重点听“助动词本身是否重读 + 元音是否饱满张大”：轻快掠过的 /kən/ 是肯定 can；重重砸出的 /kɑːn(t)/ 或 /kæn(t)/ 是否定 can't。",
+              "why": "剑桥听力 Part 1 和 Part 3 极爱考时间协调与能力判断（如“周四能不能参加研讨会”），当 can't 后面紧跟辅音（如 can't make it）时，/t/ 必然失爆，唯有靠重音与元音张度才能百发百中。"
+            },
+            {
+              "wrong": "自己练口语时为了追求“听起来流利”，不分逗号句号强行把所有单词瞎连一气，甚至把实词也含糊吞掉。",
+              "right": "只在同一个意群内部自然连读虚词，遇到核心实词（名词、动词、形容词）必须咬字饱满清晰，意群之间自然换气停顿。",
+              "why": "雅思口语 8 分的流利度与发音标准写得很清楚：连读与节奏不能牺牲可理解性（Intelligibility）。实词清晰、虚词轻巧，才是真正高级的学术口语腔调。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m1_l2_q1",
+              "question": "在剑桥雅思听力录音中，当说话人自然说出 'Tell him to pick it up' 时，听起来最接近下面哪种语音效果？",
+              "options": [
+                "每个单词断开且重重砸出：Tell / him / to / pick / it / up",
+                "him 的 /h/ 被击穿连成 tellim，to 弱读成 /tə/，pick it up 辅元连读成 pi-ki-tup",
+                "Tell 的 l 不发音，up 的 p 变成 f",
+                "him 变成 her，pick 失去所有辅音"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！这句话浓缩了三大真实语流现象：① tell him 中的虚词 him 首音 /h/ 被击穿，前词尾 /l/ 直接连成 tellim；② 介词/不定式符号 to 弱化为轻巧的 /tə/；③ pick it up 连续两次辅元连读（/k/+/ɪ/、/t/+/ʌ/），串成了顺滑的 pi-ki-tup。"
+            },
+            {
+              "qId": "s0_m1_l2_q2",
+              "question": "在听力对话中听到句子 'I ___ join the trip tomorrow'，已知说话人在 join 前面的助动词上完全没有重读，而是轻快地滑过了一个 /kən/ 音，重音落在了 join 上。请问说话人到底能不能去？",
+              "options": [
+                "不能去（can't），因为没听到 /t/ 肯定是吞音了",
+                "能去（can），因为肯定的情态动词 can 在句中默认弱读为 /kən/，重音让给实义动词 join",
+                "不确定，必须等他拼写出来",
+                "过去能去（could）"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！记住这条听力救命铁律：肯定句中的 can 是虚词/助动词，默认缩进浪谷弱读成 /kən/，把浪尖重音让给核心动词 join；相反，否定词 can't 承载关键否定含义，一定会站在浪尖重读出饱满的 /kɑːn(t)/ 或 /kæn(t)/！"
+            },
+            {
+              "qId": "s0_m1_l2_q3",
+              "question": "当你在听力填空题录音里听到 'a ___ car'，其中形容词听起来像 /juːz/，但和 car 之间有一个极微小的蓄力半拍停顿。空格里最规范的正确填法是什么？",
+              "options": [
+                "use（既然没听到 d 就写原形）",
+                "used（即“二手车 used car”，词尾 /d/ 遇到 car 的 /k/ 发生了失去爆破）",
+                "user（猜一个名词）",
+                "using（随便加个 ing）"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！used car（二手车）是剑桥听力租车/购车场景的经典高频考点。used 结尾的爆破音 /d/ 撞上 car 开头的爆破音 /k/，必然发生失爆——只摆舌尖位置停顿半拍而不炸出声音。结合语法（修饰名词 car 需用过去分词形容词 used），一秒锁定满分答案 used！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s0_m2",
+      "title": "模块二：说人话的核心语法大厦（告别死背术语）",
+      "lessons": [
+        {
+          "lessonId": "s0_m2_l1",
+          "title": "第3课：英语句子的五块乐高积木——五大基本句型与词性各司其职",
+          "durationMinutes": 40,
+          "skill": "grammar",
+          "summary": "抛弃晦涩语法黑话，用五块乐高积木拼出所有英语句子的底层骨架（SV / SVO / SVP / SVOO / SVOC），彻底分清及物动词、系动词与句子修饰泡沫。",
+          "plainExplanation": "一提起“语法”，很多离开学校多年的朋友脑袋就开始嗡嗡响：什么主谓宾定状补、及物不及物、过去将来完成进行……当年背了几百条规则做单选题，结果到现在连一句像样的英文都不敢写！今天我先给你吃一颗定心丸：忘掉那些绕口令术语吧！整个英语世界，哪怕是剑桥雅思阅读里长达60个词的学术魔鬼句，只要把它身上穿的花棉袄（修饰语）一件件脱掉，里面光溜溜的骨头架子永远逃不出5种基础乐高底座！把这5块底座和谁该站哪个坑位搞明白，语法大厦的地基一天就能浇筑结实。",
+          "sections": [
+            {
+              "heading": "1. 万句归宗：所有英语句子脱掉外套都只有这五种骨架",
+              "contentMarkdown": "造一个合格的英语句子，核心其实就是在回答一个问题：**“谁（主语 Subject），做了什么动作或处于什么状态（谓语 Verb）？”** 根据这个核心动词的“胃口大小”（后面需不需要跟动作承受者或状态说明），英语衍生出了且**仅衍生出了**以下 **五大基本句型**：\n\n| 句型代号 | 大白话底层画面 | 结构公式 | 雅思学术语境真题级短句示范 |\n| :--- | :--- | :--- | :--- |\n| **① SV（主 + 谓）** | **自给自足型**：主语自己就能独立完成的动作，不需要牵扯别人 | 主语 + 不及物动词 (vi.) | `Housing prices rose.`（房价上涨了。）/ `Accidents happen.`（事故发生了。） |\n| **② SVO（主 + 谓 + 宾）** | **打靶出击型**：动作必须打到一个具体对象（宾语）身上才完整 | 主语 + 及物动词 (vt.) + 宾语 | `Technology transforms education.`（科技重塑教育。） |\n| **③ SVP（主 + 系 + 表）** | **贴标签贴状态型**：没有激烈动作，只是说明主语“是什么/怎么样” | 主语 + 系动词 + 表语（名/形/介短） | `Clean water remains scarce.`（清洁水源依然稀缺。） |\n| **④ SVOO（主 + 谓 + 双宾）** | **递东西给某人型**：一个动作同时涉及“给谁（间宾）”和“给啥（直宾）” | 主语 + 授予动词 + 人 (sb.) + 物 (sth.) | `Universities offer students practical skills.`（大学为学生提供实用技能。） |\n| **⑤ SVOC（主 + 谓 + 宾 + 宾补）** | **让某人变某样型**：光说主谓宾意思还没完，必须补一句说明宾语变成了啥样 | 主语 + 使役/认知动词 + 宾语 + 宾语补足语 | `Remote work makes commuting unnecessary.`（远程办公使通勤变得不必要。） |\n\n> [!TIP] 一秒区分最易混的“双宾语（SVOO）”与“宾语补足语（SVOC）”\n> 很多同学分不清句末最后两个词到底是“双宾”还是“宾补”。教你一个百试百灵的 **“加 is 检验法”**：在后面两个成分中间试着塞一个 `is / are`！\n> - `Universities offer [students] [practical skills].` → 学生 **是** 实用技能吗？不是！所以是 **双宾语（SVOO）**。\n> - `Remote work makes [commuting] [unnecessary].` → 通勤 **是** 不必要的（Commuting is unnecessary），逻辑完全成立！所以后面那个词是补充说明宾语状态的 **宾语补足语（SVOC）**！",
+              "examples": [
+                {
+                  "en": "SV & SVO: Global temperatures have risen rapidly, and extreme weather threatens coastal cities.",
+                  "zh": "主谓 & 主谓宾对比：全球气温已迅速上升（Global temperatures [主] + have risen [不及物谓语]，rapidly 只是修饰副词泡沫），极端天气威胁着沿海城市（extreme weather [主] + threatens [及物谓语] + coastal cities [宾]）。",
+                  "ttsText": "Global temperatures have risen rapidly, and extreme weather threatens coastal cities."
+                },
+                {
+                  "en": "SVOO vs SVOC: Online courses give adult learners flexible schedules, which makes lifelong learning achievable.",
+                  "zh": "双宾 vs 宾补同句实战：在线课程给予成年学习者灵活的时间表（give + 人 + 物 = SVOO 双宾），这使得终身学习变得可实现（makes + 宾语 lifelong learning + 宾补形容词 achievable = SVOC！检验：lifelong learning is achievable 成立！）。",
+                  "ttsText": "Online courses give adult learners flexible schedules, which makes lifelong learning achievable."
+                }
+              ]
+            },
+            {
+              "heading": "2. 及物动词（vt.）与不及物动词（vi.）——动作能不能直接打到靶子上？",
+              "contentMarkdown": "翻开任何一本词典（包括本平台的 13 本开源词库），动词旁边都会标着 `vt.` 或 `vi.`。别被这两个洋字母吓住，“物”就是指“动作的对象（宾语）”：\n- **`vt.`（及物动词）**：力道十足，**后面直接跟名词宾语，中间绝对不许插介词**！\n- **`vi.`（不及物动词）**：力道到自己这就停了，后面**不能直接跟名词**；如果非要拉一个对象进来，**必须请一个“介词媒人”（如 `to / for / at / with / from`）搭桥**！\n\n中国考生在雅思写作和口语里最冤枉的丢分，就是受中文翻译误导，把下面这批高频动词的“及物/不及物”搞反了：\n\n| 类别 | 动词原形与词性 | ❌ 中国考生高频中式错句 | ✅ 雅思 8.0 地道正解 |\n| :--- | :--- | :--- | :--- |\n| **本来就是 vt.，千万别画蛇添足加介词！** | `discuss` (vt. 讨论) | `We discussed about the problem.` | `We discussed the problem.` |\n| **本来就是 vt.，千万别画蛇添足加介词！** | `contact` (vt. 联系) / `marry` (vt. 娶/嫁) | `Please contact with me.` / `She married with him.` | `Please contact me.` / `She married him.` |\n| **本来就是 vt.，千万别画蛇添足加介词！** | `access` (vt. 获取) / `affect` (vt. 影响) | `Students can access to free books.` | `Students can access free books.`（注：`have access to` 里的 `access` 是名词才加 `to`！） |\n| **本来是 vi.，不加介词媒人绝不能接宾语！** | `listen` / `belong` / `contribute` (vi.) | `Listen me!` / `contribute society` | `Listen to me!` / `contribute to society`（为社会做贡献） |\n| **本来是 vi.，不加介词媒人绝不能接宾语！** | `graduate` / `suffer` / `benefit` (vi.) | `graduate high school` / `suffer stress` | `graduate from high school` / `suffer from stress` / `benefit from exercise` |",
+              "examples": [
+                {
+                  "en": "Many employees suffer from chronic stress, so managers should discuss practical solutions directly.",
+                  "zh": "许多员工遭受慢性压力的折磨，因此管理者应当直接讨论切实可行的解决方案。（suffer 是不及物动词 vi.，必须加 from 才能接宾语 chronic stress；discuss 是及物动词 vt.，直接接宾语 practical solutions，绝不加 about！）",
+                  "ttsText": "Many employees suffer from chronic stress, so managers should discuss practical solutions directly."
+                },
+                {
+                  "en": "Rural residents can now access high-speed internet and benefit from remote medical care.",
+                  "zh": "农村居民现在能够使用高速互联网，并从远程医疗服务中获益。（access 作动词时直接及物，不加 to；benefit 作不及物动词时加 from 引出获益来源。）",
+                  "ttsText": "Rural residents can now access high-speed internet and benefit from remote medical care."
+                }
+              ]
+            },
+            {
+              "heading": "3. 系动词（Linking Verbs）四大家族——不只是 am / is / are！",
+              "contentMarkdown": "在第三种基本句型 **SVP（主 + 系 + 表）** 中，很多朋友以为“系动词”就只有 `am / is / are / was / were`。其实在雅思学术阅读和 8 分写作里，老外极少通篇单调地写 `is / are`，而是大量使用 **“高阶系动词四大家族”**！\n\n为什么必须认识系动词家族？因为 **系动词后面跟的是说明主语性质状态的“表语（通常用形容词！）”，绝对不能像普通动词那样用 `-ly` 副词去修饰！**（比如要说 `The policy proved effective`，绝不能写成 `proved effectively`！）\n\n| 系动词家族 | 核心代表词 | 大白话含义 | 雅思写作高分替换示范（替代干瘪的 is/are） |\n| :--- | :--- | :--- | :--- |\n| **① 状态存在系动词** | `be (am / is / are / was / were / been)` | 是、在 | `Education is vital.`（基础版） |\n| **② 持续保持系动词** | `remain`、`stay`、`keep` | **依然保持某种状态** | `Gender inequality remains prevalent.`（性别不平等依然普遍——比 `is still` 高级十倍！） |\n| **③ 表象感官系动词** | `seem`、`appear`、`look`、`sound`、`feel` | 似乎、看起来、听起来 | `This proposal appears plausible at first glance.`（该提议乍看似乎合理。） |\n| **④ 动态变化与结果系动词** | `become`、`grow`、`turn`、`go`、`prove` | 变得、逐渐成为、**事实证明是** | `Strict bans often prove counterproductive.`（严厉禁令往往事与愿违——`prove + 形容词` 是 8 分神仙搭配！） |\n\n> [!IMPORTANT] 写作提分锦囊\n> 下次写作文想写 `is still very important` 时，立刻换成持续系动词 **`remains crucial`**；想写 `finally is useless` 时，立刻换成结果系动词 **`ultimately proves futile`**！词数更精炼，学术感直接拉满！",
+              "examples": [
+                {
+                  "en": "At first glance, the plan sounds reasonable, yet it often proves counterproductive in practice.",
+                  "zh": "乍一看，这项计划听起来很合理，但在实践中往往事与愿违。（连续使用两个高级系动词：sounds + 形容词 reasonable；proves + 形容词 counterproductive，千万不要误加 -ly！）",
+                  "ttsText": "At first glance, the plan sounds reasonable, yet it often proves counterproductive in practice."
+                },
+                {
+                  "en": "Despite rapid economic growth, affordable housing remains scarce in major metropolises.",
+                  "zh": "尽管经济快速增长，大都市里的经济适用房依然稀缺。（remains 是持续系动词，直接接形容词表语 scarce，表达“依旧稀缺”的深层对比。）",
+                  "ttsText": "Despite rapid economic growth, affordable housing remains scarce in major metropolises."
+                }
+              ]
+            },
+            {
+              "heading": "4. 词性各司其职与“骨架 vs 修饰泡沫”黄金分界线",
+              "contentMarkdown": "为什么中国考生写句子容易写出 `Many people very like success` 或 `Protect environment is important` 这种让考官皱眉的病句？因为没搞清 **“什么词性的零件，有资格站哪个坑位”**！请收好这张 **英语六大核心词性岗位职责表**：\n\n| 词性零件 | 英文缩写 | 它在句子里唯一合法的岗位职责 | 致命越界红线 |\n| :--- | :--- | :--- | :--- |\n| **名词 / 代词** | `n. / pron.` | 充当 **主语、宾语、表语**（句子的核心主角与靶子） | 两个名词不能毫无关系地硬怼在一起 |\n| **动词** | `v.` | 充当 **谓语**（句子的心脏发动机！） | **动词原形绝对不能直接做主语！**（不能写 `Protect trees is...`，要变身为 `Protecting trees is...`） |\n| **形容词** | `adj.` | ① 修饰**名词**；② 站在系动词后作**表语**或作**宾补** | 形容词不能跨界修饰动词（不能说 `run quick`） |\n| **副词** | `adv.` | 修饰**动词**、**形容词**或**整个句子**（表程度、方式、频率） | `very` 是副词，**英文里 `very` 绝对不能直接修饰动词！**（要说 `like ... very much` 或 `greatly appreciate`） |\n| **介词** | `prep.` | `in / on / at / of / with / by / for / from` + 名词 = **介词短语** | **介词短语永远只是修饰泡沫（定语或状语），绝对不能充当主语或谓语！** |\n| **连词** | `conj.` | `and / but / because / although / which` 负责把两个句子粘在一起 | 没有连词，绝不能用逗号把两个完整主谓句硬拼在一起！ |\n\n看透最后两条，你就拥有了阅读长难句的“X光透视眼”：**凡是看到 `in / of / with / from / by / for / between` 开头的介词短语，以及 `-ly` 结尾的副词，统统都是披在五种乐高骨架外面的“装饰泡沫”**！把它们先刮掉，核心主谓宾一秒裸露！",
+              "examples": [
+                {
+                  "en": "Core vs Foam: [In recent decades], the consumption (of processed food) (in urban areas) has increased [dramatically].",
+                  "zh": "骨架与泡沫透视：[近几十年来]（时间介短泡沫），（城市地区）（加工食品的）消费量（两个介短后置定语泡沫）[急剧地]（副词泡沫）增长了。刮掉所有括号泡沫，整句 14 个词的核心骨架只是最简单的 3 词 SV 句：The consumption has increased！",
+                  "ttsText": "In recent decades, the consumption of processed food in urban areas has increased dramatically."
+                },
+                {
+                  "en": "Investing in public transport greatly reduces traffic congestion during rush hours.",
+                  "zh": "投资公共交通能大幅缓解高峰时段的交通拥堵。（动词 invest 必须加 -ing 变成动名词 Investing 才有资格当主语；修饰动词 reduces 要用副词 greatly，绝不用 very；in public transport 和 during rush hours 都是介词短语泡沫。）",
+                  "ttsText": "Investing in public transport greatly reduces traffic congestion during rush hours."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "五句归宗铁律：天下英语句子脱掉修饰外套，只剩 SV、SVO、SVP、SVOO、SVOC 五块基础乐高底座！",
+            "双宾与宾补鉴别码：在句末两个成分中间试插一个 is/are——逻辑讲得通就是 SVOC（宾补），讲不通就是 SVOO（双宾）！",
+            "词性坑位红线：动词原形绝不当主语（必须变 Doing / To do）；very 绝不直接修饰动词；系动词（remain/prove/seem）后接形容词不接副词！",
+            "泡沫剥离透视法：副词（-ly）与介词短语（in/of/with/for/by + 名词）永远只是装饰泡沫，绝不是主句的主语或谓语！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "按中文习惯直接拿动词原形当主语，写出 'Read books every day can broaden our horizons.'",
+              "right": "把句首作主语的动词名词化：'Reading books every day can broaden our horizons.'",
+              "why": "这是雅思考官批改中国考生 Task 2 大作文时扣分最狠的基础语法硬伤（GRA 项直接锁死在 5.5 分以下）！一个简单句里只能有一个真谓语动词（can broaden），主语坑位必须是名词性质，因此句首动词必须加 -ing 变身为动名词短语。"
+            },
+            {
+              "wrong": "受中文“非常喜欢/非常支持”影响，写出 'Young people very like online shopping.' 或 'I very agree with this view.'",
+              "right": "改用高级程度副词修饰动词：'Young people overwhelmingly favour online shopping.' 或 'I wholeheartedly concur with this view.'（基础版：agree strongly / like ... very much）。",
+              "why": "在英语语法中，very 只能修饰形容词（very good）或副词（very fast），永远不能直接修饰动词！换成 greatly / strongly / overwhelmingly + 高分动词，立刻从小学病句跃升为雅思 8 分表达。"
+            },
+            {
+              "wrong": "混淆及物与不及物动词，写出 'We must discuss about the issue and contribute our country.'",
+              "right": "精准遵守及物/不及物边界：'We must discuss the issue and contribute to our country.'",
+              "why": "discuss 本身就是及物动词（等于 talk about），加 about 纯属冗余；而 contribute 作“做贡献”讲时是不及物动词，漏掉介词 to 会直接破坏句子结构。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m2_l1_q1",
+              "question": "请用“加 is 检验法”判断下面这句话属于五大基本句型中的哪一种：'Regular exercise keeps elderly citizens energetic.'",
+              "options": [
+                "SVO（主 + 谓 + 宾）",
+                "SVOO（主 + 谓 + 间接宾语 + 直接宾语）",
+                "SVOC（主 + 谓 + 宾语 + 宾语补足语）",
+                "SVP（主 + 系 + 表）"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！来套用我们的黄金检验法：在宾语 elderly citizens 和后面的形容词 energetic 中间塞一个 are —— 'Elderly citizens are energetic'（老年人是精力充沛的），逻辑 100% 成立！说明 energetic 是用来补充说明宾语处于什么状态的“宾语补足语”，因此全句是标准的 SVOC 句型。"
+            },
+            {
+              "qId": "s0_m2_l1_q2",
+              "question": "在雅思大作文中想表达“严厉的惩罚在长期来看往往事与愿违（无效）”，下列哪一句语法与词性完全地道无误？",
+              "options": [
+                "Harsh punishments often prove counterproductively in the long run.",
+                "Harsh punishments often prove counterproductive in the long run.",
+                "Use harsh punishments often proves counterproductive in the long run.",
+                "Harsh punishments very prove counterproductive in the long run."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！解析四个选项：A 项错在把结果系动词 prove 后面接了副词 counterproductively（系动词后必须接形容词作表语！）；C 项错在直接用动词原形 Use 作主语（应改为 Using）；D 项错在用 very 直接修饰动词 prove。只有 B 项 `prove + 形容词 counterproductive` 是地道的雅思 8 分黄金句式！"
+            },
+            {
+              "qId": "s0_m2_l1_q3",
+              "question": "下面四个句子中，哪一句在“及物动词与不及物动词”的介词搭配上是 100% 正确的？",
+              "options": [
+                "The committee discussed about the budget for three hours.",
+                "Citizens in remote villages can now access to clean drinking water.",
+                "Graduates from vocational colleges contribute significantly to local industries.",
+                "Please contact with our customer service desk before Friday."
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！A 项 discuss 是及物动词，必须删掉 about；B 项 access 作动词时是及物动词，必须删掉 to（只有名词短语 have access to 才带 to）；D 项 contact 作动词也是及物动词，必须删掉 with。C 项中 contribute（做贡献）是不及物动词，中间隔了修饰副词 significantly 后准确搭配了介词 to，完全地道！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s0_m2_l2",
+          "title": "第4课：时间轴上的精准刻度——雅思必考8大核心时态与被动语态本质",
+          "durationMinutes": 45,
+          "skill": "grammar",
+          "summary": "砍掉生僻语法负担，一张矩阵图吃透覆盖雅思 98% 场景的 8 大核心时态，彻底打通“一般过去 vs 现在完成”边界与学术被动语态（be + done）高分密码。",
+          "plainExplanation": "为什么中国人学英语最容易忘写时态、或者时态乱跳？因为在咱们中文里，动词是“金刚不坏之身”——昨天吃、今天吃、明天吃、已经吃过了，“吃”字本身连一笔都不用改，全靠“昨天、已经、将要”这些时间词来提示。可老外不一样，他们有重度“时间强迫症”：只要开口说一个动词，就非得在动词身上盖一个“时间戳 + 动作镜头印章”，告诉你这事发生在过去还是现在、是已经干完了还是正在进行中！好消息是：传统语法书上唬人的16种时态，有一半在雅思里几乎绝迹。你只需要吃透今天这8个核心刻度，就能横扫雅思听说读写 98% 的场景！",
+          "sections": [
+            {
+              "heading": "1. 告别16种时态焦虑！雅思 98% 实战场景只考这 8 大核心时态",
+              "contentMarkdown": "把时间想象成一条向右延伸的直线（**过去 → 现在 → 将来**），再配合动作的三种镜头状态（**常态事实、正在进行、已经完成并产生影响**），我们为你精选出雅思四科真正高频刚需的 **8 大核心时态矩阵**：\n\n| 时态名称 | 动词变形公式 | 大白话时间画面 | 雅思四科核心主战场 |\n| :--- | :--- | :--- | :--- |\n| **① 一般现在时** | `do / does`（三单加 s） | 客观真理、普遍社会现象、日常习惯 | **大作文 Task 2 绝对主力（占70%）**、口语 Part 1 & Part 3 |\n| **② 一般过去时** | `did`（过去式） | **过去某个已结束时间点/时间段**里的历史事实（与现在彻底切断） | **小作文 Task 1 历史年份图表主力**、口语 Part 2 讲往事 |\n| **③ 一般将来时** | `will do` / `be projected to do` | 未来的趋势预测、承诺或计划 | Task 1 未来预测年份图（如 `by 2040`）、口语未来规划 |\n| **④ 现在进行时** | `am / is / are + doing` | 此时此刻或现阶段正在发生、持续演变的事 | 口语描述近期动态（`I am currently preparing for...`） |\n| **⑤ 过去进行时** | `was / were + doing` | 过去某一特定时刻正在进行的背景动作 | 口语 Part 2 故事背景铺垫（`While I was travelling in...`） |\n| **⑥ 现在完成时** | `have / has + done` | **从过去发生，影响一直延续到现在**（连接过去与现在的桥梁！） | **Task 2 谈近几十年社会巨变必用**、口语谈人生经历 |\n| **⑦ 过去完成时** | `had + done` | “过去的过去”——在过去某时间点之前就已经完成的动作 | Task 1 过去年份对比（`By 2005, sales had doubled.`） |\n| **⑧ 现在完成进行时** | `have / has been + doing` | 从过去一直干到现在，**不仅没停，此时此刻还在继续干！** | **口语 & 写作 8 分亮眼时态**（`Scientists have been warning...`） |\n\n> [!TIP] 给大脑彻底减负\n> 至于像“过去将来完成进行时（`would have been doing`）”这类绕口令时态，在真实雅思写作与口语中几乎用不到，阅读里偶尔遇到也只需认识“本来会一直做……”即可，千万别在罕见枝节上消耗宝贵精力！",
+              "examples": [
+                {
+                  "en": "Present Perfect Continuous: Governments worldwide have been investing heavily in renewable energy over the past decade.",
+                  "zh": "现在完成进行时 8 分示范：过去十年来，各国政府一直在可再生能源领域投入巨资。（用 have been investing 比干巴巴的 invested 更具画面感——传递出“十年前就开始投、一直投到现在、而且未来还在继续投”的强劲势头！）",
+                  "ttsText": "Governments worldwide have been investing heavily in renewable energy over the past decade."
+                },
+                {
+                  "en": "Past Perfect in Task 1: Sales rose slightly in 1995, but by 2000 the figure had surged threefold.",
+                  "zh": "过去完成时在图表作文中的神来之笔：销量在1995年小幅上升，但到2000年为止，这一数字已经飙升了三倍。（“by + 过去年份”代表站在2000年回头看之前已完成的累积结果，用 had surged 考官看到必加语法分！）",
+                  "ttsText": "Sales rose slightly in 1995, but by 2000 the figure had surged threefold."
+                }
+              ]
+            },
+            {
+              "heading": "2. 终结中国考生头号迷思：“一般过去时（did）” vs “现在完成时（have done）”",
+              "contentMarkdown": "因为中文把这两种情况都翻译成一个 **“了”** 字（“2010年房价涨**了**” vs “近十年房价涨**了**”），90% 的中国考生在写作里会把 `did` 和 `have done` 混着用，一写一个错！\n\n其实区分它们只需要问自己一个问题：**“句子里的时间范围，跟‘现在（此时此刻）’断没断绝关系？”**\n\n| 判断维度 | 一般过去时 (`did`) —— 历史孤岛 | 现在完成时 (`have / has done`) —— 跨时大桥 |\n| :--- | :--- | :--- |\n| **核心时间边界** | 时间完全死在过去，**与现在彻底断绝！** | 时间从过去某点出发，**一头死死连着“现在”！** |\n| **标志性时间路标词** | `in 2015`、`last century`、`from 1990 to 2010`、`ten years ago`、`yesterday` | `in / over the past two decades`、`since 2015`、`recently`、`so far`、`up to now` |\n| **致命混用红线** | **绝对不能**和 `since / over the past decade` 连用 | **绝对不能**和具体已结束的过去时间（如 `in 2018`、`last year`）同框出现！ |\n| **雅思标准句示范** | `Car ownership doubled between 1990 and 2005.` | `Car ownership has doubled over the last fifteen years.` |\n\n> [!WARNING] 小作文 Task 1 第一扣分雷区\n> 打开雅思小作文折线图，第一眼先看横轴年份！只要题目给的是 `1990 - 2010` 这种已经结束的历史年份，**整篇主体段 100% 用过去时态（`increased / fell / was` 或 `by 2010 had reached`）**，哪怕你心里觉得它对今天还有影响，也绝对不许冒出一个 `has increased`！",
+              "examples": [
+                {
+                  "en": "Contrast: Smartphone usage stood at only 15% in 2008, whereas it has skyrocketed to over 85% in recent years.",
+                  "zh": "孤岛 vs 大桥同句对比：2008年智能手机普及率仅为15%（in 2008 是死在过去的历史点，必须用过去式 stood），而近年来它已飙升至85%以上（in recent years 连着现在，必须用现在完成时 has skyrocketed）！",
+                  "ttsText": "Smartphone usage stood at only fifteen percent in two thousand and eight, whereas it has skyrocketed to over eighty-five percent in recent years."
+                },
+                {
+                  "en": "Since the introduction of high-speed rail, regional tourism has experienced unprecedented growth.",
+                  "zh": "自从高铁开通以来，区域旅游业经历了前所未有的增长。（见 since 必触发主句现在完成时 has experienced！）",
+                  "ttsText": "Since the introduction of high-speed rail, regional tourism has experienced unprecedented growth."
+                }
+              ]
+            },
+            {
+              "heading": "3. 为什么雅思考官在学术英语里极度偏爱被动语态（be + done）？",
+              "contentMarkdown": "在中文日常表达里，“被”字句往往带着倒霉味（被骂了、被骗了），所以我们习惯什么都写主动句：“人们认为……”“工人们把茶叶烘干……”“政府应该颁布法律……”。\n\n但在西方学术英语（雅思阅读与写作）中，**被动语态（`be + 过去分词 done`）不仅没有贬义，反而是客观、严谨、高贵的学术标志**！考官偏爱它有三大底层原因：\n\n1. **去主观人称化，彰显学术客观性（大作文 Task 2 提分利器）**\n   与其写空洞口语化的 `People widely believe that...` 或 `We must take measures`，不如把承受者推到台前写成被动：**`It is widely acknowledged that...`**、**`Urgent measures must be implemented to...`**，瞬间摆脱小学生作文腔。\n2. **信息焦点无缝衔接（阅读与写作连贯性 CC 评分密码）**\n   英语讲究“旧信息在前，新信息在后”。比如上一句结尾提到了 `plastic waste`（塑料垃圾），下一句直接用 `This waste is subsequently transported to...` 作被动主语，两句话咬合得天衣无缝！\n3. **小作文“工业/自然流程图”的满分刚需**\n   在描述水泥生产、咖啡加工、雨水循环的 Task 1 流程图中，**谁干的根本不重要（我们不关心是张师傅还是李师傅按的按钮），原材料经历了什么工序才是核心**！全篇串联 `First, raw materials are crushed... Next, the mixture is heated...` 即可稳拿高分。",
+              "examples": [
+                {
+                  "en": "Process Diagram: Once the cocoa beans have been harvested and fermented, they are spread out under the sun to dry.",
+                  "zh": "流程图满分示范：一旦可可豆被采摘并发酵完毕，它们就会被摊开在阳光下晾晒。（全程不见一个“农夫/工人”，用 have been harvested and fermented [现在完成被动] 与 are spread out [一般现在被动] 精准还原客观工序！）",
+                  "ttsText": "Once the cocoa beans have been harvested and fermented, they are spread out under the sun to dry."
+                },
+                {
+                  "en": "Academic Task 2: Stricter environmental regulations should be enforced before irreversible damage is inflicted on marine ecosystems.",
+                  "zh": "大作文 8 分被动句：在对海洋生态系统造成不可逆转的破坏之前，应当执行更严格的环境法规。（should be enforced 与 is inflicted 连续两处地道被动，避免了泛泛的政府/人类主语，冷峻而有力。）",
+                  "ttsText": "Stricter environmental regulations should be enforced before irreversible damage is inflicted on marine ecosystems."
+                }
+              ]
+            },
+            {
+              "heading": "4. 时态与被动合体公式表 & “绝无被动”的不及物动词禁区",
+              "contentMarkdown": "很多同学一写“时态 + 被动”就手忙脚乱漏零件。记住万能组装口诀：**让 `be` 动词去替你承担时态变化，后面的实义动词永远锁死为过去分词 `done`！**\n\n| 时态 + 被动组合 | 标准变形公式 | 雅思高频实战短句 |\n| :--- | :--- | :--- |\n| **一般现在被动** | `am / is / are + done` | `Vast amounts of energy are consumed daily.` |\n| **一般过去被动** | `was / were + done` | `A new bridge was constructed in 2012.` |\n| **现在进行被动** | `am / is / are + being + done` | `Traditional crafts are being replaced by mass production.`（别漏 `being`！） |\n| **现在完成被动** | `have / has + been + done` | `Significant progress has been achieved.`（别漏 `been`！） |\n| **情态动词 / 将来被动** | `will / can / should / must + be + done` | `Public awareness must be raised.`（情态动词后永远跟原形 `be`！） |\n\n> [!CAUTION] 绝对禁区：这 10 个高频不及物动词“到死都没有被动语态”！\n> 因为第3课学过，**只有及物动词（有宾语）才能把宾语翻到前面变被动；不及物动词（vi.）根本没有宾语，绝对不能写 `be + done`！**\n> 请把这串中国考生每年错上万次的“禁被动黑名单”背熟：\n> - **“发生”三兄弟**：`happen`、`occur`、`take place`（❌ 严禁写 `Great changes have been taken place` → ✅ **`Great changes have taken place`**！）\n> - **“消失/出现”家族**：`disappear`、`vanish`、`appear`、`emerge`（❌ 严禁写 `Many species were disappeared` → ✅ **`Many species disappeared`**！）\n> - **“升降/崩塌/组成”家族**：`rise`、`surge`、`plummet`、`collapse`、`consist of`、`belong to`（❌ 严禁写 `is consisted of` → ✅ **`consists of`** 或换用及物被动 `is composed of`！）",
+              "examples": [
+                {
+                  "en": "Active-only intransitives: Dramatic demographic shifts have taken place over the past thirty years, and several traditional dialects have vanished.",
+                  "zh": "不及物动词纯主动示范：过去三十年间发生了剧烈的人口结构变化，几种传统方言已经消失。（take place 与 vanish 均是不及物动词，绝对不能加 been 写成被动！）",
+                  "ttsText": "Dramatic demographic shifts have taken place over the past thirty years, and several traditional dialects have vanished."
+                },
+                {
+                  "en": "Consist vs Compose: The research committee consists of twelve experts, and half of the report has already been completed.",
+                  "zh": "由……组成对比：该研究委员会由十二名专家组成，且一半的报告已经被完成。（记住黄金等式：主动 consists of = 被动 is composed of / is made up of；后半句 complete 是及物动词，用现在完成被动 has been completed。）",
+                  "ttsText": "The research committee consists of twelve experts, and half of the report has already been completed."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "过去 vs 完成分水岭：有具体已结束过去时间（in 2010 / last year）必用过去式 did；连着现在的时间段（over the past decade / since 2015）必用 have/has done！",
+            "小作文年份铁律：过去年份图表全篇锁定过去时；by + 过去年份（如 by 2005）触发过去完成时 had done！",
+            "被动语态组装公式：时态变化交给 be 动词（is / was / is being / has been / must be），实义动词永远锁死为过去分词 done！",
+            "禁被动黑名单：happen / occur / take place（发生）、disappear / vanish（消失）、consist of（由……组成）永远只有主动，绝无 be + done！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "看到具体过去年份还乱用现在完成时：'In 2018, the number of international tourists has reached 5 million.'",
+              "right": "具体历史年份必须斩断与现在的联系，用一般过去时：'In 2018, the number of international tourists reached 5 million.'",
+              "why": "在英语母语者的时间逻辑里，2018 年已经彻底结束，不能用连着现在的 has reached。这是雅思 Task 1 小作文 GRA（语法多样性及准确性）评分中最显眼的扣分点之一。"
+            },
+            {
+              "wrong": "受中文“被发生/被消失/被组成”错觉影响，写出 'Great changes have been taken place' 或 'The team is consisted of five members.'",
+              "right": "不及物动词直接用主动语态：'Great changes have taken place'；'The team consists of five members'（或换用及物词 'is composed of'）。",
+              "why": "take place、happen、occur、disappear、consist of 全是不及物动词（短语），天生没有动作承受者，强加 be 动词构成被动属于严重的基础句法错误。"
+            },
+            {
+              "wrong": "写被动语态时漏掉助动词中间的 been 或 being，或忘记变过去分词，写出 'Many old buildings have demolished' 或 'The problem must solve.'",
+              "right": "严格配齐 be + done 两件套：'Many old buildings have been demolished'；'The problem must be solved.'",
+              "why": "老建筑不会自己“拆别人”，问题也不会自己“解决别人”。写完每个句子花 1 秒钟问自己一句：“主语是主动干这件事，还是被干？”就能救回大量无谓失分。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m2_l2_q1",
+              "question": "在雅思大作文引言段表达“在过去二十年里，人工智能已经彻底改变了许多传统行业”，下列哪一句时态完全精准？",
+              "options": [
+                "Over the past two decades, artificial intelligence transformed many traditional industries.",
+                "Over the past two decades, artificial intelligence has transformed many traditional industries.",
+                "In 2005, artificial intelligence has transformed many traditional industries.",
+                "Over the past two decades, artificial intelligence is transform many traditional industries."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！标志词 'Over the past two decades'（在过去二十年里）是从二十年前一直延续到今天此时此刻的时间桥梁，必须搭配现在完成时 has transformed！A 项误用了与现在断绝的一般过去时；C 项把过去具体年份 In 2005 与现在完成时混搭；D 项 is 后直接跟动词原形属于语法错误。"
+            },
+            {
+              "qId": "s0_m2_l2_q2",
+              "question": "下列四个涉及“发生、消失、组成、替代”的学术英语句子中，哪一句的【主动/被动语态】使用是 100% 正确的？",
+              "options": [
+                "Profound social changes have been occurred in rural communities.",
+                "Several endangered bird species were disappeared from the island in the 1990s.",
+                "The entire recycling process is consisted of four distinct stages.",
+                "Manual assembly lines are gradually being replaced by automated robots."
+              ],
+              "answerIndex": 3,
+              "explanation": "选 D！前三项全踩中了“不及物动词禁被动”黑名单：occur（发生）、disappear（消失）、consist of（由……组成）绝对没有被动语态，分别应改为 have occurred、disappeared、consists of（或 is composed of）。只有 D 项 replace 是及物动词，用现在进行时的被动 are being replaced 精准表达“正在逐渐被自动化机器人所取代”！"
+            },
+            {
+              "qId": "s0_m2_l2_q3",
+              "question": "在雅思小作文（Task 1）描述一幅 1990 年至 2010 年的能源消耗图时，看到“到 2005 年为止，太阳能占比已经翻了一番”，最地道的高分时态写法是？",
+              "options": [
+                "By 2005, the proportion of solar energy has doubled.",
+                "By 2005, the proportion of solar energy had doubled.",
+                "By 2005, the proportion of solar energy will have doubled.",
+                "By 2005, the proportion of solar energy doubles."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！2005 年是过去的时间点，“by + 过去年份”意味着站在 2005 年那个过去节点回头统计“过去的过去”已经累积完成的结果，正是过去完成时 `had doubled` 的教科书级应用场景，能立刻帮你在小作文 GRA 评分项拿到亮眼加分！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s0_m2_l3",
+          "title": "第5课：把短句拼成高级长句的胶水（上）——名词性从句与定语从句完全图解",
+          "durationMinutes": 45,
+          "skill": "grammar",
+          "summary": "掌握把一整句话打包塞进名词坑位的“名词性从句”，以及给名词贴后置说明书的“定语从句”，实现关系代词与关系副词零失误选择。",
+          "plainExplanation": "学会了五大基本句型和时态，你已经能写出零错误的“单间小平房”了；但雅思写作和口语想冲 7.5–8.0 分，考官明确要求你具备建造“复式别墅（复杂句 Complex Sentences）”的能力。千万别觉得从句深奥！所谓从句，无非是拿一管语法胶水，把一句完整的小短句粘进大句子里当零件用：如果把这句小短句打包成一个“大名词箱子”，塞进主语、宾语、表语或同位语的位置，就叫【名词性从句】；如果把这句小短句当成一张“后置说明书标签”，挂在某个名词屁股后面专门修饰解释那个名词，就叫【定语从句】。今天一张图解把这两管强力胶水彻底玩转！",
+          "sections": [
+            {
+              "heading": "1. 名词性从句降维拆解——把一整句话打包成一个“大名词箱子”",
+              "contentMarkdown": "第3课我们学过，单个**名词**在句中可以站四个坑位：**主语、宾语、表语、同位语**。当你觉得一个普通名词不够表达复杂思想，想把 **“一整句话”** 塞进这四个坑位时，只需要在这句话开头贴上一张 **引导词封条**，它就摇身一变成了合法的名词性从句！\n\n打造零错误名词性从句，只需死守 **两条黄金铁律**：\n1. **铁律一（陈述语序铁律）**：不管引导词长得多像疑问词（`why / how / what / where / whether`），一旦变成名词性从句，**里面永远用“主语在前、谓语在后”的陈述语序**！绝对不能写成疑问句倒装（❌ `I wonder why did prices rise` → ✅ `I wonder why prices rose`）！\n2. **铁律二（引导词“按需贴封条”法则）**：\n\n| 引导词封条 | 从句内部结构是否完整？ | 封条本身表达什么含义？ | 雅思真题级名词性从句示范 |\n| :--- | :--- | :--- | :--- |\n| **`that`** | 结构完整（不缺主/宾/表） | **无实际词义**，只做纯打包封条（作主语/表语/同位语时绝不可省！） | 主语从句：`That sleep affects memory is scientifically proven.` |\n| **`whether`（慎用 if）** | 结构完整 | 表示不确定：**“是否”**（句首主语从句、介词后、接 `or not` 时只能用 `whether`！） | 宾语从句：`Experts debate whether nuclear power is truly sustainable.` |\n| **`what`** | **不完整！缺主语、宾语或表语** | 相当于 `the thing(s) that`（**“所……的事情/东西”**） | 主语+表语从句：`What matters most is what children experience daily.` |\n| **`how / why / when / where`** | 主干完整，缺方式/原因/时间/地点信息 | 分别保留“如何 / 为何 / 何时 / 何地”含义 | 表语从句：`The core issue is how governments allocate limited funds.` |",
+              "examples": [
+                {
+                  "en": "What & How clauses: What distinguishes top learners from average ones is how consistently they review core collocations.",
+                  "zh": "主语从句 + 表语从句双剑合璧：把顶尖学习者与普通学习者区分开来的（What 引导主语从句，在从句内部充当主语），是他们复习核心词伙的持续程度（how consistently 引导表语从句，严格保持 they review 陈述语序！）。",
+                  "ttsText": "What distinguishes top learners from average ones is how consistently they review core collocations."
+                },
+                {
+                  "en": "Whether clause: Policymakers remain divided over whether artificial intelligence will create more jobs than it destroys.",
+                  "zh": "介词宾语从句：政策制定者在“人工智能是否会创造比其摧毁的更多的就业岗位”这一问题上依然存在分歧。（介词 over 后面接“是否”宾语从句，只能用 whether，绝对不能用 if！）",
+                  "ttsText": "Policymakers remain divided over whether artificial intelligence will create more jobs than it destroys."
+                }
+              ]
+            },
+            {
+              "heading": "2. 雅思大作文两大王炸句式：形式主语与同位语从句",
+              "contentMarkdown": "在名词性从句家族里，有两个句式堪称 **雅思大作文（Task 2）7.5–8.0 分的门面担当**：\n\n**王炸一：`It` 作形式主语（治愈英文“头重脚轻恐惧症”）**\n英语极讨厌主语太长、谓语太短（像大头娃娃）。因此，当 `That...` 或 `Whether...` 主语从句较长时，地道英文会在句首放一个替身 **`It`** 占住主语坑位，把真正的主语从句甩到句末：\n- **`It is widely acknowledged / undeniable / evident that + 完整陈述句.`**（人们普遍公认 / 不可否认 / 显而易见的是……）\n- **`It remains questionable / open to debate whether + 完整陈述句.`**（……是否成立仍有待商榷。）\n\n**王炸二：抽象名词 + `that` 同位语从句（8 分学术深度利器）**\n什么叫“同位语从句”？就是在 `fact`（事实）、`notion / belief / view`（观念）、`argument / claim`（论点）、`concern / fear`（担忧）、`evidence`（证据）这些 **“空壳抽象名词”** 后面，紧跟一个 **`that + 完整句子`**，用来揭晓这个“事实/观念/担忧”的具体内容到底是什么！\n\n> [!IMPORTANT] 一秒分清“同位语从句的 that” vs “定语从句的 that”\n> 看 `that` 后面的句子缺不缺主语或宾语！\n> - `The claim [that violent games breed aggression] lacks solid evidence.` → `violent games breed aggression` 主谓宾齐全、什么都不缺！它就等于 `the claim` 本身的内容，所以是 **同位语从句**（这里的 `that` **绝对不能换成 `which`**！）。\n> - `The claim [that he made yesterday] lacks solid evidence.` → `he made` 缺宾语（made 什么？made 那个 claim），所以是修饰 claim 的 **定语从句**（这里的 `that` 可以换成 `which`）。",
+              "examples": [
+                {
+                  "en": "Appositive Clause: The widespread notion that academic scores alone determine a child's future has been increasingly challenged.",
+                  "zh": "8分同位语从句开篇范例：“单靠学业分数就决定孩子未来”这一普遍观念正日益受到挑战。（核心主干其实是 The widespread notion has been challenged；中间 that 引导的完整句严丝合缝地解释了 notion 的具体内涵，学术气场极强！）",
+                  "ttsText": "The widespread notion that academic scores alone determine a child's future has been increasingly challenged."
+                },
+                {
+                  "en": "Dummy Subject It: It is undeniable that technological innovation boosts productivity, yet it remains uncertain whether everyone shares the benefits equally.",
+                  "zh": "形式主语双对比：不可否认科技创新提升了生产力，然而是否每个人都能平等分享其红利仍未可知。（前句确定无疑用 It is undeniable that...，后句存疑用 it remains uncertain whether...，句式工整严谨。）",
+                  "ttsText": "It is undeniable that technological innovation boosts productivity, yet it remains uncertain whether everyone shares the benefits equally."
+                }
+              ]
+            },
+            {
+              "heading": "3. 定语从句的逆向革命——给名词挂“后置说明书”与零失误选词口诀",
+              "contentMarkdown": "如果让你翻译：**“那些每天坚持用间隔重复法复习核心词伙的成年学习者”**，中文把长达 20 个字的修饰语全部堆在核心名词“学习者”**前面**；如果直接按中文顺序硬翻成英文，脑袋瞬间就被压塌了！\n\n英文的解决之道极其优雅：**先把核心名词 `Adult learners` 亮出来，然后在它屁股后面挂一个定语从句 `who review core collocations daily with spaced repetition` 当作“后置说明书”！**\n\n很多同学做定语从句最怕选错 `that / which / who / whose / where / when`。其实根本不用死背语法书，只用两步 **“看先行词 + 缺啥补啥法”**，永远 100% 选对：\n\n| 第一步：看前面被修饰的名词（先行词） | 第二步：钻进从句内部看它“缺什么成分” | 唯一正确引导词 | 真题级实例与底层拆解 |\n| :--- | :--- | :--- | :--- |\n| **指“人”** | 从句内部 **缺主语** | **`who` / `that`** | `learners [who persist]`（从句缺发出 persist 动作的主语） |\n| **指“人”** | 从句内部 **缺宾语** | **`whom` / `who` / `that`** | `mentors [whom students trust]`（trust 后面缺宾语） |\n| **指“物 / 抽象概念”** | 从句内部 **缺主语或宾语** | **`that` / `which`** | `policies [which reduce emissions]`（从句缺主语） |\n| **指“人”或“物”均可** | 从句内部名词前 **缺“……的”所属定语** | **`whose`** | `cities [whose infrastructure is outdated]`（基础设施老化的城市） |\n| **指地点 / 时间 / 原因名词**（含抽象地点如 `situation / case / stage`！） | 从句内部主谓宾完整，**只缺地点/时间/原因状语** | **`where` / `when` / `why`**（等于 `介词 + which`） | `an era [when / in which information explodes]`；`a situation [where / in which compromise is needed]` |\n\n> [!WARNING] 中国考生第一易错点：看见地点名词就无脑填 where！\n> 千万记住：**不是先行词是地点就一定用 `where`，必须看从句缺不缺主语或宾语！**\n> - `This is the museum [which / that we visited last week].` → `visited` 是及物动词，后面**缺宾语**！缺宾语必须用关系代词 **`which / that`**，绝不能用 `where`！\n> - `This is the museum [where we worked last year].` → `worked` 是不及物动词，主谓完整，只缺“在博物馆里（`in the museum`）”这个地点状语，这才用 **`where`**！",
+              "examples": [
+                {
+                  "en": "Which vs Where: Tourists flock to historic towns which preserve ancient architecture, creating a thriving economy where local artisans can prosper.",
+                  "zh": "which 与 where 同句精妙对比：游客涌向保留了古建筑的历史名镇（从句缺主语发出 preserve，故用 which），从而创造出当地手艺人得以繁荣发展的蓬勃经济（local artisans can prosper 主谓完整，在经济环境中 in the economy 缺状语，故用抽象地点关系副词 where！）。",
+                  "ttsText": "Tourists flock to historic towns which preserve ancient architecture, creating a thriving economy where local artisans can prosper."
+                },
+                {
+                  "en": "Whose clause: Companies whose employees enjoy flexible working hours tend to report higher job satisfaction and lower turnover.",
+                  "zh": "whose 高分定语从句：那些“员工享有弹性工作时间”的公司往往报告更高的工作满意度和更低的离职率。（employees 与前面 companies 构成“公司的员工”所属关系，用 whose 一词无缝衔接！）",
+                  "ttsText": "Companies whose employees enjoy flexible working hours tend to report higher job satisfaction and lower turnover."
+                }
+              ]
+            },
+            {
+              "heading": "4. 一字千金的逗号——限定性 vs 非限定性定语从句（, which 高分神技）",
+              "contentMarkdown": "定语从句前面 **有没有逗号**，意思和语法规则完全不同：\n\n1. **无逗号：限定性定语从句（精准筛选器）**\n   - 作用：把范围缩小到特定那一类，删掉它主句意思就变味了。\n   - 示范：`Children who spend excessive hours on screens suffer from poor eyesight.`（并不是所有孩子都视力差，**仅限定于**长时间盯屏幕的那批孩子！）\n2. **有逗号：非限定性定语从句（补充说明贴纸，绝对禁用 `that`！）**\n   - 作用：前面的名词范围已经很明确了（比如专有名词、独一无二的事物，或者前面**整句话描述的现象**），加逗号只是顺带补充背景或结果。\n   - **铁律**：**逗号后面绝对不能用 `that`！指物只能用 `, which`，指人只能用 `, who / whom`，表所属用 `, whose`**。\n\n> [!TIP] 雅思写作 8 分句型神器：用 `, which + 单数动词` 点评前面整件事！\n> 在大作文论证段写完一个现象后，与其另起一句干巴巴地写 `This is bad. It causes...`，不如直接打个逗号接 **`, which inevitably undermines / fosters / exacerbates ...`**！此时 `which` 指代前面整句话所描述的事实（视为单数，后面动词记得加 `-s`！），因果衔接行云流水，GRA 句法评分直接飙上 8.0！",
+              "examples": [
+                {
+                  "en": "Sentence-modifying ', which': Many commuters spend over two hours in traffic every day, which not only drains their physical energy but also erodes family time.",
+                  "zh": "修饰整句话的 , which 满分模板：许多通勤者每天在堵车中耗费两小时以上，这（指代前面每天堵车两小时整件事，故后面动词用三单 drains 和 erodes！）不仅耗尽了他们的体力，还侵蚀了家庭时光。",
+                  "ttsText": "Many commuters spend over two hours in traffic every day, which not only drains their physical energy but also erodes family time."
+                },
+                {
+                  "en": "Non-restrictive ', who': Solar power, which produces zero carbon emissions during operation, offers a viable alternative to fossil fuels.",
+                  "zh": "插入式非限定定语从句：太阳能——它在运行期间产生零碳排放——为化石燃料提供了可行的替代方案。（Solar power 本身概念已明确，双逗号之间的 which 从句补充其环保优势，注意逗号后绝不能把 which 写成 that！）",
+                  "ttsText": "Solar power, which produces zero carbon emissions during operation, offers a viable alternative to fossil fuels."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "名词性从句双铁律：内部永远锁定“主语+谓语”陈述语序；结构完整无词义用 that，完整表“是否”用 whether，缺主/宾/表用 what！",
+            "同位语 vs 定语从句鉴别：抽象名词（fact/notion/claim）+ that 后句子若完整不缺成分 = 同位语从句（that 绝不能换 which）！",
+            "定语从句选词两步走：从句缺主/宾用关系代词（who/whom/that/which）；从句主干齐全只缺状语用关系副词（where/when/why）；表“……的”用 whose！",
+            "逗号定语从句红线与神技：逗号后严禁用 that！写完现象加 ', which + 三单动词' 可直接指代并评价前面整句话！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "名词性从句写成疑问句倒装语序：'Many parents do not know how can they communicate with teenagers.'",
+              "right": "把情态动词/助动词放回主语后面恢复陈述语序：'Many parents do not know how they can communicate with teenagers.'",
+              "why": "只要进了宾语/主语/表语从句的大门，它就不再是独立问句，而是一个名词零件。保留 `can they` 或 `did he` 的疑问倒装语序是雅思考官一眼就能抓出的典型初级语法错误。"
+            },
+            {
+              "wrong": "看见先行词是地点名词就无脑写 where：'The city where I visited last summer has rich cultural heritage.'",
+              "right": "钻进从句检查成分：visited 后面缺宾语，必须用关系代词：'The city which / that I visited last summer has rich cultural heritage.'",
+              "why": "visit 是及物动词（visit the city），从句里缺少动作承受者（宾语），而 where 是副词，永远无法充当宾语！只有当从句主干完整时（如 The city where I lived），才能用 where。"
+            },
+            {
+              "wrong": "在非限定性定语从句逗号后误用 that，或遗忘单数主谓一致：'Factories dump waste into rivers, that pollute drinking water.'",
+              "right": "逗号后换用 which，且指代前面整件事时谓语用第三人称单数：'Factories dump waste into rivers, which pollutes drinking water.'",
+              "why": "一则英语语法严禁 `, that` 引导非限定性定语从句；二则这里的 which 指代“工厂往河里排污”整件事（单数概念），谓语动词必须加 -s 变成 pollutes！"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m2_l3_q1",
+              "question": "请选出填在下面雅思大作文句子空格处最精准的引导词：'___ governments should subsidize electric vehicles remains a subject of heated debate, because ___ consumers truly care about is charging convenience.'",
+              "options": [
+                "That ... that",
+                "If ... which",
+                "Whether ... what",
+                "What ... whether"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！前半句位于句首作主语从句，结合谓语 'remains a subject of heated debate'（仍是激烈争论的话题）可知“政府是否应该补贴电动车”尚无定论，且句首主语从句表“是否”只能用 Whether（禁用 If）！后半句在 because 从句里作主语从句，'consumers truly care about ___' 介词 about 后面缺宾语（消费者真正关心的“东西”），缺宾语必用 what！"
+            },
+            {
+              "qId": "s0_m2_l3_q2",
+              "question": "对比以下两处下划线部分：① 'a dynamic workplace ___ employees feel respected'；② 'a dynamic workplace ___ attracts top global talent'。两个空格应分别填入什么？",
+              "options": [
+                "where ... which",
+                "which ... where",
+                "where ... where",
+                "that ... what"
+              ],
+              "answerIndex": 0,
+              "explanation": "选 A！用“缺啥补啥法”一秒破题：① 从句 'employees feel respected' 是完整的主系表结构，什么主干成分都不缺，只缺“在这个职场环境中（in the workplace）”的抽象地点状语，故填 where；② 从句 '___ attracts top global talent' 明显缺发出 attracts 动作的主语，缺主语且先行词指物，故填关系代词 which（或 that）！"
+            },
+            {
+              "qId": "s0_m2_l3_q3",
+              "question": "下列哪一句正确使用了雅思写作 8 分句式“非限定性定语从句指代前面整件事”？",
+              "options": [
+                "Teenagers rely excessively on short videos, that shortens their attention span.",
+                "Teenagers rely excessively on short videos, which shortens their attention span.",
+                "Teenagers rely excessively on short videos, which shorten their attention span.",
+                "Teenagers rely excessively on short videos, what shortens their attention span."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！A 项错在逗号后用了 that；D 项错在 what 永远不能引导定语从句（what 前面绝不能有先行词）；C 项错在主谓不一致——这里的 which 不是指复数名词 short videos，而是指代前面“青少年过度依赖短视频”这整件事（单数概念），因此谓语动词必须用单数 shortens！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s0_m2_l4",
+          "title": "第6课：把短句拼成高级长句的胶水（下）——九大状语从句逻辑关系网",
+          "durationMinutes": 40,
+          "skill": "grammar",
+          "summary": "构建时间、原因、条件、让步、对比、目的、结果等九大状语从句高阶逻辑网，彻底斩断中式双连词病句与逗号拼接句（Comma Splice）。",
+          "plainExplanation": "如果把主句比作舞台聚光灯下的男女主角，那么【状语从句】就是导演在主角身后拉开的“时空与逻辑背景幕布”——告诉观众这件事是在什么时间发生的、因为什么原因、在什么前提条件下、或者尽管遇到了什么阻力依然发生了！很多朋友写英文作文之所以像记流水账，要不是满篇只用小学生级别的 because、so、if、when，要不就是顺着中文习惯写出“因为……所以……（Because...so...）”“虽然……但是……（Although...but...）”或者用逗号把两句话硬粘在一起。今天这一课，我们既帮你把连词库一举升级到 8.0 分档次，又帮你把中式连词病彻底除根！",
+          "sections": [
+            {
+              "heading": "1. 九大状语从句全景升级表（从 5.5 分常用词直通 8.0 分学术连词）",
+              "contentMarkdown": "状语从句的使用极其自由：放在主句前面时用逗号隔开（`从属连词 + 从句, 主句.`），放在主句后面时通常连逗号都不用（`主句 + 从属连词 + 从句.`）。想在雅思写作 CC（连贯与衔接）和 LR/GRA 项拿高分，请把你脑海里单调的基础连词升级为下表第三列的 **高阶学术连词**：\n\n| 逻辑关系 | 5.5分高频重复词 | 雅思 7.5–8.0 高阶替换从属连词 | 核心语境与高分用法贴士 |\n| :--- | :--- | :--- | :--- |\n| **① 时间** | `when`、`after` | **`once`**（一旦）、**`as soon as`**、**`the moment`**、**`while`** | `Once habits are formed, they are hard to break.`（一旦……就……） |\n| **② 原因** | `because` | **`since`**、**`as`**、**`given that`**（鉴于）、**`in that`**（原因在于） | `Given that resources are finite, recycling is vital.`（置于句首极显客观学术！） |\n| **③ 条件** | `if` | **`provided that`**（倘若/前提是）、**`as long as`**、**`unless`**（除非） | `unless` = `if ... not`，反面论证大杀器 |\n| **④ 让步** | `although`、`though` | **`even though`**、**`while`**（置于句首表尽管）、**`granted that`** | **句首 `While` 表“尽管”**是剑桥考官范文出镜率第一的句式！ |\n| **⑤ 对比** | `but`（并列连词） | **`whereas`**（然而/反观）、**`while`**（句中表前后对比） | 小作文数据对比之王：`Sales of A rose, whereas those of B plummeted.` |\n| **⑥ 结果** | `so`（并列连词） | **`so + 形/副 + that...`**、**`such + (a/an) 形+名 + that...`** | 表“如此……以至于……”：`such a pressing issue that...` |\n| **⑦ 目的** | `to do`（不定式） | **`so that`**、**`in order that`**（从句常配 `can / may / could`） | `Subsidies are offered so that low-income families can afford college.` |\n| **⑧ 方式** | `like` | **`as`**（正如/按照）、**`just as`**（恰如……一样） | `Just as physical exercise strengthens muscles, reading sharpens the mind.` |\n| **⑨ 地点** | — | **`where`**（在……的地方）、**`wherever`**（无论何地） | `Pollution thrives where environmental laws are lax.`（注意这里前面无名词，是地点状语从句！） |",
+              "examples": [
+                {
+                  "en": "Given that & Whereas: Given that urban land is increasingly scarce, vertical farming offers a promising solution, whereas traditional agriculture demands vast acreage.",
+                  "zh": "原因 + 对比双从句联动：鉴于城市土地日益稀缺（Given that 引导原因状语从句），垂直农业提供了一个颇具前景的解决方案，反观传统农业则需要广阔的耕地面积（whereas 引导鲜明对比从句）。",
+                  "ttsText": "Given that urban land is increasingly scarce, vertical farming offers a promising solution, whereas traditional agriculture demands vast acreage."
+                },
+                {
+                  "en": "Analogy with Just as: Just as biodiversity keeps an ecosystem resilient, cultural diversity enriches human civilization.",
+                  "zh": "方式类比满分句：正如生物多样性使生态系统保持韧性一样，文化多样性也丰富了人类文明。（用 Just as..., 主句... 做类比论证，是冲击写作 8.0 分的殿堂级修辞手法！）",
+                  "ttsText": "Just as biodiversity keeps an ecosystem resilient, cultural diversity enriches human civilization."
+                }
+              ]
+            },
+            {
+              "heading": "2. 斩断母语惯性第一刀！为什么严禁 Although...but... 与 Because...so...？",
+              "contentMarkdown": "在中文里，“因为……所以……”“虽然……但是……”是成对出现的黄金搭档，少写一半反而觉得话没说完。但在英语语法宪法里，有一条不可动摇的 **“句法天平公式”**：\n\n> **`连词数量 = 完整主谓句数量 - 1`**\n\n也就是说：**连接 2 个主谓句，全世界只需要、也只允许出现 1 个连词！**\n为什么要这样规定？因为一旦你在句子开头加了 `Although` 或 `Because`，这句话就已经降级成了 **“从句（随从）”**；如果你在逗号后面的第二句话开头又加一个 `but` 或 `so`，那整句话就没有真正的“主句国王”了，直接沦为残缺病句！\n\n- ❌ 中式病句：`Although online courses are convenient, but they cannot replace face-to-face interaction.`\n- ✅ **地道改法 A（留 `Although` / `While`，删 `but`，可在主句加副词 `still / yet` 增强语气！）**：\n  `Although online courses are convenient, they still cannot replace face-to-face interaction.`\n- ✅ **地道改法 B（删 `Although`，留 `but / yet`）**：\n  `Online courses are convenient, yet they cannot replace face-to-face interaction.`\n\n同理，`Because ... so ...` 必须二选一：要么写 **`Since / Given that A, B.`**，要么写 **`A, so B.`**！",
+              "examples": [
+                {
+                  "en": "Although + still (NO but!): Although automation inevitably displaces certain repetitive jobs, it still generates high-skilled positions in emerging sectors.",
+                  "zh": "虽然……但依然……地道写法：尽管自动化不可避免地取代了某些重复性岗位，但它依然在新兴领域创造了高技能职位。（既有虽然也有转折感，诀窍是保留句首 Although，把后半句违法的 but 换成合法的副词 still！）",
+                  "ttsText": "Although automation inevitably displaces certain repetitive jobs, it still generates high-skilled positions in emerging sectors."
+                },
+                {
+                  "en": "Since (NO so!): Since childhood habits tend to persist into adulthood, nutritional education should begin in primary schools.",
+                  "zh": "因为……所以……地道写法：由于童年习惯往往会延续到成年，营养教育应当从小学就开始。（用了句首原因连词 Since，后半句主句干脆利落直接亮结论，绝不画蛇添足加 so！）",
+                  "ttsText": "Since childhood habits tend to persist into adulthood, nutritional education should begin in primary schools."
+                }
+              ]
+            },
+            {
+              "heading": "3. 雅思论证张力双引擎：让步转折（While）与精准条件（Provided that / Unless）",
+              "contentMarkdown": "为什么有的同学大作文语法没大错，TR（任务回应度）却死活上不了 7.0？因为说话太绝对、缺乏辩证思维（比如“科技百利无一害”“必须彻底禁止私家车”）。雅思考官最欣赏的 8.0 分学术思维，靠的正是两大状语从句引擎：\n\n1. **以退为进引擎——句首 `While` 让步从句（先承认反方一分理，再反手亮出己方九分主旨）**\n   模板：**`While it is true that [对方观点的合理之处], [己方更有力的核心论点].`**\n   这样写既展现了思维的全面客观，又把重心牢牢压在逗号后面的主句上！\n\n2. **滴水不漏引擎——`Provided that`（正面条件）与 `Unless`（反面底线警告）**\n   与其写空泛的 `If the government gives money, it will work`，不如收紧条件边界：\n   - 正面设定前提：**`Provided that strict oversight is maintained, ...`**（只要严格监管得以维持……）\n   - 反面敲响警钟：**`Unless decisive measures are taken immediately, ...`**（除非立即采取果断措施，否则……）——注意：**“主将从现”原则**！当主句表将来结果（`will + do`）时，时间与条件状语从句内部一律用 **一般现在时** 表将来！",
+              "examples": [
+                {
+                  "en": "Concession with While: While it is true that international tourism brings considerable revenue, unchecked visitor numbers can severely degrade fragile heritage sites.",
+                  "zh": "以退为进满分论证句：诚然国际旅游业带来了可观的财政收入，但失控的游客数量会严重破坏脆弱的文化遗产地。（先用 While it is true that... 礼貌让步，主句一剑封喉点出隐患，辩证张力满分！）",
+                  "ttsText": "While it is true that international tourism brings considerable revenue, unchecked visitor numbers can severely degrade fragile heritage sites."
+                },
+                {
+                  "en": "Unless + Present Tense: Unless governments invest in affordable childcare, birth rates in developed nations will continue to decline.",
+                  "zh": "反面条件警示句 + 主将从现：除非政府投资普惠托育服务（条件从句用一般现在时 invest 表将来！），否则发达国家的生育率将继续下降（主句用将来时 will continue）。",
+                  "ttsText": "Unless governments invest in affordable childcare, birth rates in developed nations will continue to decline."
+                }
+              ]
+            },
+            {
+              "heading": "4. 彻底杜绝“逗号拼接句”——从属连词 vs 逻辑副词 vs 介词的铁血边界",
+              "contentMarkdown": "请先看一句 80% 中国考生都写过的“隐形重灾病句”：\n❌ `Public transport is eco-friendly, however, many people still prefer driving.`\n\n你可能会惊讶：“这句哪里错了？平时满大街都这么写啊！”\n**大错特错！** 这叫 **逗号拼接句（Comma Splice）**，在雅思考官眼里是严重句法硬伤！因为 **`however`、`therefore`、`moreover`、`nevertheless` 根本不是连词，它们只是“逻辑副词”**！副词没有胶水粘性，绝对不能只靠逗号把前后两个完整主谓句粘在一起！\n\n请务必把下面这张 **“同义逻辑词三大词性铁血边界表”** 贴在书桌前：\n\n| 词性阵营 | 代表词汇 | 后面接什么？ | 标点符号合法铁律 |\n| :--- | :--- | :--- | :--- |\n| **① 从属连词**（有胶水！） | `although`、`while`、`because`、`since`、`whereas` | **接完整主谓从句** | 一个逗号即可连接主从句：`Although A is true, B happens.` |\n| **② 逻辑连接副词**（无胶水！） | `However`、`Therefore`、`Moreover`、`Nevertheless`、`Consequently` | 修饰后面的独立新句 | **前面必须是句号 `.` 或分号 `;`！后面紧跟逗号 `,`！** 如：`A is true. However, B happens.` 或 `A is true; however, B happens.` |\n| **③ 介词 / 介词短语**（只接名词！） | `despite`、`in spite of`、`due to`、`owing to`、`because of` | **只能接名词或动名词 `doing` 短语**（绝不直接跟主谓句！） | `Despite the high cost, B happens.`（若非要接句子，必须加同位语外壳：`Despite the fact that A is costly, ...`！） |",
+              "examples": [
+                {
+                  "en": "Three ways to express concession cleanly: (1) Although the cost is high, demand grows. (2) The cost is high; however, demand grows. (3) Despite the high cost, demand grows.",
+                  "zh": "同一个“尽管成本高，需求仍在增长”的三种 8 分零瑕疵变形：① 从属连词 Although + 句子, 主句；② 分号 + 逻辑副词 ; however, + 新句；③ 介词 Despite + 名词短语, 主句。能在同一篇作文里交替使用这三种结构，GRA 语法分稳上 8.0！",
+                  "ttsText": "Although the cost is high, demand grows. The cost is high; however, demand grows. Despite the high cost, demand grows."
+                },
+                {
+                  "en": "Due to vs Because: Due to rapid urbanization, green spaces have shrunk dramatically; therefore, municipal authorities must preserve city parks.",
+                  "zh": "介词 + 逻辑副词精准示范：由于快速城市化（介词短语 Due to 后只接名词短语 rapid urbanization），绿地急剧萎缩；因此（分号 ; + 逻辑副词 therefore + 逗号 ,），市政当局必须保护城市公园。",
+                  "ttsText": "Due to rapid urbanization, green spaces have shrunk dramatically; therefore, municipal authorities must preserve city parks."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "句法天平第一铁律：连词数 = 主谓句数 - 1！有 Although / While 绝不写 but；有 Because / Since / Given that 绝不写 so！",
+            "主将从现铁律：当主句表示将来结果（will / can / should do）时，时间（once / when）与条件（if / unless / provided that）从句一律用一般现在时！",
+            "拒绝逗号拼接句（Comma Splice）：However / Therefore / Moreover 是副词不是连词，前面必须打句号（.）或分号（;），绝不能只打逗号连接两句！",
+            "介词 vs 连词边界：Despite / In spite of / Due to 是介词，后面只能接名词或动名词短语（接句子必须补 the fact that）；Although / Because 后面才接完整主谓句！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "把逻辑副词当连词用，造出逗号拼接句：'Fast food is convenient, therefore, busy workers eat it frequently.'",
+              "right": "把 therefore 前面的逗号升级为分号或句号：'Fast food is convenient; therefore, busy workers eat it frequently.'（或改用并列连词 ', so busy workers...'）。",
+              "why": "英语标点就是句法红绿灯。逗号无法隔开两个没有连词的独立主句，这种 Comma Splice 是雅思考官在 6.0 分升 7.0 分关卡重点筛查的硬伤。"
+            },
+            {
+              "wrong": "在介词 despite 或 due to 后面直接跟完整主谓句：'Despite the weather was terrible, the flight departed on time.'",
+              "right": "介词后浓缩为名词短语：'Despite the terrible weather, the flight departed on time.'（或改用连词 'Although the weather was terrible...'，或写 'Despite the fact that the weather was terrible...'）。",
+              "why": "despite（= in spite of）和 due to 的词性是介词（注意 despite 本身就包含 of 的含义，也绝对不能写 despite of！），介词后面只能跟宾语名词，跟主谓句属于词性越界。"
+            },
+            {
+              "wrong": "条件或时间状语从句里多此一举加 will：'Unless citizens will reduce plastic waste, marine life will suffer.'",
+              "right": "严格执行“主将从现”：'Unless citizens reduce plastic waste, marine life will suffer.'",
+              "why": "在 unless / if / provided that / once / as soon as 引导的条件与时间从句中，一般现在时本身就承担了假定未来情况的功能，多写一个 will 反而违背标准英语语法。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m2_l4_q1",
+              "question": "下列四个表达“尽管在线办公节省了通勤时间，但它模糊了工作与生活的界限”的英文句子中，哪一句语法与标点 100% 正确？",
+              "options": [
+                "Although remote work saves commuting time, but it blurs the boundary between work and life.",
+                "Despite remote work saves commuting time, it blurs the boundary between work and life.",
+                "Remote work saves commuting time, however, it blurs the boundary between work and life.",
+                "While remote work saves commuting time, it blurs the boundary between work and life."
+              ],
+              "answerIndex": 3,
+              "explanation": "选 D！逐一排雷：A 项犯了中式双连词 `Although...but...` 禁忌；B 项错在介词 `Despite` 后面直接跟了主谓句（应改为 `Despite saving commuting time`）；C 项犯了逗号拼接句（Comma Splice）错误，`however` 前面必须用句号或分号 `;`。只有 D 项用句首从属连词 `While`（表尽管）连接主从句，地道且优雅！"
+            },
+            {
+              "qId": "s0_m2_l4_q2",
+              "question": "根据“主将从现”原则与高阶条件连词用法，下面哪一句完全无误？",
+              "options": [
+                "Public health will improve significantly provided that authorities will ban smoking in indoor spaces.",
+                "Public health will improve significantly provided that authorities ban smoking in indoor spaces.",
+                "Unless authorities will not ban smoking, public health will decline.",
+                "Due to authorities ban smoking, public health will improve."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！`provided that`（前提是/倘若）引导条件状语从句，主句是将来时 `will improve`，从句必须遵循“主将从现”使用一般现在时 `ban`（排除 A）；C 项 `Unless` 本身就是 `If...not`，既多加了 `will` 又多加了否定 `not`；D 项介词短语 `Due to` 后不能接主谓句。"
+            },
+            {
+              "qId": "s0_m2_l4_q3",
+              "question": "在雅思小作文（Task 1）中想要在同一个长句里对比“核能发电量稳步上升，而反观煤炭消耗量则大幅下跌”，最精准地道的连接词是哪一个？",
+              "options": [
+                "whereas",
+                "despite of",
+                "so that",
+                "unless"
+              ],
+              "answerIndex": 0,
+              "explanation": "选 A！`whereas`（然而/反观）是雅思 Task 1 数据横向对比与 Task 2 正反群体对比的头号学术从属连词：'Nuclear power generation rose steadily, whereas coal consumption declined sharply.' 注意 B 项 `despite of` 根本不存在这个词组（`despite` 后绝不加 `of`）！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s0_m2_l5",
+          "title": "第7课：高级句式的终极瘦身术——非谓语动词（doing / done / to do）三剑客",
+          "durationMinutes": 45,
+          "skill": "grammar",
+          "summary": "吃透“一山不容二虎”的英语句法铁律，掌握 doing（主动进行）、done（被动完成）、to do（目的未来）三大非谓语瘦身神技，让句式紧凑挺拔直冲 8.0 分。",
+          "plainExplanation": "在中文里，我们可以一口气把四五个动词排成一排：“我下班去菜市场买条鱼回家熬汤喝”——每个动词都平起平坐，热闹非凡。可要是按这个习惯直接写成英文 'I finish work go market buy fish cook soup'，雅思考官当场就会晕过去！因为英语世界有一条最高天条：【一山不容二虎】——在没有连词的情况下，一个简单句里只能有一个戴皇冠的“真谓语动词”！那剩下的动词怎么办？总不能删掉不表达吧？聪明的老外发明了“卸甲变身术”：让多余的动词脱掉时态皇冠，变身为 doing、done、to do 这三位“非谓语剑客”，专门在主干旁边打辅助。学会这招，你不仅能看懂阅读里密密麻麻的分词修饰，还能把臃肿的从句一键瘦身成考官最爱的高级精炼句！",
+          "sections": [
+            {
+              "heading": "1. 英语语法第一铁律——“一山不容二虎：一个简单句只能有一个真谓语！”",
+              "contentMarkdown": "我们先看一个中国考生写作里每天都在发生的车祸现场：\n- ❌ `There are millions of graduates look for jobs every year.`\n- ❌ `The government invested billions of dollars build high-speed railways.`\n\n一眼看去意思全懂，为什么却是致命语法错句？\n数一数动词就知道了！第一句里 `are` 已经是真谓语国王了，后面没有任何连词（没有 `who`），怎么能又冒出一个原形真动词 `look`？第二句里 `invested` 已经是真谓语国王了，后面怎么能直接怼一个原形 `build`？\n\n**拯救方法只有两条路**：\n1. **加连词造从句**（第5、6课学的胶水法）：`There are millions of graduates who look for jobs every year.`\n2. **不加连词，把第二个动词“降级”为非谓语动词（更精炼的 8 分瘦身法！）**：\n   - 第一句中，“毕业生”是**主动**找工作，直接把 `look` 变身为 **`looking`**：`There are millions of graduates looking for jobs every year.`\n   - 第二句中，“建高铁”是砸钱的**未来目的**，直接把 `build` 变身为 **`to build`**：`The government invested billions of dollars to build high-speed railways.`",
+              "examples": [
+                {
+                  "en": "One King Rule: Every year, millions of tourists visit Kyoto to admire ancient temples surrounded by autumn leaves.",
+                  "zh": "一山一虎完美示范：每年数百万游客造访京都，去欣赏被秋叶环绕的古老寺庙。（全句没有一个连词，只有一个真谓语动词 visit！后面的 admire 表目的变身为 to admire；surround 表寺庙“被环绕”变身为过去分词 surrounded！三个动词主次分明，丝毫不乱！）",
+                  "ttsText": "Every year, millions of tourists visit Kyoto to admire ancient temples surrounded by autumn leaves."
+                },
+                {
+                  "en": "There be + doing / done: There is growing evidence suggesting that chronic sleep deprivation impairs cognitive function.",
+                  "zh": "There be 句型必考救命公式：有越来越多的证据表明，长期睡眠不足会损害认知功能。（is 已经是真谓语，后面的“表明”由证据主动发出，必须变身为非谓语 suggesting，绝不能写原形 suggest！）",
+                  "ttsText": "There is growing evidence suggesting that chronic sleep deprivation impairs cognitive function."
+                }
+              ]
+            },
+            {
+              "heading": "2. 非谓语三剑客的底层基因画像（doing / done / to do 一眼秒判表）",
+              "contentMarkdown": "到底什么时候该把多余的动词变成 `doing`，什么时候变成 `done`，什么时候变成 `to do`？根本不用死背几十页语法书，只要看透它们骨子里的 **“主动/被动”与“时间方向”两大基因**，一秒就能锁定：\n\n| 非谓语剑客 | 核心基因密码（两句话记死） | 典型充当岗位 | 雅思真题秒判示范 |\n| :--- | :--- | :--- | :--- |\n| **`doing`**（现在分词 / 动名词） | **① 主动发出 + 正在进行/伴随；② 抽象常态事件（当名词用）** | 主语/宾语（动名词）、后置定语、伴随/结果状语 | `students living on campus`（学生**主动**住在校内）；`banning plastic bags`（禁塑这件事作主语） |\n| **`done`**（过去分词） | **被动承受 + 已经完成**（注意：及物动词的 `done` 必含被动！） | 前/后置定语、原因/让步/条件状语 | `data collected from surveys`（数据是**被收集**的，且已收集完！） |\n| **`to do`**（动词不定式） | **目的意图 + 尚未发生/指向未来** | 目的状语、后置定语（尤在 `way / ability / effort / first` 后）、宾语 | `measures to curb crime`（**为了去**遏制犯罪而尚未实施完的措施） |\n\n> [!TIP] 1秒做题/写作自检法：找准“逻辑主语”问主动还是被动！\n> 比如想写“面临预算削减的医院”：`hospitals ___ (face / facing / faced) budget cuts`。\n> - 若用及物短语 `be faced with`（被置于……面前），脱掉 `be` 就剩过去分词 **`hospitals faced with budget cuts`**；\n> - 若用主动用法 `face sth.`（医院主动面对削减），就变成现在分词 **`hospitals facing budget cuts`**！两者在雅思阅读与写作中都是 8 分地道表达，但**绝不能写成 `hospitals faced budget cuts`（混成过去式谓语）或 `hospitals facing with`**！",
+              "examples": [
+                {
+                  "en": "Triad Contrast: Laws enacted last year to protect endangered wildlife have successfully reduced illegal hunting involving rare birds.",
+                  "zh": "三剑客同句巅峰实战：去年颁布的（enacted：法律是“被颁布”且已完成 → done）旨在保护濒危野生动物的（to protect：表目的 → to do）法律，已经成功减少了涉及珍稀鸟类的（involving：狩猎“主动涉及” → doing）非法狩猎。（真正戴皇冠的谓语只有 have reduced！）",
+                  "ttsText": "Laws enacted last year to protect endangered wildlife have successfully reduced illegal hunting involving rare birds."
+                },
+                {
+                  "en": "Infinitive after abstract nouns: The ability to think critically is far more valuable than memorizing isolated facts.",
+                  "zh": "抽象名词后接 to do 定语：批判性思考的能力远比死记硬背孤立的事实更有价值。（在 ability / opportunity / tendency / decision / effort 等名词后，一律用 to do 作后置定语！）",
+                  "ttsText": "The ability to think critically is far more valuable than memorizing isolated facts."
+                }
+              ]
+            },
+            {
+              "heading": "3. 实战瘦身术一：动名词作学术主语 & 分词短语一键压缩定语从句",
+              "contentMarkdown": "在雅思阅读长难句与 8 分写作中，非谓语最常用的第一个战场，就是 **“给定语从句减肥瘦身”**！\n\n仔细观察老外是怎么把啰嗦的 6.0 分定语从句，一键压缩成利落的 8.0 分分词后置定语的：\n- **主动定语从句瘦身公式**：删掉 `who / which / that`，把里面的主动动词直接改成 **`doing`**！\n  - 瘦身前（7词）：`employees who work in high-pressure environments`\n  - **瘦身后（5词）：`employees working in high-pressure environments`**\n- **被动定语从句瘦身公式**：直接删掉 `who / which / that + be (is/are/was/were)`，只保留裸露的过去分词 **`done`**！\n  - 瘦身前（8词）：`fossil fuels which are burned in power stations`\n  - **瘦身后（5词）：`fossil fuels burned in power stations`**\n\n同时别忘了 **动名词短语（`Doing sth.`）作主语** 的威力：相比空洞地写 `If people rely too much on smartphones, it will harm eyesight`，直接把条件浓缩成动名词主语 **`Relying excessively on smartphones impairs eyesight`**，字数省了三分之一，学术密度瞬间翻倍！（注意：**单个动名词短语作主语视为第三人称单数，谓语动词必须加 `-s`**，如 `impairs`！）",
+              "examples": [
+                {
+                  "en": "Gerund Subject + Reduced Relative Clause: Imposing a carbon tax on airlines operating international flights encourages greener aviation technology.",
+                  "zh": "动名词主语 + 分词瘦身定语双连击：对运营国际航班的航空公司（operating international flights 由 which operate... 瘦身而来）征收碳税（Imposing a carbon tax... 动名词短语作单数主语，触发三单谓语 encourages！），能鼓励更环保的航空技术。",
+                  "ttsText": "Imposing a carbon tax on airlines operating international flights encourages greener aviation technology."
+                },
+                {
+                  "en": "Reduced Passive Clause: Children exposed to bilingual environments from an early age tend to develop stronger cognitive flexibility.",
+                  "zh": "被动定语从句瘦身典范：从小接触双语环境的儿童（exposed to... 由 who are exposed to... 一键删掉 who are 瘦身而来！）往往能发展出更强的认知灵活性。",
+                  "ttsText": "Children exposed to bilingual environments from an early age tend to develop stronger cognitive flexibility."
+                }
+              ]
+            },
+            {
+              "heading": "4. 实战瘦身术二：分词作伴随/结果状语（, thereby doing）与“悬垂分词”大坑",
+              "contentMarkdown": "非谓语的第二个高分战场，是放在 **句尾或句首作状语**——这在大小作文里简直是“提分印钞机”：\n\n1. **句尾伴随与自然结果状语（大小作文 8 分万能收尾器！）**\n   - **小作文 Task 1 数据极值/伴随补充**：主句写总体趋势，逗号后直接加 **`, reaching a peak of 75% in 2015`** 或 **`, accounting for nearly a third of the total`**！\n   - **大作文 Task 2 顺理成章的因果推进**：主句写措施或原因，逗号后直接加 **`, thereby / thus + doing...`**（从而导致/促进了……），例如：`Governments can subsidize public transit, thereby alleviating urban traffic congestion.`\n\n2. **句首原因/时间/让步分词状语 —— 警惕头号杀手“悬垂分词（Dangling Participle）”！**\n   当你在句首写 `Doing..., 主语 + 谓语` 或 `Done..., 主语 + 谓语` 时，英语有一条铁血规矩：**句首分词默认的主人，必须 100% 等于逗号后面主句的主语！**\n\n> [!WARNING] 悬垂分词车祸现场（雅思考官扣分重灾区！）\n> - ❌ 错误示范：`Walking into the library, rows of ancient books caught my eye.`\n>   （考官内心崩溃：逗号后面主句的主语是 `rows of ancient books` [一排排古书]，难道是“古书自己长腿走进图书馆”吗？！主语偷换了！）\n> - ✅ 正确修正：**`Walking into the library, I was immediately captivated by rows of ancient books.`**（走进图书馆的是 `I`，主句主语必须老老实实写 `I`！）",
+              "examples": [
+                {
+                  "en": "Task 1 & Task 2 ', thereby doing': Coal consumption plummeted dramatically after 2005, dropping to merely 12% by 2020 and thereby cutting regional air pollution in half.",
+                  "zh": "句尾伴随与自然结果满分示范：2005年后煤炭消耗量急剧暴跌，到2020年降至仅12%（dropping... 数据伴随补充），从而使区域空气污染减少了一半（thereby cutting... 自然结果状语）。",
+                  "ttsText": "Coal consumption plummeted dramatically after two thousand and five, dropping to merely twelve percent by twenty twenty and thereby cutting regional air pollution in half."
+                },
+                {
+                  "en": "Consistent Subject in Fronted Participle: Motivated by generous government grants, hundreds of small enterprises have upgraded their waste-treatment facilities.",
+                  "zh": "句首过去分词原因状语（主语严格一致）：受到丰厚政府拨款的激励（是谁“被激励”？正是逗号后面的主句主语 hundreds of small enterprises！逻辑主语严丝合缝！），数百家小企业升级了废物处理设施。",
+                  "ttsText": "Motivated by generous government grants, hundreds of small enterprises have upgraded their waste-treatment facilities."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "一山不容二虎铁律：无连词的简单句里只准有 1 个真谓语动词！其余动词必须卸甲变身为 doing / done / to do！",
+            "三剑客秒选口诀：主动进行或常态事件用 doing；被动承受且已完成用 done；怀揣目的指向未来用 to do！",
+            "定语从句一键瘦身：删掉 who/which/that + 主动动词变 doing；删掉 who/which/that + be + 保留裸露过去分词 done！",
+            "句首分词防悬垂铁律：Doing / Done..., 主语 + 谓语 —— 逗号后面主句的主语，必须是前面分词动作真正的发出者或承受者！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "在 There be 句型后面直接堆砌第二个原形谓语动词：'There are many young people prefer to live alone nowadays.'",
+              "right": "把第二个动词变身为现在分词后置定语：'There are many young people preferring to live alone nowadays.'（或加 who：'who prefer...'）。",
+              "why": "There are 里的 are 已经占据了整句唯一的真谓语席位！直接再写原形 prefer 属于典型的“双谓语撞车（Double Verb Error）”，是写作 6.0 分以下的标志性硬伤。"
+            },
+            {
+              "wrong": "句首分词逻辑主语与主句主语错位（悬垂分词）：'Faced with rising housing prices, buying an apartment has become difficult for graduates.'",
+              "right": "让真正“面临高房价”的人当主句主语：'Faced with rising housing prices, fresh graduates find it increasingly difficult to buy an apartment.'",
+              "why": "原句逗号后的主语是 buying an apartment（买房这件事），“买房这件事”自己不可能“面临高房价”，真正面临高房价的是 graduates（毕业生）！"
+            },
+            {
+              "wrong": "动名词短语作主语时，被短语末尾的复数名词迷惑，误用复数谓语：'Building new subways and bus lanes ease traffic congestion.'",
+              "right": "锁定核心动名词 Building（建地铁和公交道这一举措），谓语用单数：'Building new subways and bus lanes eases traffic congestion.'",
+              "why": "不管动名词后面带的宾语（subways and bus lanes）有多复数，主语的核心是句首那一个动名词动作 Building（单数概念），因此谓语动词必须加 -s 写成 eases！"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m2_l5_q1",
+              "question": "请根据“一山不容二虎”与非谓语主动/被动规则，选出填入空格完全正确的一项：'Products ___ in local workshops often carry a smaller carbon footprint, ___ eco-conscious consumers.'",
+              "options": [
+                "manufacture ... attract",
+                "manufactured ... attracting",
+                "manufacturing ... attracted",
+                "are manufactured ... attracting"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！先找全句唯一的真谓语国王：`often carry`！既然已经有了真谓语 `carry` 且全句没有连词，前后两个空格都必须用非谓语（排除含真谓语的 A 和 D）。第一个空：产品（Products）是“被制造”的，表被动完成用过去分词 `manufactured`（由 which are manufactured 瘦身而来）；第二个空：碳足迹更小这件事“主动吸引”环保消费者，作伴随结果状语用现在分词 `attracting`！"
+            },
+            {
+              "qId": "s0_m2_l5_q2",
+              "question": "下列四个带有句首分词状语的句子中，哪一句【没有】犯“悬垂分词（逻辑主语不一致）”错误？",
+              "options": [
+                "Equipped with advanced sensors, autonomous vehicles can detect pedestrians in dense fog.",
+                "Equipped with advanced sensors, pedestrians can be easily detected in dense fog.",
+                "Studying abroad for four years, my spoken English improved dramatically.",
+                "To reduce childhood obesity, junk food advertisements should be restricted."
+              ],
+              "answerIndex": 0,
+              "explanation": "选 A！逐一核对逗号后的主句主语：A 项中是谁“被配备了先进传感器（Equipped with...）”？正是逗号后的 `autonomous vehicles`（自动驾驶汽车），严丝合缝！B 项变成了“行人被配备传感器”；C 项变成了“我的口语出国留学四年”（主语应为 I）；D 项需注意虽然不定式表目的有时较宽容，但严谨学术英语中 B 和 C 属于绝对致命的悬垂分词！"
+            },
+            {
+              "qId": "s0_m2_l5_q3",
+              "question": "观察句子：'Investing heavily in preventive healthcare ___ national medical expenditure in the long run.' 空格处应填入哪个谓语动词形式？",
+              "options": [
+                "reduce",
+                "reducing",
+                "reduces",
+                "to reduce"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！句首 `Investing heavily in preventive healthcare`（在预防性医疗上大力投资）是一个完整的动名词短语充当主语，整句话还没有真谓语动词（排除非谓语 B 和 D）。单个动名词短语作主语一律视为第三人称单数，因此谓语必须加 -s 选 `reduces`！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s0_m3",
+      "title": "模块三：沉睡词汇的科学唤醒工程",
+      "lessons": [
+        {
+          "lessonId": "s0_m3_l1",
+          "title": "第8课：拒绝从 abandon 背到绝望——高中3500词词根词缀裂变与 FSRS 科学唤醒法",
+          "durationMinutes": 35,
+          "skill": "vocabulary",
+          "summary": "利用“休眠记忆唤醒原理 + 20组最高频词根词缀裂变 + FSRS 间隔重复算法”，每天 45 分钟无痛激活高中 3500 核心词并顺藤摸瓜解锁学术词汇。",
+          "plainExplanation": "几乎每一位重新拾起英语的成年朋友，书架上都有一本翻烂了前十页（停留在 abandon、aboard、absolute）、后面几百页崭新如初的词汇书。大家总自责自己“年纪大了记性差，以前学的单词全忘光了”。其实脑科学早就证明：你当年高中读过几百遍的那3500个基础词，根本没有从大脑皮层消失，它们只是像好几年没开机落了灰的老电脑一样处于“休眠状态”！从零死抄新词要花10分力气，但用声音和词根把休眠旧词“通电唤醒”只需要2分力气！今天作为 Stage 0 的收官课，我教你一套像查族谱一样一串十的词根裂变术，再手把手教你用好本平台内置的 FSRS 智能记忆引擎，彻底告别从 A 背到绝望的噩梦！",
+          "sections": [
+            {
+              "heading": "1. 为什么按 A-Z 顺序死抄单词必败？成年人“休眠记忆”极速唤醒原理",
+              "contentMarkdown": "为什么背字母表顺序的单词书是一场灾难？因为把 `abandon`（放弃）、`abdomen`（腹部）、`abide`（忍受）、`ability`（能力）放在一起背，大脑会产生极其严重的 **“拼写相似干扰效应”**——越长越像，越背越混，三天后挫败感爆棚直接放弃！\n\n成年人重塑词汇量最高效的策略不是“从零硬塞”，而是 **“旧词带新词 + 场景高频优先 + 间隔重复防遗忘”**：\n1. **第一层（唤醒层）**：用 3–4 周时间快速过一遍本平台配套的 **《高中核心唤醒词库》（3741词）**。遇到眼熟词不默写拼写，只需“听音+看形 1 秒说出大意”即可快速放行，把宝贵时间留给真正陌生的 30% 盲区词。\n2. **第二层（裂变层）**：就像汉字有“三点水（跟水有关）、提手旁（跟手有关）”一样，英语 75% 的中高级学术词汇都是由 **“前缀（定方向）+ 词根（定核心义）+ 后缀（定词性）”** 像乐高一样拼出来的！只要利用你已经认识的一个高中熟词，抠出里面的核心词根，就能顺藤摸瓜解锁 5–8 个雅思 7.0–8.0 分学术大词！",
+              "examples": [
+                {
+                  "en": "Root Fission Demo (spect = look): respect (look back at with admiration) → inspect (look into) → perspective (way of looking through) → prospect (look forward to future) → spectator (person who looks on).",
+                  "zh": "词根裂变奇迹演示：你高中一定认识 respect（尊敬 = 反复回头仰望）！抠出核心词根 spect（看），立刻不费吹灰之力打包记住雅思五大高频词：inspect（检查 = 往里看）、perspective（视角/观点 = 看穿事物的角度）、prospect（前景 = 往前看）、spectator（观众 = 在旁边看的人）！",
+                  "ttsText": "respect, inspect, perspective, prospect, spectator."
+                },
+                {
+                  "en": "From a broader historical perspective, the economic prospects of renewable energy remain remarkably bright.",
+                  "zh": "从更广阔的历史视角（perspective）来看，可再生能源的经济前景（prospects）依然格外光明。（两个由 spect 裂变出的学术词放入真实语境朗读一遍，记忆牢固度胜过干抄50遍！）",
+                  "ttsText": "From a broader historical perspective, the economic prospects of renewable energy remain remarkably bright."
+                }
+              ]
+            },
+            {
+              "heading": "2. 20组雅思最高频词根词缀裂变地图（背 1 顶 10 的造词密码）",
+              "contentMarkdown": "不需要去啃厚达五百页的词源学词典！我们为你浓缩出雅思听说读写出现频率最高、投资回报率最大的 **6 大方向前缀 + 10 大黄金词根 + 4 大词性后缀**：\n\n#### （1）六大方向与正反前缀（只改变方向或正负，不改词性）\n- **`in- / im- / ir- / il-` & `dis- / un-`**（否定/相反，或向内）：`accurate → inaccurate`（不准确的）、`reversible → irreversible`（不可逆转的）、`displace`（取代/使流离失所）。\n- **`re-`**（重新 / 向后）：`renewable`（可再生的）、`rehabilitate`（使康复/改造）。\n- **`pre-`（预先） vs `pro-`（向前/促进）**：`precaution`（预防措施）、`prolong`（延长）、`promote`（促进）。\n- **`sub-`**（在下面 / 次级）：`subway`（地铁）→ `subsidy`（政府补贴 = 在底下托一把的钱）、`subordinate`（下属的/次要的）。\n- **`inter-`（在……之间） vs `trans-`（跨越/转换）**：`interact`（互动）、`transform`（彻底转变）、`transmit`（传播/传输）。\n- **`co- / com- / con-`**（共同 / 聚拢）：`coexist`（共存）、`consensus`（共识 = 共同的感觉）。\n\n#### （2）十大黄金词根裂变全景表（用高中熟词秒解雅思学术词！）\n\n| 核心词根 | 大白话本义 | 你早就会的高中熟词锚点 | 顺藤摸瓜解锁的雅思 7.5–8.0 核心学术词 |\n| :--- | :--- | :--- | :--- |\n| **`port`** | 拿、运、港口 | `import`（进口）、`airport` | `portable`（便携的）、`export`（出口）、`deport`（驱逐出境）、`transport` |\n| **`dict`** | 说、断言 | `dictionary`（字典） | `predict`（预测 = 提前说）、`contradict`（反驳/相矛盾 = 对着说）、`verdict`（裁决） |\n| **`struct`** | 建造、搭建 | `structure`（结构） | `construct`（建造）、`infrastructure`（基础设施 = 底下的建筑）、`obstruct`（阻碍） |\n| **`press`** | 压、挤 | `pressure`（压力） | `depress`（使沮丧/使萧条 = 往下压）、`suppress`（镇压/抑制）、`impress`（留下印象） |\n| **`tract`** | 拉、拽、抽 | `tractor`（拖拉机）、`attract` | `distract`（使分心 = 把注意力拉开）、`extract`（提取 = 往外拉）、`abstract`（抽象的） |\n| **`mit / miss`** | 发送、放出 | `mission`（任务） | `emit`（排放废气/光热 = 往外送）、`transmit`（传播）、`dismiss`（驳回/解雇） |\n| **`duc / duct`** | 引导、带来 | `education`（教育 = 把潜能引出来） | `induce`（诱发/导致）、`deduce`（推断）、`conduct`（实施/传导）、`productive` |\n| **`pos / pon`** | 放置、摆 | `position`（位置） | `impose`（强加/征税 = 往头上放）、`postpone`（推迟 = 往后放）、`expose`（暴露） |\n| **`vis / vid`** | 看见 | `visit`、`video` | `envision`（设想/展望）、`evident`（显而易见的）、`supervise`（监督 = 在上面看着） |\n| **`bio / eco / chron`** | 生命 / 生态 / 时间 | `biology`（生物） | `biodiversity`（生物多样性）、`ecosystem`（生态系统）、`chronic`（慢性的/长期的） |\n\n#### （3）四大词性后缀（一眼认出该站第3课的哪个语法坑位！）\n- **名词后缀**：`-tion / -sion`、`-ment`、`-ity`、`-ance / -ence`（站主语/宾语坑）。\n- **形容词后缀**：`-able / -ible`（可……的）、`-ive`、`-ous`、`-al`（修饰名词或作系动词表语）。\n- **动词后缀**：**`-ize / -ise`**、**`-ify`**、**`-en`**（如 `urban → urbanize` 城市化、`pure → purify` 净化、`wide → widen` 拓宽！）。\n- **副词后缀**：`-ly`（修饰动词、形容词或全句）。",
+              "examples": [
+                {
+                  "en": "Struct & Mit family: Outdated urban infrastructure obstructs public transit, while aging vehicles emit excessive greenhouse gases.",
+                  "zh": "词根实战串烧：老化的城市基础设施（infra[底下]+struct[建]）阻碍了（ob[反着]+struct[建]）公共交通，而老旧车辆排放出（e[向外]+mit[送]）过量的温室气体。",
+                  "ttsText": "Outdated urban infrastructure obstructs public transit, while aging vehicles emit excessive greenhouse gases."
+                },
+                {
+                  "en": "Tract & Chron family: Constant smartphone notifications distract students and can even induce chronic anxiety.",
+                  "zh": "词根实战串烧：持续不断的手机通知分散了学生的注意力（dis[分开]+tract[拉]），甚至可能诱发（in[向内]+duce[引]）慢性（chron[时间长]+ic）焦虑。",
+                  "ttsText": "Constant smartphone notifications distract students and can even induce chronic anxiety."
+                }
+              ]
+            },
+            {
+              "heading": "3. 输入词 vs 输出词“双轨掌握标准”与多感官绑定法",
+              "contentMarkdown": "很多在职学习者之所以坚持不下去，是因为给自己定了一个不可能完成的错误标准：**“我要把雅思 7000 个词每一个都会默写、都会造句！”**\n\n请立刻放下这个执念！即使是英国本土大学教授，他日常写作口语主动调用的词汇也只有他阅读识别词汇量的三分之一左右。冲刺雅思 8.0（听 8.5 + 读 8.5 + 写 7.5 + 说 7.5），你必须执行 **“词汇双轨制”**：\n\n| 词汇轨道 | 目标词量规模 | 对应本平台词书 | 达标验收标准（绝不做无用功！） |\n| :--- | :--- | :--- | :--- |\n| **① 输入型识别词**（阅读 & 部分听力选择题） | **6000 ~ 7500 词** | 高中唤醒、四六级、阅读538考点词、AWL学术570词、雅思7000词 | **“见形知义、听音知义”**：看到英文或听到发音 1 秒内反应出核心中文大意与正负感情色彩即可，**无需默写拼写！** |\n| **② 输出型核心词**（听力填空 + 写作 + 口语） | **2200 ~ 2800 词** | 王陆807听力词、王陆语料库拼写词、口语900句、同义替换升级链 | **“百分百零拼写错误 + 连着词伙一起记”**：听力词做到听到声音手能条件反射写出正确拼写；写作口语词必须连同它的动宾/介词搭配（如 `impose a tax on`）打包记忆！ |\n\n> [!IMPORTANT] 嘴巴和耳朵是最好的记忆胶水\n> 刷词时严禁“哑巴默看”！眼睛看词形、点击喇叭听纯正英/美音、嘴巴照着第1课学的音标大声跟读一遍、再扫一眼短语搭配——调动 **视觉 + 听觉 + 口腔肌肉** 三条神经通路同时编码，记忆留存率是干瞪眼默背的 **4 倍以上**！",
+              "examples": [
+                {
+                  "en": "Productive Collocation Pack: impose strict regulations on... / alleviate financial burdens / foster critical thinking.",
+                  "zh": "输出词必须按“词伙包”整块记忆：对……施加严格监管（不要只背孤零零的 impose，要连着介词 on 一起背！）/ 缓解经济负担 / 培养批判性思维。",
+                  "ttsText": "impose strict regulations on, alleviate financial burdens, foster critical thinking."
+                },
+                {
+                  "en": "Active Recall in Context: Subsidizing public healthcare can effectively alleviate the financial burden imposed on low-income households.",
+                  "zh": "词伙拼装成句：补贴公共医疗能够有效缓解强加在低收入家庭身上的经济负担。（把刚才记的两个词伙 alleviate the financial burden 和 imposed on 像积木一样扣在一起，就是一句纯正 8 分大作文论据！）",
+                  "ttsText": "Subsidizing public healthcare can effectively alleviate the financial burden imposed on low-income households."
+                }
+              ]
+            },
+            {
+              "heading": "4. 本平台 FSRS 智能间隔重复引擎使用指南（四键黄金准则）",
+              "contentMarkdown": "人类大脑遗忘的规律是：**刚学完 24 小时内忘得最快，但只要在“快要忘却还没彻底忘掉”的临界点轻轻提点一次，记忆周期就会从 1 天成倍拉长到 3 天 → 7 天 → 18 天 → 45 天！**\n\n本平台的【核心词库】模块内置了新一代 **FSRS（Free Spaced Repetition Scheduler）间隔重复算法**。为了不让算法失真，也为了让你每天的复习量最科学，在刷词卡片翻开答案后，请严格按照以下标准点击四个反馈键：\n\n| 反馈按钮 | 什么时候点它？（严格按反应速度！） | 系统底层动作与下次复习安排 |\n| :--- | :--- | :--- |\n| **🔴 Again（重来 / 忘了）** | 完全没印象，或想错了意思，或听力核心词拼错了 | 自动加入你的 **专属错词本**，并在短期内高密度重新推送唤醒 |\n| **🟠 Hard（吃力）** | 盯着想了 **超过 3 秒**、或者靠看例句才勉强猜出来 | 判定为记忆脆弱，小幅缩短下次复习间隔，帮你多巩固一轮 |\n| **🟢 Good（良好 — 主力键）** | 在 **1~2 秒内** 准确反应出核心含义与发音 | 沿着最优艾宾浩斯/FSRS 曲线稳步拉长复习间隔（如 3天 → 8天 → 21天） |\n| **🔵 Easy（秒杀）** | 像看到 `apple / happy` 一样 **0.5 秒脱口而出** 的纯熟高中词 | 大幅跳过低效重复，直接推迟到数周后抽查，为你省出时间攻克真盲区！ |\n\n> [!TIP] 在职成人每日“25 + 20 分钟”无痛词汇唤醒 SOP\n> - **早晨或通勤 25 分钟**：打开本平台【核心词库】→ 选择 `高中核心唤醒词库`，大胆给早已烂熟的简单词点 **Easy** 快速清扫，重点把 **Again / Hard** 的生疏词跟读三遍。\n> - **睡前黄金 20 分钟**：大脑在睡眠中会自动整理白天的突触记忆！睡前打开今日复习队列与错词本过一遍，第二天醒来识别率立竿见影飙升至 85% 以上！",
+              "examples": [
+                {
+                  "en": "Spaced repetition works best when you review a word right before it fades from your memory.",
+                  "zh": "间隔重复黄金法则：当你在某个单词即将从记忆中褪色的前一刻复习它，间隔重复的效果最好。（相信 FSRS 算法的每日复习队列，坚持不断卡，词汇雪球会越滚越轻松！）",
+                  "ttsText": "Spaced repetition works best when you review a word right before it fades from your memory."
+                },
+                {
+                  "en": "Consistency beats intensity: forty-five focused minutes every day outweighs cramming for eight hours once a week.",
+                  "zh": "持续胜过突击：每天专注45分钟，远胜于每周突击死磕8小时。（恭喜你学完 Stage 0 全部八课！地基已经重塑完毕，准备好跨进 Stage 1 的学术大门吧！）",
+                  "ttsText": "Consistency beats intensity: forty-five focused minutes every day outweighs cramming for eight hours once a week."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "造词乐高三件套：前缀定方向/正负（in-/dis-/re-/sub-/trans-）+ 词根定核心灵魂（spect看/port运/struct建/tract拉/mit送）+ 后缀定语法词性！",
+            "双轨词汇减负法：6500+ 输入阅读词只需“1秒见形/听音知义”；2500 核心输出词必须“零拼写失误 + 连着动宾/介词词伙整块背”！",
+            "三感官立体编码：看词形 + 点喇叭听音 + 照音标大声跟读出声 = 记忆留存率提升 400%，彻底告别哑巴干抄！",
+            "FSRS 四键黄金标尺：想错/不会点 Again（进错词本）；超 3 秒才想起点 Hard；1-2 秒答对点 Good；0.5 秒烂熟旧词果断点 Easy 快速减负！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "拿出一张白纸，按 A-Z 字母顺序把每个单词连同中文意思机械罚抄 20 遍，嘴巴完全不出声。",
+              "right": "关掉 A-Z 死抄模式，用本平台 FSRS 间隔重复卡片“听音跟读 + 主动回想（Active Recall）”，只在错词本里针对听力核心词练拼写。",
+              "why": "机械抄写时大脑处于“浅层视觉搬运”状态，手酸了脑子却根本没走心，更致命的是没有建立声音档案，导致在雅思听力里听到这个词依然像听天书。"
+            },
+            {
+              "wrong": "只背单个英文词对单个中文词（如只背 impose = 强加，alleviate = 缓解），不看词性和介词/名词搭配。",
+              "right": "输出词一律按“核心词伙（Collocation）”打包输入：impose a heavy tax on...、alleviate poverty / traffic congestion。",
+              "why": "只背单个中文意思，写作文时就会按中文硬凑出 impose people heavy tax 这种扣分病句。雅思写作 LR（词汇资源）7.5–8.0 分的核心评分标准正是“地道精准的词伙搭配（Collocational accuracy）”！"
+            },
+            {
+              "wrong": "刷 FSRS 词卡时爱面子，明明盯着单词憋了 6 秒才蒙出来，却顺手点了 Easy（秒杀）或 Good。",
+              "right": "对自己诚实：凡是犹豫超过 3 秒或需要看例句提示才想起来的词，老老实实点 Hard（吃力）或 Again（重来）。",
+              "why": "在考场高速阅读和一闪而过的听力录音里，你需要的是 1 秒内的直觉反应。诚实点击 Hard / Again 能让算法精准在遗忘临界点拉你一把，避免考场上“看着眼熟就是想不起来”的遗憾。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s0_m3_l1_q1",
+              "question": "已知词根 `tract` 表示“拉、拽”，前缀 `ex-` 表示“向外”，前缀 `dis-` 表示“分开、偏离”。据此推断，在雅思学术阅读中遇到 `extract nutrients` 和 `distract drivers` 分别是什么意思？",
+              "options": [
+                "破坏营养 / 惩罚司机",
+                "提取营养（往外拉出来） / 使司机分心（把注意力拉开）",
+                "储存营养 / 培训司机",
+                "混合营养 / 吸引司机"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！这就是词根词缀裂变法的威力：`ex-`（向外）+ `tract`（拉）= `extract`（提取、提炼、摘录）；`dis-`（分散开）+ `tract`（拉）= `distract`（把注意力从正事上拉开 → 使分心、干扰）。以后哪怕遇到陌生派生词也能一秒拆解出准确方向！"
+            },
+            {
+              "qId": "s0_m3_l1_q2",
+              "question": "针对冲刺雅思总分 8.0 的成年学习者，下列关于“输入型词汇”与“输出型词汇”的备考策略哪一项最科学高效？",
+              "options": [
+                "所有 7000 个雅思单词都必须一视同仁，每个词都要默写 10 遍并背下所有生僻释义",
+                "完全不用管单词发音，只要眼睛认识字母拼写就能听懂雅思听力",
+                "执行双轨制：6500+ 阅读输入词做到“1秒见形/听音知义”即可放行；2500 核心听说写输出词则必须掌握精准发音拼写与地道词伙搭配",
+                "先把整本牛津词典从 A 背到 Z，背完之前绝不开始学语法和做阅读"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！成年人时间宝贵，好钢必须用在刀刃上。阅读高阶大词（如 photosynthesis 光合作用、archaeology 考古学）在阅读中秒认即可；而听力高频场景词（王陆807/语料库）和写作口语通用学术词伙，则需要做到拼写零失误与搭配地道化。"
+            },
+            {
+              "qId": "s0_m3_l1_q3",
+              "question": "在本平台使用 FSRS 间隔重复刷《高中核心唤醒词库》时，遇到一个多年没见但盯着想了 5 秒钟才勉强回忆起意思的单词，最合理的按键选择是？",
+              "options": [
+                "点 Easy（秒杀），因为反正最后想起来了，以后不用再见了",
+                "点 Hard（吃力），告诉算法该词记忆连接尚脆弱，缩短下次复习间隔再巩固一轮",
+                "直接关掉网页从头重背第一页",
+                "只用眼睛看一眼，不发音直接点 Good"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！犹豫 5 秒说明该词在你的大脑里确实存在休眠痕迹，但神经连接还不够自动化，不足以应对雅思阅读与听力的快速反应要求。点击 Hard（吃力）并点击发音按钮大声跟读两遍，算法会在最佳巩固窗口再次推送给你，两轮之后它就会变成 0.5 秒秒杀的铁杆熟词！"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

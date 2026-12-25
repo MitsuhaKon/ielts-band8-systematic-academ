@@ -1,0 +1,835 @@
+{
+  "stageId": 1,
+  "title": "Stage 1：学术桥梁与中英思维重塑期",
+  "overview": "恭喜你稳稳扎牢了 Stage 0 的语音、核心语法与高中唤醒词地基！如果说 Stage 0 帮你备齐了砖瓦，那么 Stage 1 就是从“能看懂简单生活英语（4.5~5.0分）”迈向“真正读懂剑桥学术文章、写出地道西方学术逻辑（5.5~6.5分关键桥梁）”的蜕变分水岭。本阶段将带你掌握40词长难句“括号剥离三步法”、彻底戒掉中式流水句练就8分无灵主语、实现听力Part 1数字拼写零失误，并看穿西方学术段落套路与24大夺命熟词僻义。",
+  "modules": [
+    {
+      "moduleId": "s1_m1",
+      "title": "模块一：长难句外科手术与中英思维转换革命",
+      "lessons": [
+        {
+          "lessonId": "s1_m1_l1",
+          "title": "第1课：40词长难句不再眼晕——长难句外科手术“括号剥离三步法”（上）",
+          "durationMinutes": 45,
+          "skill": "sentence",
+          "summary": "看穿英文“主干极瘦、修饰极胖”的圣诞树构造，用“一圈连词、二打括号、三提主干”三步外科手术法，5秒拆穿任何40词以上的剑桥阅读长难句。",
+          "plainExplanation": "很多朋友刚翻开剑桥雅思阅读真题时，都会倒吸一口凉气：一句话足足占了五行、四十多个单词，中间连个句号都没有！最气人的是，里面的单词明明八成以上都认识，可从左读到右，读到句尾早就忘了句首在讲啥，脑子里只剩一锅浆糊。其实你读不懂长难句，真不是因为脑子笨，而是用“读中文竹竿句”的习惯去硬啃“英文圣诞树”！中文习惯把一长串事情切成一截截五六个字的小短句；而学术英文的主干往往只有五六个词（一棵细细的树干），却在主语和宾语身上挂满了三四十个词的彩灯挂件（后置修饰语）。今天教你一把外科手术刀——只要三步把彩灯挂件打上括号摘下来，再吓人的40词长句也会在5秒钟内现出原形！",
+          "sections": [
+            {
+              "heading": "1. 为什么40个词每个都认识，连起来却像天书？——揭秘英文“圣诞树结构”",
+              "contentMarkdown": "在 Stage 0 第3课我们学过，全天下所有英语句子的核心骨架都逃不出 **SV / SVO / SVP / SVOO / SVOC** 这五种简单结构（通常只有 **4~7 个单词**）。\n\n那剑桥阅读里动辄 **45 个单词** 的句子是怎么膨胀出来的？靠的就是往名词和主干上疯狂挂载 **“三大后置装饰挂件”**：\n1. **介词短语挂件**：`of / in / on / with / from / by / for / between / through + 名词`\n2. **非谓语动词挂件**：`doing...`（主动进行）、`done...`（被动完成）、`to do...`（目的未来）\n3. **定语从句挂件**：`who / which / that / whose / where / when + 从句`\n\n请看这棵“圣诞树”是怎么从 **5 个词的树干** 变身成 **33 个词的阅读真题句** 的：\n- **光秃秃的 5 词树干**：`The decline threatens coastal economies.`（这种下降威胁着沿海经济。）\n- **挂满三大装饰后的 33 词真题长句**：\n  `The rapid decline (in coral reefs) (caused by rising ocean temperatures) (over the past three decades) seriously threatens coastal economies (which rely heavily on marine tourism and commercial fishing).`\n\n发现了吗？！哪怕句子膨胀了 6 倍，它真正想说的核心动作依然只是那 5 个词：**`The decline threatens coastal economies`（下降威胁着沿海经济）**！你以前之所以读晕，是因为一头扎进了“珊瑚礁、海水升温、过去三十年、海洋旅游、商业捕鱼”这些树枝挂件里迷了路，反而没看见最中间那根主树干！",
+              "examples": [
+                {
+                  "en": "Bare Trunk vs Full Tree: The discovery (of ancient cave paintings) (dating back forty thousand years) challenged traditional assumptions (about early human creativity).",
+                  "zh": "树干与挂件透视：把三个圆括号挂件（关于古老洞穴壁画的 / 追溯到四万年前的 / 关于早期人类创造力的）暂时遮住，20个词的长句一秒露出4词极简主干：The discovery challenged traditional assumptions（这一发现挑战了传统假设）！",
+                  "ttsText": "The discovery of ancient cave paintings dating back forty thousand years challenged traditional assumptions about early human creativity."
+                },
+                {
+                  "en": "Public subsidies (allocated to renewable energy startups) (in developing nations) have accelerated the transition (towards low-carbon manufacturing).",
+                  "zh": "树干提取练习：遮住三个括号挂件（分配给可再生能源初创企业的 / 在发展中国家的 / 迈向低碳制造业的），核心主干只有5个词：Public subsidies have accelerated the transition（公共补贴加速了转型）！",
+                  "ttsText": "Public subsidies allocated to renewable energy startups in developing nations have accelerated the transition towards low-carbon manufacturing."
+                }
+              ]
+            },
+            {
+              "heading": "2. 长难句外科手术“括号剥离三步法”标准 SOP",
+              "contentMarkdown": "从今天起，遇到任何超过 25 个词、一眼看不穿的雅思阅读长难句，请严格执行以下 **“一圈、二括、三提”三步外科手术 SOP**（刚开始用铅笔或鼠标在脑海里画，练满 30 句后眼睛会自动秒切！）：\n\n| 手术步骤 | 具体动作指令 | 识别路标词（一眼锁定！） | 这一步解决什么痛点？ |\n| :--- | :--- | :--- | :--- |\n| **第一步：圈连词，切分大板块** | 圈出并列连词与状语从句连词，用斜杠 `/` 把巨无霸长句切成 2~3 个独立小分句 | 并列：`and / but / yet / or`；从属：`although / while / whereas / because / since / if / unless / once` | 把 45 词的“一条大蟒蛇”先斩成两三截各 15 词的“小蚯蚓”，彻底消除视觉压迫感！ |\n| **第二步：打括号，剥离修饰泡沫** | 在每个分句内部，把所有介词短语、非谓语修饰、定语从句以及 `-ly` 副词统统打上圆括号 `(...)` | 介词：`of / in / with / by / for / from`；分词：`doing / done / to do`；定从：`who / which / that / where` | 把压在主语和谓语中间长达十几个词的“夹心泡沫”一次性刮干净！ |\n| **第三步：提主干，再贴回细节** | 把括号外的裸露词汇连起来读出 **“主 + 谓 + 宾/表”**，听懂大方向后，再按需把括号里的修饰贴回去 | 锁定唯一戴时态皇冠的 **真谓语动词**（如 `has transformed / remains / can undermine`） | **先抓森林、再看树木**，永远不会在细节里迷失主旨！ |\n\n> [!IMPORTANT] 找准“真谓语”的黄金窍门\n> 很多同学分不清过去式谓语（`produced`）和过去分词挂件（`produced by...`）。记住：**凡是后面紧跟着 `by / in / from / for` 且没有 `be/have` 助动词护航的 `done`，95% 都是修饰前面名词的过去分词挂件（“被……所……”），继续往后找那个带着 `is / are / was / has / can / will` 或跟宾语的动词，那才是真谓语国王！**",
+              "examples": [
+                {
+                  "en": "Predicate Detective: Food products (imported from overseas markets) (by air freight) generate a substantially larger carbon footprint.",
+                  "zh": "真谓语侦探实战：很多同学一看到 imported 就误以为“食品进口了……”——错！imported 后面紧跟 from... by... 且无助动词，只是“从海外市场通过空运被进口的”过去分词挂件！再往后看，generate（产生）才是全句唯一的真谓语！主干：Food products generate a larger carbon footprint。",
+                  "ttsText": "Food products imported from overseas markets by air freight generate a substantially larger carbon footprint."
+                },
+                {
+                  "en": "While automation eliminates repetitive tasks, / it simultaneously creates lucrative roles (for workers) (equipped with digital skills).",
+                  "zh": "一圈二括全流程：先圈出句首 While 在逗号处切一刀 `/` 分出让步从句与主句；再给主句末尾的介词短语 (for workers) 和过去分词短语 (equipped with digital skills) 打括号；主句核心主干一秒显形：it creates lucrative roles（它创造了高薪岗位）！",
+                  "ttsText": "While automation eliminates repetitive tasks, it simultaneously creates lucrative roles for workers equipped with digital skills."
+                }
+              ]
+            },
+            {
+              "heading": "3. 剑桥真题级 45 词长难句逐层剥壳现场实录",
+              "contentMarkdown": "现在，让我们拿一句足以吓退 80% 初学者的 **剑桥阅读 C1 级 45 词真题长难句**，现场做一次酣畅淋漓的三步剥壳手术：\n\n> **【原始 45 词魔鬼长句】**\n> `Although urban expansion has undeniably boosted regional economic productivity over the past half-century, the severe ecological toll exacted on surrounding wetlands by unregulated construction remains a pressing concern that municipal policymakers can no longer afford to ignore.`\n\n#### 🔪 外科手术三步全记录：\n1. **第一步（圈连词切大块）**：句首发现从属连词 **`Although`**！顺着往后找逗号，在 `half-century,` 处一刀切开！\n   - 前半截是从句（配角铺垫）；**逗号后面的后半截才是全句的重心主句！**\n2. **第二步（给三大修饰泡沫打圆括号）**：\n   - 从句内部：`Although urban expansion has (undeniably) boosted regional economic productivity (over the past half-century),`\n   - 主句内部：`the severe ecological toll (exacted on surrounding wetlands) (by unregulated construction) remains a pressing concern (that municipal policymakers can no longer afford to ignore).`\n3. **第三步（提取光溜溜的极简主干）**：\n   - 从句主干（5词）：**`urban expansion has boosted productivity`**（城市扩张提升了生产力）\n   - 主句主干（5词）：**`the toll remains a concern`**（代价仍然是一个隐忧）！\n4. **第四步（把括号细节顺畅组装成地道中文）**：\n   “尽管过去半个世纪里城市扩张不可否认地提升了区域经济生产力，但无序建设对周边湿地所造成的沉重生态代价，依然是市政决策者再也无法承受去忽视的紧迫隐忧。”\n\n你看！原本 45 个词让人眼晕的庞然大物，剥掉括号后主句骨架竟然只是 **`the toll remains a concern`** 五个词的 SVP 主系表句型！",
+              "examples": [
+                {
+                  "en": "Although urban expansion has undeniably boosted regional economic productivity over the past half-century, the severe ecological toll exacted on surrounding wetlands by unregulated construction remains a pressing concern that municipal policymakers can no longer afford to ignore.",
+                  "zh": "剑桥 45 词标本句完整跟读：建议先点击【🐢 慢速】听一遍意群停顿——母语者在 half-century, 逗号处、construction 主语挂件结束处都会有极其自然的微停顿，用耳朵印证你的括号切分！",
+                  "ttsText": "Although urban expansion has undeniably boosted regional economic productivity over the past half-century, the severe ecological toll exacted on surrounding wetlands by unregulated construction remains a pressing concern that municipal policymakers can no longer afford to ignore."
+                },
+                {
+                  "en": "Researchers (at Cambridge University) (studying bilingual infants) discovered that early exposure (to two languages) enhances executive control (in the prefrontal cortex).",
+                  "zh": "宾语从句混合长句剥壳：刮掉主语后的两个括号 (剑桥大学的) (研究双语婴儿的)，露出主句主谓 Researchers discovered that...；再在 that 宾语从句里刮掉两个介短括号，露出从句核心主干：early exposure enhances executive control（早期接触增强了执行控制力）！",
+                  "ttsText": "Researchers at Cambridge University studying bilingual infants discovered that early exposure to two languages enhances executive control in the prefrontal cortex."
+                }
+              ]
+            },
+            {
+              "heading": "4. 雅思阅读考场提速秘诀：“主干定方向，括号抓考点”",
+              "contentMarkdown": "学会了括号剥离术，不仅能让你 100% 读懂难句，更能在 **60 分钟要做完 3 篇 3000 词阅读、答完 40 道题** 的雅思高压考场上帮你省下一半时间！\n\n在真实考场上，不同题型看“主干”还是看“括号”有着截然不同的战术分工：\n\n| 雅思阅读核心题型 | 考场视线聚焦策略 | 为什么要这样读？ |\n| :--- | :--- | :--- |\n| **段落标题匹配 (List of Headings) / 主旨单选** | **只读主句主干，括号一律跳读！** | 段落主旨永远藏在总起句或转折句的 **核心主谓宾** 里（如 `the toll remains a concern`），括号里的湿地细节根本不影响选大标题！ |\n| **判断题 (TRUE / FALSE / NOT GIVEN)** | **先对主干动作，再死盯括号里的限定词！** | 雅思考官最阴险的陷阱都藏在括号修饰里：比如原文是 `policies (implemented in coastal cities)`，题目偷换成 `policies in all cities`（去掉了括号限定 = FALSE/NG）！ |\n| **摘要填空题 (Summary Completion)** | **用主干语法预判词性，去对应括号里挖原词！** | 先靠题目空格所处的“主谓宾定状”坑位判断该填名词还是形容词，再回到原文对应的括号修饰链里精准抓取同义替换原词！ |\n\n> [!TIP] 本平台配套实训直通车\n> 学完本课和下一课后，强烈推荐前往左侧导航栏的 **【✂️ 长难句手术室】** 模块，亲手拿 25+ 句剑桥 C1-C2 真题长句做剥壳实操训练，把这套三步法练成肌肉本能！",
+              "examples": [
+                {
+                  "en": "TFNG Trap in Modifiers: The vaccine developed recently protects elderly patients suffering from respiratory diseases, rather than the entire population.",
+                  "zh": "括号限定考点演示：主干是 The vaccine protects elderly patients（疫苗保护老年患者），括号 (suffering from respiratory diseases) 进一步缩小范围为“患有呼吸道疾病的老年患者”。若判断题写“该疫苗能保护所有老年人”，一对比括号立刻秒判 FALSE！",
+                  "ttsText": "The vaccine developed recently protects elderly patients suffering from respiratory diseases, rather than the entire population."
+                },
+                {
+                  "en": "Skimming Trunk for Main Idea: Despite widespread enthusiasm among tech investors, fully autonomous driving still faces formidable legal hurdles.",
+                  "zh": "跳读抓主旨演示：跳过句首 Despite 介词短语括号，直接抓取主干 autonomous driving faces formidable legal hurdles（自动驾驶面临严峻法律障碍），3秒锁定该段核心主题为“自动驾驶的法律挑战”！",
+                  "ttsText": "Despite widespread enthusiasm among tech investors, fully autonomous driving still faces formidable legal hurdles."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "长难句圣诞树真相：再长的 50 词剑桥难句，核心骨架依然只有 4~7 个词（五大基本句型），其余 85% 全是三大后置挂件！",
+            "括号剥离三步 SOP：一圈连词切大块（and/but/although/while）→ 二给介短/分词/定从打括号 (...) → 三提裸露主谓宾主干！",
+            "真谓语 vs 过去分词鉴别：名后紧跟 done + by/in/from 且无 be/have 助动词护航 = 必是过去分词修饰挂件，继续往后找真谓语！",
+            "考场提速黄金分工：做段落大意题（Headings）跳读括号只看主干；做细节判断题（TFNG）死盯括号里的范围与时间限定！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "从左往右逐字硬翻，一看到名词后面的过去分词（如 The report published last month...）就当成主句谓语翻译成“报告出版了上个月……”，读到后面真正的谓语 revealed 当场卡壳。",
+              "right": "养成“往后多扫一眼”的习惯：看到 published last month 后面没有宾语且后面还有动词 revealed，立刻给 (published last month) 打上括号，认准 revealed 才是真谓语！",
+              "why": "过去式（did）和过去分词（done）长相一模一样，这是剑桥阅读专门用来迷惑初学者的第一号烟雾弹。用“有无宾语 + 后面有无第二个带时态动词”一秒即可识破。"
+            },
+            {
+              "wrong": "主从复合句里主次不分，把 Although / While 从句里的铺垫内容当成作者的核心观点去选主旨题。",
+              "right": "切开连词后牢记“从句是绿叶，主句才是红花”：Although / While 承认的只是次要背景，逗号后面的主句主干才是作者真正想强调的立场！",
+              "why": "雅思阅读选择题和段落大意题极爱拿 Although 从句里的信息设置高迷惑度干扰项，分清主从句权重能直接避开一半以上的阅读陷阱。"
+            },
+            {
+              "wrong": "遇到长串的 A of B of C in D 介词短语链（如 the impact of rising levels of carbon dioxide in the atmosphere），顺着英文顺序越读越乱。",
+              "right": "给每个介词短语打小括号，理解时“从后往前倒着串”：大气中（in D）→ 二氧化碳（of C）→ 不断上升的水平（of B）→ 的影响（the impact）！",
+              "why": "英文后置定语的排列顺序与中文前置定语恰好呈镜像反转，“先抓最前面的核心词 impact，再从后往前卷回来”是最符合中国人直觉的秒懂法。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s1_m1_l1_q1",
+              "question": "请用“括号剥离三步法”找出下面这句 29 词学术长句的【真正主句主语 + 真谓语动词】：'The strict regulations imposed on chemical factories located near major rivers by the central government last year have dramatically improved local water quality.'",
+              "options": [
+                "regulations + imposed",
+                "chemical factories + located",
+                "The strict regulations + have improved",
+                "the central government + improved"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！来现场打括号：`The strict regulations (imposed on chemical factories) (located near major rivers) (by the central government) (last year) have (dramatically) improved local water quality.` 看到了吗？imposed 和 located 后面都紧跟介词短语且没有助动词，全是层层嵌套的过去分词后置定语挂件！刮掉所有括号后，裸露的核心主谓宾是：`The strict regulations have improved local water quality`（严格法规改善了当地水质）！"
+            },
+            {
+              "qId": "s1_m1_l1_q2",
+              "question": "分析长句：'While digital textbooks significantly reduce printing costs for universities, physical books annotated by hand still foster deeper long-term memory retention among students.' 作者在这句话里真正想强调的核心重点是什么？",
+              "options": [
+                "电子教材能为大学大幅降低印刷成本",
+                "大学应该全面取消纸质书改用电子教材",
+                "手写批注的纸质书依然能帮助学生形成更深层的长期记忆留存",
+                "学生在课堂上不喜欢记笔记"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！第一步圈出句首让步连词 `While`（尽管）并在逗号处切开：前半句“电子教材省成本”只是让步从句的次要铺垫（干扰项 A 就藏在这里！）；逗号后面的主句剥离括号 `(annotated by hand)` 和 `(among students)` 后，主干是 `physical books still foster deeper long-term memory retention`，这才是作者真正力挺的核心论点！"
+            },
+            {
+              "qId": "s1_m1_l1_q3",
+              "question": "在雅思阅读考场上做【段落标题匹配题（List of Headings）】时，遇到长达 45 词的总起长难句，最高效的阅读策略是？",
+              "options": [
+                "把括号里的每一个生僻地名、年份和专有名词都在草稿纸上逐字翻译出来",
+                "快速给介词短语、分词和定语从句打上隐形括号跳读，第一时间锁定主句的“主 + 谓 + 宾/表”大方向",
+                "只看句末最后一个括号里的最后一个单词来猜整段意思",
+                "直接跳过所有超过 20 个词的长句不看"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！段落大意题考的是宏观主旨（森林），而不是细枝末节（树叶）。用括号剥离法直接抓取主句主干，不仅能 5 秒锁定正选 Heading，还能完美免疫考官用括号里的局部例子捏造的“以偏概全”干扰项！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s1_m1_l2",
+          "title": "第2课：硬骨头长难句拆解——倒装、强调、插入语与并列省略结构（下）",
+          "durationMinutes": 45,
+          "skill": "sentence",
+          "summary": "攻克令无数考生卡壳的四大变异特殊句式（否定/Only部分倒装、It is...that强调句、双逗号/双破折号插入语、并列对称省略），既能秒懂C2阅读又能反哺8分写作。",
+          "plainExplanation": "上一课学会了“括号剥离三步法”，普通长难句在你面前已经没有秘密了。但在剑桥阅读冲 8.5 分的高难篇章里，你还会遇到四种“不按常理出牌的硬骨头变异句”：明明结尾是句号，句子开头却长得像疑问句（倒装句）；明明是个简单意思，偏要套一层 It was...that 的壳子（强调句）；主语刚露个头，半路突然杀出两个破折号塞进十五个词把谓语挤到天边（插入语）；还有 and 后面莫名其妙缺胳膊少腿（并列省略）。别怕！这四大变异句其实就是老外用来耍帅强调的“固定魔术套路”，今天把它们的魔术机关拆穿，你不仅阅读不再卡壳，还能顺手偷师两招写进大作文里惊艳考官！",
+          "sections": [
+            {
+              "heading": "1. 否定词与 Only 句首“部分倒装”一秒还原术（附赠写作 8 分模板！）",
+              "contentMarkdown": "当你在阅读里看到一句话以句号结尾，前半截却写着 `Seldom have scientists witnessed...` 或 `Not only does exercise strengthen...` 时，千万别懵！\n\n这叫 **部分倒装（Partial Inversion）**。老外的心理逻辑很简单：**为了强烈突出“绝不、很少、不仅、只有”这种语气，他们故意把否定词或 `Only + 状语` 拎到句子最开头；而一旦这些强气场词霸占了句首，主句就必须把助动词/情态动词/be动词（`do/does/did/have/can/will/is`）提到主语前面去，摆出一般疑问句的架势来致敬！**\n\n| 句首倒装触发器 | 倒装结构公式（长得像疑问句，其实是陈述句！） | 1秒还原正常语序阅读法 & 写作 8 分造句示范 |\n| :--- | :--- | :--- |\n| **① `Not only... (but also...)`** | **`Not only + 助动词 + 主语 + 动词原形..., but...`**（前倒后不倒！） | `Not only does tourism generate revenue, but it also creates jobs.`（把 `does` 放回 `tourism` 后就是 `tourism generates...`！） |\n| **② 否定频率/程度副词句首** | **`Never / Seldom / Rarely / Little / Hardly + 助动词 + 主语 + 动词`** | `Rarely do consumers realize the hidden ecological cost of fast fashion.`（消费者极少意识到快时尚隐藏的生态代价。） |\n| **③ `Only + 状语/从句` 句首** | **`Only by doing / Only when... / Only in this way + can/will + 主语 + do`** | **大作文结尾段封神句**：`Only by combining strict legislation with public education can we curb cybercrime.` |\n| **④ `Under no circumstances`** | **`Under no circumstances / By no means + should/can + 主语 + do`** | `Under no circumstances should economic growth be pursued at the expense of public health.`（绝不能以牺牲公众健康为代价追求经济增长！） |\n\n> [!TIP] 考场写作 8 分偷师技\n> 一篇 270 词的大作文里，**不需要多，只要在主体段用一句 `Not only does..., but...`，或者在结尾总结段亮出一句 `Only by doing A and B can governments truly resolve...`**，考官看到这种零失误的高阶倒装结构，GRA（语法多样性）评分立刻高看一眼！",
+              "examples": [
+                {
+                  "en": "Only + Inversion: Only when renewable energy becomes economically competitive with fossil fuels will developing nations phase out coal plants.",
+                  "zh": "Only + 状语从句触发主句倒装：只有当可再生能源在经济上具备与化石燃料抗衡的竞争力时，发展中国家才会逐步淘汰燃煤电厂。（注意：倒装永远发生在后面的主句 will developing nations phase out，前面的 when 从句内部绝不倒装！）",
+                  "ttsText": "Only when renewable energy becomes economically competitive with fossil fuels will developing nations phase out coal plants."
+                },
+                {
+                  "en": "Not only + Little Inversion: Not only did the ancient aqueduct supply fresh water to Rome, but little did its builders imagine that it would stand for two millennia.",
+                  "zh": "双倒装阅读高难句拆解：这座古老引水渠不仅曾为罗马供应淡水（把 did 还原回去即 supplied），而且它的建造者们几乎未曾料想到它会屹立两千年之久（little 置首表否定“几乎不”，把 did 还原回去即 its builders little imagined）。",
+                  "ttsText": "Not only did the ancient aqueduct supply fresh water to Rome, but little did its builders imagine that it would stand for two millennia."
+                }
+              ]
+            },
+            {
+              "heading": "2. 强调句型 It is / was ... that / who ... 的“剥壳检验法”",
+              "contentMarkdown": "在 Stage 0 第5课我们学过形式主语（`It is undeniable that...`），而在 Stage 1 阅读里你经常会撞见它的孪生兄弟——**强调句型（Cleft Sentence）**：\n> **`It is / was + [被聚光灯强调的任意成分：主语 / 宾语 / 时间 / 原因状语] + that / who + 句子其余部分.`**\n\n比如普通句：`Pasteur discovered the vaccine in 1885.`\n如果老外想拿聚光灯死死照住“是在 1885 年（而不是别的年份）”，就会套上强调句外壳写成：`It was in 1885 that Pasteur discovered the vaccine.`\n特别是雅思阅读最爱考的 **“直到……才……”强调句**：\n> **`It was not until [某时间 / 某事件] that [主句动作真正发生].`**\n\n> [!IMPORTANT] 1秒“剥壳检验法”：一眼分清强调句 vs 形式主语从句！\n> 用手直接遮住 **`It is / was`** 和后面的 **`that / who`**：\n> - 如果剩下的词拼在一起，**不用增删一个字就能组成一句 100% 语法完整通顺的话** → 必是 **强调句**！（理解时直接按还原后的句子读，再给被强调部分加个“正是……”语气即可！）\n> - 如果遮住后剩下的词根本不成句（比如遮掉 `It is undeniable that` 只剩 `undeniable...` 悬在空中） → 那就是 **形式主语从句**！",
+              "examples": [
+                {
+                  "en": "It was not until... that...: It was not until the invention of the electron microscope in the 1930s that biologists could observe viral structures directly.",
+                  "zh": "剑桥阅读高频考点句型：直到20世纪30年代电子显微镜发明之后，生物学家才得以直接观察病毒结构。（剥掉 It was 和 that，剩下 Not until the invention... biologists could observe... 完全通顺！阅读判断题若问“1920年生物学家能否直接观察病毒”，一秒判 FALSE！）",
+                  "ttsText": "It was not until the invention of the electron microscope in the nineteen thirties that biologists could observe viral structures directly."
+                },
+                {
+                  "en": "Emphasizing Cause: It is precisely because early childhood experiences shape neural pathways so profoundly that preschool education deserves greater public funding.",
+                  "zh": "强调原因状语从句的 8 分句式：正是因为童年早期经历如此深远地塑造了神经通路，学前教育才值得获得更多的公共资金投入。（剥掉 It is 和 that，就是一句标准的 Because 从句 + 主句！）",
+                  "ttsText": "It is precisely because early childhood experiences shape neural pathways so profoundly that preschool education deserves greater public funding."
+                }
+              ]
+            },
+            {
+              "heading": "3. 双逗号、双破折号与同位语“插入语”跨栏跳读法",
+              "contentMarkdown": "雅思考官制造阅读障碍的第三种惯用伎俩，叫做 **“主谓大劈叉（插入语 Interrupters）”**：主语刚刚说完，还没等谓语动词出场，考官突然用 **一对双逗号 `, ... ,`** 或 **一对双破折号 `— ... —`** 在主语和谓语正中间硬塞进 10~20 个词的同位语解释或作者评注！\n\n常见三类插入拦路虎：\n1. **双破折号 / 双逗号同位语解释**：`The hippocampus — a seahorse-shaped structure buried deep within the temporal lobe — plays a pivotal role in spatial navigation.`\n2. **学术态度评注插入语**：`, however,`、`, in contrast,`、`, more importantly,`、`, according to a recent longitudinal study,`、`, experts argue,`。\n3. **让步/条件分词插入**：`, if left unchecked,`（倘若放任不管）、`, albeit costly at first,`（尽管起初代价高昂）。\n\n**破解秘诀——“跨栏连线跳读法”**：\n只要在主语后面看到 **第一个逗号或第一个破折号**，眼睛立刻像跨栏运动员一样往后扫描寻找 **配对的第二个逗号或第二个破折号**，先把中间整段插入语当成大括号直接跳过，让主语和后面的真谓语瞬间胜利会师！（如上句跳过双破折号，一秒接通 **`The hippocampus plays a pivotal role in spatial navigation`**——海马体在空间导航中起核心作用！哪怕你不认识 `seahorse-shaped` 和 `temporal lobe`，也丝毫不影响做题！）",
+              "examples": [
+                {
+                  "en": "Double-dash Interrupter: Geoengineering — the deliberate large-scale manipulation of Earth's climate system to counteract global warming — remains deeply controversial among atmospheric scientists.",
+                  "zh": "双破折号跨栏实战：看到生词 Geoengineering（地球工程）别慌！后面双破折号其实就是考官免费送你的名词解释（为抵消全球变暖而对地球气候系统进行的大规模蓄意干预），跨过双破折号直接接通主干：Geoengineering remains deeply controversial（地球工程依然极具争议）！",
+                  "ttsText": "Geoengineering, the deliberate large-scale manipulation of Earth's climate system to counteract global warming, remains deeply controversial among atmospheric scientists."
+                },
+                {
+                  "en": "Double-comma Clause Interrupter: Unchecked artificial intelligence, if deployed without ethical safeguards, could exacerbate socioeconomic inequality.",
+                  "zh": "双逗号条件插入：不受约束的人工智能——倘若在缺乏伦理安全保障的情况下加以部署——可能会加剧社会经济不平等。（跳过双逗号插入语 if deployed...，主干 Unchecked AI could exacerbate inequality 清晰无比！）",
+                  "ttsText": "Unchecked artificial intelligence, if deployed without ethical safeguards, could exacerbate socioeconomic inequality."
+                }
+              ]
+            },
+            {
+              "heading": "4. 并列对称与公因式省略找回术（and / but / rather than / as well as）",
+              "contentMarkdown": "最后一块硬骨头，是长句后半截出现 **`and`、`but`、`or`、`rather than`（而不是）、`not... but...`、`more... than...`** 时，英文为了避免啰嗦，会把前面已经出现过的相同主语、助动词或介词像数学提取公因式一样 **直接省略掉**！\n\n一旦看不出谁和谁并列，整句话的后半截就会彻底理解歪。教你 **“从并列词往右看第一个词的词性，倒推往左找双胞胎”** 铁律：\n\n| 并列词右边紧跟的第一个零件 | 往左倒推寻找它的“对称双胞胎” | 真实长句拆解示范 |\n| :--- | :--- | :--- |\n| **`and / rather than + to do`**（或省略 `to` 的原形） | 往左找前面的 **`to do`**！ | `Schools ought to inspire curiosity rather than (to) force rote memorization.`（`force` 与 `inspire` 并列，而不是和主句谓语 `ought` 并列！） |\n| **`and + that...`** | 往左找前面的第一个 **`that` 宾语从句**！（注意第二个 `that` 绝对不能省！） | `Studies show [that sleep consolidates memory] and [that chronic insomnia impairs judgement].`（两个 `that` 都是 `show` 的宾语！） |\n| **`and + 过去分词 done`** | 往左找前面的 **`be / have + done`**（公用前面的 `has been / was`！） | `Raw data are collected via sensors, filtered by algorithms, and stored in encrypted clouds.`（三个过去分词公用前面的 `are`！） |\n| **`of / in / for... + and + of / in / for...`** | 两个介词短语并列修饰同一个核心名词！ | `an understanding [of historical context] and [of cultural nuances]` |",
+              "examples": [
+                {
+                  "en": "Parallel 'that' clauses: Longitudinal studies confirm that regular aerobic exercise slows cognitive aging and that social engagement further protects elderly individuals against dementia.",
+                  "zh": "双宾语从句并列拆解：看到句中 and that... 立刻往左找第一个 that！原来 confirm 后面带了两个并列的大宾语箱子：纵向研究证实 ① 规律有氧运动延缓认知衰老，且证实 ② 社交参与进一步保护老年人免受痴呆症侵害。",
+                  "ttsText": "Longitudinal studies confirm that regular aerobic exercise slows cognitive aging and that social engagement further protects elderly individuals against dementia."
+                },
+                {
+                  "en": "Parallelism with rather than: Modern museums strive to engage visitors through interactive exhibits rather than merely display static artifacts behind glass cases.",
+                  "zh": "rather than 对称省略拆解：rather than 后面紧跟动词原形 display，往左找双胞胎——它和 strive to 后面的 engage 并列（省略了公因式 to）！译为：现代博物馆致力于通过互动展览吸引游客，而不是仅仅把静态文物陈列在玻璃柜后面。",
+                  "ttsText": "Modern museums strive to engage visitors through interactive exhibits rather than merely display static artifacts behind glass cases."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "部分倒装识别与造句：否定词（Not only / Rarely / Seldom / Never / Under no circumstances）或 Only+状语 冲到句首 → 主句助动词/情态动词必提到主语前！",
+            "强调句 1 秒剥壳检验：遮掉 It is/was 和 that/who，剩余部分若一字不改仍成完整句 = 100% 强调句；尤其牢记 It was not until A that B（直到A才B）！",
+            "双标点插入语跨栏法：主语后一见首个逗号或破折号，立刻找配对的第二个逗号或破折号，整块跳过先让主语与真谓语会师！",
+            "并列省略找双胞胎：看 and / but / rather than 右边第一个词的形态（to do / done / that / 介词），往左倒推寻找同形态双胞胎补齐公因式！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "在写作中模仿 Only 倒装句时，误把 Only 后面的状语从句倒装了，而后面的主句却没倒装：'Only when can governments enforce laws we will stop pollution.'",
+              "right": "死记“从句永不倒，主句才倒装”：'Only when governments enforce laws will we stop pollution.'",
+              "why": "Only when governments enforce laws 整体只是一个时间状语零件，真正受句首 Only 气场影响需要倒装的是后面的核心主句（把 will 提到主语 we 前面）！"
+            },
+            {
+              "wrong": "读到 'It was not until the 1990s that solar panels became affordable' 时，看到前面的 not 就误以为“1990年代太阳能板依然买不起”。",
+              "right": "把 not until... that... 整体译为肯定转折“直到……才……”：20世纪90年代之前买不起，到了90年代终于变得买得起了！",
+              "why": "这是雅思阅读 TRUE / FALSE / NOT GIVEN 判断题的经典时间分界线陷阱！not until T that X 意味着：T 之前为否（False），T 时刻及之后为是（True）。"
+            },
+            {
+              "wrong": "被双逗号插入语里的复数名词带偏主谓一致：'The primary objective, alongside several secondary goals, are to reduce waste.'",
+              "right": "跨过双逗号插入语，主谓一致严格对齐真正的单数主语 objective：'The primary objective, alongside several secondary goals, is to reduce waste.'",
+              "why": "双逗号之间的 alongside / as well as / together with / including 短语只是附庸插入泡沫，绝对不改变前面真正主语的单复数！"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s1_m1_l2_q1",
+              "question": "想在雅思大作文结尾段用【Only + 状语部分倒装】写出 8 分亮眼总结句：“只有通过投资农村教育，我们才能弥合城乡收入差距。”下列哪一句语法 100% 正确？",
+              "options": [
+                "Only by investing in rural education we can narrow the urban-rural income gap.",
+                "Only by investing in rural education can we narrow the urban-rural income gap.",
+                "Only by invest in rural education can we narrow the urban-rural income gap.",
+                "Only when can we invest in rural education we narrow the urban-rural income gap."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！`Only + 介词短语状语（by investing in rural education）` 置于句首时，后面的主句必须发生部分倒装——把情态动词 `can` 提到主语 `we` 前面，变成 `can we narrow...`！A 项漏了倒装；C 项介词 by 后面误用了动词原形 invest；D 项错把从句倒装而主句没倒装。"
+            },
+            {
+              "qId": "s1_m1_l2_q2",
+              "question": "阅读剑桥真题句：'It was not until the mid-twentieth century, when antibiotics became widely available, that mortality rates from bacterial infections plummeted.' 根据此句，下列哪项判断为 TRUE？",
+              "options": [
+                "20世纪中期以后，细菌感染的死亡率依然居高不下",
+                "在20世纪中期抗生素广泛普及之前，细菌感染的死亡率就已经大幅暴跌了",
+                "直到20世纪中期抗生素广泛普及之时，细菌感染的死亡率才急剧下降",
+                "抗生素导致了细菌感染死亡率的上升"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！用两招瞬间破题：① 先跳过双逗号插入语 `, when antibiotics became widely available,`；② 识别出 `It was not until [20世纪中期] that [细菌感染死亡率暴跌 plummeted]` 强调句型——意思是20世纪中期之前死亡率很高，直到20世纪中期抗生素普及后才急剧下降！"
+            },
+            {
+              "qId": "s1_m1_l2_q3",
+              "question": "请跨过插入语并检查主谓一致，选出填入空格最准确的一项：'A balanced diet — together with seven hours of uninterrupted sleep and regular outdoor workouts — ___ essential for long-term cardiovascular health.'",
+              "options": [
+                "are",
+                "is",
+                "being",
+                "were"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！看到双破折号 `— together with ... workouts —` 立刻施展“跨栏跳读法”直接跳过！双破折号前面真正的主句主语是单数名词短语 `A balanced diet`，陈述普遍科学事实用一般现在时单数谓语 `is`！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s1_m1_l3",
+          "title": "第3课：戒掉“中式流水句”——中英底层思维转换与无灵主语（Inanimate Subject）造句术",
+          "durationMinutes": 45,
+          "skill": "writing",
+          "summary": "深度剖析中英文“意合人称流水句 vs 形合物称树状句”的底层基因差异，掌握无灵主语四大家族与静态名词化升格术，让写作一步跨越 6.0 分天花板。",
+          "plainExplanation": "很多同学背了几千个大词、从句也没语法错，可每次找考官批改作文，分数永远死死卡在 5.5 或 6.0 分，评语总是那句让人抓狂的“不够地道自然（Reads like translated Chinese）”。问题到底出在哪？出在你的“主语习惯”和“动词密度”上！咱们中国人说话最讲“以人为本”，十句话里有九句开头都是“我们应该……”“人们认为……”“如果大家多开车，大家就会遇到堵车，然后大家上班就会迟到”——像竹竿一样一截截往下淌，全是人当主语、全是小动词。而地道学术英文恰恰相反，老外极度克制使用 People / We / You，他们最喜欢让“没有生命的抽象名词、时代趋势、政策、科技”站上C位当主语！今天把脑子里的这根弦拧过来，你写出的每一句话都会瞬间散发出剑桥考官范文的高级质感！",
+          "sections": [
+            {
+              "heading": "1. 中英底层基因大碰撞：“人称意合竹节句” vs “物称形合树状句”",
+              "contentMarkdown": "语言学家早就总结出了中文与学术英文最核心的四条基因鸿沟。看清下面这张表，你就明白为什么直译中文永远拿不到雅思写作 7.5+：\n\n| 思维维度 | 中文母语惯性（导致写作卡在 5.5~6.0 分） | 西方学术英语基因（冲击 7.5~8.0 分的核心密码） |\n| :--- | :--- | :--- |\n| **① 主语偏好（人称 vs 物称）** | **有灵主语泛滥**：开口闭口 `People / We / Students / Government should...` | **无灵主语（物称）唱主角**：用客观现象、科技、时间、地点、抽象概念当主语驱动全句！ |\n| **② 动态 vs 静态（动词 vs 名词）** | **多动词连动流水**：一句话连用四五个小动词描述过程（“人们砍树、破坏森林、导致水土流失”） | **高度静态名词化（Nominalization）**：把动作浓缩成抽象名词短语（`Deforestation triggers severe soil erosion.` 仅 5 词搞定！） |\n| **③ 连接方式（意合 vs 形合）** | **意合（靠意思顺延）**：不爱写连词，几个逗号一路滑到底 | **形合（靠语法骨架锁死）**：严格使用从属连词、分词状语 `, thereby doing` 或介词短语显性标明逻辑 |\n| **④ 语气视角（主观说教 vs 客观分析）** | 喜欢喊口号：`We must protect our mother earth!`（口号式说教在学术写作中扣分！） | 冷静客观陈述因果：`Preserving fragile ecosystems is imperative for sustainable development.` |",
+              "examples": [
+                {
+                  "en": "Chinglish vs Band 8 Mindset: [5.5分人称句] Nowadays, people have smartphones, so people can work anywhere easily. → [8.0分无灵主语句] The proliferation of smartphones empowers modern professionals to work remotely with unprecedented ease.",
+                  "zh": "思维跨代升级对比：5.5分句连用两个 people 和平庸的 have / work；8.0分句直接把“智能手机的普及（The proliferation of smartphones）”推上主语宝座，搭配黄金及物动词 empowers sb. to do（赋能某人做某事），一句话顶两句，地道至极！",
+                  "ttsText": "The proliferation of smartphones empowers modern professionals to work remotely with unprecedented ease."
+                },
+                {
+                  "en": "Static Nominalization: [5.5分多动词] Because more and more old people live longer and fewer babies are born... → [8.0分名词化主语] Rising life expectancy coupled with declining birth rates...",
+                  "zh": "静态名词化奇迹：把“老人活得更久、婴儿出生更少”两个啰嗦小分句，直接浓缩成两个挺拔的名词短语“不断上升的预期寿命 + 持续下降的出生率”，学术气场瞬间拉满！",
+                  "ttsText": "Rising life expectancy coupled with declining birth rates poses a severe challenge to pension systems."
+                }
+              ]
+            },
+            {
+              "heading": "2. 写作 6.0 跃升 7.5+ 的分水岭：无灵主语（Inanimate Subject）四大家族",
+              "contentMarkdown": "所谓 **无灵主语（Inanimate Subject）**，就是 **“主语是没有生命的时间、地点、科技、政策、趋势或抽象心理，而谓语却配上一个原本充满力量感的动作动词”**！\n\n无需自己瞎编，雅思考官范文里 90% 的无灵主语句都出自以下 **四大黄金家族公式**，直接套用零风险、高回报：\n\n| 无灵主语家族 | 万能 8 分句式公式 | 黄金动词弹药库 | 雅思 Task 1 & Task 2 真题级套用示范 |\n| :--- | :--- | :--- | :--- |\n| **① 时间 / 地点作主语**（替代 `In the past 20 years, there were...`） | **`[时间段 / 城市国家] + witnessed / saw / experienced + [巨大变化名词]`** | `witnessed`（见证了）、`saw`、`experienced`、`underwent` | `The past two decades have witnessed a dramatic surge in urban population.`（大小作文开篇神句！） |\n| **② 科技 / 政策 / 教育作主语**（替代 `With X, people can do...`） | **`[科技/政策/活动] + enables / allows / prompts / compels + sb. + to do`** | 正面赋能：`enable / empower / allow / encourage`；推动迫使：`prompt / drive / compel / force` | `Flexible working hours enable parents to strike a healthier work-life balance.` |\n| **③ 负面环境 / 不良习惯作主语**（替代 `Because of X, people lose...`） | **`[负面因素] + deprives sb. of sth. / erodes / undermines + [好事物]`** | `deprive sb. of`（剥夺某人的……）、`erode`（侵蚀）、`undermine`（削弱）、`jeopardize`（危及） | `Excessive screen time deprives adolescents of vital face-to-face social interaction.` |\n| **④ 某种趋势的激增或匮乏作主语**（因果论证之王！） | **`The [激增/匮乏/普及] of X + triggers / fuels / exacerbates / alleviates + Y`** | 引发恶化：`trigger / breed / fuel / exacerbate`；缓解促进：`alleviate / mitigate / foster` | `The acute shortage of affordable housing exacerbates social anxiety among young graduates.` |\n\n> [!TIP] 一招戒掉“With the development of...”烂大街模板！\n> 雅思考官一天能改到 50 篇开头写 `With the rapid development of science and technology, people...` 的中国卷子，早就审美疲劳了！今天起，直接把 `With...` 扔掉，把后面的名词扶正做无灵主语：**`Rapid advancements in digital technology have fundamentally reshaped how individuals communicate.`** 立马脱颖而出！",
+              "examples": [
+                {
+                  "en": "Time Witness Formula: The early twenty-first century has witnessed an unprecedented shift from brick-and-mortar retail to e-commerce.",
+                  "zh": "时间见证公式示范：21世纪初见证了从实体零售向电子商务的前所未有的转变。（既可用在大作文引言段引出时代背景，也可用在小作文总述段概括年份区间趋势！）",
+                  "ttsText": "The early twenty-first century has witnessed an unprecedented shift from brick-and-mortar retail to e-commerce."
+                },
+                {
+                  "en": "Deprive & Compel Formula: Skyrocketing living costs in megacities compel young professionals to work overtime, which inevitably deprives them of leisure and sleep.",
+                  "zh": "迫使与剥夺双连击：特大城市飙升的生活成本迫使年轻职场人加班（compel sb. to do），这不可避免地剥夺了他们的休闲与睡眠（deprives sb. of sth.）。全程不用一个 We should / People have to，力量感穿透纸背！",
+                  "ttsText": "Skyrocketing living costs in megacities compel young professionals to work overtime, which inevitably deprives them of leisure and sleep."
+                }
+              ]
+            },
+            {
+              "heading": "3. 静态名词化（Nominalization）浓缩术——把啰嗦小短句炼成高级名词主语",
+              "contentMarkdown": "想熟练造出无灵主语，你手里必须有一门把“大白话小句子”压缩成“高密度名词砖块”的手艺——这就是学术英语的灵魂：**名词化（Nominalization）**！\n\n掌握下面 **三条傻瓜式浓缩公式**，任何口语大白话都能在 3 秒内升级为学术名词短语：\n\n1. **公式一：`形容词 + 名词` 变成 → `The + 抽象名词 + of + 名词`**\n   - 口语短句：`Clean water is very scarce.`（清洁水很稀缺。）\n   - 浓缩成主语砖块：**`The scarcity of clean water`** + `threatens agricultural output.`\n   - 高频形容词转名词必背对：`important → importance`、`diverse → diversity`、`convenient → convenience`、`popular → popularity`、`absent → absence`（缺乏）。\n\n2. **公式二：`主语 + 不及物动词 + 副词` 变成 → `The + 形容词 + 动作名词 + of + 原主语`**\n   - 口语短句：`Private cars increased rapidly.`（私家车快速增长。）\n   - 浓缩成主语砖块：**`The rapid proliferation / expansion of private cars`** + `has worsened air quality.`（其中副词 `rapidly` 自动变成修饰动作名词的形容词 `rapid`！）\n\n3. **公式三：`People + 及物动词 + 宾语` 变成 → `The + (形容词) + 动作名词 + of + 原宾语`**\n   - 口语短句：`People consume too much sugar.`（人们摄入太多糖。）\n   - 浓缩成主语砖块：**`The excessive consumption of sugar`** + `contributes to childhood obesity.`",
+              "examples": [
+                {
+                  "en": "Formula 3 in Action: The overconsumption of single-use plastics poses a grave threat to marine biodiversity.",
+                  "zh": "及物动宾浓缩成主语：把口语“人们用太多一次性塑料，这对海洋生物很危险”一键浓缩为：一次性塑料的过度消费（The overconsumption of single-use plastics）对海洋生物多样性构成了严峻威胁（poses a grave threat to...）。",
+                  "ttsText": "The overconsumption of single-use plastics poses a grave threat to marine biodiversity."
+                },
+                {
+                  "en": "Formula 1 & 2 Combined: The absence of strict emission standards and the rapid expansion of heavy industry have jointly accelerated smog formation.",
+                  "zh": "双名词化并列主语：严格排放标准的缺失（The absence of...）与重工业的快速扩张（the rapid expansion of...）共同加速了雾霾的形成。",
+                  "ttsText": "The absence of strict emission standards and the rapid expansion of heavy industry have jointly accelerated smog formation."
+                }
+              ]
+            },
+            {
+              "heading": "4. 手把手升格工坊：3个典型 5.5 分中式流水句 → 8.0 分考官句三步蜕变",
+              "contentMarkdown": "光看不练假把式！下面我们拿中国考生在环保、教育、职场话题里最爱写的 **3 个典型 5.5 分中式流水句**，完整演示 **“① 砍掉泛人称 People/We → ② 核心事件名词化当无灵主语 → ③ 换上黄金强力谓语”** 的三步魔术蜕变：\n\n#### 🛠️ 改造案例一（教育类）\n- ❌ **5.5分原句**：`If children study abroad when they are young, they can become more independent and understand other cultures better.`（20词，连用 children / they / they 三个有灵主语，句式平淡如水）\n- ✅ **8.0分蜕变**：**`Studying abroad at an early age fosters greater independence and cultivates cross-cultural empathy among young learners.`**（16词，动名词无灵主语 + `fosters` 与 `cultivates` 双高分谓语！）\n\n#### 🛠️ 改造案例二（城市交通类）\n- ❌ **5.5分原句**：`Because the government built many new subway lines, people don't drive cars so much, so the air becomes cleaner.`（19词，Because...so... 流水账，连用三个口语小分句）\n- ✅ **8.0分蜕变**：**`The expansion of urban metro networks discourages private car usage, thereby improving air quality considerably.`**（15词，名词化主语 + 无灵动词 `discourages` + 第7课学的 `, thereby doing` 自然结果状语！）\n\n#### 🛠️ 改造案例三（科技与老龄化类）\n- ❌ **5.5分原句**：`Now medicine is better and people eat healthier food, so old people can live much longer than before.`（18词，纯大白话散装拼接）\n- ✅ **8.0分蜕变**：**`Medical breakthroughs coupled with improved nutrition have extended human life expectancy to unprecedented levels.`**（14词，双名词短语主语 + `extended ... to unprecedented levels` 考官级地道词伙！）\n\n> [!IMPORTANT] 写作 8.0 黄金平衡法则\n> 学会无灵主语后，是不是整篇作文一个 `People / Individuals / Citizens` 都不能写了？并不是！**考官最爱的 8 分文章是“70% 无灵主语/动名词主语/被动句 + 30% 精准具体人群主语（如 `low-income commuters / rural adolescents / policymakers`，绝不用空洞的 `people`！）”**，错落有致才是最高境界！",
+              "examples": [
+                {
+                  "en": "The expansion of urban metro networks discourages private car usage, thereby improving air quality considerably.",
+                  "zh": "工坊标杆句跟读：城市地铁网络的扩张抑制了私家车的使用（discourages + 名词，比 stop people from driving 地道百倍！），从而显著改善了空气质量。",
+                  "ttsText": "The expansion of urban metro networks discourages private car usage, thereby improving air quality considerably."
+                },
+                {
+                  "en": "Generous government subsidies for vocational training equip laid-off workers with marketable skills, facilitating smoother career transitions.",
+                  "zh": "综合大成句：政府对职业培训的慷慨补贴为下岗工人配备了有市场竞争力的技能（无灵主语 subsidies + equip sb. with sth.），从而促进了更平稳的职业转型（分词结果状语 facilitating...）。",
+                  "ttsText": "Generous government subsidies for vocational training equip laid-off workers with marketable skills, facilitating smoother career transitions."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "戒流水句第一刀：砍掉泛滥空洞的 People / We / You，把 People 细化为具体群体（commuters / adolescents）或升级为客观无灵主语！",
+            "无灵主语四大金刚：① 时间/地点 + witnessed 巨变；② 科技/政策 + enables/compels sb. to do；③ 恶习/困境 + deprives sb. of...；④ The 激增/匮乏 of X + exacerbates/alleviates Y！",
+            "静态名词化三步缩骨功：把“主语+动词+副词”浓缩成“The + 形容词 + 动作名词 + of + 名词”（如 Cars rose fast → The rapid proliferation of cars）！",
+            "黄金组合拳公式：[名词化无灵主语] + [强力及物动词 fosters/undermines/curbs] + [核心宾语], thereby [doing 自然结果]！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "通篇每句话都用 'We should...'、'People think...'、'If you want to...' 开头，甚至在大作文里对着考官喊口号 'Let us protect the earth together!'",
+              "right": "全面转向第三人称客观学术视角，交替使用无灵主语、动名词主语、具体群体名词（municipal authorities / entry-level employees）与被动语态。",
+              "why": "雅思学术类大作文（Academic Writing Task 2）的文体要求是正式学术议论文（Formal Academic Essay）。过度使用第一、二人称（we / you）和感叹号口号句，在语域（Register）与词汇句法评分上会直接遭遇 6.0 分封顶。"
+            },
+            {
+              "wrong": "一句英文里不用任何连词或分词，直接拿三四个逗号把中文小短句串成“蜈蚣流水句”：'Many factories move out of the city, people lose jobs, crime rate rises.'",
+              "right": "用“名词化主语 + 强力因果动词 + 分词状语”锁成树状句：'The relocation of manufacturing plants triggers widespread unemployment, thereby driving up local crime rates.'",
+              "why": "三个没有连词的主谓句仅靠逗号堆在一起是严重的跑马句/逗号拼接病句（Run-on / Comma Splice），而改造成树状无灵主语句后，14 个词就展现了 C2 级句法控制力。"
+            },
+            {
+              "wrong": "机械照搬老旧万能开头模板 'With the rapid development of science and technology, our life has changed a lot.'",
+              "right": "直接针对当题具体话题名词化破题：'Breakthroughs in generative artificial intelligence have fundamentally transformed white-collar workplaces.'",
+              "why": "考官对泛泛而谈、套在什么题目上都能用的“万金油废话模板”极为反感（TR 任务回应度直接扣分）。用具体话题的无灵主语开门见山，第一行字就能稳稳抓住考官眼球。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s1_m1_l3_q1",
+              "question": "想把中式大白话 'In the last thirty years, there were many tall buildings appearing in Shenzhen' 改造成最地道的雅思 8 分【时间作无灵主语】句式，应该选哪一项？",
+              "options": [
+                "In the last thirty years, people built many tall buildings in Shenzhen, it changed a lot.",
+                "The past three decades have witnessed a dramatic mushrooming of skyscrapers in Shenzhen.",
+                "Last thirty years saw people can build many tall buildings in Shenzhen.",
+                "With thirty years develop, Shenzhen had many tall buildings."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！完美套用无灵主语第一家族公式：`[延续到现在的时间段 The past three decades] + have witnessed（现在完成时！）+ [名词化巨变 a dramatic mushrooming of skyscrapers in Shenzhen]`。A 项是逗号拼接流水句；C 项 saw 后面直接跟了语法混乱的从句且缺冠词；D 项介词 With 后跟动词原形 develop 属于严重语法错误。"
+            },
+            {
+              "qId": "s1_m1_l3_q2",
+              "question": "运用“静态名词化 + 无灵主语赋能/剥夺公式”，哪一句最地道地升级了 'Because housing is too expensive, young couples cannot have a second child'？",
+              "options": [
+                "Because expensive housing, so young couples do not born second child.",
+                "Prohibitive housing costs deter young couples from having a second child.",
+                "Housing is too expensive, young couples cannot have a second child.",
+                "Expensive housing makes young couples are afraid of having a second child."
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！把原因从句浓缩为挺拔的无灵主语 `Prohibitive housing costs`（令人望而却步的高昂住房成本），搭配精准学术词伙 `deter sb. from doing sth.`（阻止/打消某人做某事的念头），短短 11 个词却达到了考官范文级水准！A 项犯了 Because of 漏 of、双连词 so、born 词性误用三重错误；C 项是逗号拼接病句；D 项 makes 后多了真谓语 are。"
+            },
+            {
+              "qId": "s1_m1_l3_q3",
+              "question": "关于雅思学术大作文（Task 2）中的主语选择策略，下列说法最符合 8.0 分考官标准的是？",
+              "options": [
+                "为了亲切感人，每一段都应该用 'We all know that...' 和 'You can imagine...' 来和考官拉家常",
+                "全篇 100% 绝对禁止出现任何表示人的词，连 children、commuters、employers 都不许写",
+                "摒弃空洞泛滥的 people / we / you，将约 70% 的无灵主语/动名词主语与 30% 的精准具体人群主语（如 low-income households、adolescents）有机结合",
+                "每句话越长越好，最好一句话写满 90 个词不打句号"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！高分学术写作追求的是精准度（Precision）与句式多样性（Variety）。用客观的无灵主语和动名词主语挑起因果论证大梁，同时在涉及具体利益相关方时使用精准人群名词（而非笼统的 people），才是自然流畅的 8.0 分学术文风！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s1_m2",
+      "title": "模块二：听力生存基本功零失误特训",
+      "lessons": [
+        {
+          "lessonId": "s1_m2_l1",
+          "title": "第4课：Part 1 送分题绝不丢分——数字、日期、电话、邮编、钱数与字母拼写零失误",
+          "durationMinutes": 40,
+          "skill": "listening",
+          "summary": "攻克雅思听力 Part 1 信息填空六大基本功（十几与几十重音辨析、电话与英式邮编规律、五大易混字母肌肉反射、金额日期规范格式与修正陷阱），守住冲 8.5 分的零失误底线。",
+          "plainExplanation": "想拿雅思总分 8.0，听力冲击 8.5 分（40道题至少答对37~38道）是最稳的王牌跳板！这就意味着：听力第一部分（Part 1 日常电话咨询租房、办卡、报班、订票）的那10道填空题，对你来说绝不是“能对七八个就行”，而是必须【10题全对、一分不丢】！很多多年没碰英语的朋友最憋屈的就是：难词居然听出来了，偏偏栽在最简单的 15 还是 50、字母 G 还是 J、英式邮编漏写一位、或者被老外一句“Oh, sorry, wait...”给绕晕了！别急，这些看似琐碎的送分题其实全都有严密的固定套路，今天花40分钟做一次彻底的肌肉脱敏特训，以后遇到数字和拼写题就像捡钱一样稳！",
+          "sections": [
+            {
+              "heading": "1. 冲 8.5 分的铁血底线：彻底根治“十几 (-teen)”与“几十 (-ty)”千年顽疾",
+              "contentMarkdown": "中国考生听 `14` vs `40`、`15` vs `50`、`18` vs `80` 时，90% 的人都试图去听词尾有没有鼻音 **`/n/`**——结果一到真题录音里（比如 `fifteen pounds` vs `fifty pounds`），词尾 `/n/` 在快速语流中极轻，加上后面紧跟辅音 `/p/`，瞬间傻傻分不清！\n\n**母语者真正区分 `-teen` 和 `-ty`，根本不是靠抓尾巴 `/n/`，而是靠“重音位置 + 元音拉伸长度”！**\n\n| 对比维度 | **十几 (`13~19 -teen`)** | **几十 (`30~90 -ty`)** |\n| :--- | :--- | :--- |\n| **① 重音落在哪？（核心密码！）** | **后重或双元音重读**：重音死死砸在后面的 **`-TEEN` `/tiːn/`** 上！（若后接名词如 `fifteen minutes`，前后都饱满均匀） | **绝对前重后轻**：重音高高砸在 **第一个音节** 上，后面的 `-ty` `/ti/` 极轻极短迅速下坠！ |\n| **② 末尾元音长度** | 紧绷微笑长音 **`/iː/`**（像踩了油门拖出明显轨迹：`fif-TEE-n`） | 松弛短促音 **`/i/`**（一触即收，毫不拖泥带水：`FIF-ti`） |\n| **③ 美式/澳式口音彩蛋** | `t` 位于重读音节首，永远发清晰的爆破送气清音 **`/t/`**（`eight-TEEN`） | `t` 夹在非重读元音间，在美音中常浊化闪音成类似 **`/d/`**（`eighty` 听起来像 `EI-di`，`forty` 像 `FOR-di`！） |\n| **④ 拼写易错黑名单** | `14 = fourteen`（有 `u`！）、`18 = eighteen`（只有一个 `t`！）、`19 = nineteen`（有 `e`！） | **`40 = forty`（绝对没有字母 `u`！每年数万人写错成 fourty 丢分！）**、`90 = ninety`（保留 `e`！） |",
+              "examples": [
+                {
+                  "en": "Teen vs Ty Contrast: The student discount ticket costs fifteen pounds, whereas the full adult pass is fifty pounds.",
+                  "zh": "15 vs 50 真题语流对比：学生折扣票售价15英镑（fif-TEEN 后面饱满拉伸），而成人全价通票是50英镑（FIF-ty 重音高高砸在 FIF 上，ty 极快滑落）。建议切换英音与美音反复盲听对比！",
+                  "ttsText": "The student discount ticket costs fifteen pounds, whereas the full adult pass is fifty pounds."
+                },
+                {
+                  "en": "Bus route numbers: Bus number eighteen stops right outside the hospital, while bus eighty goes directly to the airport terminal.",
+                  "zh": "18路 vs 80路公交车：18路公交车就停在医院门外（eigh-TEEN 清晰爆破 /t/ + 饱满 /iːn/），而80路直达机场航站楼（EIGH-ty 前重后轻，美音朗读时尤其注意听 EI-di 的闪音特征！）。",
+                  "ttsText": "Bus number eighteen stops right outside the hospital, while bus eighty goes directly to the airport terminal."
+                }
+              ]
+            },
+            {
+              "heading": "2. 电话号码、证件代码与英式邮编（UK Postcode）结构密码",
+              "contentMarkdown": "在剑桥听力 Part 1 注册表格题中，电话号码、会员卡号和英国邮政编码几乎场场必考。掌握以下 **三条内幕规律**，你的手速永远快过录音：\n\n1. **数字 `0` 的四种地道变身（听到全都要写阿拉伯数字 `0`！）**：\n   - **`oh` `/əʊ/`**：电话号码、房间号、公交号里 **90% 读作字母 O 的音**（如 `Room 205` 读作 `two-oh-five`，`0778` 读作 `oh-double-seven-eight`）！\n   - **`zero` `/ˈzɪərəʊ/`**：美式电话、温度、百分比或刻意强调清晰度时使用。\n   - **`nought` `/nɔːt/`**：纯英式小数点前后（如 `0.5` 读作 `nought point five`）。\n   - **`nil` `/nɪl/`**：体育比赛比分（如 `two-nil` = `2:0`）。\n\n2. **`double`（双连号）与 `triple`（三连号）的“急刹车陷阱”**：\n   - `double seven` = `77`；`triple two` = `222`。\n   - **高频考官套路**：先报 `07789...`，对方复述确认时说 `Oh, sorry, did you say double seven? Actually it's seven-eight-seven!` —— 听电话号码手别停，听到修正词立刻划掉重写！\n\n3. **英国邮编（UK Postcode）的铁血基因公式（自带防错校验码！）**：\n   不同于中国 6 位纯数字邮编，英国邮编采用 **“字母与数字分两段混排”**，全英国 99% 的标准格式都是：\n   > **`[1~2位大写城市字母] + [1~2位街区数字] + (空格) + [1位数字] + [2位大写字母]`**\n   - 经典真题样本：**`SW1 9BH`**、**`MK45 7PB`**、**`BS8 2AA`**、**`GL52 3RT`**。\n   - **实战神技**：只要你知道英式邮编 **“开头必是字母、中间必夹数字、结尾必是 1个数字+2个字母”**，你永远不会把结尾的 `2AA` 误写成 `288`，也不会把中间的 `0 (oh)` 误写成字母 `O`！",
+              "examples": [
+                {
+                  "en": "Phone & UK Postcode: My mobile number is oh-double-seven-eight, nine-triple-four, two-zero-six, and the postcode is M-K-forty-five, seven-P-B.",
+                  "zh": "电话与英式邮编实战速记：我的手机号是 0778 9444 206（集齐 oh、double、triple、zero！），邮编是 MK45 7PB（严格符合“双字母+数字 + 1数字+双字母”标准模具！）。",
+                  "ttsText": "My mobile number is oh double seven eight, nine triple four, two zero six, and the postcode is M K forty-five, seven P B."
+                },
+                {
+                  "en": "Flight & Reference Code: Your booking reference is A-J-eight-oh-double-G, and the luggage limit is twenty-three point five kilograms.",
+                  "zh": "预订代码与小数：您的预订参考号是 AJ80GG（注意区分 J 与 double G！），行李限额为 23.5 公斤。",
+                  "ttsText": "Your booking reference is A J eight oh double G, and the luggage limit is twenty-three point five kilograms."
+                }
+              ]
+            },
+            {
+              "heading": "3. 中国考生五大夺命易混字母肌肉反射表（Spelling 拼写抢分术）",
+              "contentMarkdown": "雅思听力凡是遇到生僻的外国姓氏（如 `Smythe`、`McPherson`）或街道名（如 `Blenheim Street`），录音一定会逐字母拼读出来（**而且只拼一遍，绝不重复！**）。\n\n为什么平时倒背如流的 26 个字母，一进快速连拼就会把 `G` 写成 `J`、把 `A` 和 `E` 和 `I` 搞混、听到 `double-u` 脑子卡壳两秒漏掉后面三个字母？因为你还在脑子里绕弯翻译！请立刻用第1课的音标功底打通这 **五大夺命字母对的 0.1 秒条件反射**：\n\n| 夺命易混组 | 精准国际音标对比 | 0.1秒瞬时区分秘诀 | 真题高频拼写陷阱实例 |\n| :--- | :--- | :--- | :--- |\n| **① `G` vs `J`**（头号杀手！） | **`G /dʒiː/`** vs **`J /dʒeɪ/`** | `G` 的韵母是微笑衣音 **`/iː/`**（像“居/基”）；`J` 的韵母是双元音 **`/eɪ/`**（像“杰”——跟 `A / K` 同韵！） | `GILLESPIE`、`JENKINS` |\n| **② `A` vs `E` vs `I` vs `R`** | **`A /eɪ/`**、`E /iː/`、`I /aɪ/`、**`R /ɑː/`** | `A` 滑向 `/eɪ/`；`E` 是紧绷 `/iː/`；`I` 是大口滑音 `/aɪ/`（爱）；**`R` 是纯大口 `/ɑː/`（英音不卷舌，千万别听成“啊”而愣住！）** | `CLARKE`（英音拼 `C-L-A-R-K-E` 时 `A` 是 `/eɪ/`，`R` 是 `/ɑː/`！） |\n| **③ `M` vs `N`** | **`M /em/`** vs **`N /en/`** | 听收尾共鸣：**`M` 双唇紧闭闷哼**；**`N` 嘴巴微张舌尖顶牙龈** | `MANNING`、`THOMPSON` |\n| **④ `W` vs `V` vs `U`** | **`W /ˈdʌbljuː/`**、`V /viː/`、`U /juː/` | 听到三个音节的 **`double-u`** 是 **一个字母 `W`**（绝不是两个 `U`，更不是咬唇的 `V`！） | `WOODWARD`、`WAVERLEY` |\n| **⑤ `C /siː/` vs `S /es/` vs `X /eks/`** | `/siː/` vs `/es/` vs `/eks/` | `C` 以辅音 `/s/` 开头；`S` 以元音 `/e/` 开头；`X` 中间多一个爆破 `/k/` | `ESSEX`（`E-double S-E-X`） |\n\n> [!TIP] 考场速记绝招：来不及写大写就先记小写，甚至边跟读边下笔！\n> 当录音飞速报出 `B-E-A-U-C-H-A-M-P` 时，**千万别在草稿上画一笔一划的大写印刷体**（太慢了！），直接用你写得最顺手的小写连笔 `beauchamp` 跟着声音同步落笔，等录音停顿或最后检查时再工整誊写/核对大小写！",
+              "examples": [
+                {
+                  "en": "Surname Spelling Drill: Could I take your surname, please? Yes, it's Jenkins — that's J-E-N-K-I-N-S, and I live on Waverley Road, W-A-V-E-R-L-E-Y.",
+                  "zh": "姓氏与路名连拼特训：请问您贵姓？詹金斯（J-E-N-K-I-N-S：首字母是 /dʒeɪ/ 的 J！），我住在韦弗利路（W-A-V-E-R-L-E-Y：同时考察 W、A、V、E、R、L 六个高频易混字母！闭上眼拿笔听写一遍试试！）。",
+                  "ttsText": "Could I take your surname, please? Yes, it's Jenkins, that's J E N K I N S, and I live on Waverley Road, W A V E R L E Y."
+                },
+                {
+                  "en": "British 'R' & 'A' Drill: The speaker's name is Dr. Clarke, spelled C-L-A-R-K-E, from Armagh College, A-R-M-A-G-H.",
+                  "zh": "英音字母 R (/ɑː/) 与 G/H 特训：主讲人是克拉克博士（C-L-A-R-K-E，不要漏掉末尾不发音的 E！），来自阿马学院（A-R-M-A-G-H，注意英音朗读 A /eɪ/ 与 R /ɑː/ 的鲜明对比，以及 H 读作 /eɪtʃ/！）。",
+                  "ttsText": "The speaker's name is Doctor Clarke, spelled C L A R K E, from Armagh College, A R M A G H."
+                }
+              ]
+            },
+            {
+              "heading": "4. 日期、时间、货币与地址满分书写规范 & 修正陷阱雷达",
+              "contentMarkdown": "听出来了却因为 **格式不规范** 或 **掉进考官改口陷阱** 丢分，是最让人心痛的事！请牢记下面这张 **剑桥官方阅卷 100% 判对书写标准表**：\n\n| 考点类别 | 录音里怎么读？ | 机考/纸笔考场 **最稳妥满分写法** | 考场致命红线提醒 |\n| :--- | :--- | :--- | :--- |\n| **① 日期 (Date)** | `the fourteenth of October` 或 `October the fourteenth` | **`14 October`** 或 **`14th October`** 或 **`October 14`**（月份必须全拼且首字母大写，绝不缩写成 `Oct`！） | 遇到 **字数限制 `ONE WORD AND/OR A NUMBER`** 时，写 **`14 October`**（1个数字+1个单词）100% 合规且绝不会把 `22nd / 23rd` 序数词尾巴写错！ |\n| **② 时间 (Time)** | `half past nine` / `quarter to ten` / `twenty past two` | **`9.30` 或 `9:30`** / **`9.45` 或 `9:45`** / **`2.20` 或 `2:20`**（若录音明确说了 `am / pm` 可附上） | `quarter to ten` 是“差一刻十点 = **`9:45`**”，千万别写成 `10:15` 或 `10:45`！ |\n| **③ 货币金额 (Money)** | `forty-five pounds fifty` / `twelve dollars eighty` | **`£45.50`** / **`$12.80`**（若题干空格前 **已经印好了 `£` 或 `$`**，只填纯数字 **`45.50`**！） | 题干若写了 `$ ___` 而你填 `$12.80` 尚可容忍，但若填 `12.80 dollars` 遇到 `A NUMBER` 字数限制会超字数判错！ |\n| **④ 门牌地址 (Address)** | `twenty-four Maple Avenue` | **`24 Maple Avenue`**（门牌号永远在前，街道名与路名首字母大写！） | 必须背熟路名家族拼写：`Street`、`Road`、`Avenue`、`Lane`、`Drive`、`Square`！ |\n\n> [!WARNING] Part 1 终极防坑雷达：听到这 6 个“改口信号词”，前面的数字立刻作废！\n> 雅思考官极少一次就给你真答案！往往是男士先报一个错的日期/价格，紧接着自己或女士用以下信号词推翻重来：\n> **`Actually,...` / `Oh, wait a minute...` / `Sorry, my mistake, it's...` / `Let me double-check — ah, no,...` / `It used to be £30, but now...` / `Instead of Tuesday, let's make it...`**\n> 养成习惯：第一个数字先轻轻写在旁边，耳朵竖起来多等两秒，没转折再锁定，一有转折立刻换新答案！",
+              "examples": [
+                {
+                  "en": "Self-Correction Trap: The workshop starts at quarter to ten on the twenty-second of October — oh, sorry, looking at the updated calendar, it's been moved to the twenty-fourth of October at half past ten.",
+                  "zh": "经典双重改口陷阱：研讨会原定10月22日9:45（quarter to ten）开始——噢抱歉，看了一下更新后的日历，已经改到了【10月24日（24 October）】【10:30（half past ten）】！（前面的 22日 和 9:45 全是诱饵，oh, sorry 后面才是真金答案！）",
+                  "ttsText": "The workshop starts at quarter to ten on the twenty-second of October. Oh, sorry, looking at the updated calendar, it's been moved to the twenty-fourth of October at half past ten."
+                },
+                {
+                  "en": "Money & Address: Membership used to cost thirty-five pounds fifty, but this month it's reduced to twenty-eight pounds ninety; please send the form to seventeen Maple Avenue.",
+                  "zh": "价格对比陷阱与标准地址：会员费过去是 £35.50（used to 必是过去淘汰干扰项！），但本月优惠至【£28.90】；请将表格寄至【17 Maple Avenue】。",
+                  "ttsText": "Membership used to cost thirty-five pounds fifty, but this month it's reduced to twenty-eight pounds ninety; please send the form to seventeen Maple Avenue."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "十几 vs 几十铁律：不靠抓微弱尾音 /n/，靠重音与元音长度——fif-TEEN（后重+微笑长音 /iː/）vs FIF-ty（前重后轻+短音 /i/，且 40 拼写必为 forty 无 u）！",
+            "英式邮编防错模具：[1~2字母] + [1~2数字] + 空格 + [1数字] + [2字母]（如 MK45 7PB），开头结尾必是字母，中间必夹数字！",
+            "五大易混字母反射：G 是衣韵 /dʒiː/ vs J 是诶韵 /dʒeɪ/；A /eɪ/ vs E /iː/ vs I /aɪ/ vs 英音 R /ɑː/；double-u 是一个 W！",
+            "满分格式与防坑雷达：日期写 '14 October' 最稳妥（月份绝不缩写）；quarter to ten = 9:45；一听 Actually / Sorry / used to 立刻准备划掉前数改写新答案！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "把 40 拼写成 fourty，把 14 漏掉 u，或在日期题里图省事写缩写 '14 Oct' / 'Oct.'，把星期三拼错成 Wensday。",
+              "right": "死磕必考拼写：40 = forty、14 = fourteen、90 = ninety、19 = nineteen；月份与星期必须全拼无误（October、February、Wednesday、Thursday）！",
+              "why": "雅思听力不承认非标准月份/星期缩写（写 Oct 直接判 0 分！），而 forty 与 Wednesday、February 是全球雅思考生拼写阵亡率最高的前三名。"
+            },
+            {
+              "wrong": "听到 'quarter to eight' 顺手写成 8:15 或 8:45。",
+              "right": "记住介词方向：past 是“过了几点”（quarter past eight = 8:15），to 是“差几分才到几点”（quarter to eight = 差15分钟到8点 = 7:45）！",
+              "why": "英式日常对话极爱用 half past / quarter past / quarter to / twenty to 报时，方向搞反一步错全盘错。"
+            },
+            {
+              "wrong": "在 Part 1 一听到第一个数字就狂喜写上，大脑立刻放松走神去读下一题，结果完全漏听了 2 秒后那句 'Oh, hang on, that's last year's fee...'",
+              "right": "把每道 Part 1 填空都默认当成“可能有回马枪”，写下初听数字后注意力必须紧盯到该话题彻底翻篇为止。",
+              "why": "剑桥每套 Part 1 的 10 道题里，平均必设 2~3 处“信息自我修正或男女协商改期”陷阱，专门筛掉急躁轻敌的考生。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s1_m2_l1_q1",
+              "question": "在雅思听力 Part 1 题干要求 `Write ONE WORD AND/OR A NUMBER` 的情况下，录音最后确认入住日期为“十月二十二日”，预约时间为 `quarter to nine`，最稳妥零风险的填写方式是？",
+              "options": [
+                "22 Oct. / 9:15",
+                "the 22nd of October / 9:45",
+                "22 October / 8:45",
+                "22th October / 8:15"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！一举避开三大死穴：① 月份绝不能缩写成 Oct.（排除 A）；② 字数限制最多“一个单词和/或一个数字”，写 the 22nd of October 变成了3个词+1个数字直接超字数零分（排除 B），且 22 的序数词是 22nd 不是 22th（排除 D），直接写 `22 October` 既合规又免除序数词后缀风险；③ `quarter to nine` 是差一刻九点 = `8:45`！"
+            },
+            {
+              "qId": "s1_m2_l1_q2",
+              "question": "录音中一位英国接待员报出邮编：'S - double-u - one - A, two - J - G'，并且报价为“四十英镑”（空格前未印货币符号）。正确的邮编与金额拼写组合是？",
+              "options": [
+                "SUU1A 2GG / £fourty",
+                "SW1A 2JG / £40 (或 40 pounds，若写英文需拼为 forty)",
+                "SV1R 2GJ / £14",
+                "SW18 2JG / £fourteen"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！① `double-u` 是单个字母 `W`（不是两个 U 也不是 V）；`A` 读 `/eɪ/`；`J` 读 `/dʒeɪ/` 在前，`G` 读 `/dʒiː/` 在后，且 `SW1A 2JG` 严丝合缝匹配英式邮编结构！② “四十”写成阿拉伯数字 `£40` 最快最安全，若拼写单词千万记住是 `forty`（没有字母 u）！"
+            },
+            {
+              "qId": "s1_m2_l1_q3",
+              "question": "听到对话 —— 男：'So I'll book the hall for 50 guests on Wednesday.' 女：'Actually, three people cancelled this morning, and Wednesday is fully booked, so let's move it to Thursday.' 请问最终确认的人数和星期分别是？",
+              "options": [
+                "50 / Wednesday",
+                "15 / Wednesday",
+                "47 / Thursday",
+                "53 / Thursday"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！抓准修正雷达词 `Actually`：原本说 50 位客人，但今天早上有 3 人取消了（50 - 3 = 47，雅思 Part 1 偶尔还会考这种极简加减换算！），且周三已满改到了周四 `Thursday`（注意拼写不要漏掉 u 和 r）！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s1_m3",
+      "title": "模块三：西方学术段落逻辑与词伙桥梁",
+      "lessons": [
+        {
+          "lessonId": "s1_m3_l1",
+          "title": "第5课：看透老外写文章的“套路”——西方学术英语段落基因（Topic → Support → Example → Wrap-up）",
+          "durationMinutes": 40,
+          "skill": "reading",
+          "summary": "破译英美学术英语“开门见山直线演绎”的段落构造基因，识破“假总起句+段中转折”考官套路，并掌握四大逻辑路标词雷达，实现阅读提速与写作谋篇双丰收。",
+          "plainExplanation": "为什么同样一篇文章，高手扫一眼20秒就能抓出每段在讲啥，而咱们很多朋友必须从第一行第一个字苦苦啃到最后一行最后一个字？因为你还不知道西方学者写学术文章有多“死板、多讲套路”！咱们中国古典文章讲究“起承转合、含蓄委婉”——先写三行春风秋月铺垫气氛，最后一句才图穷匕见亮出真意；要是把这种习惯带进英文阅读里傻等最后一句，或者带进雅思大作文里绕弯子，那就亏大了！英美学术写作奉行的是极度直白的【直线演绎逻辑（Deductive Logic）】：第一句就必须把整段的底牌拍在桌面上，后面每一句都只是给第一句打工的解释和证据！除非半路杀出一个 However 抢方向盘。今天把这个底层套路看穿，你读文章就像开了上帝视角！",
+          "sections": [
+            {
+              "heading": "1. 东方“螺旋铺垫思维” vs 西方“直线亮牌思维（Deductive Logic）”",
+              "contentMarkdown": "美国语言学家 Robert Kaplan 曾画过一张著名的跨文化思维图：东方人的段落逻辑像一条 **“由外向内盘旋的蚊香”**（先讲背景、再侧面烘托、最后留给读者自己悟）；而英美学术英语的段落逻辑是一条 **“笔直向下劈开的箭头”**！\n\n在剑桥雅思阅读选材来源（如 *New Scientist*、*The Economist*、*Nature* 科普专栏）以及雅思 8.0 分考官写作范文中，一个健康的学术段落永远只遵循一条黄金铁律：**“一段只讲一个核心中心思想（One Paragraph, One Central Idea）”**。\n\n这意味着两个惊人的实战红利：\n1. **阅读提速红利**：读一个 150 词的学术大段，**你只需要精读前 1~2 句（抓总论点）+ 扫一眼段中有没有转折词（防反转）**，哪怕中间 100 词的实验数据、拉丁文学名、年份地名快速掠过，你也能 100% 拿捏该段主旨与结构地图！\n2. **写作高分红利**：你写大作文主体段时，千万别东一榔头西一棒子塞进四五个散碎理由；只需严格按照下面这套“四块骨骼模具”展开一个深层论点，CC（连贯与衔接）和 TR（任务回应）直接保底 7.5+！",
+              "examples": [
+                {
+                  "en": "Deductive Clarity: Sleep deprivation severely impairs workplace productivity. Without adequate REM sleep, the prefrontal cortex struggles to sustain attention and evaluate complex risks...",
+                  "zh": "西方直线亮牌示范：第一句只有7个词，毫无废话直接拍出整段底牌——“睡眠不足严重损害职场生产力”！第二句立刻从大脑前额叶机理（Support）解释为什么会损害生产力。读完第一句，你已经能够精准预判后面整段都在围绕“缺觉如何毁掉工作效率”打转！",
+                  "ttsText": "Sleep deprivation severely impairs workplace productivity. Without adequate REM sleep, the prefrontal cortex struggles to sustain attention and evaluate complex risks."
+                },
+                {
+                  "en": "Writer's Promise: Every topic sentence acts as a contract with the reader — nothing unrelated to that promise belongs in the paragraph.",
+                  "zh": "学术段落契约精神：每一句段落总起句都是与读者签下的一份契约——任何与该承诺无关的内容都不该出现在这一段里。",
+                  "ttsText": "Every topic sentence acts as a contract with the reader; nothing unrelated to that promise belongs in the paragraph."
+                }
+              ]
+            },
+            {
+              "heading": "2. 标准学术段落“四块骨骼”解剖图（阅读定位 & 写作谋篇一石二鸟）",
+              "contentMarkdown": "让我们像解剖麻雀一样，拆开一个标准 8.0 分学术英语段落的 **四步内部基因（T-S-E-W 模型）**：\n\n| 段落骨骼层级 | 英文名称 | 句数占比 | 核心任务职能 | 阅读怎么看它？ / 写作怎么写它？ |\n| :--- | :--- | :--- | :--- | :--- |\n| **① 总起主旨句** | **Topic Sentence (T)** | 第 1 句 | 亮明本段唯一核心分论点（概括性强，不含琐碎数字） | **阅读必精读！** 段落标题题（Headings）70% 直接是这句的同义改写；**写作主体段首句必开门见山！** |\n| **② 原理解释链** | **Supporting Explanation (S)** | 第 2~3 句 | 回答 *Why / How*：顺着总起句推导因果链条，把道理讲透 | 阅读考因果匹配/多选题常驻区；写作切忌跳步，用 `This is primarily because... / Specifically,...` 推进一层因果！ |\n| **③ 实证/具象案例** | **Concrete Evidence / Example (E)** | 第 4~5 句 | 用具体研究、数据、特定行业或人群实例把抽象道理落地 | 阅读里一见 `For instance / A study by Dr. X...`，先跳读做大意题，等细节人名匹配题考到再回来精准抓捕！ |\n| **④ 收尾扣题句** | **Wrap-up / Mini-Conclusion (W)** | 末句（可选） | 总结实证结果，回扣本段首句或题目核心问题 | 阅读末句常出现 `Thus / Consequently` 凝练结果考点；写作用 `Therefore, ...` 完美闭环！ |",
+              "examples": [
+                {
+                  "en": "Full T-S-E-W Model Paragraph: [T] Congestion charges effectively curb downtown traffic volume. [S] By imposing a direct financial cost on peak-hour driving, such schemes prompt commuters to switch to subways or carpooling. [E] Following the introduction of London's congestion zone in 2003, for instance, private vehicle entries dropped by nearly 30% within a year. [W] Thus, market-based pricing proves a powerful tool for sustainable urban mobility.",
+                  "zh": "四骨俱全的 8.5 分教科书段落：[T 总起] 拥堵费能有效遏制市中心车流量 → [S 机理] 通过对高峰驾车施加直接经济成本，促使通勤者转向地铁或拼车 → [E 实证] 例如2003年伦敦拥堵收费区推行后，私家车驶入量一年内下降近30% → [W 收尾] 因此市场化定价证明是可持续城市出行的有力工具。（仅63个词，逻辑密不透风！）",
+                  "ttsText": "Congestion charges effectively curb downtown traffic volume. By imposing a direct financial cost on peak-hour driving, such schemes prompt commuters to switch to subways or carpooling. Following the introduction of London's congestion zone in two thousand and three, for instance, private vehicle entries dropped by nearly thirty percent within a year. Thus, market-based pricing proves a powerful tool for sustainable urban mobility."
+                },
+                {
+                  "en": "Reading Strategy in Action: Spot the Topic Sentence to grasp the forest; scan the Example only when a question asks about London or 2003.",
+                  "zh": "阅读实战心法：抓总起句揽全局森林；只有当具体题目问到 London 或 2003 时，才回第三句实证区精准提取 30% 这个细节答案！",
+                  "ttsText": "Spot the Topic Sentence to grasp the forest; scan the Example only when a question asks about London or two thousand and three."
+                }
+              ]
+            },
+            {
+              "heading": "3. 识破剑桥阅读头号诡计：“假总起句（大众靶子）” + “段中转折真灵魂”",
+              "contentMarkdown": "看到这里你可能会问：“既然老外都把主旨放第一句，那我做段落标题匹配题（List of Headings）岂不是无脑只看第一句就全对了吗？”\n\n**千万小心！雅思考官专门为“无脑只看第一句党”挖了一个死亡率极高的陷阱——【欲扬先抑靶子段】！**\n在大约 **30%** 的剑桥阅读段落里，作者第一句话并不是自己的观点，而是先树一个 **“过去人们的传统老想法 / 大众普遍的误解”** 当靶子，紧接着在第 2 句或第 3 句突然杀出一个强转折词，把第一句彻底推翻！\n\n**一眼识别“假总起句”的四大预警信号词**（只要段首出现它们，眼睛必须立刻往下找转折！）：\n- 时间旧观念信号：**`Traditionally,...` / `Historically,...` / `For decades, it was assumed that...` / `Until recently,...`**\n- 大众表象误解信号：**`At first glance,...` / `Conventional wisdom holds that...` / `It is tempting to believe that...` / `Superficially,...`**\n\n> [!WARNING] 剑桥阅读铁律：首句若有靶子词，转折之后才是真主旨！\n> 当段首出现上述“旧观念/表象词”，紧接着第 2~3 句出现 **`However,` / `Yet,` / `Nevertheless,` / `In reality,` / `Recent archaeological discoveries have overturned this view...`** 时——**第一句的内容 100% 被考官做成了最诱人的错误干扰选项，而转折词后面的那句话才是本段真正的灵魂主旨句！**",
+              "examples": [
+                {
+                  "en": "Straw-man + Pivot Trap: For decades, marine biologists assumed that the deep ocean floor was a barren desert devoid of complex life. However, the discovery of hydrothermal vents in 1977 revealed thriving ecosystems powered entirely by chemical energy rather than sunlight.",
+                  "zh": "剑桥经典靶子转折段：几十年来，海洋生物学家一直以为深海海底是一片没有复杂生命的荒芜沙漠（For decades + assumed 典型假总起靶子！考官必设干扰项“深海缺乏复杂生命”！）。然而（However 真灵魂出场！），1977年深海热液喷口的发现揭示了完全由化学能而非阳光驱动的繁荣生态系统！（本段真主旨：深海热液喷口颠覆认知的繁荣生态！）",
+                  "ttsText": "For decades, marine biologists assumed that the deep ocean floor was a barren desert devoid of complex life. However, the discovery of hydrothermal vents in nineteen seventy-seven revealed thriving ecosystems powered entirely by chemical energy rather than sunlight."
+                },
+                {
+                  "en": "At first glance, switching from paper packaging to bioplastics seems an ideal ecological fix. Yet life-cycle assessments show that industrial composting facilities required to break them down remain rare.",
+                  "zh": "表象靶子 + Yet 反转：乍一看（At first glance 预警！），从纸质包装转向生物塑料似乎是理想的生态良方。然而（Yet 真主旨！），生命周期评估显示分解它们所需的工业堆肥设施依然罕见。（本段真正讲的是生物塑料在现实降解中的局限性！）",
+                  "ttsText": "At first glance, switching from paper packaging to bioplastics seems an ideal ecological fix. Yet life-cycle assessments show that industrial composting facilities required to break them down remain rare."
+                }
+              ]
+            },
+            {
+              "heading": "4. 学术英语四大逻辑路标词（Signposts）预判雷达表",
+              "contentMarkdown": "无论是在阅读中扫视定位，还是在雅思听力 Part 4 大学学术讲座中盲听抓答案，**逻辑路标词（Discourse Signposts）** 就是老外提前给你打的“转向灯”——看到或听到转向灯，你还没读完后面半句就已经能猜出它的方向！\n\n| 路标词家族 | 高频核心路标词（听说读写四科通用！） | 它给你发出的考场预判指令 | 听力 & 阅读实战抢分秘诀 |\n| :--- | :--- | :--- | :--- |\n| **① 顺承与并列递进** | `Furthermore`、`Moreover`、`In addition`、`Equally important`、`Coupled with this`、`Alongside...` | 方向不变，**准备迎接第二个并列要点或更深一层好处/坏处！** | 听力 Part 4 填空题上下两行并列要点之间，90% 靠这些词提示“下一空马上来了”！ |\n| **② 转折与对比反差** | `However`、`Yet`、`Nevertheless`、`Conversely`、`By contrast`、`On the other hand`、`Notwithstanding` | **急转弯预警！** 前后正负态度或趋势完全相反 | 阅读填空若不认识后面生词，可根据 `Conversely / By contrast` 前面的反义词直接秒推含义！ |\n| **③ 因果与最终结论** | 表因：`Stemming from`、`Attributed to`、`Given`；表果：`Consequently`、`Hence`、`Thus`、`Thereby`、`As a consequence` | 前因后果锁死，**重点考点常落在原因源头或最终结论上** | 阅读判断题极爱考“A 是否导致了 B”，盯紧 `attributed to`（归因于）和 `stem from`（源于）！ |\n| **④ 举例与“说人话重述”** | 举例：`For instance`、`Notably`（尤指）；**重述：`Namely`（即）、`That is to say`、`In other words`、`Or rather`** | **送分大礼包！** 前面说了个学术难词，后面马上用简单人话再解释一遍！ | **听力与阅读黄金考点**：录音或文章一说 `in other words` 或 `namely`，后面紧跟的那几个词十有八九就是空格正选答案！ |",
+              "examples": [
+                {
+                  "en": "Paraphrase Signpost 'In other words': Early hominids exhibited remarkable dietary plasticity; in other words, they could adapt quickly to whatever food sources were available.",
+                  "zh": "重述路标词神效演示：前半句哪怕你完全不认识 dietary plasticity（饮食可塑性）也丝毫不用慌！看到分号后的路标词 in other words（换句话说），后面直接用大白话喂到嘴边：他们能迅速适应任何可获得的食物来源！",
+                  "ttsText": "Early hominids exhibited remarkable dietary plasticity; in other words, they could adapt quickly to whatever food sources were available."
+                },
+                {
+                  "en": "Cause & Addition Signposts: Urban heat islands stem primarily from heat-absorbing concrete surfaces; furthermore, dense skyscrapers trap warm air near street level.",
+                  "zh": "归因 + 递进双路标：城市热岛效应主要源于（stem primarily from 锁定第一原因）吸热的混凝土表面；此外（furthermore 预告并列第二原因到来！），密集的摩天大楼将暖空气困在街道层面附近。",
+                  "ttsText": "Urban heat islands stem primarily from heat-absorbing concrete surfaces; furthermore, dense skyscrapers trap warm air near street level."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "西方学术段落铁律：一段只讲一个核心思想，默认采用“开门见山直线演绎（T 总起 → S 原理解释 → E 实证举例 → W 收尾扣题）”！",
+            "阅读 20 秒抓主旨公式：精读首句 + 扫描第 2~3 句有无转折词 = 锁定真主旨；中间 For instance 具体实验数据先跳读、遇细节题再回查！",
+            "假总起句防坑警报：段首一见 Traditionally / For decades / At first glance / It was assumed that → 必是靶子假主旨，死盯后面 However / Yet 后的真灵魂！",
+            "送分路标词雷达：一听/一见 Namely / In other words / That is to say（换言之/即），后面紧跟的大白话解释往往就是考题直接答案！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "做阅读段落标题题（List of Headings）时机械只看第一句前十个词，看到第一句写 'Traditionally, leadership was viewed as an innate gift' 就秒选 'Leadership is an inborn talent'。",
+              "right": "看到段首 Traditionally 立刻警觉往下多扫一句！果然第二句写 'However, contemporary behavioral research demonstrates that leadership skills can be systematically trained'，正选标题应为“领导力是可以通过后天培养的”！",
+              "why": "“首句传统观念靶子 + 二句研究推翻”是剑桥雅思阅读出题官百试不爽的头号障眼法，专门惩罚只看首句不看转折的粗心考生。"
+            },
+            {
+              "wrong": "自己写大作文主体段时，像列购物清单一样在一段里塞进四条互不搭边的理由（First,省钱. Second,环保. Third,锻炼身体. Fourth,交朋友.），每条只写一句话没有解释。",
+              "right": "严格遵循西方学术段落 T-S-E-W 基因：一个主体段聚焦 1 个核心分论点（最多 2 个紧密关联点），用“论点 → 为什么成立（机理推导）→ 具体例子 → 结果回扣”往深处挖透！",
+              "why": "雅思考官在 TR 评分标准中明确指出：罗列未经展开的肤浅观点（undeveloped ideas / bullet-point style）只能拿 5.5~6.0 分；有纵深因果链支撑的充分论证才能拿 7.5~8.0 分。"
+            },
+            {
+              "wrong": "在阅读中遇到一个不认识的学术专业术语（如 cognitive dissonance）就心态崩溃反复死磕这一个词，却没看见后面紧跟着的 ', namely, the mental discomfort caused by holding conflicting beliefs'。",
+              "right": "遇到生僻学术概念永远往后多看半句，利用双破折号、同位语或 namely / in other words / or 找作者自带的免费大白话解释！",
+              "why": "雅思阅读是面向非专业大众的学术能力测试，凡是超纲专业术语，文章内部 95% 都会自带重述路标词给出明明白白的定义。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s1_m3_l1_q1",
+              "question": "阅读某段开头两句：'At first glance, building wider motorways appears to be the most straightforward cure for urban traffic jams. Nevertheless, transport economists have repeatedly observed a phenomenon known as induced demand, whereby extra lanes quickly attract more drivers until congestion returns to previous levels.' 请问该段的真正核心主旨（Heading）是什么？",
+              "options": [
+                "拓宽高速公路是解决城市交通拥堵最直接有效的良方",
+                "为什么单纯拓宽道路在长期来看无法真正消除交通拥堵（诱发需求效应）",
+                "交通经济学家如何设计新型高速公路收费站",
+                "城市居民越来越讨厌开车出行"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！第一句以典型表象靶子词 `At first glance ... appears to be...` 开头，千万别上当选 A！第二句强转折词 `Nevertheless`（然而）一锤定音亮出真主旨：额外车道会诱发更多司机上路，使拥堵迅速回到原状——即单纯拓宽马路治标不治本！"
+            },
+            {
+              "qId": "s1_m3_l1_q2",
+              "question": "在雅思听力 Part 4 讲座或学术阅读中，当作者刚说完一个高难概念，紧接着说出路标词 `'namely'` 或 `'in other words'` 时，意味着接下来会出现什么内容？",
+              "options": [
+                "作者准备彻底推翻刚才说的观点，转而批评反对派",
+                "作者要用更具体直白的大白话对刚才的难词进行同义解释或点明具体对象（高频出题答案区！）",
+                "作者已经讲完了整篇文章，正在向听众道别",
+                "只是一句无关紧要的寒暄废话，可以直接跳过不听"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！`namely`（即、也就是）和 `in other words / that is to say`（换言之）是听说两科含金量极高的“同义重述路标词”。考官最喜欢把题目设成对难词的提问，而把标准答案直接放在 namely 或 in other words 后面！"
+            },
+            {
+              "qId": "s1_m3_l1_q3",
+              "question": "按照西方学术段落 T-S-E-W 四步黄金基因写大作文主体段时，写完首句 Topic Sentence（如 'Remote work significantly enhances employee retention.'）之后，紧接着第二句最应该写什么？",
+              "options": [
+                "突然换一个完全无关的话题，改谈“人工智能会导致工厂工人失业”",
+                "Supporting Explanation（原理解释）：推导“为什么/如何”提升留存率（如省去漫长通勤并赋予员工自主安排家庭照顾的灵活性，从而大幅降低职业倦怠）",
+                "把第一句话一字不差再抄写一遍凑字数",
+                "用第一人称大喊口号 'So let us all work from home starting tomorrow!'"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！亮出 Topic Sentence 只是签下了契约，紧接着的 Supporting Explanation 必须回答读者心中的 'Why / How?'，把“远程办公 → 免除通勤与兼顾家庭 → 降低倦怠提升满意度 → 留住人才”的因果链条严密扣上，随后再接具体企业实例（Example），就能成就无懈可击的 8 分段落！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s1_m3_l2",
+          "title": "第6课：为什么每个词都认识却读不懂？——熟词僻义排雷与高频词伙（Collocations）思维建立",
+          "durationMinutes": 40,
+          "skill": "vocabulary",
+          "summary": "一次性扫清雅思听读最高频 24 个致命“熟词僻义”雷区，完成从“背散装单字”到“按四大黄金词伙结构整块输入输出”的认知跃迁。",
+          "plainExplanation": "在雅思阅读和听力里，最可怕的敌人从来不是像 photosynthesis（光合作用）这样长达十四个字母的生词——因为生词你一眼就知道自己不认识，反而会冷静地靠上下文去猜；真正让你在考场上死得不明不白的，是那些你初中第一天就认识的“老熟人”！比如看到 address the problem 你脑子里蹦出“问题的家庭住址”，看到 chemical plant 你想成“一棵化学植物”，看到 a novel idea 你理解成“一本小说的主意”，看到 fine dust 你以为是“挺好的灰尘”……一句话里只要有一个熟词僻义把你带沟里，整句逻辑就彻底崩盘！今天作为 Stage 1 跨向 Stage 2 四科核心突破的压轴桥梁课，我们先把这24颗头号熟词地雷一次性排干净，再帮你彻底建立起雅思考官最看重的“地道词伙（Collocations）”大脑！",
+          "sections": [
+            {
+              "heading": "1. 雅思听读最隐蔽的“温柔一刀”——为什么熟词比生词更致命？",
+              "contentMarkdown": "为什么“熟词僻义”在雅思里出现频率这么高？因为学术英语极其擅长 **“一词多用与词性跨界（名词直接当动词用、日常词升级为严谨学术词）”**！\n\n当你的大脑还停留在高中时期“一个英文单词 = 唯一一个中文意思”的单线映射时，就会触发心理学家所说的 **“熟词锚定盲区”**——哪怕翻译出来驴唇不对马嘴（“政府必须给贫困写地址”），大脑也会强行脑补混过去，结果一做题全错！\n\n破解熟词僻义其实有一把万能钥匙：**“先看第3课学的词性坑位！”**\n- 比如你只知道 `plant` 是名词“植物”，但看到 `The company plans to plant...` 或 `a nuclear power plant`（核能怎么会种在一棵草上？必然是 **“发电厂/工厂”**！）。\n- 你只知道 `address` 是名词“地址”，但看到 `governments must address poverty` —— 站在情态动词 `must` 后面、后面还带着宾语 `poverty`，它 100% 是个 **及物动词**，在学术英语里永远表示 **“着手解决、应对、处理”**！",
+              "examples": [
+                {
+                  "en": "Polysemy Shock: To address air pollution caused by fine particles emitted from coal-fired plants, researchers proposed a novel filtration system.",
+                  "zh": "四连环熟词僻义暴击测试：如果按初中意思翻译，这句话会变成“为了给好颗粒从烧煤植物发出的空气污染写地址，研究者提出了一个小说过滤系统”（完全不知所云！）。真正的学术含义是：为了【解决 (address)】由燃煤【发电厂 (plants)】排放的【微小 (fine)】颗粒物所造成的空气污染，研究人员提出了一种【新颖独特的 (novel)】过滤系统！",
+                  "ttsText": "To address air pollution caused by fine particles emitted from coal-fired plants, researchers proposed a novel filtration system."
+                },
+                {
+                  "en": "POS Shift Clue: Even a seemingly sound business plan can compromise employee safety if cost-cutting goes unchecked.",
+                  "zh": "词性定位排雷：sound 站在名词短语 business plan 前面作形容词，绝不是“声音”，而是【合理的、稳健的】；compromise 站在情态动词 can 后面作及物动词接 safety，绝不是褒义“妥协达成一致”，而是负面高频义【危及、损害】！",
+                  "ttsText": "Even a seemingly sound business plan can compromise employee safety if cost-cutting goes unchecked."
+                }
+              ]
+            },
+            {
+              "heading": "2. 雅思听读必考 24 大夺命“熟词僻义”全景排雷表",
+              "contentMarkdown": "请务必把下面这两张浓缩了剑桥真题 1~19 最高频考点的 **24 大夺命熟词僻义表** 逐一吃透（建议遇到不熟的直接在网页上双击单词查看完整词库）：\n\n#### 📋 第一组：学术阅读与写作核心 12 雷（1~12）\n\n| 序号与单词 | 你以为的初中熟义 | **雅思必考学术真义（带词性！）** | 剑桥真题级高频搭配实例 |\n| :--- | :--- | :--- | :--- |\n| **01. `address`** | n. 地址 | **vt. 解决、应对、处理**；n. 正式演讲 | `address climate change`（应对气候变化） |\n| **02. `plant`** | n. 植物；v. 种植 | **n. 工厂、发电厂、大型机械设备** | `manufacturing plant`、`nuclear power plant` |\n| **03. `subject`** | n. 科目、主题 | **n. 实验受试者/研究对象**；**adj. 易遭受 (`be subject to`)** | `200 healthy subjects`（200名健康受试者）；`flights are subject to delay` |\n| **04. `fine`** | adj. 好的、晴朗的 | **n./vt. 罚款**；**adj. 精细的、微小的** | `impose a hefty fine`（重罚）；`fine dust / particles`（微粒） |\n| **05. `project`** | n. 项目、工程 | **vt. 预测、预计（常用于被动）**；投射 | `Global population is projected to peak...`（预计将达峰值） |\n| **06. `yield`** | — / 让路 | **vt. 产出、产生（结果/数据）**；**n. 农作物产量/投资收益**；vi. 屈服 | `The experiment yielded surprising results.`；`crop yields` |\n| **07. `harbour`** | n. 海港 | **vt. 心怀、抱有（疑虑/怨恨等想法）**；窝藏 | `harbour serious doubts about...`（对……心存严重疑虑） |\n| **08. `discipline`** | n. 纪律、惩罚 | **n. （大学的）学术学科、专业领域**；自律能力 | `across multiple academic disciplines`（跨多个学科） |\n| **09. `novel`** | n. 长篇小说 | **adj. 新颖的、前所未有的、独特的** | `a novel medical therapy`（一种新颖的医疗疗法） |\n| **10. `sound`** | n. 声音；v. 听起来 | **adj. 健全合理的、可靠的、酣畅的** | `scientifically sound advice`（科学合理的建议）；`sound sleep` |\n| **11. `compromise`** | n./vi. 妥协折中 | **vt. 损害、危及、削弱（安全/健康/原则）** | `compromise data security`（危及数据安全） |\n| **12. `account`** | n. 银行账户 | **vi. `account for`：① 占（比例）；② 解释说明（原因）** | `Renewables account for 35% of power.`（小作文第一神词！） |\n\n#### 📋 第二组：听力场景与阅读细节核心 12 雷（13~24）\n\n| 序号与单词 | 你以为的初中熟义 | **雅思必考学术/场景真义（带词性！）** | 剑桥真题级高频搭配实例 |\n| :--- | :--- | :--- | :--- |\n| **13. `article`** | n. 文章、冠词 | **n. 一件物品、物件**；法律协议条款 | `articles of clothing / lost articles`（听力失物招领必考！） |\n| **14. `coach`** | n. 体育教练 | **n. 长途旅游大巴**（英式高频！）；vt. 辅导 | `travel to Edinburgh by coach`（乘长途大巴去爱丁堡） |\n| **15. `reserve`** | v. 保留 | **n. 自然保护区 (`nature reserve`)**；**vt. 预订（座位/房间）** | `wildlife reserve`（野生动物保护区——听力 Part 2 必考！） |\n| **16. `screen`** | n. 屏幕 | **vt. 筛查（疾病）、审查筛选（求职者）** | `screen patients for early cancer`（为患者筛查早期癌症） |\n| **17. `ground(s)`** | n. 地面 | **n. 充分理由、根据 (`on the grounds that...`)**；场地庭院 | `rejected on safety grounds`（出于安全理由被拒绝） |\n| **18. `current`** | adj. 当前的 | **n. 水流/洋流、气流、电流、思潮** | `ocean currents regulate climate`（洋流调节气候） |\n| **19. `state`** | n. 州、国家 | **vt. 正式陈述、阐明**；**n. 状态、状况** | `As stated in the report,...`；`in a state of disrepair`（失修状态） |\n| **20. `term(s)`** | n. 学期 | **n. 专业术语；合同条款；关系 (`in terms of` 在……方面)** | `medical terms`；`long-term`；`in terms of cost` |\n| **21. `capital`** | n. 首都、大写字母 | **n. 资本、启动资金**；adj. 极严重的 | `raise initial capital for startups`（为初创企业筹集启动资金） |\n| **22. `check`** | v. 检查 | **vt./n. 遏制、控制住 (`keep ... in check`)** | `keep inflation in check`（遏制通货膨胀） |\n| **23. `critical`** | adj. 批评挑剔的 | **adj. ① 至关重要的（= crucial）；② 批判性审慎的** | `play a critical role`；`critical thinking` |\n| **24. `appreciate`** | v. 欣赏、感激 | **vt. ① 充分意识到、理解（重要性/难度）；② （资产）升值** | `fail to appreciate the gravity of the risk`（未能意识到风险严重性） |",
+              "examples": [
+                {
+                  "en": "Subjects, Screen & Yield: Three hundred volunteer subjects were screened for hypertension before the clinical trial yielded conclusive data.",
+                  "zh": "医学阅读真题串烧：在临床试验产出（yielded）确凿数据之前，三百名志愿者受试者（subjects）接受了高血压筛查（were screened for）。",
+                  "ttsText": "Three hundred volunteer subjects were screened for hypertension before the clinical trial yielded conclusive data."
+                },
+                {
+                  "en": "Reserve, Coach & Articles: Visitors travelling by coach to the nature reserve are reminded not to leave personal articles unattended.",
+                  "zh": "听力 Part 2 导览场景串烧：乘长途大巴（by coach）前往自然保护区（nature reserve）的游客请注意不要将个人物品（personal articles）置于无人看管处。",
+                  "ttsText": "Visitors travelling by coach to the nature reserve are reminded not to leave personal articles unattended."
+                }
+              ]
+            },
+            {
+              "heading": "3. 从“背散装单字”进化到“背地道词伙（Collocations）”",
+              "contentMarkdown": "为什么有的考生作文里没有拼写错误，甚至还塞了几个难词，考官在 **LR（词汇资源 Lexical Resource）** 评分项却依然只给 6.0 分？\n去翻一眼雅思官方 7.0~8.0 分评分细则就会恍然大悟：考官看重的从来不是孤立的生僻大词，而是 **“对地道词伙搭配的敏锐意识与精准控制（Awareness of style and collocation）”**！\n\n所谓 **词伙（Collocation）**，就是母语者在几百年使用中约定俗成的“原配夫妻词”。中国人说“学知识、犯错误、大交通、重惩罚”，如果按汉字一个个硬翻成 `learn knowledge`、`make a crime`、`big traffic`、`heavy punishment`（还算凑合但 `big traffic` 必错！），考官一眼就知道你在用中式散装词硬拼！\n\n请用下面这组 **“中式散装词 vs 雅思 8.0 原配词伙”** 洗礼你的语感：\n\n| 你想表达的中文意思 | ❌ 中国考生高频中式散装拼接 | ✅ 雅思 8.0 考官原配黄金词伙 |\n| :--- | :--- | :--- |\n| 学习/获取知识 | `learn knowledge`（knowledge 不可跟 learn 搭配！） | **`acquire / gain / absorb knowledge`** |\n| 犯罪 / 违法 | `make a crime / do a crime` | **`commit a crime / an offence`** |\n| 交通繁忙 / 大雨 | `big traffic / crowded traffic` | **`heavy traffic / severe traffic congestion`** |\n| 提高公众……意识 | `improve people's awareness` | **`raise / heighten public awareness of...`** |\n| 缓解/消除贫困 | `solve poverty`（贫困不是一道数学题不能 solve！） | **`alleviate / combat / eradicate poverty`** |\n| 保护传统文化遗产 | `keep traditional culture` | **`preserve / safeguard cultural heritage`** |\n| 施加沉重压力/税收 | `give heavy pressure / put tax` | **`exert immense pressure on / impose a tax on`** |\n| 缩小贫富差距 | `make the rich-poor gap small` | **`narrow / bridge the wealth gap`** |",
+              "examples": [
+                {
+                  "en": "Collocation Power: Investing in vocational education helps acquire practical skills, alleviate rural poverty, and narrow the wealth gap.",
+                  "zh": "三大原配词伙连珠炮：投资职业教育有助于习得实用技能（acquire skills）、缓解农村贫困（alleviate poverty）并缩小贫富差距（narrow the wealth gap）。没有任何生僻怪词，但每一个动宾搭配都纯正得像《经济学人》社论！",
+                  "ttsText": "Investing in vocational education helps acquire practical skills, alleviate rural poverty, and narrow the wealth gap."
+                },
+                {
+                  "en": "Public campaigns alone cannot stop people from committing cybercrimes unless authorities impose stringent penalties on offenders.",
+                  "zh": "原配词伙实战：除非当局对违法者处以严厉惩罚（impose stringent penalties on...），否则单靠公益宣传无法阻止人们实施网络犯罪（committing cybercrimes）。",
+                  "ttsText": "Public campaigns alone cannot stop people from committing cybercrimes unless authorities impose stringent penalties on offenders."
+                }
+              ]
+            },
+            {
+              "heading": "4. 四大黄金词伙骨架与日常“精读精听采矿三步法”",
+              "contentMarkdown": "即将迈入 Stage 2（听说读写四科核心题型全面突破），从今天开始，你在本平台做每一篇阅读、听每一段听力录音时，都要养成 **“像淘金客一样顺手采挖词伙”** 的习惯。重点抓取以下 **四大黄金词伙骨架**：\n\n1. **动 + 名（Verb + Noun — 写作造句发动机）**：\n   如 `pose a threat to`（对……构成威胁）、`strike a balance between A and B`（在A与B之间取得平衡）、`fuel economic growth`（助推经济增长）、`curb carbon emissions`（遏制碳排放）。\n2. **形 + 名（Adjective + Noun — 戒掉万金油 good / bad / big！）**：\n   如 `pressing issue`（紧迫问题）、`viable alternative`（可行替代方案）、`irreversible damage`（不可逆损害）、`sedentary lifestyle`（久坐不动的生活方式）。\n3. **副 + 形 / 副 + 动（Adverb + Adj./Verb — 戒掉平庸的 very！）**：\n   如 `inextricably linked`（密不可分地联系在一起）、`profoundly influence`（深远影响）、`diametrically opposed`（截然相反）、`exponentially increase`（呈指数级增长）。\n4. **名 + 介 + 名（Noun + Prep. + Noun — 静态名词化核心砖块）**：\n   如 `a surge in...`（……的激增）、`a scarcity of...`（……的匮乏）、`detrimental effects on...`（对……的有害影响）。\n\n> [!TIP] 每日 5 分钟“词伙采矿三步法”\n> 1. **读完/听完做完题后**，回扫原文划出 3~5 组让你觉得“哇，这个意思老外原来这么搭！”的原配词伙（不要只抄单个词！）；\n> 2. **双击核心词** 调用本平台全局词典与【同义替换竞技场】查看它的 Band 6 → Band 7.5 → Band 8.5 升级链；\n> 3. **结合本阶段第3课学的无灵主语公式**，当场用新采到的词伙口头或动笔造 1 个句子。恭喜你圆满通关 Stage 1 全部桥梁特训，正式开启 Stage 2 雅思四科专项破局之旅吧！",
+              "examples": [
+                {
+                  "en": "Adverb + Adjective & Adj + Noun: A sedentary lifestyle is inextricably linked to chronic illnesses, posing a pressing challenge to public healthcare systems.",
+                  "zh": "四大词伙骨架熔于一炉：久坐不动的生活方式（形+名 sedentary lifestyle）与慢性疾病（形+名 chronic illnesses）密不可分地联系在一起（副+形 inextricably linked），对公共医疗体系构成了紧迫挑战（动+形+名 posing a pressing challenge to...）。",
+                  "ttsText": "A sedentary lifestyle is inextricably linked to chronic illnesses, posing a pressing challenge to public healthcare systems."
+                },
+                {
+                  "en": "Striking a delicate balance between industrial expansion and ecological conservation remains imperative for developing nations.",
+                  "zh": "桥梁毕业标杆句：在工业扩张与生态保护之间取得微妙的平衡（strike a delicate balance between A and B），对发展中国家而言依然至关重要（remains imperative）。",
+                  "ttsText": "Striking a delicate balance between industrial expansion and ecological conservation remains imperative for developing nations."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "熟词僻义排雷第一法则：翻译不通顺时立刻停下看“词性坑位”——must address 是“解决”，power plant 是“发电厂”，a novel way 是“新颖方法”！",
+            "小作文与阅读必背三大多义王：account for = 占比 / 解释原因；is projected to = 预计将；yield = 产出数据结果 / 作物产量！",
+            "听力场景三大伪装王：by coach = 乘长途大巴；nature reserve = 自然保护区；personal articles = 个人物品物件！",
+            "8分词汇铁律：拒绝“一英对一中”散装背词，严格按【动+名 / 形+名 / 副+形 / 名+介】四大原配词伙整块输入、整块输出！"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "按汉字逐字硬拼出中式散装词组：'Students go to university to learn knowledge and improve their awareness, not to make crimes.'",
+              "right": "全部替换为母语者原配词伙：'Students attend university to acquire knowledge and heighten their social awareness, rather than commit offences.'",
+              "why": "knowledge 在英文里不与 learn 搭配（只能 learn skills / acquire knowledge），crime 必须配 commit，awareness 最地道配 raise / heighten。精准的词伙控制力是写作与口语 LR 冲上 7.5–8.0 的核心门票。"
+            },
+            {
+              "wrong": "在阅读判断题中看到原文写 'Sleep loss can compromise immune function'，误以为 compromise 是褒义“妥协协调”，从而把句子理解反了。",
+              "right": "熟记 compromise 作及物动词跟健康、安全、质量、原则时，100% 是负面词“损害、危及、削弱（= undermine / impair）”！",
+              "why": "compromise（损害/危及）和 harbour（心怀疑虑）这种带有情感极性反转的熟词僻义，是剑桥阅读态度题和判断题最凶险的失分点。"
+            },
+            {
+              "wrong": "滥用万金油形容词 big / good / bad / very 去修饰一切名词，写出 'big traffic'、'big rain'、'very important problem'。",
+              "right": "换上专属高分形名词伙：'heavy traffic / severe congestion'、'torrential rain'、'pressing / paramount issue'。",
+              "why": "越简单的万金油词表达精度越低；用专属搭配形容词替换 big / good / bad，句子立刻呈现出地道学术英语的颗粒度与精准感。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s1_m3_l2_q1",
+              "question": "请准确翻译下面这句密集包含 4 个雅思高频熟词僻义的剑桥阅读句：'The study conducted across sixty healthy subjects revealed that exposure to fine dust emitted by nearby manufacturing plants can severely compromise respiratory health.'",
+              "options": [
+                "跨越六十门健康科目的研究表明，暴露在附近制造植物发出的好灰尘中能够促进呼吸健康妥协",
+                "针对60名健康实验受试者开展的研究表明，暴露在附近制造工厂排放的微小粉尘中会严重损害呼吸系统健康",
+                "60位健康主题专家在工厂屏幕前对呼吸健康做出了罚款妥协",
+                "六十个健康项目预测，种植绿色植物能彻底消除工业粉尘"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！四颗熟词地雷一次性精准拆除：① `healthy subjects` = 健康实验受试者/研究对象（绝不是科目！）；② `fine dust` = 微小粉尘颗粒（绝不是好灰尘！）；③ `manufacturing plants` = 制造工厂（绝不是植物！）；④ `compromise respiratory health` = 损害/危及呼吸系统健康（绝不是妥协！）！"
+            },
+            {
+              "qId": "s1_m3_l2_q2",
+              "question": "在雅思小作文（Task 1）和学术阅读中极高频出现的句子：'Solar power currently accounts for 18% of total electricity, and this figure is projected to double by 2035.' 句中 `accounts for` 和 `is projected to` 的准确意思分别是？",
+              "options": [
+                "开设银行账户 / 正在立项做工程",
+                "占（……比例） / 预计将……",
+                "为……报销账单 / 被投影到屏幕上",
+                "解释……的错误 / 被迫屈服于……"
+              ],
+              "answerIndex": 1,
+              "explanation": "选 B！这两个词伙是雅思图表作文（Task 1）出场率最高的一对黄金搭档：`account for + 百分比` 表示“占……份额/比例”；`be projected to do`（project 作动词的被动）表示“预计/预测在未来将……”，比单调的 will 高级地道得多！"
+            },
+            {
+              "qId": "s1_m3_l2_q3",
+              "question": "下列四组英文动宾搭配中，哪一组全部符合雅思 8.0 分地道词伙（Collocations）规范，完全没有中式散装英语错误？",
+              "options": [
+                "learn wide knowledge / make a serious crime / solve poverty",
+                "keep traditional culture / improve public awareness / big traffic",
+                "acquire specialized knowledge / commit an offence / alleviate poverty",
+                "do a crime / give heavy pressure / make the wealth gap small"
+              ],
+              "answerIndex": 2,
+              "explanation": "选 C！`acquire specialized knowledge`（获取专业知识）、`commit an offence / crime`（违法/犯罪）、`alleviate poverty`（缓解贫困）全是无懈可击的母语原配词伙！其他三项均含有典型的中式逐字直译搭配硬伤。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

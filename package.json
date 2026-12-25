@@ -1,0 +1,14 @@
+{
+  "name": "ielts-band8-systematic-academy",
+  "version": "1.0.0",
+  "description": "从高中基础重塑到雅思 8.0 系统化本地学习平台（基于 GitHub 开源词库与语料驱动）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "verify": "node scripts/verify_all.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

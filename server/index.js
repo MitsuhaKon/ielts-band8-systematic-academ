@@ -1,0 +1,2038 @@
+'use strict';
+
+/**
+ * IELTS 8.0 Systematic Local Learning Platform — Core HTTP & REST API Server
+ * Pure Node.js v20 built-in modules (http, fs, path, url). Zero npm dependencies.
+ */
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { URL } = require('url');
+
+const fsrs = require('./fsrs');
+const { analyzeWriting } = require('./writing_analyzer');
+
+const PORT = Number(process.env.PORT) || 3080;
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const USER_STATE_PATH = path.join(DATA_DIR, 'user_state.json');
+
+const DEFAULT_SCORE_BLUEPRINT = {
+  overall: 8.0,
+  listening: 8.5,
+  reading: 8.5,
+  writing: 7.5,
+  speaking: 7.5,
+  rationale: '雅思总分7.75即进位为8.0！中国考生最稳健的8分路径是：听力与阅读输入项冲8.5-9.0，写作与口语输出项稳7.0冲7.5。'
+};
+
+const CANONICAL_BOOK_META = {
+  stage0_highschool: { title: '高中核心唤醒词库', stage: 0, targetBand: '4.0 → 5.0', category: 'foundation' },
+  stage1_cet4: { title: '四级桥梁核心词库', stage: 1, targetBand: '5.0 → 5.5', category: 'bridge' },
+  stage1_cet6_highfreq: { title: '六级高频进阶词库', stage: 1, targetBand: '5.5 → 6.0', category: 'bridge' },
+  stage1_phrases: { title: '四六级及核心短语词组库', stage: 1, targetBand: '5.0 → 6.5', category: 'phrases' },
+  stage2_ielts_bible: { title: '雅思词汇真经核心库', stage: 2, targetBand: '6.0 → 7.0', category: 'core_ielts' },
+  stage2_listening_807: { title: '王陆807雅思听力核心词', stage: 2, targetBand: '6.0 → 7.5', category: 'listening' },
+  stage2_listening_scenes: { title: '雅思听力十大高频场景词', stage: 2, targetBand: '6.0 → 7.5', category: 'listening' },
+  stage2_oral_900: { title: '雅思口语高频900句与表达', stage: 2, targetBand: '6.0 → 7.5', category: 'speaking' },
+  stage3_reading_538: { title: '刘洪波雅思阅读538考点词', stage: 3, targetBand: '6.5 → 8.0', category: 'reading' },
+  stage3_wanglu_corpus: { title: '雅思王听力语料库核心拼写词库', stage: 3, targetBand: '7.0 → 8.5', category: 'listening' },
+  stage3_awl_academic: { title: 'AWL 学术英语 570 核心词族', stage: 3, targetBand: '7.0 → 8.0', category: 'academic' },
+  stage4_ielts_real_high: { title: '雅思真题高频核心词', stage: 4, targetBand: '7.5 → 8.5', category: 'advanced' },
+  stage4_ielts_7000_adv: { title: '冲击8.0分 雅思7000全覆盖高阶词库', stage: 4, targetBand: '7.5 → 8.5+', category: 'advanced' }
+};
+
+const LAB_FILE_MAP = {
+  diagnostic: {
+    file: 'data/labs/diagnostic_test.json',
+    fallback: () => ({ title: '雅思起点摸底诊断测试', questions: [], bandMapping: [] })
+  },
+  'sentence-surgery': {
+    file: 'data/labs/sentence_surgery.json',
+    fallback: () => ({ sentences: [] })
+  },
+  reading: {
+    file: 'data/labs/reading_mocks.json',
+    fallback: () => ({ passages: [] })
+  },
+  listening: {
+    file: 'data/labs/listening_mocks.json',
+    fallback: () => ({ units: [] })
+  },
+  writing: {
+    file: 'data/labs/writing_studio.json',
+    fallback: () => ({ task1Prompts: [], task2Prompts: [], chinglishUpgrades: [] })
+  },
+  speaking: {
+    file: 'data/labs/speaking_bank.json',
+    fallback: () => ({ storyAnchors: [], topicSets: [], samples: [] })
+  }
+};
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+  '.txt': 'text/plain; charset=utf-8'
+};
+
+const IRREGULAR_LEMMAS = {
+  went: 'go', gone: 'go', goes: 'go',
+  took: 'take', taken: 'take',
+  wrote: 'write', written: 'write',
+  drove: 'drive', driven: 'drive',
+  spoke: 'speak', spoken: 'speak',
+  broke: 'break', broken: 'break',
+  chose: 'choose', chosen: 'choose',
+  rose: 'rise', risen: 'rise',
+  fell: 'fall', fallen: 'fall',
+  grew: 'grow', grown: 'grow',
+  knew: 'know', known: 'know',
+  showed: 'show', shown: 'show',
+  thought: 'think',
+  brought: 'bring',
+  bought: 'buy',
+  sought: 'seek',
+  taught: 'teach',
+  caught: 'catch',
+  fought: 'fight',
+  led: 'lead',
+  held: 'hold',
+  kept: 'keep',
+  left: 'leave',
+  lost: 'lose',
+  meant: 'mean',
+  met: 'meet',
+  paid: 'pay',
+  said: 'say',
+  sent: 'send',
+  spent: 'spend',
+  stood: 'stand',
+  understood: 'understand',
+  told: 'tell',
+  won: 'win',
+  began: 'begin', begun: 'begin',
+  ran: 'run',
+  came: 'come',
+  became: 'become',
+  gave: 'give', given: 'give',
+  saw: 'see', seen: 'see',
+  made: 'make',
+  built: 'build',
+  dealt: 'deal',
+  felt: 'feel',
+  found: 'find',
+  heard: 'hear',
+  laid: 'lay',
+  lain: 'lie',
+  children: 'child',
+  men: 'man',
+  women: 'woman',
+  teeth: 'tooth',
+  feet: 'foot',
+  mice: 'mouse',
+  phenomena: 'phenomenon',
+  criteria: 'criterion',
+  analyses: 'analysis',
+  hypotheses: 'hypothesis',
+  crises: 'crisis',
+  theses: 'thesis',
+  indices: 'index',
+  appendices: 'appendix',
+  stimuli: 'stimulus',
+  curricula: 'curriculum',
+  media: 'medium',
+  strata: 'stratum',
+  bacteria: 'bacterium'
+};
+
+// ============================================================================
+// 1. Dynamic File-Mtime JSON Cache & Graceful Missing-File Loader
+// ============================================================================
+
+const jsonCache = new Map();
+
+function resolveProjectPath(relOrAbsPath) {
+  return path.isAbsolute(relOrAbsPath) ? relOrAbsPath : path.join(ROOT_DIR, relOrAbsPath);
+}
+
+function getFallback(fallbackFactory) {
+  return typeof fallbackFactory === 'function' ? fallbackFactory() : fallbackFactory;
+}
+
+/**
+ * Reads & caches JSON by { mtimeMs, size, data }.
+ * Never permanently caches missing/corrupt state so newly written files appear immediately.
+ */
+function loadJsonDynamic(relOrAbsPath, fallbackFactory = null) {
+  const filePath = resolveProjectPath(relOrAbsPath);
+  let stat;
+  try {
+    stat = fs.statSync(filePath);
+  } catch (_) {
+    return getFallback(fallbackFactory);
+  }
+
+  if (!stat.isFile() || stat.size === 0) {
+    const prev = jsonCache.get(filePath);
+    return prev ? prev.data : getFallback(fallbackFactory);
+  }
+
+  const cached = jsonCache.get(filePath);
+  if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+    return cached.data;
+  }
+
+  try {
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const clean = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
+    if (!clean.trim()) {
+      return cached ? cached.data : getFallback(fallbackFactory);
+    }
+    const parsed = JSON.parse(clean);
+    jsonCache.set(filePath, {
+      mtimeMs: stat.mtimeMs,
+      size: stat.size,
+      data: parsed
+    });
+    return parsed;
+  } catch (_) {
+    // Concurrent writer may be mid-flush; preserve last valid cache if available without locking broken mtime
+    return cached ? cached.data : getFallback(fallbackFactory);
+  }
+}
+
+function statSignature(relOrAbsPath) {
+  const filePath = resolveProjectPath(relOrAbsPath);
+  try {
+    const st = fs.statSync(filePath);
+    return `${st.mtimeMs}:${st.size}`;
+  } catch (_) {
+    return 'missing';
+  }
+}
+
+// ============================================================================
+// 2. Vocabulary Catalog, Synonym Index & Fast In-Memory WordIndex
+// ============================================================================
+
+function getCatalogBooks() {
+  const catalogData = loadJsonDynamic('data/vocab_catalog.json', null);
+  if (catalogData && Array.isArray(catalogData.books) && catalogData.books.length > 0) {
+    return catalogData.books.map(b => ({
+      ...b,
+      file: b.file || `data/vocab/${b.id}.json`
+    }));
+  }
+
+  // Graceful fallback if vocab_catalog.json isn't written yet: discover any existing data/vocab/*.json
+  const vocabDir = path.join(DATA_DIR, 'vocab');
+  let files = [];
+  try {
+    files = fs.readdirSync(vocabDir).filter(f => f.endsWith('.json')).sort();
+  } catch (_) {
+    return [];
+  }
+
+  return files.map(fileName => {
+    const id = path.basename(fileName, '.json');
+    const meta = CANONICAL_BOOK_META[id] || {
+      title: id,
+      stage: 0,
+      targetBand: '4.0 → 8.0',
+      category: 'general'
+    };
+    return {
+      id,
+      title: meta.title,
+      stage: meta.stage,
+      targetBand: meta.targetBand,
+      category: meta.category,
+      sourceRepo: 'GitHub Open-Source Vocabulary',
+      description: meta.title,
+      wordCount: 0,
+      file: `data/vocab/${fileName}`
+    };
+  });
+}
+
+function loadBookEntries(book) {
+  const fileRel = (book && book.file) ? book.file : `data/vocab/${book.id}.json`;
+  const raw = loadJsonDynamic(fileRel, () => []);
+  if (Array.isArray(raw)) return raw;
+  if (raw && Array.isArray(raw.words)) return raw.words;
+  if (raw && Array.isArray(raw.items)) return raw.items;
+  return [];
+}
+
+function loadSynonymsGroups() {
+  const raw = loadJsonDynamic('data/synonyms_master.json', () => ({ groups: [] }));
+  if (Array.isArray(raw)) return raw;
+  if (raw && Array.isArray(raw.groups)) return raw.groups;
+  return [];
+}
+
+const vocabIndexCache = {
+  signature: '',
+  wordIndex: new Map(),
+  synonymIndex: new Map(),
+  allUniqueItems: [],
+  totalEntriesAcrossBooks: 0,
+  totalBooksLoaded: 0
+};
+
+function computeVocabSignature() {
+  const parts = [
+    `cat=${statSignature('data/vocab_catalog.json')}`,
+    `syn=${statSignature('data/synonyms_master.json')}`
+  ];
+  const vocabDir = path.join(DATA_DIR, 'vocab');
+  try {
+    const files = fs.readdirSync(vocabDir).filter(f => f.endsWith('.json')).sort();
+    for (const f of files) {
+      parts.push(`${f}=${statSignature(path.join(vocabDir, f))}`);
+    }
+  } catch (_) {
+    parts.push('vocabDir=missing');
+  }
+  return parts.join('|');
+}
+
+function normalizeTransArray(trans) {
+  if (Array.isArray(trans)) {
+    return trans.map(t => String(t || '').trim()).filter(Boolean);
+  }
+  if (typeof trans === 'string' && trans.trim()) {
+    return [trans.trim()];
+  }
+  return [];
+}
+
+function ensureVocabIndex() {
+  const currentSig = computeVocabSignature();
+  if (currentSig === vocabIndexCache.signature) {
+    return vocabIndexCache;
+  }
+
+  const synonymGroups = loadSynonymsGroups();
+  const synonymIndex = new Map();
+
+  for (const grp of synonymGroups) {
+    if (!grp || typeof grp !== 'object') continue;
+    const terms = [
+      grp.basicWord,
+      ...(Array.isArray(grp.band6) ? grp.band6 : []),
+      ...(Array.isArray(grp.band75) ? grp.band75 : []),
+      ...(Array.isArray(grp.band85) ? grp.band85 : [])
+    ];
+    for (const term of terms) {
+      if (typeof term === 'string') {
+        const cleanTerm = term.trim().toLowerCase();
+        if (cleanTerm && !synonymIndex.has(cleanTerm)) {
+          synonymIndex.set(cleanTerm, grp);
+        }
+      }
+    }
+  }
+
+  const books = getCatalogBooks();
+  const wordIndex = new Map();
+  let totalEntriesAcrossBooks = 0;
+
+  for (const book of books) {
+    const entries = loadBookEntries(book);
+    totalEntriesAcrossBooks += entries.length;
+
+    for (const entry of entries) {
+      if (!entry || typeof entry.word !== 'string') continue;
+      const wordTrimmed = entry.word.trim();
+      if (!wordTrimmed) continue;
+      const key = wordTrimmed.toLowerCase();
+
+      let agg = wordIndex.get(key);
+      if (!agg) {
+        agg = {
+          id: entry.id || `${book.id}_${key}`,
+          word: wordTrimmed,
+          ukphone: '',
+          usphone: '',
+          pos: '',
+          trans: [],
+          phrases: [],
+          sentences: [],
+          tags: [],
+          books: [],
+          primaryBookId: book.id,
+          synonymGroup: synonymIndex.get(key) || null
+        };
+        wordIndex.set(key, agg);
+      }
+
+      if (!agg.ukphone && entry.ukphone) agg.ukphone = String(entry.ukphone).trim();
+      if (!agg.usphone && entry.usphone) agg.usphone = String(entry.usphone).trim();
+      if (!agg.pos && entry.pos) agg.pos = String(entry.pos).trim();
+
+      for (const tr of normalizeTransArray(entry.trans)) {
+        if (!agg.trans.includes(tr) && agg.trans.length < 8) {
+          agg.trans.push(tr);
+        }
+      }
+
+      if (Array.isArray(entry.phrases)) {
+        for (const ph of entry.phrases) {
+          if (ph && ph.en && agg.phrases.length < 10) {
+            const enStr = String(ph.en).trim();
+            if (enStr && !agg.phrases.some(p => p.en.toLowerCase() === enStr.toLowerCase())) {
+              agg.phrases.push({ en: enStr, zh: String(ph.zh || '').trim() });
+            }
+          }
+        }
+      }
+
+      if (Array.isArray(entry.sentences)) {
+        for (const sn of entry.sentences) {
+          if (sn && sn.en && agg.sentences.length < 8) {
+            const enStr = String(sn.en).trim();
+            if (enStr && !agg.sentences.some(s => s.en.toLowerCase() === enStr.toLowerCase())) {
+              agg.sentences.push({ en: enStr, zh: String(sn.zh || '').trim() });
+            }
+          }
+        }
+      }
+
+      if (Array.isArray(entry.tags)) {
+        for (const tg of entry.tags) {
+          const tagStr = String(tg || '').trim();
+          if (tagStr && !agg.tags.includes(tagStr) && agg.tags.length < 10) {
+            agg.tags.push(tagStr);
+          }
+        }
+      }
+
+      if (!agg.books.some(b => b.bookId === book.id)) {
+        agg.books.push({
+          id: book.id,
+          bookId: book.id,
+          title: book.title || book.id,
+          stage: book.stage ?? null
+        });
+      }
+    }
+  }
+
+  vocabIndexCache.signature = currentSig;
+  vocabIndexCache.wordIndex = wordIndex;
+  vocabIndexCache.synonymIndex = synonymIndex;
+  vocabIndexCache.allUniqueItems = Array.from(wordIndex.values());
+  vocabIndexCache.totalEntriesAcrossBooks = totalEntriesAcrossBooks;
+  vocabIndexCache.totalBooksLoaded = books.length;
+
+  return vocabIndexCache;
+}
+
+/**
+ * Generates morphological stem candidates in descending priority for fast English dictionary lookup.
+ */
+function generateStemCandidates(cleanLower) {
+  const seen = new Set();
+  const list = [];
+
+  function push(cand) {
+    if (cand && cand.length >= 2 && !seen.has(cand)) {
+      seen.add(cand);
+      list.push(cand);
+    }
+  }
+
+  push(cleanLower);
+
+  if (IRREGULAR_LEMMAS[cleanLower]) {
+    push(IRREGULAR_LEMMAS[cleanLower]);
+  }
+
+  // -ies -> -y (discrepancies -> discrepancy)
+  if (cleanLower.endsWith('ies') && cleanLower.length > 4) {
+    push(cleanLower.slice(0, -3) + 'y');
+  }
+  // -ied -> -y (intensified -> intensify)
+  if (cleanLower.endsWith('ied') && cleanLower.length > 4) {
+    push(cleanLower.slice(0, -3) + 'y');
+    push(cleanLower.slice(0, -1));
+  }
+  // -ves -> -f / -fe (leaves -> leaf, lives -> life)
+  if (cleanLower.endsWith('ves') && cleanLower.length > 4) {
+    push(cleanLower.slice(0, -3) + 'f');
+    push(cleanLower.slice(0, -3) + 'fe');
+  }
+  // -es -> '' / 'e' (boxes -> box, exacerbates -> exacerbate)
+  if (cleanLower.endsWith('es') && cleanLower.length > 3) {
+    push(cleanLower.slice(0, -1));
+    push(cleanLower.slice(0, -2));
+  }
+  // -s -> '' (paradigms -> paradigm)
+  if (cleanLower.endsWith('s') && !cleanLower.endsWith('ss') && cleanLower.length > 3) {
+    push(cleanLower.slice(0, -1));
+  }
+  // -ing -> '' / 'e' / undouble consonant / -ying -> -ie
+  if (cleanLower.endsWith('ing') && cleanLower.length > 4) {
+    if (cleanLower.endsWith('ying') && cleanLower.length > 4) {
+      push(cleanLower.slice(0, -4) + 'ie');
+    }
+    const stem = cleanLower.slice(0, -3);
+    push(stem);
+    push(stem + 'e');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      push(stem.slice(0, -1));
+    }
+  }
+  // -ed -> '' / 'e' / undouble consonant
+  if (cleanLower.endsWith('ed') && cleanLower.length > 3) {
+    const stem = cleanLower.slice(0, -2);
+    push(stem + 'e');
+    push(stem);
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      push(stem.slice(0, -1));
+    }
+  }
+  // -ily -> -y / -bly -> -ble / -ally -> -al / -ly -> '' / 'e'
+  if (cleanLower.endsWith('ily') && cleanLower.length > 4) {
+    push(cleanLower.slice(0, -3) + 'y');
+  }
+  if (cleanLower.endsWith('bly') && cleanLower.length > 4) {
+    push(cleanLower.slice(0, -3) + 'ble');
+  }
+  if (cleanLower.endsWith('ally') && cleanLower.length > 5) {
+    push(cleanLower.slice(0, -2));
+    push(cleanLower.slice(0, -4));
+  }
+  if (cleanLower.endsWith('ly') && cleanLower.length > 3) {
+    push(cleanLower.slice(0, -2));
+    push(cleanLower.slice(0, -2) + 'e');
+  }
+  // -ier / -iest -> -y
+  if (cleanLower.endsWith('ier') && cleanLower.length > 4) {
+    push(cleanLower.slice(0, -3) + 'y');
+  }
+  if (cleanLower.endsWith('iest') && cleanLower.length > 5) {
+    push(cleanLower.slice(0, -4) + 'y');
+  }
+  // -er / -est -> '' / 'e' / undouble consonant
+  if (cleanLower.endsWith('er') && cleanLower.length > 3) {
+    const stem = cleanLower.slice(0, -2);
+    push(stem);
+    push(stem + 'e');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      push(stem.slice(0, -1));
+    }
+  }
+  if (cleanLower.endsWith('est') && cleanLower.length > 4) {
+    const stem = cleanLower.slice(0, -3);
+    push(stem);
+    push(stem + 'e');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      push(stem.slice(0, -1));
+    }
+  }
+
+  return list;
+}
+
+// ============================================================================
+// 3. Persistent User State (data/user_state.json)
+// ============================================================================
+
+let userStateMemory = null;
+
+function formatLocalDate(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function createDefaultDailyTasks() {
+  return [
+    { id: 'task_vocab', title: 'FSRS 间隔重复记忆 30 个核心词并跟读双音标', module: 'vocab', done: false },
+    { id: 'task_lesson', title: '精学 1 节六阶系统重塑课程并完成随堂测验', module: 'curriculum', done: false },
+    { id: 'task_dictation', title: '王陆听力语料库 1.25x 变速听写 15 词', module: 'vocab', done: false },
+    { id: 'task_practice', title: '完成 3 句长难句主干拆解或 1 篇真题精读/精听', module: 'sentence-surgery', done: false }
+  ];
+}
+
+function createDefaultUserState() {
+  const today = formatLocalDate();
+  return {
+    version: 1,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    selectedPlanId: 'plan_9m_steady',
+    diagnosticResult: null,
+    completedLessons: [],
+    lessonQuizScores: {},
+    vocabProgress: {},
+    starredWords: [],
+    mistakeWords: [],
+    wordBookHints: {},
+    dailyTasksByDate: {
+      [today]: createDefaultDailyTasks()
+    },
+    studyDays: [],
+    practiceHistory: [],
+    essayDrafts: {}
+  };
+}
+
+function normalizeUserState(raw) {
+  const base = createDefaultUserState();
+  if (!raw || typeof raw !== 'object') return base;
+  return {
+    version: 1,
+    createdAt: raw.createdAt || base.createdAt,
+    updatedAt: raw.updatedAt || base.updatedAt,
+    selectedPlanId: typeof raw.selectedPlanId === 'string' ? raw.selectedPlanId : base.selectedPlanId,
+    diagnosticResult: raw.diagnosticResult || null,
+    completedLessons: Array.isArray(raw.completedLessons) ? Array.from(new Set(raw.completedLessons)) : [],
+    lessonQuizScores: (raw.lessonQuizScores && typeof raw.lessonQuizScores === 'object') ? raw.lessonQuizScores : {},
+    vocabProgress: (raw.vocabProgress && typeof raw.vocabProgress === 'object') ? raw.vocabProgress : {},
+    starredWords: Array.isArray(raw.starredWords)
+      ? Array.from(new Set(raw.starredWords.map(w => String(w || '').trim().toLowerCase()).filter(Boolean)))
+      : [],
+    mistakeWords: Array.isArray(raw.mistakeWords)
+      ? Array.from(new Set(raw.mistakeWords.map(w => String(w || '').trim().toLowerCase()).filter(Boolean)))
+      : [],
+    wordBookHints: (raw.wordBookHints && typeof raw.wordBookHints === 'object') ? raw.wordBookHints : {},
+    dailyTasksByDate: (raw.dailyTasksByDate && typeof raw.dailyTasksByDate === 'object') ? raw.dailyTasksByDate : {},
+    studyDays: Array.isArray(raw.studyDays)
+      ? Array.from(new Set(raw.studyDays.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))))).sort()
+      : [],
+    practiceHistory: Array.isArray(raw.practiceHistory) ? raw.practiceHistory : [],
+    essayDrafts: (raw.essayDrafts && typeof raw.essayDrafts === 'object') ? raw.essayDrafts : {}
+  };
+}
+
+function saveUserState(state) {
+  state.updatedAt = new Date().toISOString();
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const serialized = JSON.stringify(state, null, 2);
+  const tmpPath = `${USER_STATE_PATH}.tmp.${process.pid}`;
+
+  try {
+    fs.writeFileSync(tmpPath, serialized, 'utf8');
+    fs.renameSync(tmpPath, USER_STATE_PATH);
+  } catch (_) {
+    fs.writeFileSync(USER_STATE_PATH, serialized, 'utf8');
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch (__) {
+      // ignore tmp cleanup failure
+    }
+  }
+}
+
+function getUserState() {
+  if (!userStateMemory) {
+    let loaded = null;
+    if (fs.existsSync(USER_STATE_PATH)) {
+      try {
+        const raw = fs.readFileSync(USER_STATE_PATH, 'utf8');
+        const clean = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
+        loaded = JSON.parse(clean);
+      } catch (_) {
+        loaded = null;
+      }
+    }
+    userStateMemory = normalizeUserState(loaded);
+    if (!fs.existsSync(USER_STATE_PATH)) {
+      try {
+        saveUserState(userStateMemory);
+      } catch (_) {
+        // non-fatal if directory temporarily locked
+      }
+    }
+  }
+
+  const today = formatLocalDate();
+  if (!Array.isArray(userStateMemory.dailyTasksByDate[today]) || userStateMemory.dailyTasksByDate[today].length === 0) {
+    userStateMemory.dailyTasksByDate[today] = createDefaultDailyTasks();
+    try {
+      saveUserState(userStateMemory);
+    } catch (_) {
+      // non-fatal
+    }
+  }
+
+  return userStateMemory;
+}
+
+function markStudiedToday(state) {
+  const today = formatLocalDate();
+  if (!state.studyDays.includes(today)) {
+    state.studyDays.push(today);
+    state.studyDays.sort();
+  }
+}
+
+function parseLocalDateToDayNumber(yyyyMmDd) {
+  const parts = String(yyyyMmDd).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
+  // Use UTC noon to avoid DST boundary off-by-one
+  return Math.round(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0) / 86400000);
+}
+
+function computeStreakDays(studyDays) {
+  if (!Array.isArray(studyDays) || studyDays.length === 0) return 0;
+  const dayNums = Array.from(
+    new Set(studyDays.map(parseLocalDateToDayNumber).filter(n => n !== null))
+  ).sort((a, b) => b - a);
+
+  if (dayNums.length === 0) return 0;
+  const todayNum = parseLocalDateToDayNumber(formatLocalDate());
+
+  // Active streak holds if user studied today OR studied yesterday
+  if (dayNums[0] !== todayNum && dayNums[0] !== todayNum - 1) {
+    return 0;
+  }
+
+  let streak = 1;
+  for (let i = 1; i < dayNums.length; i++) {
+    if (dayNums[i] === dayNums[i - 1] - 1) {
+      streak += 1;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+// ============================================================================
+// 4. Curriculum & Book Helpers
+// ============================================================================
+
+function loadRoadmap() {
+  return loadJsonDynamic('data/curriculum/roadmap.json', () => ({
+    title: '从高中基础重塑到雅思 8.0 六阶通关体系',
+    scoreBlueprint: DEFAULT_SCORE_BLUEPRINT,
+    stages: [],
+    studyPlans: []
+  }));
+}
+
+function resolveStageFilePath(stageId, roadmap) {
+  const numId = Number(String(stageId).replace(/^stage/i, ''));
+  if (!Number.isInteger(numId) || numId < 0 || numId > 10) return null;
+
+  if (roadmap && Array.isArray(roadmap.stages)) {
+    const matched = roadmap.stages.find(s => Number(s.stageId) === numId);
+    if (matched && matched.file) {
+      const candidate = matched.file.includes('/') || matched.file.includes('\\')
+        ? matched.file
+        : `data/curriculum/${matched.file}`;
+      if (fs.existsSync(resolveProjectPath(candidate))) {
+        return candidate;
+      }
+    }
+  }
+
+  const currDir = path.join(DATA_DIR, 'curriculum');
+  try {
+    const pattern = new RegExp(`^stage${numId}_.*\\.json$`, 'i');
+    const found = fs.readdirSync(currDir).find(f => pattern.test(f));
+    if (found) return `data/curriculum/${found}`;
+  } catch (_) {
+    // directory may not exist yet
+  }
+  return null;
+}
+
+function loadAllStagesWithSummaries(state) {
+  const roadmap = loadRoadmap();
+  const completedSet = new Set(state.completedLessons);
+
+  let stageMetas = Array.isArray(roadmap.stages) && roadmap.stages.length > 0
+    ? roadmap.stages
+    : [];
+
+  if (stageMetas.length === 0) {
+    // Discover any stage files on disk if roadmap.json isn't present yet
+    const currDir = path.join(DATA_DIR, 'curriculum');
+    try {
+      const files = fs.readdirSync(currDir).filter(f => /^stage\d+_.*\.json$/i.test(f)).sort();
+      stageMetas = files.map(f => {
+        const m = f.match(/^stage(\d+)_/i);
+        const sid = m ? Number(m[1]) : 0;
+        return {
+          stageId: sid,
+          code: `STAGE ${sid}`,
+          file: f,
+          title: `Stage ${sid}`,
+          subtitle: '',
+          targetBand: '',
+          recommendedWeeks: 4,
+          dailyMinutes: 90,
+          milestones: [],
+          recommendedBooks: []
+        };
+      });
+    } catch (_) {
+      stageMetas = [];
+    }
+  }
+
+  const stageTrees = [];
+  let totalModules = 0;
+  let totalLessons = 0;
+
+  for (const meta of stageMetas) {
+    const stageFile = resolveStageFilePath(meta.stageId, roadmap);
+    const stageData = stageFile
+      ? loadJsonDynamic(stageFile, () => ({ stageId: meta.stageId, title: meta.title, overview: '', modules: [] }))
+      : { stageId: meta.stageId, title: meta.title, overview: '', modules: [] };
+
+    const rawModules = Array.isArray(stageData.modules) ? stageData.modules : [];
+    totalModules += rawModules.length;
+
+    const summarizedModules = rawModules.map(mod => {
+      const rawLessons = Array.isArray(mod.lessons) ? mod.lessons : [];
+      totalLessons += rawLessons.length;
+      return {
+        moduleId: mod.moduleId,
+        title: mod.title,
+        lessons: rawLessons.map(les => ({
+          lessonId: les.lessonId,
+          title: les.title,
+          durationMinutes: les.durationMinutes || 30,
+          skill: les.skill || 'general',
+          summary: les.summary || les.plainExplanation || '',
+          completed: completedSet.has(les.lessonId),
+          quizScore: state.lessonQuizScores[les.lessonId] ?? null
+        }))
+      };
+    });
+
+    stageTrees.push({
+      stageId: meta.stageId,
+      code: meta.code || `STAGE ${meta.stageId}`,
+      title: stageData.title || meta.title || `Stage ${meta.stageId}`,
+      subtitle: meta.subtitle || '',
+      targetBand: meta.targetBand || '',
+      recommendedWeeks: meta.recommendedWeeks || 4,
+      dailyMinutes: meta.dailyMinutes || 90,
+      overview: stageData.overview || '',
+      milestones: meta.milestones || [],
+      recommendedBooks: meta.recommendedBooks || [],
+      modules: summarizedModules
+    });
+  }
+
+  return { roadmap, stageTrees, totalModules, totalLessons };
+}
+
+function getWordRecord(state, wordLower) {
+  const existing = state.vocabProgress[wordLower];
+  return existing ? fsrs.normalizeRecord(existing) : fsrs.createDefaultRecord();
+}
+
+function resolveVirtualOrRealBook(bookId, state) {
+  const vIndex = ensureVocabIndex();
+  const starredSet = new Set(state.starredWords);
+  const mistakeSet = new Set(state.mistakeWords);
+
+  if (bookId === '_notebook') {
+    const items = state.starredWords.map((wLower, idx) => {
+      const agg = vIndex.wordIndex.get(wLower);
+      if (agg) return agg;
+      return {
+        id: `_notebook_${idx + 1}`,
+        word: wLower,
+        ukphone: '',
+        usphone: '',
+        pos: '',
+        trans: [],
+        phrases: [],
+        sentences: [],
+        tags: ['生词本'],
+        primaryBookId: state.wordBookHints[wLower] || '_notebook'
+      };
+    });
+    return {
+      book: {
+        id: '_notebook',
+        title: '我的生词本 (Starred Notebook)',
+        stage: null,
+        targetBand: '重点攻坚',
+        category: 'virtual',
+        description: '跨课程、阅读、词库收藏的重点词汇与高分表达',
+        wordCount: items.length
+      },
+      items
+    };
+  }
+
+  if (bookId === '_mistakes') {
+    const items = state.mistakeWords.map((wLower, idx) => {
+      const agg = vIndex.wordIndex.get(wLower);
+      if (agg) return agg;
+      return {
+        id: `_mistakes_${idx + 1}`,
+        word: wLower,
+        ukphone: '',
+        usphone: '',
+        pos: '',
+        trans: [],
+        phrases: [],
+        sentences: [],
+        tags: ['错词本'],
+        primaryBookId: state.wordBookHints[wLower] || '_mistakes'
+      };
+    });
+    return {
+      book: {
+        id: '_mistakes',
+        title: '高频错词本 (Mistake Vault)',
+        stage: null,
+        targetBand: '薄弱清零',
+        category: 'virtual',
+        description: 'FSRS 复习反馈为 Again / Hard 自动收录的高危遗忘词',
+        wordCount: items.length
+      },
+      items
+    };
+  }
+
+  if (bookId === '_all') {
+    return {
+      book: {
+        id: '_all',
+        title: '全库去重总词典 (All Open-Source Books)',
+        stage: null,
+        targetBand: '4.0 → 8.5+',
+        category: 'virtual',
+        description: '跨 13 本 GitHub 开源分级词库聚合去重总表',
+        wordCount: vIndex.allUniqueItems.length
+      },
+      items: vIndex.allUniqueItems
+    };
+  }
+
+  const catalogBooks = getCatalogBooks();
+  let book = catalogBooks.find(b => b.id === bookId);
+  if (!book && CANONICAL_BOOK_META[bookId]) {
+    const meta = CANONICAL_BOOK_META[bookId];
+    book = {
+      id: bookId,
+      title: meta.title,
+      stage: meta.stage,
+      targetBand: meta.targetBand,
+      category: meta.category,
+      description: meta.title,
+      wordCount: 0,
+      file: `data/vocab/${bookId}.json`
+    };
+  }
+
+  if (!book) {
+    return { book: null, items: [], starredSet, mistakeSet };
+  }
+
+  const items = loadBookEntries(book);
+  return {
+    book: {
+      ...book,
+      wordCount: items.length || book.wordCount || 0
+    },
+    items
+  };
+}
+
+function enrichVocabItem(item, fallbackBookId, state, starredSet, mistakeSet) {
+  const wordStr = String(item.word || '').trim();
+  const wordLower = wordStr.toLowerCase();
+  const record = getWordRecord(state, wordLower);
+  return {
+    ...item,
+    trans: normalizeTransArray(item.trans),
+    phrases: Array.isArray(item.phrases) ? item.phrases : [],
+    sentences: Array.isArray(item.sentences) ? item.sentences : [],
+    tags: Array.isArray(item.tags) ? item.tags : [],
+    bookId: item.primaryBookId || state.wordBookHints[wordLower] || fallbackBookId,
+    fsrs: record,
+    isStarred: starredSet.has(wordLower),
+    isMistake: mistakeSet.has(wordLower),
+    intervalPreview: fsrs.previewIntervals(record)
+  };
+}
+
+// ============================================================================
+// 5. HTTP Utilities
+// ============================================================================
+
+function sendJson(res, statusCode, payload) {
+  const body = JSON.stringify(payload);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  });
+  res.end(body);
+}
+
+function readJsonBody(req, maxBytes = 2 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+
+    req.on('data', chunk => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        const err = new Error('Payload too large');
+        err.statusCode = 413;
+        req.destroy();
+        reject(err);
+        return;
+      }
+      chunks.push(chunk);
+    });
+
+    req.on('end', () => {
+      if (chunks.length === 0) {
+        resolve({});
+        return;
+      }
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
+      if (!raw) {
+        resolve({});
+        return;
+      }
+      try {
+        resolve(JSON.parse(raw));
+      } catch (_) {
+        const err = new Error('Invalid JSON body');
+        err.statusCode = 400;
+        reject(err);
+      }
+    });
+
+    req.on('error', err => reject(err));
+  });
+}
+
+// ============================================================================
+// 6. REST API Route Handlers
+// ============================================================================
+
+async function handleApiRequest(req, res, parsedUrl) {
+  const method = req.method.toUpperCase();
+  const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/';
+  const query = parsedUrl.searchParams;
+
+  if (method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    });
+    res.end();
+    return;
+  }
+
+  const state = getUserState();
+  const today = formatLocalDate();
+  const nowMs = Date.now();
+
+  // 1. GET /api/overview
+  if (method === 'GET' && pathname === '/api/overview') {
+    const vIndex = ensureVocabIndex();
+    const books = getCatalogBooks();
+    const { roadmap, stageTrees, totalModules, totalLessons } = loadAllStagesWithSummaries(state);
+    const synonymGroups = loadSynonymsGroups();
+    const sourcesData = loadJsonDynamic('data/github_sources.json', () => ({
+      generatedAt: null,
+      totalUniqueWords: vIndex.wordIndex.size,
+      totalEntriesAcrossBooks: vIndex.totalEntriesAcrossBooks,
+      repositories: []
+    }));
+
+    let masteredWordsCount = 0;
+    let learningWordsCount = 0;
+    let dueReviewsCount = 0;
+
+    for (const rec of Object.values(state.vocabProgress)) {
+      if (!rec || typeof rec !== 'object') continue;
+      if (rec.status === 'mastered') {
+        masteredWordsCount += 1;
+      } else if (rec.status === 'learning' || rec.status === 'review') {
+        learningWordsCount += 1;
+      }
+      if (fsrs.isDue(rec, nowMs)) {
+        dueReviewsCount += 1;
+      }
+    }
+
+    const streakDays = computeStreakDays(state.studyDays);
+    const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
+
+    const stagesSummary = stageTrees.map(st => {
+      let lessonCount = 0;
+      let completedLessonCount = 0;
+      for (const m of st.modules) {
+        lessonCount += m.lessons.length;
+        for (const l of m.lessons) {
+          if (l.completed) completedLessonCount += 1;
+        }
+      }
+      return {
+        stageId: st.stageId,
+        code: st.code,
+        title: st.title,
+        subtitle: st.subtitle,
+        targetBand: st.targetBand,
+        recommendedWeeks: st.recommendedWeeks,
+        dailyMinutes: st.dailyMinutes,
+        moduleCount: st.modules.length,
+        lessonCount,
+        completedLessonCount,
+        progressPercent: lessonCount > 0 ? Math.round((completedLessonCount / lessonCount) * 100) : 0
+      };
+    });
+
+    sendJson(res, 200, {
+      platformTitle: roadmap.title || '从高中基础重塑到雅思 8.0 六阶通关体系',
+      scoreBlueprint: roadmap.scoreBlueprint || DEFAULT_SCORE_BLUEPRINT,
+      stats: {
+        totalBooks: books.length,
+        totalUniqueWords: vIndex.wordIndex.size || sourcesData.totalUniqueWords || 0,
+        totalEntriesAcrossBooks: vIndex.totalEntriesAcrossBooks || sourcesData.totalEntriesAcrossBooks || 0,
+        totalStages: stageTrees.length,
+        totalModules,
+        totalLessons,
+        completedLessonsCount: state.completedLessons.length,
+        masteredWordsCount,
+        learningWordsCount,
+        dueReviewsCount,
+        notebookCount: state.starredWords.length,
+        mistakeCount: state.mistakeWords.length,
+        streakDays,
+        synonymsCount: synonymGroups.length
+      },
+      stagesSummary,
+      sourcesSummary: {
+        generatedAt: sourcesData.generatedAt || null,
+        totalUniqueWords: sourcesData.totalUniqueWords || vIndex.wordIndex.size,
+        totalEntriesAcrossBooks: sourcesData.totalEntriesAcrossBooks || vIndex.totalEntriesAcrossBooks,
+        repositoriesCount: Array.isArray(sourcesData.repositories) ? sourcesData.repositories.length : 0,
+        repositories: Array.isArray(sourcesData.repositories) ? sourcesData.repositories : []
+      },
+      userSummary: {
+        selectedPlanId: state.selectedPlanId,
+        diagnosticResult: state.diagnosticResult,
+        streakDays,
+        studyDaysCount: state.studyDays.length,
+        today,
+        todayTasks,
+        todayCompletedTasksCount: todayTasks.filter(t => t.done).length,
+        todayTotalTasksCount: todayTasks.length,
+        recentPractices: state.practiceHistory.slice(-5).reverse()
+      }
+    });
+    return;
+  }
+
+  // 2. GET /api/sources
+  if (method === 'GET' && pathname === '/api/sources') {
+    const vIndex = ensureVocabIndex();
+    const sources = loadJsonDynamic('data/github_sources.json', () => ({
+      generatedAt: null,
+      totalUniqueWords: vIndex.wordIndex.size,
+      totalEntriesAcrossBooks: vIndex.totalEntriesAcrossBooks,
+      repositories: []
+    }));
+    sendJson(res, 200, sources);
+    return;
+  }
+
+  // 3. GET /api/curriculum
+  if (method === 'GET' && pathname === '/api/curriculum') {
+    const { roadmap, stageTrees } = loadAllStagesWithSummaries(state);
+    sendJson(res, 200, {
+      roadmap,
+      stageTrees,
+      completedLessons: state.completedLessons,
+      lessonQuizScores: state.lessonQuizScores
+    });
+    return;
+  }
+
+  // 4. GET /api/curriculum/stage/:stageId
+  const stageMatch = pathname.match(/^\/api\/curriculum\/stage\/([^/]+)$/);
+  if (method === 'GET' && stageMatch) {
+    const rawStageId = decodeURIComponent(stageMatch[1]);
+    const numId = Number(rawStageId.replace(/^stage/i, ''));
+    if (!Number.isInteger(numId) || numId < 0 || numId > 10) {
+      sendJson(res, 400, { ok: false, error: `Invalid stageId: ${rawStageId}` });
+      return;
+    }
+
+    const roadmap = loadRoadmap();
+    const stageFile = resolveStageFilePath(numId, roadmap);
+    const stageMeta = (Array.isArray(roadmap.stages) ? roadmap.stages : []).find(s => Number(s.stageId) === numId);
+    const stageData = stageFile
+      ? loadJsonDynamic(stageFile, () => ({
+        stageId: numId,
+        title: stageMeta ? stageMeta.title : `Stage ${numId}`,
+        overview: '',
+        modules: []
+      }))
+      : {
+        stageId: numId,
+        title: stageMeta ? stageMeta.title : `Stage ${numId}`,
+        overview: '课程数据加载中...',
+        modules: []
+      };
+
+    sendJson(res, 200, {
+      ...stageData,
+      completedLessons: state.completedLessons,
+      lessonQuizScores: state.lessonQuizScores
+    });
+    return;
+  }
+
+  // 5. GET /api/vocab/catalog
+  if (method === 'GET' && pathname === '/api/vocab/catalog') {
+    const catalogBooks = getCatalogBooks();
+    const enrichedBooks = catalogBooks.map(book => {
+      const entries = loadBookEntries(book);
+      let newCount = 0;
+      let learningCount = 0;
+      let reviewCount = 0;
+      let masteredCount = 0;
+      let dueCount = 0;
+
+      for (const entry of entries) {
+        if (!entry || !entry.word) continue;
+        const wLower = String(entry.word).trim().toLowerCase();
+        const rec = state.vocabProgress[wLower];
+        if (!rec || !rec.status || rec.status === 'new') {
+          newCount += 1;
+        } else if (rec.status === 'learning') {
+          learningCount += 1;
+        } else if (rec.status === 'review') {
+          reviewCount += 1;
+        } else if (rec.status === 'mastered') {
+          masteredCount += 1;
+        } else {
+          newCount += 1;
+        }
+        if (rec && fsrs.isDue(rec, nowMs)) {
+          dueCount += 1;
+        }
+      }
+
+      const actualWordCount = entries.length || book.wordCount || 0;
+      if (entries.length === 0 && actualWordCount > 0) {
+        newCount = actualWordCount;
+      }
+
+      const progress = {
+        newCount,
+        learningCount,
+        reviewCount,
+        masteredCount,
+        dueCount
+      };
+
+      return {
+        ...book,
+        wordCount: actualWordCount,
+        ...progress,
+        progress
+      };
+    });
+
+    sendJson(res, 200, {
+      books: enrichedBooks,
+      notebookCount: state.starredWords.length,
+      mistakeCount: state.mistakeWords.length
+    });
+    return;
+  }
+
+  // 6. GET /api/vocab/book/:bookId
+  const bookMatch = pathname.match(/^\/api\/vocab\/book\/([^/]+)$/);
+  if (method === 'GET' && bookMatch) {
+    const bookId = decodeURIComponent(bookMatch[1]);
+    const page = Math.max(1, parseInt(query.get('page') || '1', 10) || 1);
+    const pageSize = Math.min(200, Math.max(1, parseInt(query.get('pageSize') || '50', 10) || 50));
+    const q = String(query.get('q') || '').trim().toLowerCase();
+    const filter = String(query.get('filter') || 'all').trim().toLowerCase();
+
+    const { book, items } = resolveVirtualOrRealBook(bookId, state);
+    if (!book) {
+      sendJson(res, 404, { ok: false, error: `Unknown vocabulary bookId: ${bookId}` });
+      return;
+    }
+
+    const starredSet = new Set(state.starredWords);
+    const mistakeSet = new Set(state.mistakeWords);
+
+    const filtered = [];
+    for (const item of items) {
+      if (!item || !item.word) continue;
+      const wordStr = String(item.word).trim();
+      const wordLower = wordStr.toLowerCase();
+      const rec = state.vocabProgress[wordLower];
+      const status = (rec && rec.status) ? rec.status : 'new';
+      const isStarred = starredSet.has(wordLower);
+      const isMistake = mistakeSet.has(wordLower);
+
+      if (filter !== 'all') {
+        if (filter === 'new' && status !== 'new') continue;
+        if (filter === 'learning' && status !== 'learning') continue;
+        if (filter === 'review' && status !== 'review') continue;
+        if (filter === 'mastered' && status !== 'mastered') continue;
+        if (filter === 'due' && !(rec && fsrs.isDue(rec, nowMs))) continue;
+        if (filter === 'starred' && !isStarred) continue;
+        if ((filter === 'mistakes' || filter === 'mistake') && !isMistake) continue;
+      }
+
+      if (q) {
+        const transJoined = normalizeTransArray(item.trans).join(' ').toLowerCase();
+        const tagsJoined = Array.isArray(item.tags) ? item.tags.join(' ').toLowerCase() : '';
+        if (!wordLower.includes(q) && !transJoined.includes(q) && !tagsJoined.includes(q)) {
+          continue;
+        }
+      }
+
+      filtered.push(item);
+    }
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const safePage = Math.min(page, totalPages);
+    const startIdx = (safePage - 1) * pageSize;
+    const pageItems = filtered
+      .slice(startIdx, startIdx + pageSize)
+      .map(item => enrichVocabItem(item, book.id, state, starredSet, mistakeSet));
+
+    sendJson(res, 200, {
+      book,
+      items: pageItems,
+      total,
+      page: safePage,
+      pageSize,
+      totalPages
+    });
+    return;
+  }
+
+  // 7. GET /api/vocab/review-queue
+  if (method === 'GET' && pathname === '/api/vocab/review-queue') {
+    const catalogBooks = getCatalogBooks();
+    const defaultBookId = catalogBooks.length > 0 ? catalogBooks[0].id : 'stage0_highschool';
+    const requestedBookId = String(query.get('bookId') || defaultBookId).trim();
+    const limit = Math.min(200, Math.max(1, parseInt(query.get('limit') || '30', 10) || 30));
+
+    const { book, items } = resolveVirtualOrRealBook(requestedBookId, state);
+    if (!book) {
+      sendJson(res, 200, {
+        bookId: requestedBookId,
+        bookTitle: requestedBookId,
+        queue: [],
+        stats: { dueTotal: 0, newIncluded: 0, learningIncluded: 0, reviewIncluded: 0 }
+      });
+      return;
+    }
+
+    const starredSet = new Set(state.starredWords);
+    const mistakeSet = new Set(state.mistakeWords);
+
+    const dueBucket = [];
+    const learningBucket = [];
+    const newBucket = [];
+
+    for (const item of items) {
+      if (!item || !item.word) continue;
+      const wLower = String(item.word).trim().toLowerCase();
+      const rec = getWordRecord(state, wLower);
+
+      if (fsrs.isDue(rec, nowMs)) {
+        dueBucket.push({ item, rec, dueTs: Date.parse(rec.nextReviewAt) || 0 });
+      } else if (rec.status === 'learning') {
+        learningBucket.push({ item, rec, nextTs: Date.parse(rec.nextReviewAt) || Infinity });
+      } else if (rec.status === 'new') {
+        newBucket.push({ item, rec });
+      }
+    }
+
+    dueBucket.sort((a, b) => a.dueTs - b.dueTs);
+    learningBucket.sort((a, b) => a.nextTs - b.nextTs);
+
+    const selected = [];
+    let newIncluded = 0;
+    let learningIncluded = 0;
+    let reviewIncluded = 0;
+
+    for (const entry of dueBucket) {
+      if (selected.length >= limit) break;
+      selected.push(entry);
+      if (entry.rec.status === 'learning') {
+        learningIncluded += 1;
+      } else {
+        reviewIncluded += 1;
+      }
+    }
+
+    for (const entry of learningBucket) {
+      if (selected.length >= limit) break;
+      selected.push(entry);
+      learningIncluded += 1;
+    }
+
+    for (const entry of newBucket) {
+      if (selected.length >= limit) break;
+      selected.push(entry);
+      newIncluded += 1;
+    }
+
+    const queue = selected.map(({ item }) =>
+      enrichVocabItem(item, book.id, state, starredSet, mistakeSet)
+    );
+
+    sendJson(res, 200, {
+      bookId: book.id,
+      bookTitle: book.title,
+      queue,
+      stats: {
+        dueTotal: dueBucket.length,
+        newIncluded,
+        learningIncluded,
+        reviewIncluded
+      }
+    });
+    return;
+  }
+
+  // 8. POST /api/vocab/review
+  if (method === 'POST' && pathname === '/api/vocab/review') {
+    const body = await readJsonBody(req);
+    const rawWord = String(body.word || '').trim();
+    const bookId = body.bookId ? String(body.bookId).trim() : null;
+    const grade = String(body.grade || '').trim().toLowerCase();
+
+    if (!rawWord) {
+      sendJson(res, 400, { ok: false, error: 'Missing required field: word' });
+      return;
+    }
+
+    const wordLower = rawWord.toLowerCase();
+    const existing = state.vocabProgress[wordLower] || null;
+
+    let reviewOut;
+    try {
+      reviewOut = fsrs.reviewCard(existing, grade, new Date());
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: err.message });
+      return;
+    }
+
+    const { record, shouldAddMistake } = reviewOut;
+    const savedRecord = {
+      ...record,
+      word: rawWord,
+      bookId: bookId || (existing && existing.bookId) || state.wordBookHints[wordLower] || null
+    };
+    state.vocabProgress[wordLower] = savedRecord;
+
+    if (bookId && !bookId.startsWith('_')) {
+      state.wordBookHints[wordLower] = bookId;
+    }
+
+    if (shouldAddMistake && !state.mistakeWords.includes(wordLower)) {
+      state.mistakeWords.push(wordLower);
+    }
+
+    markStudiedToday(state);
+    saveUserState(state);
+
+    sendJson(res, 200, {
+      ok: true,
+      word: rawWord,
+      record: savedRecord,
+      intervalPreview: fsrs.previewIntervals(savedRecord),
+      isStarred: state.starredWords.includes(wordLower),
+      isMistake: state.mistakeWords.includes(wordLower)
+    });
+    return;
+  }
+
+  // 9. POST /api/vocab/notebook
+  if (method === 'POST' && pathname === '/api/vocab/notebook') {
+    const body = await readJsonBody(req);
+    const rawWord = String(body.word || '').trim();
+    if (!rawWord) {
+      sendJson(res, 400, { ok: false, error: 'Missing required field: word' });
+      return;
+    }
+
+    const wordLower = rawWord.toLowerCase();
+    const listTypeRaw = String(body.listType || 'starred').trim().toLowerCase();
+    const targetList = (listTypeRaw === 'mistake' || listTypeRaw === 'mistakes')
+      ? state.mistakeWords
+      : state.starredWords;
+    const action = String(body.action || 'toggle').trim().toLowerCase();
+
+    if (body.bookId && !String(body.bookId).startsWith('_')) {
+      state.wordBookHints[wordLower] = String(body.bookId).trim();
+    }
+
+    const existingIdx = targetList.indexOf(wordLower);
+    if (action === 'add') {
+      if (existingIdx === -1) targetList.push(wordLower);
+    } else if (action === 'remove') {
+      if (existingIdx !== -1) targetList.splice(existingIdx, 1);
+    } else {
+      // toggle
+      if (existingIdx === -1) {
+        targetList.push(wordLower);
+      } else {
+        targetList.splice(existingIdx, 1);
+      }
+    }
+
+    saveUserState(state);
+
+    sendJson(res, 200, {
+      ok: true,
+      word: rawWord,
+      isStarred: state.starredWords.includes(wordLower),
+      isMistake: state.mistakeWords.includes(wordLower),
+      starredCount: state.starredWords.length,
+      mistakeCount: state.mistakeWords.length
+    });
+    return;
+  }
+
+  // 10. GET /api/vocab/lookup
+  if (method === 'GET' && pathname === '/api/vocab/lookup') {
+    const rawQuery = String(query.get('word') || '').trim();
+    const cleanQuery = rawQuery
+      .replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const cleanLower = cleanQuery.toLowerCase();
+
+    if (!cleanLower) {
+      sendJson(res, 200, {
+        found: false,
+        query: rawQuery,
+        matchedWord: null,
+        ukphone: '',
+        usphone: '',
+        pos: '',
+        trans: [],
+        phrases: [],
+        sentences: [],
+        tags: [],
+        books: [],
+        synonymGroup: null,
+        fsrs: fsrs.createDefaultRecord(),
+        isStarred: false,
+        isMistake: false
+      });
+      return;
+    }
+
+    const vIndex = ensureVocabIndex();
+    const candidates = generateStemCandidates(cleanLower);
+
+    let matchedEntry = null;
+    for (const cand of candidates) {
+      const hit = vIndex.wordIndex.get(cand);
+      if (hit) {
+        matchedEntry = hit;
+        break;
+      }
+    }
+
+    let synonymGroup = matchedEntry ? matchedEntry.synonymGroup : null;
+    if (!synonymGroup) {
+      for (const cand of candidates) {
+        const synHit = vIndex.synonymIndex.get(cand);
+        if (synHit) {
+          synonymGroup = synHit;
+          break;
+        }
+      }
+    }
+
+    if (matchedEntry) {
+      const matchedLower = matchedEntry.word.toLowerCase();
+      sendJson(res, 200, {
+        found: true,
+        query: rawQuery,
+        matchedWord: matchedEntry.word,
+        ukphone: matchedEntry.ukphone || '',
+        usphone: matchedEntry.usphone || '',
+        pos: matchedEntry.pos || '',
+        trans: matchedEntry.trans || [],
+        phrases: matchedEntry.phrases || [],
+        sentences: matchedEntry.sentences || [],
+        tags: matchedEntry.tags || [],
+        books: matchedEntry.books || [],
+        synonymGroup: synonymGroup || null,
+        fsrs: getWordRecord(state, matchedLower),
+        isStarred: state.starredWords.includes(matchedLower),
+        isMistake: state.mistakeWords.includes(matchedLower)
+      });
+      return;
+    }
+
+    // Fallback hit if the word exists in synonyms_master.json even before all vocab books finish building
+    if (synonymGroup) {
+      sendJson(res, 200, {
+        found: true,
+        query: rawQuery,
+        matchedWord: cleanQuery,
+        ukphone: '',
+        usphone: '',
+        pos: '',
+        trans: synonymGroup.meaning ? [synonymGroup.meaning] : [],
+        phrases: [],
+        sentences: [],
+        tags: [synonymGroup.category || '同义替换核心词'],
+        books: [],
+        synonymGroup,
+        fsrs: getWordRecord(state, cleanLower),
+        isStarred: state.starredWords.includes(cleanLower),
+        isMistake: state.mistakeWords.includes(cleanLower)
+      });
+      return;
+    }
+
+    sendJson(res, 200, {
+      found: false,
+      query: rawQuery,
+      matchedWord: null,
+      ukphone: '',
+      usphone: '',
+      pos: '',
+      trans: [],
+      phrases: [],
+      sentences: [],
+      tags: [],
+      books: [],
+      synonymGroup: null,
+      fsrs: getWordRecord(state, cleanLower),
+      isStarred: state.starredWords.includes(cleanLower),
+      isMistake: state.mistakeWords.includes(cleanLower)
+    });
+    return;
+  }
+
+  // 11. GET /api/synonyms
+  if (method === 'GET' && pathname === '/api/synonyms') {
+    const groups = loadSynonymsGroups();
+    sendJson(res, 200, { groups });
+    return;
+  }
+
+  // 12. GET /api/labs/:labName
+  const labMatch = pathname.match(/^\/api\/labs\/([^/]+)$/);
+  if (method === 'GET' && labMatch) {
+    const labName = decodeURIComponent(labMatch[1]).toLowerCase();
+    const spec = LAB_FILE_MAP[labName];
+    if (!spec) {
+      sendJson(res, 404, { ok: false, error: `Unknown lab module: ${labName}` });
+      return;
+    }
+
+    const rawData = loadJsonDynamic(spec.file, spec.fallback);
+    if (labName === 'reading' && Array.isArray(rawData)) {
+      sendJson(res, 200, { passages: rawData });
+      return;
+    }
+    if (labName === 'listening' && Array.isArray(rawData)) {
+      sendJson(res, 200, { units: rawData });
+      return;
+    }
+    if (labName === 'sentence-surgery' && Array.isArray(rawData)) {
+      sendJson(res, 200, { sentences: rawData });
+      return;
+    }
+    sendJson(res, 200, rawData);
+    return;
+  }
+
+  // 13. POST /api/writing/analyze
+  if (method === 'POST' && pathname === '/api/writing/analyze') {
+    const body = await readJsonBody(req);
+    const taskType = body.taskType === 'task1' ? 'task1' : 'task2';
+    const promptId = body.promptId ? String(body.promptId).trim() : null;
+    const text = typeof body.text === 'string' ? body.text : '';
+
+    const writingStudio = loadJsonDynamic('data/labs/writing_studio.json', () => ({ chinglishUpgrades: [] }));
+    const chinglishUpgrades = Array.isArray(writingStudio.chinglishUpgrades)
+      ? writingStudio.chinglishUpgrades
+      : [];
+
+    const awlBookData = loadJsonDynamic('data/vocab/stage3_awl_academic.json', () => []);
+    const awlWords = Array.isArray(awlBookData) ? awlBookData : [];
+
+    const diagnostic = analyzeWriting({
+      taskType,
+      promptId,
+      text,
+      chinglishUpgrades,
+      awlWords
+    });
+
+    if (promptId && text.trim()) {
+      state.essayDrafts[promptId] = {
+        promptId,
+        taskType,
+        text,
+        lastScores: diagnostic.scores,
+        wordCount: diagnostic.metrics.wordCount,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    if (text.trim()) {
+      markStudiedToday(state);
+      saveUserState(state);
+    }
+
+    sendJson(res, 200, diagnostic);
+    return;
+  }
+
+  // 14. GET /api/user/state
+  if (method === 'GET' && pathname === '/api/user/state') {
+    const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
+    const streakDays = computeStreakDays(state.studyDays);
+    const snapshot = { ...state };
+    sendJson(res, 200, {
+      ok: true,
+      ...snapshot,
+      userState: snapshot,
+      today,
+      todayTasks,
+      streakDays
+    });
+    return;
+  }
+
+  // 15. POST /api/user/progress
+  if (method === 'POST' && pathname === '/api/user/progress') {
+    const body = await readJsonBody(req);
+    const action = String(body.action || '').trim();
+
+    const VALID_ACTIONS = new Set([
+      'completeLesson',
+      'uncompleteLesson',
+      'saveDiagnostic',
+      'selectPlan',
+      'toggleDailyTask',
+      'addDailyTask',
+      'savePracticeResult',
+      'saveEssayDraft',
+      'toggleNotebookWord'
+    ]);
+
+    if (!VALID_ACTIONS.has(action)) {
+      sendJson(res, 400, { ok: false, error: `Unsupported user progress action: "${action}"` });
+      return;
+    }
+
+    if (action === 'completeLesson') {
+      const lessonId = String(body.lessonId || '').trim();
+      if (lessonId) {
+        if (!state.completedLessons.includes(lessonId)) {
+          state.completedLessons.push(lessonId);
+        }
+        if (body.quizScore !== undefined && body.quizScore !== null) {
+          state.lessonQuizScores[lessonId] = body.quizScore;
+        }
+        markStudiedToday(state);
+      }
+    } else if (action === 'uncompleteLesson') {
+      const lessonId = String(body.lessonId || '').trim();
+      state.completedLessons = state.completedLessons.filter(id => id !== lessonId);
+    } else if (action === 'saveDiagnostic') {
+      const payload = (body.result && typeof body.result === 'object') ? body.result : body;
+      const { action: _ignored, ...rest } = payload;
+      state.diagnosticResult = {
+        ...rest,
+        completedAt: new Date().toISOString()
+      };
+      if (rest.recommendedPlanId && typeof rest.recommendedPlanId === 'string') {
+        state.selectedPlanId = rest.recommendedPlanId;
+      }
+      markStudiedToday(state);
+    } else if (action === 'selectPlan') {
+      const planId = String(body.planId || '').trim();
+      if (planId) {
+        state.selectedPlanId = planId;
+      }
+    } else if (action === 'toggleDailyTask') {
+      const targetDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date || '')) ? String(body.date) : today;
+      if (!Array.isArray(state.dailyTasksByDate[targetDate])) {
+        state.dailyTasksByDate[targetDate] = createDefaultDailyTasks();
+      }
+      const taskId = String(body.taskId || '').trim();
+      const task = state.dailyTasksByDate[targetDate].find(t => t.id === taskId);
+      if (task) {
+        task.done = typeof body.done === 'boolean' ? body.done : !task.done;
+        if (task.done) {
+          markStudiedToday(state);
+        }
+      }
+    } else if (action === 'addDailyTask') {
+      const targetDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date || '')) ? String(body.date) : today;
+      if (!Array.isArray(state.dailyTasksByDate[targetDate])) {
+        state.dailyTasksByDate[targetDate] = createDefaultDailyTasks();
+      }
+      const title = String(body.title || '').trim();
+      if (title) {
+        state.dailyTasksByDate[targetDate].push({
+          id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          module: String(body.module || 'custom').trim(),
+          done: false
+        });
+      }
+    } else if (action === 'savePracticeResult') {
+      const { action: _ignored, ...practicePayload } = body;
+      state.practiceHistory.push({
+        id: `prac_${Date.now()}`,
+        ...practicePayload,
+        completedAt: new Date().toISOString()
+      });
+      if (state.practiceHistory.length > 250) {
+        state.practiceHistory = state.practiceHistory.slice(-250);
+      }
+      markStudiedToday(state);
+    } else if (action === 'saveEssayDraft') {
+      const draftKey = String(body.promptId || 'free_practice').trim();
+      const prevDraft = state.essayDrafts[draftKey] || {};
+      const draftText = typeof body.text === 'string' ? body.text : (prevDraft.text || '');
+      state.essayDrafts[draftKey] = {
+        promptId: draftKey,
+        taskType: body.taskType === 'task1' ? 'task1' : (body.taskType || prevDraft.taskType || 'task2'),
+        text: draftText,
+        lastScores: body.scores || body.lastScores || prevDraft.lastScores || null,
+        updatedAt: new Date().toISOString()
+      };
+      if (draftText.trim()) {
+        markStudiedToday(state);
+      }
+    } else if (action === 'toggleNotebookWord') {
+      const wordLower = String(body.word || '').trim().toLowerCase();
+      if (wordLower) {
+        const listType = String(body.listType || 'starred').toLowerCase();
+        const targetList = (listType === 'mistake' || listType === 'mistakes')
+          ? state.mistakeWords
+          : state.starredWords;
+        const idx = targetList.indexOf(wordLower);
+        if (body.mode === 'add') {
+          if (idx === -1) targetList.push(wordLower);
+        } else if (body.mode === 'remove') {
+          if (idx !== -1) targetList.splice(idx, 1);
+        } else if (idx === -1) {
+          targetList.push(wordLower);
+        } else {
+          targetList.splice(idx, 1);
+        }
+        if (body.bookId && !String(body.bookId).startsWith('_')) {
+          state.wordBookHints[wordLower] = String(body.bookId).trim();
+        }
+      }
+    }
+
+    saveUserState(state);
+    const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
+    const streakDays = computeStreakDays(state.studyDays);
+
+    sendJson(res, 200, {
+      ok: true,
+      userState: state,
+      todayTasks,
+      streakDays
+    });
+    return;
+  }
+
+  sendJson(res, 404, { ok: false, error: `API endpoint not found: ${method} ${pathname}` });
+}
+
+// ============================================================================
+// 7. Static File Server (public/) with Path Traversal Protection
+// ============================================================================
+
+function handleStaticRequest(req, res, parsedUrl) {
+  const method = req.method.toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Method Not Allowed');
+    return;
+  }
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(parsedUrl.pathname);
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+
+  if (decodedPath.includes('\0')) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+
+  const relativeReq = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^[/\\]+/, '');
+  const safeTarget = path.resolve(PUBLIC_DIR, relativeReq);
+
+  // Strict path traversal guard
+  if (safeTarget !== PUBLIC_DIR && !safeTarget.startsWith(PUBLIC_DIR + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('403 Forbidden');
+    return;
+  }
+
+  let targetFile = safeTarget;
+  let stat = null;
+  try {
+    stat = fs.statSync(targetFile);
+    if (stat.isDirectory()) {
+      targetFile = path.join(targetFile, 'index.html');
+      stat = fs.statSync(targetFile);
+    }
+  } catch (_) {
+    stat = null;
+  }
+
+  // SPA fallback for extensionless client routes if index.html exists
+  if (!stat && !path.extname(targetFile)) {
+    const indexFallback = path.join(PUBLIC_DIR, 'index.html');
+    try {
+      const idxStat = fs.statSync(indexFallback);
+      if (idxStat.isFile()) {
+        targetFile = indexFallback;
+        stat = idxStat;
+      }
+    } catch (_) {
+      stat = null;
+    }
+  }
+
+  if (!stat || !stat.isFile()) {
+    if (relativeReq === 'index.html') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>IELTS 8.0 Academy</title></head><body><h1>IELTS 8.0 本地学习平台后端已就绪</h1><p>前端界面资源加载中...</p></body></html>');
+      return;
+    }
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('404 Not Found');
+    return;
+  }
+
+  const ext = path.extname(targetFile).toLowerCase();
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Content-Length': stat.size,
+    'Cache-Control': 'no-cache'
+  });
+
+  if (method === 'HEAD') {
+    res.end();
+    return;
+  }
+
+  const stream = fs.createReadStream(targetFile);
+  stream.on('error', () => {
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    }
+    res.end();
+  });
+  stream.pipe(res);
+}
+
+// ============================================================================
+// 8. HTTP Server Instance & Lifecycle Exports
+// ============================================================================
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const hostHeader = req.headers.host || `127.0.0.1:${PORT}`;
+    const parsedUrl = new URL(req.url || '/', `http://${hostHeader}`);
+
+    if (parsedUrl.pathname === '/api' || parsedUrl.pathname.startsWith('/api/')) {
+      await handleApiRequest(req, res, parsedUrl);
+    } else {
+      handleStaticRequest(req, res, parsedUrl);
+    }
+  } catch (err) {
+    const statusCode = err && err.statusCode ? err.statusCode : 500;
+    if (!res.headersSent) {
+      sendJson(res, statusCode, {
+        ok: false,
+        error: err && err.message ? err.message : 'Internal Server Error'
+      });
+    } else {
+      res.end();
+    }
+  }
+});
+
+function startServer(port = PORT) {
+  return new Promise((resolve, reject) => {
+    const onError = err => {
+      server.removeListener('listening', onListening);
+      reject(err);
+    };
+    const onListening = () => {
+      server.removeListener('error', onError);
+      const addr = server.address();
+      const actualPort = (addr && typeof addr === 'object') ? addr.port : port;
+      console.log(`[IELTS 8.0 Academy] Local server running at http://localhost:${actualPort}`);
+      resolve(server);
+    };
+    server.once('error', onError);
+    server.once('listening', onListening);
+    server.listen(port);
+  });
+}
+
+if (require.main === module) {
+  startServer(PORT).catch(err => {
+    console.error('[IELTS 8.0 Academy] Failed to start server:', err.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {
+  server,
+  startServer
+};

@@ -1,0 +1,15 @@
+# Raw upstream GitHub clones & downloads (reproducible via scripts / documented in data/github_sources.json)
+raw_github/
+
+# Personal local study progress & runtime user state
+data/user_state.json
+data/user_state.json.tmp*
+
+# Node / OS / Editor artifacts
+node_modules/
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

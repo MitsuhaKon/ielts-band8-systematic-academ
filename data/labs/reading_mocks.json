@@ -1,0 +1,1372 @@
+{
+  "passages": [
+    {
+      "id": "read_01",
+      "title": "The Mechanics of Ancient Astronomy: The Antikythera Mechanism",
+      "topic": "历史与海洋考古 (Archaeology)",
+      "targetBand": 6.0,
+      "recommendedMinutes": 20,
+      "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "In the spring of 1901, a crew of Greek sponge divers sheltering from a violent storm off the tiny island of Antikythera accidentally discovered an ancient Roman shipwreck resting forty-five metres beneath the Aegean Sea. Over several perilous months, the divers recovered a spectacular haul of marble sculptures, bronze statues, ornate glassware, and silver coins. Among these eye-catching artistic treasures lay a heavily corroded, calcified lump of bronze and decaying wood that initially attracted virtually no scholarly interest. Stored away in the National Archaeological Museum in Athens while curators focused on restoring the statues, the fragile block sat largely ignored until May 1902. While inspecting the drying fragments, Greek archaeologist Valerios Stais spotted a finely cut gear wheel embedded inside the fractured stone, revealing that the unassuming lump was actually a precision mechanical instrument rather than a broken piece of sculpture.",
+          "zh": "1901年春，一群希腊海绵采集潜水员在安提基特拉小岛附近躲避猛烈风暴时，意外发现了一艘沉睡在爱琴海水下45米处的古罗马沉船。在随后充满危险的几个月里，潜水员们打捞出了一大批蔚为壮观的大理石雕塑、青铜雕像、华丽玻璃器皿和银币。在这些夺人眼球的艺术珍宝中，夹杂着一块严重腐蚀、钙化的青铜与腐木残块，起初几乎没有引起任何学者的注意。当博物馆馆长们集中精力修复雕像时，这块脆弱的残块被存放在雅典国家考古博物馆里备受冷落，直到1902年5月才迎来转机。希腊考古学家瓦莱里奥斯·斯泰斯在检查逐渐风干的碎片时，注意到裂开的石块内部嵌着一枚切割精密的齿轮，从而揭示出这块不起眼的残块并非雕像碎片，而是一台精密的机械仪器。"
+        },
+        {
+          "label": "B",
+          "en": "For more than half a century, the true identity of the Antikythera Mechanism baffled historians and classicists alike. Radiocarbon and typographic dating of the wreck placed the artefact firmly in the second or early first century BCE, yet its intricate internal gearing rivalled the complexity of eighteenth-century European pendulum clocks. At the time, mainstream historical consensus maintained that although classical Greek thinkers excelled at abstract geometry and theoretical astronomy, their society lacked the practical metallurgical skill required to manufacture miniature, interlocking metal gears. Because the brittle bronze layers could not be physically separated without crumbling into dust, early investigators relied on surface inspection. Most assumed it was a relatively simple navigational astrolabe, while a few sceptical scholars even suggested it was a modern clockwork device that had accidentally fallen onto the ancient seabed centuries after the Roman ship sank.",
+          "zh": "在长达半个多世纪的时间里，安提基特拉机械的真实身份一直令历史学家和古典学者困惑不已。对沉船的放射性碳测年和铭文字体断代将该文物的年代明确锁定在公元前2世纪至公元前1世纪初，然而其繁复的内部齿轮结构却足以媲美18世纪欧洲摆钟的复杂程度。当时主流史学界普遍认为，尽管古希腊思想家擅长抽象几何学与理论天文学，但当时的社会缺乏制造微型咬合金属齿轮所需的实用冶金技术。由于脆弱的青铜层一旦强行物理拆解就会碎成粉末，早期研究者只能依赖外观检查。大多数人推测它只是一台相对简单的航海星盘，甚至有少数持怀疑态度的学者提出，它是罗马船只沉没数百年后意外掉落到古老海床上的近代钟表装置。"
+        },
+        {
+          "label": "C",
+          "en": "The mystery began to unravel only when non-destructive imaging technologies entered archaeological research in the late twentieth and early twenty-first centuries. In the 1970s, British science historian Derek de Solla Price employed gamma-ray radiography and two-dimensional X-ray photography to peer inside the encrusted fragments, counting the hidden gear teeth and proposing that the artefact functioned as an ancient analogue computer for calculating celestial motions. A decisive breakthrough followed in 2005 and 2006, when the international Antikythera Mechanism Research Project utilized high-resolution microfocus X-ray computed tomography alongside polynomial texture mapping. These three-dimensional scans penetrated dense marine calcification without causing physical harm, exposing at least thirty surviving bronze gears with teeth scarcely a millimetre long and uncovering thousands of microscopic Greek characters engraved across the outer plates as an operational manual.",
+          "zh": "直到20世纪末和21世纪初，无损成像技术步入考古研究领域，这一谜团才开始逐渐解开。20世纪70年代，英国科学史学家德里克·德·索拉·普赖斯利用伽马射线探伤和二维X光摄影技术透视结壳碎片的内部，清点了隐藏的轮齿数量，并提出该文物是一台用于计算天体运行的古代模拟计算机。决定性的突破出现在2005至2006年，当时国际“安提基特拉机械研究项目”联合采用了高分辨率微焦点X射线计算机断层扫描（CT）与多项式纹理映射技术。这些三维扫描在不造成任何物理损伤的前提下穿透了致密的海洋钙化层，揭示出至少30枚留存的青铜齿轮（其轮齿长仅约一毫米），并在外壳面板上发现了数千个微小的古希腊字母铭文，相当于整台机器的操作说明书。"
+        },
+        {
+          "label": "D",
+          "en": "Reconstructions derived from these scans demonstrated that the shoebox-sized machine was driven by turning a side crank, which rotated multiple pointers across front and rear dials. The front face displayed the Greek zodiac alongside a 365-day solar calendar, showing the shifting positions of the Sun, the Moon, and likely the five planets known in antiquity. Even more remarkably, two spiral dials on the rear plate coordinated distinct astronomical cycles: one tracked the nineteen-year Metonic cycle aligning lunar months with solar years, while the lower dial mapped the 223-month Saros cycle to forecast solar and lunar eclipses with astonishing accuracy. Beneath these astronomical scales sat a smaller subsidiary dial dedicated to timing the four-year cycle of the Panhellenic Games, including the ancient Olympic festival, underscoring how closely sky-watching was woven into Greek civic and religious life.",
+          "zh": "基于这些扫描结果的复原研究表明，这台鞋盒大小的机器通过摇动侧面的手柄驱动，带动正面与背面表盘上的多根指针旋转。正面表盘展示了古希腊黄道十二宫以及365天太阳历，呈现太阳、月亮以及古典时代已知的五颗行星的动态位置。更为惊人的是，背面面板上的两个螺旋形表盘协调着不同的天文周期：上方表盘追踪使阴历月份与回归年对齐的19年默冬周期，下方表盘则绘制出223个月的沙罗周期，以惊人的精度预测日食和月食。在这些天文刻度下方，还设有一个较小的附属表盘，专门用于测算包括古代奥林匹克盛会在内的泛希腊运动会的四年周期，凸显出天文观测与古希腊公民生活及宗教礼仪之间密不可分的联系。"
+        },
+        {
+          "label": "E",
+          "en": "Although the exact identity of its maker remains unproven, epigraphic clues point toward workshops on the island of Rhodes or in Syracuse, regions celebrated for mechanical innovation. Many historians link the instrument's mathematical design to the renowned second-century BCE astronomer Hipparchus of Rhodes. Crucially, the mechanism incorporates a clever epicyclic pin-and-slot gear arrangement—a differential concept previously assumed to have been invented in sixteenth-century Europe—to reproduce Hipparchus's theory of the Moon's elliptical orbit, faithfully accelerating and decelerating the lunar pointer across the sky. Sadly, this scientific tradition was cut short as the expanding Roman conquest of the Mediterranean redirected regional resources from theoretical inquiry toward military engineering and imperial administration. The ship that sank off Antikythera was almost certainly a Roman cargo vessel transporting looted Greek treasures back to wealthy patrons in Rome.",
+          "zh": "尽管制造者的确切身份仍未得到证实，但铭文线索指向罗得岛或叙拉古的工坊——这两处地区在古代均以机械创新闻名。许多历史学家将该仪器的数学设计与公元前2世纪著名的罗得岛天文学家喜帕恰斯联系起来。尤为关键的是，该机械内部采用了一套精巧的周转销槽齿轮结构（这一差速齿轮概念此前一直被认为是16世纪欧洲才发明的），用机械方式重现了喜帕恰斯关于月球椭圆轨道的理论，逼真地模拟了月球指针划过天空时的加速与减速。遗憾的是，随着罗马征服地中海的扩张步伐将区域资源从理论探索转向军事工程与帝国行政管理，这一科学传统戛然而止。在安提基特拉海域沉没的那艘船，几乎可以肯定是一艘满载掠夺来的希腊珍宝、正驶往罗马显贵家中的罗马货船。"
+        },
+        {
+          "label": "F",
+          "en": "Ultimately, the Antikythera Mechanism forces a profound reassessment of ancient technological capability. It proves beyond doubt that Hellenistic artisans possessed an applied mastery of kinematics, translating sophisticated mathematical models of the cosmos into durable miniature bronze machinery. Following the political fragmentation and eventual collapse of the Greco-Roman world, knowledge of such intricate gear trains vanished completely from surviving Mediterranean records, re-emerging only in medieval Islamic astronomical instruments and European cathedral clocks over a millennium later. Because bronze artefacts were routinely melted down and recycled in antiquity, no direct predecessors or immediate successors of the device have yet surfaced in archaeological excavations. Whether it represents a solitary stroke of genius or the lone surviving specimen of a widespread workshop tradition, the mechanism stands as an enduring monument to a forgotten scientific revolution.",
+          "zh": "归根结底，安提基特拉机械迫使学界对古代技术能力进行深刻的重新评估。它无可置疑地证明，希腊化时代的工匠已经掌握了应用运动学，能够将精密的宇宙数学模型转化为耐用的微型青铜机械。随着希腊罗马世界的政治分裂与最终瓦解，这类复杂齿轮传动系统的知识从现存的地中海文献记录中彻底消失，直到一千多年后才在中世纪伊斯兰天文仪器和欧洲大教堂钟表中重新浮现。由于青铜制品在古代经常被熔化回收再利用，考古发掘中至今尚未发现该装置的直接前身或紧邻后继品。无论它代表的是孤立的天才绝唱，还是曾广泛存在的工坊传统中唯一幸存的标本，这台机械都作为一场被遗忘的科学革命的不朽丰碑屹立于历史之中。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "attracted virtually no scholarly interest / largely ignored",
+          "inPassage": "initially attracted virtually no scholarly interest ... sat largely ignored",
+          "meaning": "起初几乎未引起学术关注 / 备受冷落"
+        },
+        {
+          "inQuestion": "lacked practical metalworking skills to build complex geared machines",
+          "inPassage": "lacked the practical metallurgical skill required to manufacture miniature, interlocking metal gears",
+          "meaning": "缺乏制造微型咬合金属齿轮所需的实用冶金技术"
+        },
+        {
+          "inQuestion": "inspect internal components without damaging the artefact",
+          "inPassage": "penetrated dense marine calcification without causing physical harm",
+          "meaning": "在不造成物理损伤的前提下穿透钙化层（无损检测）"
+        },
+        {
+          "inQuestion": "predict eclipses / forecast upcoming solar and lunar eclipses",
+          "inPassage": "forecast solar and lunar eclipses with astonishing accuracy",
+          "meaning": "精准预测日食与月食"
+        },
+        {
+          "inQuestion": "ancient civic festivals / athletic competitions",
+          "inPassage": "the four-year cycle of the Panhellenic Games, including the ancient Olympic festival",
+          "meaning": "包括古代奥运会在内的四年一度泛希腊运动会（城邦盛会）"
+        },
+        {
+          "inQuestion": "changing speed of the Moon across the sky",
+          "inPassage": "accelerating and decelerating the lunar pointer across the sky",
+          "meaning": "月球在天空中运行速度的快慢变化（加减速）"
+        },
+        {
+          "inQuestion": "too technologically advanced for its historical era",
+          "inPassage": "rivalled the complexity of eighteenth-century European pendulum clocks",
+          "meaning": "机械复杂度超越时代（堪比18世纪欧洲摆钟）"
+        },
+        {
+          "inQuestion": "disappeared for more than a thousand years",
+          "inPassage": "vanished completely ... over a millennium later",
+          "meaning": "彻底消失了一千多年（millennium = 一千年）"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_01_q1",
+          "type": "TFNG",
+          "prompt": "Museum curators immediately recognized the mechanical importance of the corroded bronze block when it arrived in Athens in 1901.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "A",
+          "evidenceQuote": "Stored away in the National Archaeological Museum in Athens while curators focused on restoring the statues, the fragile block sat largely ignored until May 1902.",
+          "explanationZh": "【人话破题】先抓题干路标词 `Athens`、`1901` 和态度词 `immediately recognized`（立刻意识到重要性），回 A 段后半部分定位。\n【同义比对】原文明确说馆长们当时忙着修复雕像，这块残块一直被冷落（`sat largely ignored`），直到 **1902年5月** 考古学家 Valerios Stais 才发现里面的齿轮。\n【避坑指南】题干的 `immediately recognized ... in 1901` 与原文的 `initially attracted virtually no scholarly interest ... ignored until May 1902` 在时间与事实上**直接矛盾**，因此判 `FALSE`（注意：有明确相反证据选 FALSE，完全没提才选 NOT GIVEN）。"
+        },
+        {
+          "id": "read_01_q2",
+          "type": "TFNG",
+          "prompt": "Mainstream historians once believed that ancient Greek society lacked the practical metalworking skills needed to build miniature interlocking gears.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "B",
+          "evidenceQuote": "At the time, mainstream historical consensus maintained that although classical Greek thinkers excelled at abstract geometry and theoretical astronomy, their society lacked the practical metallurgical skill required to manufacture miniature, interlocking metal gears.",
+          "explanationZh": "【人话破题】抓题干主语 `Mainstream historians` 和核心动作 `lacked the practical metalworking skills`，定位到 B 段第三句。\n【同义替换】题干 `Mainstream historians once believed` = 原文 `At the time, mainstream historical consensus maintained`；题干 `practical metalworking skills` = 原文 `practical metallurgical skill`（冶金/金属加工技术）；`build` = `manufacture`。\n【结论】核心事实与主谓逻辑完全吻合，判 `TRUE`。"
+        },
+        {
+          "id": "read_01_q3",
+          "type": "TFNG",
+          "prompt": "Derek de Solla Price constructed a working wooden replica of the Antikythera Mechanism to test his calculations in the 1970s.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "C",
+          "evidenceQuote": "In the 1970s, British science historian Derek de Solla Price employed gamma-ray radiography and two-dimensional X-ray photography to peer inside the encrusted fragments, counting the hidden gear teeth and proposing that the artefact functioned as an ancient analogue computer for calculating celestial motions.",
+          "explanationZh": "【人话破题】用专有名词 `Derek de Solla Price` 和时间 `1970s` 精准锁定 C 段第二句。\n【逻辑比对】原文只说了他利用伽马射线与二维 X 光清点隐藏轮齿，并提出这是一台计算天体运行的模拟计算机，**全文只字未提**他是否亲手建造过“木制实体工作模型（working wooden replica）”。\n【FALSE vs NOT GIVEN 核心边界】很多同学看到人物出现、但没看到木头模型就乱猜 FALSE——记住：原文没有说“他没做模型”或“他只做了铜模型”，这种无中生有的细节拓展就是最典型的剑桥 `NOT GIVEN`！"
+        },
+        {
+          "id": "read_01_q4",
+          "type": "TFNG",
+          "prompt": "An internal gear system in the device mechanically modelled Hipparchus's theory explaining why the Moon appears to move at varying speeds.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "E",
+          "evidenceQuote": "Crucially, the mechanism incorporates a clever epicyclic pin-and-slot gear arrangement—a differential concept previously assumed to have been invented in sixteenth-century Europe—to reproduce Hipparchus's theory of the Moon's elliptical orbit, faithfully accelerating and decelerating the lunar pointer across the sky.",
+          "explanationZh": "【人话破题】用人名 `Hipparchus` 和名词 `Moon` 快速定位到 E 段第三句。\n【同义替换】题干 `mechanically modelled` = 原文 `incorporates a clever epicyclic pin-and-slot gear arrangement ... to reproduce`；题干 `move at varying speeds`（以变化的速度运行）= 原文 `accelerating and decelerating the lunar pointer across the sky`（使月球指针加速与减速）。\n【结论】同义替换严丝合缝，判 `TRUE`。"
+        },
+        {
+          "id": "read_01_q5",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "options": [
+            "i. Non-destructive imaging technologies unlock internal secrets",
+            "ii. Financial disputes over museum restoration budgets",
+            "iii. Why ancient bronze statues survived deep underwater",
+            "iv. The military conquest that ended Greek astronomy",
+            "v. How sponge divers navigated dangerous Aegean storms"
+          ],
+          "answer": "i. Non-destructive imaging technologies unlock internal secrets",
+          "locateParagraph": "C",
+          "evidenceQuote": "The mystery began to unravel only when non-destructive imaging technologies entered archaeological research in the late twentieth and early twenty-first centuries.",
+          "explanationZh": "【人话破题】做段落标题匹配题（List of Headings）先抓**首句总起句 + 全段高频主线**！C 段首句直接点明核心转折：当无损成像技术（`non-destructive imaging technologies`）进入考古研究，谜团才开始解开。\n【全段验证与排雷】后文依次展开 1970 年代的伽马射线/二维 X 光，以及 2005-2006 年的高分辨率微焦点三维 CT，全部围绕“用无损扫描揭开内部齿轮与铭文秘密”展开，完美对应 `i`。`ii`（经费纠纷）无中生有；`iv` 属于 E 段局部背景；`v` 属于 A 段开头细节。"
+        },
+        {
+          "id": "read_01_q6",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "options": [
+            "i. Early doubts about ancient Greek metalworking",
+            "ii. Recycling bronze artefacts in the medieval era",
+            "iii. Tracking celestial cycles and ancient civic festivals",
+            "iv. Comparing Roman cargo vessels with Greek warships",
+            "v. Biographical debates surrounding Hipparchus of Rhodes"
+          ],
+          "answer": "iii. Tracking celestial cycles and ancient civic festivals",
+          "locateParagraph": "D",
+          "evidenceQuote": "Beneath these astronomical scales sat a smaller subsidiary dial dedicated to timing the four-year cycle of the Panhellenic Games, including the ancient Olympic festival, underscoring how closely sky-watching was woven into Greek civic and religious life.",
+          "explanationZh": "【人话破题】D 段全段在讲这台机器正反两面表盘到底能算什么：前半段讲正面太阳历、黄道和行星，中间讲背面默冬周期与沙罗周期（均属于 `celestial cycles` 天文周期），末尾讲附属表盘测算包括奥运会在内的泛希腊运动会（对应 `ancient civic festivals` 古代城邦节庆）。\n【干扰项排雷】`i` 对应 B 段；`v` 对应 E 段；`ii` 和 `iv` 均偏离本段功能描述主旨，故选 `iii`。"
+        },
+        {
+          "id": "read_01_q7",
+          "type": "MCQ",
+          "prompt": "Why did a few early scholars suggest that the mechanism might have fallen onto the seabed centuries after the Roman shipwreck?",
+          "options": [
+            "A. Chemical tests showed the wood casing came from eighteenth-century Europe.",
+            "B. Divers discovered modern navigational tools scattered next to the statues.",
+            "C. Its intricate gearwork seemed far too advanced for the second century BCE.",
+            "D. Inscriptions on the outer plate referred to medieval cathedral clocks."
+          ],
+          "answer": "C. Its intricate gearwork seemed far too advanced for the second century BCE.",
+          "locateParagraph": "B",
+          "evidenceQuote": "Radiocarbon and typographic dating of the wreck placed the artefact firmly in the second or early first century BCE, yet its intricate internal gearing rivalled the complexity of eighteenth-century European pendulum clocks.",
+          "explanationZh": "【人话破题】用题干关键词 `fallen onto the seabed centuries after` 定位到 B 段最后一句，再往前追索原因（为什么早期学者不敢相信它是古物？）。\n【同义替换与排雷】B 段指出它的年代在公元前2世纪左右，但内部精密齿轮却堪比18世纪欧洲摆钟，且当时学界认为古希腊缺乏这种实用冶金工艺，因此才有人误以为是后世掉下去的近代钟表——对应 `C`。`A` 偷换概念（18世纪摆钟是用来比喻复杂度的，不是木盒测年结果）；`B` 无中生有；`D` 把 F 段的后世大教堂钟表张冠李戴到了铭文内容上。"
+        },
+        {
+          "id": "read_01_q8",
+          "type": "MCQ",
+          "prompt": "What conclusion does the writer reach about the Antikythera Mechanism in Paragraph F?",
+          "options": [
+            "A. Dozens of identical bronze mechanisms have recently been excavated in Rhodes.",
+            "B. It proves an applied engineering sophistication that vanished for over a millennium.",
+            "C. Medieval European clockmakers directly copied its blueprints from Athens.",
+            "D. Ancient artisans valued bronze gearing too highly to ever melt down old devices."
+          ],
+          "answer": "B. It proves an applied engineering sophistication that vanished for over a millennium.",
+          "locateParagraph": "F",
+          "evidenceQuote": "Following the political fragmentation and eventual collapse of the Greco-Roman world, knowledge of such intricate gear trains vanished completely from surviving Mediterranean records, re-emerging only in medieval Islamic astronomical instruments and European cathedral clocks over a millennium later.",
+          "explanationZh": "【人话破题】定位 F 段，抓取作者对安提基特拉机械历史地位的总结。\n【选项逐一击破】F 段先指出它无可置疑地证明了古希腊工匠掌握了应用运动学与微型青铜机械工艺，接着指出这种复杂齿轮知识随后彻底消失，直到一千多年后（`over a millennium later`）才重现——完美匹配 `B`！`A` 与原文 `no direct predecessors or immediate successors ... have yet surfaced` 直接相反；`C` 无中生有（1901年才打捞出水，中世纪工匠不可能去雅典抄图纸）；`D` 与原文 `bronze artefacts were routinely melted down and recycled` 完全相反。"
+        },
+        {
+          "id": "read_01_q9",
+          "type": "GAP",
+          "prompt": "In May 1902, archaeologist Valerios Stais realized the calcified lump was a mechanical device after spotting a finely cut ________ inside the stone. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "gear wheel",
+          "acceptedAnswers": [
+            "gear wheel"
+          ],
+          "locateParagraph": "A",
+          "evidenceQuote": "While inspecting the drying fragments, Greek archaeologist Valerios Stais spotted a finely cut gear wheel embedded inside the fractured stone, revealing that the unassuming lump was actually a precision mechanical instrument rather than a broken piece of sculpture.",
+          "explanationZh": "【人话破题】填空题先看空格前后的语法信号：`a finely cut ________` 说明空格里必须填一个**单数可数名词（或名词词组，不超过两个词）**。用 `May 1902` 和 `Valerios Stais` 秒锁 A 段最后一句。\n【原文对位】题干中 `spotted a finely cut` 原词重现，紧跟其后的核心宾语就是 `gear wheel`（齿轮），后面 `inside the stone` 对应 `embedded inside the fractured stone`。字数 2 词，原词照抄，零变形！"
+        },
+        {
+          "id": "read_01_q10",
+          "type": "GAP",
+          "prompt": "By tracking the 223-month Saros cycle on the lower rear dial, ancient operators could accurately predict solar and ________. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "lunar eclipses",
+          "acceptedAnswers": [
+            "lunar eclipses"
+          ],
+          "locateParagraph": "D",
+          "evidenceQuote": "Even more remarkably, two spiral dials on the rear plate coordinated distinct astronomical cycles: one tracked the nineteen-year Metonic cycle aligning lunar months with solar years, while the lower dial mapped the 223-month Saros cycle to forecast solar and lunar eclipses with astonishing accuracy.",
+          "explanationZh": "【人话破题】先预判语法：`solar and ________` 构成并列宾语，空格应填与 `solar` 并列的名词词组。用数字路标词 `223-month Saros cycle` 瞬间锁定 D 段第三句后半截。\n【同义替换与提词】题干 `predict` 替换了原文 `forecast`，`accurately` 替换了 `with astonishing accuracy`；紧跟在 `solar and` 后面的原文原词正是 `lunar eclipses`（月食），共 2 个词，符合 `NO MORE THAN TWO WORDS` 限制。"
+        }
+      ]
+    },
+    {
+      "id": "read_02",
+      "title": "Vertical Agriculture and Biophilic Urbanism: Rethinking City Food Systems",
+      "topic": "可持续城市与垂直生态建筑 (Renewable Urbanism)",
+      "targetBand": 6.5,
+      "recommendedMinutes": 20,
+      "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "With global demographics projected to approach ten billion people by mid-century, over two-thirds of whom will reside in metropolitan centres, conventional agriculture faces acute structural pressures. Open-field farming demands vast expanses of arable land, consumes immense volumes of freshwater, and depends on transcontinental supply chains that grow ever more fragile amid climate volatility. At the same time, urban planning itself is undergoing a major philosophical shift. For generations, municipal engineers prioritized purely mechanical efficiency—traffic throughput, industrial zoning, and sewage capacity—while treating buildings as passive concrete backdrops. Today, however, insights from environmental psychology and sustainable agronomy are converging around a bold dual solution: embedding vertical agriculture directly into biophilic urban architecture to nourish both city diets and human mental well-being.",
+          "zh": "预计到本世纪中叶，全球人口将接近100亿，其中超过三分之二将居住在大都市中心，传统农业因此面临严峻的结构性压力。露天农田耕作需要广袤的可耕地，消耗巨量淡水，并且依赖在气候剧烈波动下愈发脆弱的跨洲供应链。与此同时，城市规划本身也正在经历一场重大的理念变革。几代以来，市政工程师优先考虑纯粹的机械效率——交通吞吐量、工业分区和排污能力——而将建筑物视为被动的水泥背景板。然而如今，环境心理学与可持续农学的洞见正汇聚为一个大胆的双重解决方案：将垂直农业直接嵌入亲生命（生态友好型）城市建筑之中，同时滋养城市居民的日常饮食与心理健康。"
+        },
+        {
+          "label": "B",
+          "en": "Unlike rural cultivation, indoor vertical farms stack growing trays inside climate-sealed multi-storey structures, decoupling crop production from soil quality and natural daylight. Most commercial facilities employ hydroponics, submerging plant roots in circulating mineral-water channels, while high-tech operators increasingly favour aeroponics—a cultivation technique originally refined by NASA—in which roots hang suspended in mid-air and absorb a precisely calibrated nutrient mist. Because fully enclosed chambers do not depend on seasonal sunshine, rows of programmable light-emitting diode (LED) arrays deliver tailored red and blue wavelengths optimized for rapid photosynthesis. Micro-sensors continuously regulate ambient carbon dioxide, humidity, and temperature, turning warehouse floors or disused underground tunnels into hyper-productive microclimates that can yield ten to twenty times more produce per square metre of ground footprint than horizontal fields.",
+          "zh": "与乡村耕作不同，室内垂直农场在气候密封的多层建筑内堆叠种植托盘，使作物生产彻底摆脱了对土壤质量和自然日照的依赖。大多数商业设施采用水培法，将植物根系浸入循环的矿物质水渠中；而高科技运营商则越来越青睐气雾栽培法——这项最初由美国国家航空航天局（NASA）完善的技术让根系悬空，直接吸收经过精确校准的营养雾气。由于全封闭舱室不依赖季节性阳光，一排排可编程发光二极管（LED）阵列会释放专门定制的红蓝光波长，以实现最高效的光合作用。微型传感器持续调节环境二氧化碳、湿度和温度，将仓库楼层或废弃地下隧道改造为高产微气候空间，使其每平方米占地面积的产量可达传统平面农田的十至二十倍。"
+        },
+        {
+          "label": "C",
+          "en": "The ecological advantages of controlled-environment agriculture are compelling. Operating as closed-loop hydrological systems that condense and recycle water vapour transpired through plant leaves, vertical farms reduce freshwater consumption by up to ninety-five percent compared with conventional irrigated fields. This closed circulation also prevents nitrogen and phosphorus fertiliser runoff from leaching into rivers and triggering toxic algal blooms in coastal estuaries. Embedding food production inside dense residential districts slashes food miles, cutting transport refrigeration emissions and post-harvest spoilage. Moreover, strict air-filtration and biosecurity protocols exclude agricultural insects and fungal spores from the growing rooms, completely eliminating the need for chemical pesticides. Shielded from droughts, floods, and unseasonal frosts, indoor farms deliver predictable harvests twelve months a year, yielding multiple crop cycles regardless of how erratic outdoor weather becomes.",
+          "zh": "受控环境农业的生态优势令人信服。垂直农场作为闭环水文系统运行，能够冷凝并回收植物叶片蒸腾出的水蒸气，与传统灌溉农田相比可减少高达95%的淡水消耗。这种闭环水循环还能防止氮磷化肥径流渗入河流、进而在沿海河口引发有毒藻华。将粮食生产嵌入人口稠密的居住区大幅缩减了“食物里程”，降低冷链运输排放与采后腐损。此外，严格的空气过滤和生物安全规程将农业害虫与真菌孢子阻挡在种植室之外，彻底消除了对化学农药的需求。由于免受干旱、洪水和反常霜冻的侵袭，室内农场一年十二个月都能提供可预测的收成，无论户外天气变得多么反常，都能在一年内实现多轮作物采收。"
+        },
+        {
+          "label": "D",
+          "en": "When woven thoughtfully into street-level facades, skybridges, and rooftop conservatories, urban agriculture also fulfills a vital psychological function rooted in biophilia—humans' innate evolutionary affinity for living natural systems. Clinical studies in environmental psychology consistently demonstrate that city dwellers with daily visual and physical access to thriving greenery exhibit markedly lower baseline levels of cortisol, the body's primary stress hormone. Whereas imposing mid-century Brutalist concrete blocks often provoke feelings of alienation and vulnerability, and endless glass skyscrapers induce visual fatigue, buildings softened by living edible walls, sunlit atrium gardens, and legible green corridors restore depleted cognitive attention. Prominent vegetated landmarks also improve urban navigability, helping pedestrians construct clear mental maps instead of feeling anxiously disoriented amid monotonous street grids. Visible neighbourhood food gardens thus transform sterile concrete districts into restorative habitats that buffer residents against urban sensory overload.",
+          "zh": "当城市农业被巧妙地编织进临街立面、空中连廊和屋顶温室时，它还履行了一项植根于“亲生命性”（人类在进化中对鲜活自然系统与生俱来的亲近感）的重要心理功能。环境心理学的临床研究一致表明，每天能在视觉和身体上接触繁茂绿植的城市居民，其体内主要压力荷尔蒙——皮质醇的基础水平显著更低。二十世纪中叶气势压人的粗野主义混凝土建筑往往会引发疏离感与脆弱感，一望无际的玻璃摩天大楼也会诱发视觉疲劳；相比之下，由鲜活可食绿墙、阳光中庭花园和清晰绿廊柔化的建筑，则能修复枯竭的认知注意力。醒目的绿色生态地标还能提升城市空间的可寻路性，帮助行人建立清晰的心理地图，避免在单调雷同的街道网格中产生迷失与焦虑。看得见的社区菜园由此将冰冷单调的水泥街区转化为具有疗愈功能的栖息地，帮助居民抵御城市感官过载。"
+        },
+        {
+          "label": "E",
+          "en": "Despite these ecological and psychological rewards, vertical agriculture confronts formidable economic and energetic bottlenecks that restrict its current scale. Constructing or retrofitting an automated indoor farm demands massive upfront capital expenditure for robotic racking, sensor networks, and HVAC infrastructure. Even more problematic is ongoing electricity demand: powering thousands of high-intensity LED fixtures and dehumidifiers twenty-four hours a day carries both a steep financial price and, where grids still burn fossil fuels, a heavy carbon cost. Because artificial photons are expensive whereas rural sunlight is free, vertical facilities remain commercially viable primarily for fast-growing, lightweight, high-margin produce such as leafy greens, micro-herbs, and strawberries, rather than calorie-dense staple crops like wheat, maize, or rice.",
+          "zh": "尽管拥有上述生态与心理双重回报，垂直农业仍面临严峻的经济与能源瓶颈，限制了其当前的推广规模。建造或改造一座自动化室内农场，需要为机器人货架、传感器网络及暖通空调基础设施投入巨额前期资本支出。更棘手的是持续不断的电力需求：全天24小时驱动数以千计的高强度LED灯具与除湿机，不仅财务成本高昂，而且在电网仍依赖化石燃料发电的地区还会带来沉重的碳排放代价。由于人造光子价格昂贵，而乡村阳光完全免费，垂直农业设施目前主要在生长周期短、重量轻、利润率高的农产品（如绿叶蔬菜、微型香草和草莓）上具备商业可行性，而尚难以覆盖小麦、玉米或水稻等高热量主粮作物。"
+        },
+        {
+          "label": "F",
+          "en": "Overcoming these hurdles requires closer collaboration between agronomists, renewable-energy engineers, and human-centric urban designers. Researchers are breeding compact crop varieties tailored for stacked shelving while pairing higher-efficiency LED photonics with building-integrated solar panels, wind micro-turbines, and waste-heat recovery from adjacent data centres or subway vents. Meanwhile, progressive municipalities are using biometric feedback and spatial analytics to position community-accessible vertical farms alongside pedestrian plazas and public markets. When cities prioritize walkable civic infrastructure over purely automotive traffic, these neighbourhood food hubs act as democratic outdoor living rooms that invite serendipitous social encounters among diverse age groups. By uniting clean-energy agronomy with biophilic architecture, twenty-first-century megacities can combat urban loneliness while building a resilient local supplement to global food security.",
+          "zh": "跨越这些障碍需要农学家、可再生能源工程师与以人为本的城市设计师展开更紧密的协作。研究人员正在培育专为多层货架定制的紧凑型作物品种，同时将更高光效的LED光子技术与建筑一体化太阳能电池板、微型风力涡轮机，以及毗邻数据中心或地铁排风口的余热回收系统结合起来。与此同时，富有远见的市政当局正利用生物识别反馈与空间数据分析，将面向社区开放的垂直农场布局在步行广场和公共市集旁。当城市优先保障适步行的公共基础设施而非单纯迁就机动车流时，这些社区粮食中心便充当了开放式的“户外客厅”，促成不同年龄层居民之间的偶然社交互动。通过将清洁能源农学与亲生命生态建筑融为一体，21世纪的超大城市不仅能对抗都市孤独感，还能为全球粮食安全建立起富有韧性的本土补充。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "focused solely on mechanical efficiency rather than emotional health",
+          "inPassage": "prioritized purely mechanical efficiency ... treating buildings as passive concrete backdrops",
+          "meaning": "优先考虑纯粹的机械功能效率，忽视建筑对人的积极心理影响"
+        },
+        {
+          "inQuestion": "independent of soil quality and natural sunlight",
+          "inPassage": "decoupling crop production from soil quality and natural daylight",
+          "meaning": "使作物生产摆脱对土壤质量与自然日照的依赖（decouple from = 与……脱钩）"
+        },
+        {
+          "inQuestion": "suspended plant roots absorb a fine spray of nutrients",
+          "inPassage": "roots hang suspended in mid-air and absorb a precisely calibrated nutrient mist",
+          "meaning": "悬空的根系吸收精确校准的营养雾气"
+        },
+        {
+          "inQuestion": "produce harvests throughout the year despite erratic weather",
+          "inPassage": "deliver predictable harvests twelve months a year ... regardless of how erratic outdoor weather becomes",
+          "meaning": "无论户外天气如何反常，全年12个月都能稳定产出"
+        },
+        {
+          "inQuestion": "completely remove the need for synthetic pest-control chemicals",
+          "inPassage": "completely eliminating the need for chemical pesticides",
+          "meaning": "彻底消除对化学农药的需求"
+        },
+        {
+          "inQuestion": "reduction in the body's main stress hormone",
+          "inPassage": "markedly lower baseline levels of cortisol, the body's primary stress hormone",
+          "meaning": "体内主要压力激素（皮质醇）的基础水平显著降低"
+        },
+        {
+          "inQuestion": "feelings of isolation and unease caused by harsh concrete buildings",
+          "inPassage": "imposing mid-century Brutalist concrete blocks often provoke feelings of alienation and vulnerability",
+          "meaning": "压抑的粗野主义混凝土建筑往往引发疏离感与脆弱感"
+        },
+        {
+          "inQuestion": "profitable mainly for rapid-turnover, high-value vegetables rather than staple grains",
+          "inPassage": "commercially viable primarily for fast-growing, lightweight, high-margin produce ... rather than calorie-dense staple crops",
+          "meaning": "商业上主要适用于生长快、高利润的蔬果，而非高热量主粮"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_02_q1",
+          "type": "TFNG",
+          "prompt": "Traditional municipal planners historically prioritized human emotional well-being over traffic flow and industrial zoning.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "A",
+          "evidenceQuote": "For generations, municipal engineers prioritized purely mechanical efficiency—traffic throughput, industrial zoning, and sewage capacity—while treating buildings as passive concrete backdrops.",
+          "explanationZh": "【人话破题】抓题干比较结构 `prioritized A over B`（优先重视人类情绪健康，甚于交通流与工业分区），回 A 段第四句定位。\n【逻辑比对】原文明确说几代市政工程师优先考虑的是纯粹的机械效率（`traffic throughput, industrial zoning, and sewage capacity`），把建筑仅仅当作被动背景板，直到今天才转向关注心理健康。\n【避坑指南】雅思阅读判断题高频陷阱——**比较关系颠倒（A > B 偷换成 B > A）**！与原文事实直接相反，必判 `FALSE`。"
+        },
+        {
+          "id": "read_02_q2",
+          "type": "TFNG",
+          "prompt": "Aeroponic growing systems consume less electricity per kilogram of harvest than hydroponic systems.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "B",
+          "evidenceQuote": "Most commercial facilities employ hydroponics, submerging plant roots in circulating mineral-water channels, while high-tech operators increasingly favour aeroponics—a cultivation technique originally refined by NASA—in which roots hang suspended in mid-air and absorb a precisely calibrated nutrient mist.",
+          "explanationZh": "【人话破题】抓两个专有术语 `Aeroponic`（气雾培）与 `hydroponic`（水培）的比较，定位 B 段第二句（同时扫一眼讲能耗的 E 段验证）。\n【逻辑比对】B 段只对比了水培和气雾培各自供给营养的方式（浸入矿物质水渠 vs 悬空喷洒营养雾），E 段只讲了整个垂直农业的 LED 照明与除湿耗电巨大——**全文根本没有对这两种技术谁更省电做过横向比较**！\n【FALSE vs NOT GIVEN 核心边界】原文提到了 A 和 B 两个事物，但**未对它们之间的某个属性做比较**，绝对不能凭常识脑补“高科技就更省电”或“喷雾水泵更费电”，这是最经典的剑桥 `NOT GIVEN` 考点！"
+        },
+        {
+          "id": "read_02_q3",
+          "type": "TFNG",
+          "prompt": "Closed-loop vertical farms can maintain reliable crop yields all year round regardless of severe outdoor weather events.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "C",
+          "evidenceQuote": "Shielded from droughts, floods, and unseasonal frosts, indoor farms deliver predictable harvests twelve months a year, yielding multiple crop cycles regardless of how erratic outdoor weather becomes.",
+          "explanationZh": "【人话破题】抓 `all year round`（全年）与 `regardless of severe outdoor weather events`（不受恶劣天气影响），定位 C 段末句。\n【同义替换】`maintain reliable crop yields` = `deliver predictable harvests`；`all year round` = `twelve months a year`；`regardless of severe outdoor weather events` = `Shielded from droughts, floods, and unseasonal frosts ... regardless of how erratic outdoor weather becomes`。\n【结论】语义完全等价，判 `TRUE`。"
+        },
+        {
+          "id": "read_02_q4",
+          "type": "TFNG",
+          "prompt": "Cultivating staple calorie crops like wheat and rice is currently the most profitable use of commercial vertical farms.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "E",
+          "evidenceQuote": "Because artificial photons are expensive whereas rural sunlight is free, vertical facilities remain commercially viable primarily for fast-growing, lightweight, high-margin produce such as leafy greens, micro-herbs, and strawberries, rather than calorie-dense staple crops like wheat, maize, or rice.",
+          "explanationZh": "【人话破题】用举例词 `wheat` 和 `rice` 快速锚定 E 段最后一句。\n【同义比对】原文明确指出，由于人造光源昂贵，垂直农场目前在商业上主要适用于生长快、高利润的绿叶菜、香草和草莓，**而不是（`rather than`）**小麦、玉米或水稻等高热量主粮。\n【结论】题干将 `rather than` 后面的排除对象说成“最赚钱的用途（most profitable use）”，与原文直接矛盾，判 `FALSE`。"
+        },
+        {
+          "id": "read_02_q5",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "options": [
+            "i. Historical origins of NASA space-farming research",
+            "ii. Psychological and architectural benefits of living urban greenery",
+            "iii. Why rural grain farmers oppose metropolitan food hubs",
+            "iv. Recycling water vapour in underground warehouse tunnels",
+            "v. Tax incentives for demolishing glass skyscrapers"
+          ],
+          "answer": "ii. Psychological and architectural benefits of living urban greenery",
+          "locateParagraph": "D",
+          "evidenceQuote": "When woven thoughtfully into street-level facades, skybridges, and rooftop conservatories, urban agriculture also fulfills a vital psychological function rooted in biophilia—humans' innate evolutionary affinity for living natural systems.",
+          "explanationZh": "【人话破题】看 D 段首句总起：当城市农业融入建筑立面、连廊与屋顶温室时，还发挥了植根于“亲生命性”的重要心理功能（`vital psychological function`）。接着对比了粗野主义混凝土/玻璃摩天楼的负面体验与鲜活可食绿墙降低皮质醇、恢复注意力的益处。\n【干扰项排雷】`i` 是 B 段局部细节；`iv` 混淆了 B 段与 C 段细节；`iii` 与 `v` 全文无中生有。只有 `ii` 精准概括了“建筑美学融合 + 心理减压疗愈”全段双主线。"
+        },
+        {
+          "id": "read_02_q6",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph E.",
+          "options": [
+            "i. Eliminating transport emissions in coastal megacities",
+            "ii. Pedestrian plazas that reduce neighbourhood loneliness",
+            "iii. Biometric sensors for tracking shopper preferences",
+            "iv. Financial and energy constraints limiting crop diversity",
+            "v. Government bans on synthetic agricultural pesticides"
+          ],
+          "answer": "iv. Financial and energy constraints limiting crop diversity",
+          "locateParagraph": "E",
+          "evidenceQuote": "Despite these ecological and psychological rewards, vertical agriculture confronts formidable economic and energetic bottlenecks that restrict its current scale.",
+          "explanationZh": "【人话破题】E 段首句用让步转折词 `Despite ... confronts formidable economic and energetic bottlenecks` 亮明全段主旨：垂直农业面临严峻的经济（前期资本投入巨大）与能源（24小时LED与除湿耗电）双重瓶颈，并在段末指出这导致它只能种高利润蔬果而种不了主粮（限制了作物品类多样性 `limiting crop diversity`）。\n【结论】`economic and energetic bottlenecks` 同义替换为 `Financial and energy constraints`，故选 `iv`。"
+        },
+        {
+          "id": "read_02_q7",
+          "type": "MCQ",
+          "prompt": "Why does the writer mention mid-century Brutalist concrete blocks in Paragraph D?",
+          "options": [
+            "A. To argue that concrete buildings are structurally safer for heavy rooftop greenhouses.",
+            "B. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
+            "C. To praise twentieth-century planners for lowering urban housing costs.",
+            "D. To show that concrete walls retain heat better than modern glass skyscrapers."
+          ],
+          "answer": "B. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
+          "locateParagraph": "D",
+          "evidenceQuote": "Whereas imposing mid-century Brutalist concrete blocks often provoke feelings of alienation and vulnerability, and endless glass skyscrapers induce visual fatigue, buildings softened by living edible walls, sunlit atrium gardens, and legible green corridors restore depleted cognitive attention.",
+          "explanationZh": "【人话破题】用大写专有名词 `Brutalist` 锁定 D 段第三句，注意句首对比连词 `Whereas`（然而/反观）。\n【逻辑拆解】作者举“粗野主义混凝土建筑往往引发疏离感与脆弱感（`provoke feelings of alienation and vulnerability`）”，是为了与后半句“由可食绿墙、阳光中庭花园柔化的生态建筑能够修复认知注意力”做正反对比，说明缺乏自然元素的冷硬建筑会给人带来疏离与心理压力——对应 `B`。`A`、`C`、`D` 均属凭空捏造的物理或成本比较。"
+        },
+        {
+          "id": "read_02_q8",
+          "type": "MCQ",
+          "prompt": "According to Paragraph F, how are engineers and urban designers working to make future vertical farms more sustainable and socially valuable?",
+          "options": [
+            "A. By relocating all indoor farms to remote rural deserts with abundant sunshine.",
+            "B. By replacing LED lighting completely with underground geothermal mirrors.",
+            "C. By pairing clean energy and waste-heat systems with public spaces that foster community interaction.",
+            "D. By restricting public access to urban farms so robotic harvesters can operate faster."
+          ],
+          "answer": "C. By pairing clean energy and waste-heat systems with public spaces that foster community interaction.",
+          "locateParagraph": "F",
+          "evidenceQuote": "Researchers are breeding compact crop varieties tailored for stacked shelving while pairing higher-efficiency LED photonics with building-integrated solar panels, wind micro-turbines, and waste-heat recovery from adjacent data centres or subway vents.",
+          "explanationZh": "【人话破题】题干同时问了两个维度：`more sustainable`（更可持续）和 `socially valuable`（更具社会价值），回 F 段整合全段两大举措。\n【同义替换与排雷】F 段前半段讲工程师将高效 LED 与太阳能、微型风电及数据中心/地铁余热回收结合（`clean energy and waste-heat systems`），后半段讲市政规划将社区垂直农场设在步行广场与市集旁，打造促进偶遇社交、对抗都市孤独的“户外客厅”（`public spaces that foster community interaction`）——完美对应 `C`！`A` 背离城市农业初衷；`B` 中 `completely` 绝对化且无中生有；`D` 与原文 `community-accessible` 相反。"
+        },
+        {
+          "id": "read_02_q9",
+          "type": "GAP",
+          "prompt": "In an aeroponic cultivation chamber, plant roots hang in mid-air and absorb a precisely calibrated ________. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "nutrient mist",
+          "acceptedAnswers": [
+            "nutrient mist"
+          ],
+          "locateParagraph": "B",
+          "evidenceQuote": "Most commercial facilities employ hydroponics, submerging plant roots in circulating mineral-water channels, while high-tech operators increasingly favour aeroponics—a cultivation technique originally refined by NASA—in which roots hang suspended in mid-air and absorb a precisely calibrated nutrient mist.",
+          "explanationZh": "【人话破题】空格前有不定冠词和修饰语 `a precisely calibrated ________`，确定填单数名词或双词名词短语。用 `aeroponic` 和 `mid-air` 秒锁 B 段第二句末尾。\n【原文对位】原文 `absorb a precisely calibrated nutrient mist` 与题干完全对位，直接提取原词 `nutrient mist`（营养雾气），2 个单词，准确无误。"
+        },
+        {
+          "id": "read_02_q10",
+          "type": "GAP",
+          "prompt": "Because strict air filtration and biosecurity barriers keep insects out of indoor growing rooms, crops can be raised without ________. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "chemical pesticides",
+          "acceptedAnswers": [
+            "chemical pesticides"
+          ],
+          "locateParagraph": "C",
+          "evidenceQuote": "Moreover, strict air-filtration and biosecurity protocols exclude agricultural insects and fungal spores from the growing rooms, completely eliminating the need for chemical pesticides.",
+          "explanationZh": "【人话破题】介词 `without ________` 后面缺名词或名词词组；题干中的 `without` 恰恰同义替换了原文的否定短语 `completely eliminating the need for`（彻底消除了对……的需求 = 不用……）！\n【原文对位】用 `biosecurity` 和 `insects` 定位到 C 段第四句，提取 `for` 后面的核心名词词组 `chemical pesticides`（化学农药），2 个单词，完美契合字数与语法要求。"
+        }
+      ]
+    },
+    {
+      "id": "read_03",
+      "title": "Acoustic Enrichment and Symbiotic Microbiomes in Coral Reef Restoration",
+      "topic": "海洋生态与珊瑚礁微生态修复 (Marine Ecology)",
+      "targetBand": 7.0,
+      "recommendedMinutes": 20,
+      "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "For much of early marine science, tropical coral reefs were viewed primarily as static geological formations—intricate calcium carbonate scaffolds built slowly atop tropical seabeds. Contemporary reef ecology has thoroughly overturned this reductive paradigm, revealing a thriving reef as one of Earth's most biologically active, sensory-rich ecosystems. Far from being silent underwater gardens, healthy reefs generate a thunderous biological chorus dominated by the crackling of snapping shrimp and the low-frequency grunts, purrs, and chirps of territorial reef fish. Simultaneously, beneath this bustling acoustic surface lies a dense biochemical network in which stony coral polyps collaborate with billions of microscopic organisms. Today, however, recurrent marine heatwaves and ocean acidification are dismantling both dimensions at once, bleaching once-vibrant reefs into ghostly, silent fields of eroding rubble.",
+          "zh": "在早期海洋科学的很长一段时间里，热带珊瑚礁主要被视为静态的地质构造——在热带海床上缓慢堆筑而成的复杂碳酸钙骨架。当代珊瑚礁生态学彻底推翻了这种简化论范式，揭示出健康的珊瑚礁是地球上生物活性最强、感官信息最丰富的生态系统之一。繁荣的珊瑚礁绝非寂静无声的水下花园，而是奏响着震耳欲聋的生物交响乐，其中既有鼓虾发出的噼啪爆裂声，也有领地性礁鱼发出的低频咕噜声、呼噜声与鸣叫声。与此同时，在这片喧闹的声学表象之下，还运转着一张致密的生物化学网络：石珊瑚虫与数十亿微生物在此协同共生。然而如今，频繁袭来的海洋热浪与海洋酸化正同时摧毁这两个维度，将昔日生机勃勃的珊瑚礁白化成死寂而不断侵蚀的碎石荒原。"
+        },
+        {
+          "label": "B",
+          "en": "At the cellular scale, a reef-building coral functions not as a solitary animal, but as a multi-species consortium termed a holobiont. Much like terrestrial plant roots exchanging carbon with soil fungi in the rhizosphere, coral polyps shelter photosynthetic microalgae within their tissues while cultivating a specialized community of bacteria and archaea inside their outer mucus layer. A single square centimetre of healthy coral surface can harbour tens of millions of microbial cells locked in a ceaseless biochemical dialogue. While the intracellular algae supply up to ninety percent of the coral's energy reserves through photosynthesised sugars, the surrounding bacterial partners fix scarce dissolved nitrogen, cycle sulfur compounds, and secrete enzymatic antimicrobial peptides. These bacterial metabolites actively prime the coral's innate immune defences, enabling intact colonies to repel opportunistic waterborne pathogens that would otherwise trigger rapid tissue necrosis.",
+          "zh": "在细胞尺度上，造礁珊瑚并非作为单一动物独立运转，而是作为一个被称为“共生功能体（holobiont）”的多物种联合体存在。正如陆生植物根系在根际与土壤真菌交换碳元素一样，珊瑚虫在组织内部庇护着光合微藻，同时在其外层黏液中培育着特定的细菌与古菌群落。仅一平方厘米的健康珊瑚表面便可容纳数千万个微生物细胞，彼此间进行着永不停歇的生物化学对话。细胞内的微藻通过光合作用合成糖分，为珊瑚提供高达90%的能量储备；而外围的共生细菌则负责固持稀缺的溶解氮、循环硫化合物，并分泌酶类抗菌肽。这些细菌代谢产物能够主动激活珊瑚的先天免疫防线，使完整的珊瑚群落得以抵御水体中的机会性病原体，否则这些病菌将引发快速的珊瑚组织坏死。"
+        },
+        {
+          "label": "C",
+          "en": "When anomalous ocean temperatures persist for weeks, this delicate biochemical alliance unravels, triggering a cascading sensory crisis across the wider reefscape. Overheated microalgae begin overproducing toxic reactive oxygen molecules, forcing the coral host to expel its algal partners and turn bone-white. As corals starve and structural shelter collapses, resident crustaceans and fish abandon the site, causing the reef's underwater soundscape to fall eerily quiet. Because free-swimming juvenile fish and planktonic coral larvae spend their earliest weeks drifting through open ocean currents, they depend heavily on long-range acoustic cues radiating several kilometres seaward to orient themselves toward viable nurseries. Once a degraded reef loses its biological soundtrack, passing larvae drift obliviously past the barren substrate, locking the habitat into a self-reinforcing spiral of recruitment failure.",
+          "zh": "当异常偏高的海水温度持续数周时，这种脆弱的生物化学同盟便会瓦解，进而在整个礁区引发连锁性的感官危机。过热的微藻开始过量产生有毒的活性氧分子，迫使珊瑚宿主排出体内的微藻伙伴，从而变得惨白如骨。随着珊瑚因饥饿衰亡、立体庇护结构坍塌，常驻甲壳类动物与鱼类纷纷弃礁而去，导致珊瑚礁的水下声景陷入诡异的死寂。由于自由游动的幼鱼和浮游珊瑚幼虫在生命最初几周随远洋海流漂泊，它们高度依赖向海面外辐射数公里的远距离声学信号来辨别方向、寻找适宜的育幼栖息地。一旦退化的珊瑚礁失去了生物背景音，路过的幼体便会毫无察觉地漂过荒芜的基底，将栖息地锁死在“补充失败”的恶性循环之中。"
+        },
+        {
+          "label": "D",
+          "en": "Recognizing how silence starves degraded reefs of new inhabitants, marine bioacousticians have pioneered an intervention known as acoustic enrichment. In controlled field experiments conducted along Australia's Great Barrier Reef, researchers mounted underwater loudspeakers onto patches of dead coral rubble and broadcast recordings captured from healthy, bustling reefs nearby. Over a forty-day monitoring period, acoustically enriched rubble patches attracted twice as many juvenile fish across multiple trophic guilds—including damselfish, wrasses, and predators—compared with unmanipulated silent control patches. Encouragingly, newly settled juveniles remained resident on the restored sites even after the loudspeakers were switched off, gradually generating their own natural soundscape. Crucially, the returning community included high numbers of herbivorous grazers whose continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly.",
+          "zh": "认识到死寂如何切断退化珊瑚礁的新生种群补充后，海洋生物声学家开创了一种名为“声学富集”的干预手段。在澳大利亚大堡礁开展的受控野外实验中，研究人员将水下扬声器安装在死珊瑚碎石滩上，循环播放采自附近健康繁盛礁区的录音。在为期40天的监测期内，与未加干预的寂静对照组碎石滩相比，经过声学富集的实验滩吸引了数量翻倍的幼鱼，且涵盖了雀鲷、隆头鱼及捕食者等多个营养功能群。令人鼓舞的是，即便在关闭扬声器之后，新定居的幼鱼依然留守在修复位点上，并逐渐发出属于它们自己的自然声景。尤为关键的是，回归的鱼群中包含大量植食性啃食鱼类，它们持续不断的觅食剥离了令人窒息的草皮藻垫，将石灰岩海床擦拭干净，从而让新抵达的珊瑚虫得以牢固附着。"
+        },
+        {
+          "label": "E",
+          "en": "Yet marine ecologists caution that luring young fish and larvae back with loudspeakers solves only half of the restoration puzzle if returning corals remain vulnerable to the next summer heatwave. To rebuild physiological stamina alongside demographic numbers, microbiologists are developing targeted marine bio-inoculants known as Beneficial Microorganisms for Corals (BMCs). By isolating bacterial strains from wild coral colonies thriving naturally in unusually warm lagoons or volcanic vents, laboratories culture probiotic consortia engineered to scavenge reactive oxygen species and stabilize algal photosynthesis under thermal duress. Field deployment nevertheless demands patience and engineering ingenuity: because open ocean currents rapidly dilute liquid suspensions, conservation teams are testing slow-release biodegradable hydrogels and probiotic-enriched rotifer feeds, accepting substantial upfront logistical costs while microbial communities gradually establish equilibrium.",
+          "zh": "然而海洋生态学家警告称，如果回归的珊瑚在下一次夏季热浪面前依然不堪一击，那么单靠扬声器把幼鱼和幼虫吸引回来，只能解决修复难题的一半。为了在恢复种群数量的同时重建珊瑚的生理耐受力，微生物学家正在研发被称为“珊瑚有益微生物（BMCs）”的靶向海洋生物接种剂。通过从那些在异常温暖的泻湖或火山喷口附近自然繁衍的野生珊瑚群落中分离耐热菌株，实验室培育出了专门在热胁迫下清除活性氧、稳定微藻光合作用的益生菌群。不过，野外投放仍需要极大的耐心与工程巧思：由于开阔海流会迅速稀释液态菌悬液，保护团队正在测试缓释可生物降解水凝胶以及富含益生菌的轮虫饵料，在微生物群落逐步建立生态平衡的过程中承担着可观的前期后勤成本。"
+        },
+        {
+          "label": "F",
+          "en": "Looking ahead, the most promising frontier in marine conservation lies in uniting bioacoustic rehabilitation with genomic microbiome engineering. Autonomous solar-powered hydrophones paired with environmental DNA (eDNA) metabarcoding now allow conservationists to diagnose both the acoustic vitality and the invisible microbial deficits of threatened reefs at unprecedented spatial resolution. Rather than relying exclusively on labour-intensive physical transplantation—cementing nursery-reared coral fragments onto degraded rock without reviving the surrounding ecological web—restoration planners can sequence interventions strategically. Temporary acoustic playback can reassemble grazing fish guilds to prepare clean substrate, while tailored probiotic consortia fortify outplanted and naturally recruited corals against warming seas, offering a holistic blueprint for self-sustaining reef recovery. Safeguarding these living underwater metropolises will ultimately prove indispensable for the coastal fisheries and natural storm-surge barriers upon which hundreds of millions of tropical residents rely.",
+          "zh": "展望未来，海洋保护最具前景的前沿方向在于将生物声学修复与基因组微生物组工程融为一体。太阳能自主水听器与环境DNA（eDNA）宏条形码技术的结合，如今使保护学者能够以前所未有的空间分辨率，同时诊断受威胁珊瑚礁的声学活力与肉眼不可见的微生物缺陷。修复规划者不再仅仅依赖高人力消耗的物理移植——即在不恢复周边生态网络的情况下把苗圃培育的珊瑚断枝粘回退化礁岩上——而是可以按策略编排干预顺序：先用临时声学回放重新集结啃食藻类的鱼类功能群以清理出洁净基底，再用定制益生菌群武装人工移栽与自然补充的珊瑚以抵御变暖的海水，从而为珊瑚礁的自我可持续复苏提供一套系统化蓝图。守护这些鲜活的水下大都会，最终对于数以亿计热带沿海居民赖以为生的近海渔业及天然风暴潮屏障而言至关重要。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "lifeless underwater rock structures / static mineral scaffolds",
+          "inPassage": "static geological formations—intricate calcium carbonate scaffolds",
+          "meaning": "静态的地质构造 / 复杂的碳酸钙矿物骨架"
+        },
+        {
+          "inQuestion": "stimulate the coral's natural immune system against disease",
+          "inPassage": "actively prime the coral's innate immune defences, enabling intact colonies to repel opportunistic waterborne pathogens",
+          "meaning": "主动激活珊瑚的先天免疫防线以抵御水生病原体"
+        },
+        {
+          "inQuestion": "navigate toward suitable settlement habitats using underwater sounds",
+          "inPassage": "depend heavily on long-range acoustic cues ... to orient themselves toward viable nurseries",
+          "meaning": "高度依赖远距离声学信号来辨别方向、寻找适宜育幼栖息地"
+        },
+        {
+          "inQuestion": "attracted double the number of young fish across diverse feeding groups",
+          "inPassage": "attracted twice as many juvenile fish across multiple trophic guilds",
+          "meaning": "吸引了跨多个营养功能群、数量翻倍的幼鱼（juvenile = 年幼的）"
+        },
+        {
+          "inQuestion": "remove competing algae to expose bare rock for new coral polyps",
+          "inPassage": "stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean",
+          "meaning": "剥离令人窒息的草皮藻垫，将石灰岩海床清理干净"
+        },
+        {
+          "inQuestion": "neutralize harmful oxygen molecules during extreme heat stress",
+          "inPassage": "scavenge reactive oxygen species and stabilize algal photosynthesis under thermal duress",
+          "meaning": "在热胁迫下清除有毒活性氧并稳定微藻光合作用"
+        },
+        {
+          "inQuestion": "ocean currents quickly disperse liquid probiotic treatments",
+          "inPassage": "open ocean currents rapidly dilute liquid suspensions",
+          "meaning": "开阔海流会迅速稀释液态菌悬液"
+        },
+        {
+          "inQuestion": "combining sound playback with microbial engineering rather than physical planting alone",
+          "inPassage": "uniting bioacoustic rehabilitation with genomic microbiome engineering ... Rather than relying exclusively on labour-intensive physical transplantation",
+          "meaning": "将生物声学修复与基因组微生物工程结合，而非仅依赖费时费力的物理移植"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_03_q1",
+          "type": "TFNG",
+          "prompt": "Healthy tropical coral reefs are naturally quiet environments until marine heatwaves agitate their resident fish.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "A",
+          "evidenceQuote": "Far from being silent underwater gardens, healthy reefs generate a thunderous biological chorus dominated by the crackling of snapping shrimp and the low-frequency grunts, purrs, and chirps of territorial reef fish.",
+          "explanationZh": "【人话破题】抓题干判断词 `naturally quiet environments`（天然安静的环境），回 A 段第三句核对。\n【逻辑比对】原文开篇就用强否定短语 `Far from being silent underwater gardens`（绝非寂静的水下花园）指出：**健康的珊瑚礁本来就震耳欲聋（`thunderous biological chorus`）**，反而是海洋热浪白化之后才变成死寂（`silent fields of eroding rubble`）。\n【避坑指南】题干把“健康喧闹、退化死寂”的因果状态彻底反过来说，属于典型的**正反颠倒型 `FALSE`**！"
+        },
+        {
+          "id": "read_03_q2",
+          "type": "TFNG",
+          "prompt": "Beneficial bacteria in the coral's mucus layer produce compounds that strengthen the coral's natural defences against waterborne disease.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "B",
+          "evidenceQuote": "These bacterial metabolites actively prime the coral's innate immune defences, enabling intact colonies to repel opportunistic waterborne pathogens that would otherwise trigger rapid tissue necrosis.",
+          "explanationZh": "【人话破题】用 `mucus layer`、`bacteria` 和 `defences` 定位 B 段最后两句。\n【同义替换】题干 `produce compounds` = 原文 `secrete enzymatic antimicrobial peptides. These bacterial metabolites`（分泌酶类抗菌肽/细菌代谢产物）；题干 `strengthen the coral's natural defences` = 原文 `actively prime the coral's innate immune defences`；`waterborne disease` = `waterborne pathogens`。\n【结论】每一处同义替换均完全对应，判 `TRUE`。"
+        },
+        {
+          "id": "read_03_q3",
+          "type": "TFNG",
+          "prompt": "The underwater loudspeakers deployed on the Great Barrier Reef interfered with the sonar navigation of migrating whales.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "D",
+          "evidenceQuote": "In controlled field experiments conducted along Australia's Great Barrier Reef, researchers mounted underwater loudspeakers onto patches of dead coral rubble and broadcast recordings captured from healthy, bustling reefs nearby.",
+          "explanationZh": "【人话破题】用大写地名 `Great Barrier Reef` 和 `underwater loudspeakers` 锁定 D 段第二、三句。\n【逻辑比对】D 段详细记录了 40 天实验吸引雀鲷、隆头鱼、捕食者与植食性鱼类回归的数据，**全文没有任何一处提到迁徙鲸鱼（`migrating whales`）或声呐干扰（`sonar navigation`）**。\n【FALSE vs NOT GIVEN 核心边界】哪怕你在环保新闻里听过“水下噪音可能影响鲸类”，做雅思阅读也必须严守“文本封闭原则”：原文只字未提鲸鱼，既没说干扰也没说不干扰，果断选 `NOT GIVEN`！"
+        },
+        {
+          "id": "read_03_q4",
+          "type": "TFNG",
+          "prompt": "Attracting juvenile fish back via acoustic enrichment is sufficient on its own to protect restored corals from future summer heatwaves.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "E",
+          "evidenceQuote": "Yet marine ecologists caution that luring young fish and larvae back with loudspeakers solves only half of the restoration puzzle if returning corals remain vulnerable to the next summer heatwave.",
+          "explanationZh": "【人话破题】抓题干程度限定词 `sufficient on its own`（单靠它本身就足够了）和 `future summer heatwaves`，定位 E 段首句转折词 `Yet` 之后。\n【逻辑比对】原文明确警告：单靠扬声器吸引幼鱼和幼虫回来**只解决了一半难题（`solves only half of the restoration puzzle`）**，如果回归的珊瑚在下一次夏季热浪面前依然脆弱，光靠声音是不够的（所以才需要益生菌 BMCs）。\n【结论】`sufficient on its own` 与 `solves only half of the restoration puzzle` 直接冲突，判 `FALSE`。"
+        },
+        {
+          "id": "read_03_q5",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "options": [
+            "i. Legal treaties banning commercial fishing on tropical reefs",
+            "ii. How thermal bleaching and reef silence disrupt larval recruitment",
+            "iii. Measuring calcium carbonate thickness in prehistoric oceans",
+            "iv. Using biodegradable hydrogels to feed aquarium rotifers",
+            "v. Why snapping shrimp outcompete territorial predatory fish"
+          ],
+          "answer": "ii. How thermal bleaching and reef silence disrupt larval recruitment",
+          "locateParagraph": "C",
+          "evidenceQuote": "Once a degraded reef loses its biological soundtrack, passing larvae drift obliviously past the barren substrate, locking the habitat into a self-reinforcing spiral of recruitment failure.",
+          "explanationZh": "【人话破题】梳理 C 段的完整因果链条：海水持续高温 → 微藻产生活性氧导致白化 → 鱼虾逃离，礁区陷入死寂 → 远洋漂流的幼鱼和珊瑚幼虫失去声学导航信号（`acoustic cues`）而错过栖息地 → 陷入补充失败（`recruitment failure`）恶性循环。\n【干扰项排雷】`ii` 完整囊括了“热白化 + 礁区死寂 → 阻断幼体补充”整条因果链；`iv` 属于 E 段局部细节；`v` 曲解了 A 段并列关系；`i` 和 `iii` 无中生有。"
+        },
+        {
+          "id": "read_03_q6",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph E.",
+          "options": [
+            "i. Culturing heat-tolerant microbial allies and overcoming delivery hurdles",
+            "ii. Comparing Australian damselfish with Caribbean parrotfish",
+            "iii. Replacing solar hydrophones with satellite photography",
+            "iv. Why healthy coral polyps reject photosynthetic microalgae",
+            "v. Tourist noise pollution near volcanic island lagoons"
+          ],
+          "answer": "i. Culturing heat-tolerant microbial allies and overcoming delivery hurdles",
+          "locateParagraph": "E",
+          "evidenceQuote": "To rebuild physiological stamina alongside demographic numbers, microbiologists are developing targeted marine bio-inoculants known as Beneficial Microorganisms for Corals (BMCs).",
+          "explanationZh": "【人话破题】E 段采用“解决方案 + 现实挑战”经典双层结构：前半段讲从耐热野生珊瑚分离培养益生菌（BMCs）以清除活性氧、增强耐热力（`Culturing heat-tolerant microbial allies`）；后半段 `Field deployment nevertheless...` 讲开阔海流会稀释菌液，团队正测试水凝胶和轮虫饵料来攻克投放难题（`overcoming delivery hurdles`）。\n【结论】`i` 精准覆盖全段两层核心逻辑。"
+        },
+        {
+          "id": "read_03_q7",
+          "type": "MCQ",
+          "prompt": "Why was the recruitment of herbivorous fish particularly important during the Great Barrier Reef loudspeaker trials?",
+          "options": [
+            "A. Their loud vocalizations replaced the need for artificial underwater speakers.",
+            "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+            "C. They released nitrogen fertilizers that accelerated turf algae growth across the rubble.",
+            "D. They drove away snapping shrimp that would otherwise damage fragile coral skeletons."
+          ],
+          "answer": "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+          "locateParagraph": "D",
+          "evidenceQuote": "Crucially, the returning community included high numbers of herbivorous grazers whose continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly.",
+          "explanationZh": "【人话破题】抓题干 `herbivorous fish`（植食性鱼类）回 D 段末句找强调信号词 `Crucially`（尤为关键的是——雅思阅读中凡是 `Crucially / Notably / Significantly` 后面十有八九出考点！）。\n【同义替换】原文 `continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly` 同义替换为 `B` 项中的 `grazing cleared away suffocating algae so new coral polyps could attach to clean rock`。`C` 因果反了（它们是吃掉草皮藻，不是促进草皮藻疯长）；`A`、`D` 无中生有。"
+        },
+        {
+          "id": "read_03_q8",
+          "type": "MCQ",
+          "prompt": "What restoration approach does the writer advocate in Paragraph F?",
+          "options": [
+            "A. Abandoning acoustic playback entirely in favour of cementing nursery corals onto rock.",
+            "B. Waiting passively for ocean temperatures to cool before attempting any reef monitoring.",
+            "C. Strategically combining acoustic attraction with tailored probiotic treatments and genomic diagnostics.",
+            "D. Introducing synthetic chemical algicides to sterilize degraded reefs permanently."
+          ],
+          "answer": "C. Strategically combining acoustic attraction with tailored probiotic treatments and genomic diagnostics.",
+          "locateParagraph": "F",
+          "evidenceQuote": "Temporary acoustic playback can reassemble grazing fish guilds to prepare clean substrate, while tailored probiotic consortia fortify outplanted and naturally recruited corals against warming seas, offering a holistic blueprint for self-sustaining reef recovery.",
+          "explanationZh": "【人话破题】定位末段 F 段，首句与尾句首尾呼应点明作者推崇的未来方案。\n【选项排雷】作者明确反对“只依赖费力的人工水泥粘珊瑚（`Rather than relying exclusively on labour-intensive physical transplantation`）”，这就直接排除了 `A`；相反，作者主张用自主水听器 + eDNA 诊断，按策略先后配合临时声学回放（集结食藻鱼清理基底）与定制益生菌群（增强耐热性），与 `C` 完全一致。`B` 和 `D` 均违背全文主旨。"
+        },
+        {
+          "id": "read_03_q9",
+          "type": "GAP",
+          "prompt": "Drifting through open ocean currents, young fish and planktonic coral larvae rely heavily on long-range ________ to locate viable reef nurseries. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "acoustic cues",
+          "acceptedAnswers": [
+            "acoustic cues"
+          ],
+          "locateParagraph": "C",
+          "evidenceQuote": "Because free-swimming juvenile fish and planktonic coral larvae spend their earliest weeks drifting through open ocean currents, they depend heavily on long-range acoustic cues radiating several kilometres seaward to orient themselves toward viable nurseries.",
+          "explanationZh": "【人话破题】空格前有形容词 `long-range ________`，后面接不定式目的状语 `to locate viable reef nurseries`，说明空格填核心名词词组。用 `planktonic coral larvae` 和 `open ocean currents` 锁定 C 段第四句。\n【同义替换与提词】题干 `rely heavily on` 替换了原文 `depend heavily on`，`locate` 替换了 `orient themselves toward`；紧跟在 `long-range` 后面的原文核心词组正是 `acoustic cues`（声学信号），2 个单词。"
+        },
+        {
+          "id": "read_03_q10",
+          "type": "GAP",
+          "prompt": "Herbivorous grazers recruited during loudspeaker experiments aided reef recovery by stripping away suffocating mats of ________ from the seabed. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "turf algae",
+          "acceptedAnswers": [
+            "turf algae"
+          ],
+          "locateParagraph": "D",
+          "evidenceQuote": "Crucially, the returning community included high numbers of herbivorous grazers whose continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly.",
+          "explanationZh": "【人话破题】空格位于 `suffocating mats of ________` 之后，语法上必填不可数名词或复数名词。用 `Herbivorous grazers` 和 `suffocating mats of` 精准定位 D 段末句。\n【原文对位】紧接在 `suffocating mats of` 后面的原词为 `turf algae`（草皮藻），2 个单词，原词直填即可。"
+        }
+      ]
+    },
+    {
+      "id": "read_04",
+      "title": "The Architecture of Conscious Will and Temporal Perception",
+      "topic": "认知心理学与时间意志神经机制 (Cognitive Psychology)",
+      "targetBand": 7.5,
+      "recommendedMinutes": 20,
+      "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "Two intuitive convictions anchor everyday human consciousness: the steady, linear flow of time and the unmistakable sense of personal agency—the feeling that \"I\" consciously author my decisions in the present moment. From the strict standpoint of classical physics, time marches uniformly forward as a thermodynamic arrow, and human legal and moral institutions similarly presuppose an autonomous mind steering physical behaviour in real time. Yet subjective experience routinely defies mechanical clocks: a sudden highway skid can stretch mere seconds into agonizing slow motion, whereas an absorbing conversation causes an entire evening to vanish unnoticed. Over the past four decades, converging discoveries in cognitive neuroscience and experimental psychology have unsettled both foundational assumptions. Far from operating as a transparent window onto objective reality, the human brain actively constructs, compresses, and occasionally fabricates both subjective temporality and the experience of conscious will.",
+          "zh": "日常人类意识扎根于两大直觉信念：稳定线性的时间流逝，以及确凿无疑的个人自主感——即感觉“我”在当下有意识地主导着自己的决定。从经典物理学的严格视角来看，时间如热力学之箭般均匀向前推进；人类的法律与道德制度同样预设了一个在实时操控身体行为的自主心智。然而主观体验却常常违背机械时钟：高速公路上的一次突发打滑能将短短几秒拉长成煎熬的慢动作，而一场引人入胜的交谈却能让整个夜晚不知不觉悄然溜走。在过去四十年间，认知神经科学与实验心理学的交汇发现动摇了这两项根基预设。人类大脑绝非一扇如实映照客观现实的透明窗户，而是在主动建构、压缩、甚至时而编造出“主观时间感”与“有意识意志”的体验。"
+        },
+        {
+          "label": "B",
+          "en": "Unlike a mechanical wristwatch driven by a single quartz oscillator, human timekeeping is distributed across specialized neural circuits whose perceived speed fluctuates with neurochemistry and emotion. Micro-timing across milliseconds and seconds—essential for speech rhythm and motor coordination—is governed primarily by the basal ganglia and supplementary motor area, paced by bursts of the neurotransmitter dopamine. Macro-timing across days and decades, conversely, relies on the hippocampus and prefrontal cortex weaving chronological narratives out of episodic memories. During acute emergencies, hyper-arousal of the amygdala triggers exceptionally dense memory encoding; reviewing that data flood retrospectively tricks the brain into feeling that a three-second collision lasted an eternity. By contrast, adults entrenched in predictable daily routines record far fewer novel memory landmarks than children, causing uneventful years to feel startlingly compressed in hindsight.",
+          "zh": "与由单一石英振荡器驱动的机械手表不同，人类的时间计量分散在多个专门的神经回路中，其感知速度随神经化学物质与情绪状态而波动。毫秒至秒级的“微观计时”（对言语节奏和运动协调至关重要）主要由基底神经节和辅助运动区掌控，并由神经递质多巴胺的脉冲充当起搏器；而跨越数天乃至数十年的“宏观计时”，则依赖海马体与前额叶皮层利用情景记忆编织出时间序列叙事。在急性危机时刻，杏仁核的高度唤起会触发极高密度的记忆编码；事后回溯这股数据洪流时，大脑便会产生错觉，仿佛三秒钟的撞车事故持续了漫长的世纪。相反，深陷可预测日常惯例的成年人所记录的新奇记忆地标远少于儿童，从而导致平淡的岁月在事后回想起来显得惊人地紧凑短暂。"
+        },
+        {
+          "label": "C",
+          "en": "Even more unsettling than temporal elasticity is neurophysiological evidence that the brain's motor circuits outrun conscious awareness itself. In the early 1980s, neurophysiologist Benjamin Libet asked volunteers to perform a spontaneous motor act, such as flicking a wrist, whenever they freely felt an urge, while noting the exact position of a revolving dot on a high-speed clock at the instant they became aware of their intention. Simultaneously, scalp electrodes recorded cortical activity via continuous electroencephalography (EEG). Startlingly, the recordings revealed a distinct electrical buildup in the motor cortex—termed the readiness potential—beginning roughly 350 milliseconds before participants reported any conscious intention to move. Unwilling to surrender human autonomy entirely, Libet proposed \"free won't\": the hypothesis that consciousness retains a brief 100-millisecond window prior to muscle execution to veto an unconsciously initiated impulse.",
+          "zh": "比时间弹性更令人震撼的，是大脑运动回路甚至抢在有意识觉知之前的神经生理学证据。20世纪80年代初，神经生理学家本杰明·利贝特要求志愿者在随意产生冲动时执行一个简单的自发动作（如轻抖手腕），同时紧盯高速时钟盘上旋转的光点，记下自己首次意识到运动意图那一刻的精确位置。与此同时，头皮电极通过连续脑电图（EEG）监测大脑皮层活动。令人震惊的是，记录显示运动皮层中一种显著的电位积聚——被称为“准备电位”——在受试者报告产生有意识运动意图之前约350毫秒就已经启动。由于不愿彻底否定人类的自主权，利贝特提出了“自由否决权（free won't）”假说：即在肌肉真正执行动作之前，意识仍保留着约100毫秒的短暂窗口，可以否决并叫停由无意识发起的冲动。"
+        },
+        {
+          "label": "D",
+          "en": "Subsequent theorists pushed Libet's temporal gap toward far bolder deterministic conclusions. In his influential treatise The Illusion of Conscious Will, Harvard psychologist Daniel Wegner championed an epiphenomenalist framework, arguing that the feeling of willing an act is not its causal engine, but rather a retrospective mental authorship tag generated alongside underlying neural computations. Advances in neuroimaging soon reinforced this scepticism. Employing functional magnetic resonance imaging (fMRI) coupled with machine-learning pattern classifiers, neuroscientist John-Dylan Haynes asked volunteers to choose freely between pressing a left or right button. Remarkably, subtle activation patterns in the frontopolar and parietal cortices allowed Haynes's team to predict which hand a participant would select up to ten full seconds before the individual consciously experienced making up their mind.",
+          "zh": "随后的理论家将利贝特发现的时间差推向了大胆得多的决定论结论。哈佛大学心理学家丹尼尔·韦格纳在其影响深远的著作《有意识意志的错觉》中提倡一种“副现象论”框架，认为“我想要做某事”的主观意志感并非驱动行为的因果引擎，而是大脑在底层神经计算进行的同时附带生成的事后心理归属标签。神经影像学的进步很快加深了这种怀疑。神经科学家约翰-迪伦·海恩斯利用功能性磁共振成像（fMRI）结合机器学习模式分类算法，请志愿者自由选择用左手还是右手按键。惊人的是，额极皮层与顶叶皮层中的微弱激活模式，使海恩斯团队能够在受试者自己意识到“做好决定”之前整整十秒钟，就预测出对方最终会选哪只手。"
+        },
+        {
+          "label": "E",
+          "en": "If conscious intention arrives only near the end of an unconscious neural cascade, the repercussions for jurisprudence and social organization are profound. Philosophical incompatibilism contends that strict neurobiological determinism undermines traditional retributive justice—the doctrine that offenders morally deserve punishment because they freely chose evil over good—urging legal systems to pivot instead toward forward-looking rehabilitation and public safety. At the same time, cross-cultural sociology reminds us that how societies structure time and agency is never purely biological. Anthropologist Edward T. Hall distinguished between Western industrial \"monochronic\" cultures, which treat time as a scarce linear commodity segmented by rigid schedules, and \"polychronic\" societies across Latin America, Southern Europe, and the Middle East, where fluid interpersonal obligations routinely override clock punctuality. Consequently, individuals socialized within divergent cultural frameworks develop markedly different phenomenological thresholds for waiting, urgency, and perceived personal control.",
+          "zh": "如果有意识的意图只是在无意识神经级联反应接近尾声时才姗姗来迟，这对法学与社会组织结构的影响将是深远的。哲学上的“不相容论”主张，严格的神经生物决定论动摇了传统“报应性司法”的根基（该学说认为犯罪者之所以在道德上罪有应得，是因为他们自由地选择了作恶而非向善），从而敦促法律体系转向面向未来的矫治康复与公共安全保护。与此同时，跨文化社会学提醒我们，人类社会组织时间与行动自主权的方式绝非纯粹由生物决定。人类学家爱德华·霍尔区分了西方工业化的“单向度时间（monochronic）”文化与流行于拉丁美洲、南欧及中东的“多向度时间（polychronic）”社会：前者将时间视为被严格日程切割的稀缺线性商品，而在后者中，灵活流动的人际关系义务往往优先于死板的钟表准点。因此，在不同文化框架中成长的个体，对于等待、紧迫感以及个人掌控感会形成截然不同的现象学体验阈值。"
+        },
+        {
+          "label": "F",
+          "en": "Despite the rhetorical force of deterministic brain scans, many philosophers and cognitive scientists warn against extrapolating sweeping existential conclusions from artificial laboratory tasks. Flicking a wrist or pressing an arbitrary plastic button inside an fMRI tube carries zero moral weight or personal consequence, bearing little resemblance to macroscopic human deliberation—such as choosing a lifelong vocation, negotiating an ethical dilemma, or planning a premeditated crime over months of conscious reflection. Ironically, the gravest immediate threat to human agency and temporal depth may stem not from our baseline neurobiology, but from modern digital hyper-connectivity. Constant notification streams trap users in \"continuous partial attention,\" severing the sustained concentration needed to enter a restorative flow state and eroding the reflective pause upon which mature self-governance depends.",
+          "zh": "尽管决定论式的脑扫描实验颇具修辞震撼力，许多哲学家与认知科学家仍警告切勿从人为设计的实验室任务中推导出极端的人生哲学结论。在核磁共振舱内随意抖一下手腕或按一个毫无意义的塑料按钮，既不承载任何道德分量，也不产生个人后果，这与宏观层面的人类深思熟虑——例如选择终身职业、权衡伦理困境，或历经数月有意识谋划的预谋犯罪——几乎毫无可比性。颇具讽刺意味的是，当下对人类自主意志与时间深度最严峻的直接威胁，或许并非源于我们的先天神经生物学构造，而是来自现代数字超连接状态。永不停歇的通知信息流将用户困在“持续性局部注意”之中，切断了进入疗愈性“心流状态”所需的持久专注，也侵蚀了成熟自我管理所仰赖的深思停顿。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "uniform progression of physical time",
+          "inPassage": "time marches uniformly forward as a thermodynamic arrow",
+          "meaning": "物理时间如热力学之箭般均匀向前推进"
+        },
+        {
+          "inQuestion": "fewer new experiences make adult years seem shorter when looking back",
+          "inPassage": "record far fewer novel memory landmarks than children, causing uneventful years to feel startlingly compressed in hindsight",
+          "meaning": "成年人记录的新奇记忆地标远少于儿童，导致平淡岁月在事后回想（in hindsight）显得被大幅压缩"
+        },
+        {
+          "inQuestion": "consciously cancel or block an unconsciously triggered urge",
+          "inPassage": "veto an unconsciously initiated impulse",
+          "meaning": "否决/叫停由无意识发起的冲动（veto = 行使否决权）"
+        },
+        {
+          "inQuestion": "an after-the-fact mental label rather than the true driving cause",
+          "inPassage": "not its causal engine, but rather a retrospective mental authorship tag",
+          "meaning": "不是驱动行为的因果引擎，而是事后生成的心理归属标签"
+        },
+        {
+          "inQuestion": "forecast a person's motor selection well before conscious awareness",
+          "inPassage": "predict which hand a participant would select up to ten full seconds before the individual consciously experienced making up their mind",
+          "meaning": "在受试者意识到自己做好决定前整整10秒预测出其手部选择"
+        },
+        {
+          "inQuestion": "punishing lawbreakers because they morally deserve blame",
+          "inPassage": "retributive justice—the doctrine that offenders morally deserve punishment",
+          "meaning": "报应性司法——认为犯罪者在道德上罪有应得的惩罚学说"
+        },
+        {
+          "inQuestion": "interpersonal relationships take priority over strict punctuality",
+          "inPassage": "fluid interpersonal obligations routinely override clock punctuality",
+          "meaning": "灵活的人际关系义务往往优先于/凌驾于严格的钟表准点之上"
+        },
+        {
+          "inQuestion": "meaningless laboratory button-pressing differs from complex real-life choices",
+          "inPassage": "pressing an arbitrary plastic button ... bearing little resemblance to macroscopic human deliberation",
+          "meaning": "按一个毫无意义的塑料按钮与宏观层面的人类深思熟虑几乎没有相似性"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_04_q1",
+          "type": "TFNG",
+          "prompt": "Human subjective perception of time always progresses at the exact same uniform rate as physical thermodynamic time.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "A",
+          "evidenceQuote": "Far from operating as a transparent window onto objective reality, the human brain actively constructs, compresses, and occasionally fabricates both subjective temporality and the experience of conscious will.",
+          "explanationZh": "【人话破题】抓题干绝对词 `always progresses at the exact same uniform rate`（总是以完全相同的均匀速率推进）和术语 `thermodynamic time`，回 A 段核对（B 段亦进一步印证）。\n【逻辑比对】A 段明确指出物理学上时间均匀推进，**然而（`however`）**认知神经科学颠覆了这一直觉假设：大脑会主动建构、压缩（`compresses`）甚至编造主观时间感（B 段更指出情绪与多巴胺会让主观时间忽快忽慢）。\n【避坑指南】题干中出现 `always / exact same / completely` 等极端绝对词时，十有八九与原文的动态弹性表述直接冲突，判 `FALSE`。"
+        },
+        {
+          "id": "read_04_q2",
+          "type": "TFNG",
+          "prompt": "Benjamin Libet concluded from his 1980s EEG experiments that human consciousness has no power whatsoever to stop an unconsciously initiated movement.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "C",
+          "evidenceQuote": "Unwilling to surrender human autonomy entirely, Libet proposed \"free won't\": the hypothesis that consciousness retains a brief 100-millisecond window prior to muscle execution to veto an unconsciously initiated impulse.",
+          "explanationZh": "【人话破题】用人名 `Benjamin Libet`、`1980s EEG` 以及绝对否定词 `no power whatsoever to stop`（毫无任何阻止能力）定位 C 段最后一句。\n【逻辑比对】很多考生只读到 C 段中间“准备电位比意识早 350 毫秒”就冲动选了 TRUE！**一定要读完整个段落**——C 段末句明确说利贝特不愿彻底放弃人类自主权，专门提出了 `free won't`（自由否决权），认为意识在肌肉执行前仍有 100 毫秒窗口可以否决（`veto` = `stop`）无意识冲动！\n【结论】题干与利贝特本人的结论直接相反，判 `FALSE`。"
+        },
+        {
+          "id": "read_04_q3",
+          "type": "TFNG",
+          "prompt": "John-Dylan Haynes's fMRI study predicted participants' left-or-right button choices noticeably earlier before conscious awareness than Libet's EEG readiness potential did.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "D",
+          "evidenceQuote": "Remarkably, subtle activation patterns in the frontopolar and parietal cortices allowed Haynes's team to predict which hand a participant would select up to ten full seconds before the individual consciously experienced making up their mind.",
+          "explanationZh": "【人话破题】这是一道跨段数值比对型判断题（Band 7.5 经典考法）：对比 `John-Dylan Haynes's fMRI`（D 段）与 `Libet's EEG readiness potential`（C 段）提前于意识的时间窗口。\n【数值比对】C 段利贝特脑电图的准备电位提前了约 **350 毫秒（0.35 秒）**，而 D 段海恩斯团队通过 fMRI 提前了**整整 10 秒钟（`up to ten full seconds`）**预测出按键选择！10 秒显然远远早于 350 毫秒（`noticeably earlier`）。\n【结论】事实完全成立，判 `TRUE`。"
+        },
+        {
+          "id": "read_04_q4",
+          "type": "TFNG",
+          "prompt": "Supreme courts in polychronic countries have formally abolished retributive criminal punishment in response to fMRI research.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "E",
+          "evidenceQuote": "Philosophical incompatibilism contends that strict neurobiological determinism undermines traditional retributive justice—the doctrine that offenders morally deserve punishment because they freely chose evil over good—urging legal systems to pivot instead toward forward-looking rehabilitation and public safety.",
+          "explanationZh": "【人话破题】抓题干中硬凑在一起的两个概念：`polychronic countries`（多向度时间国家）和 `formally abolished retributive criminal punishment`（已正式废除报应性刑罚），回 E 段核查。\n【逻辑比对】E 段前半部分只说哲学上的“不相容论”敦促（`urging`）法律体系从报应性司法转向矫治康复，并未说任何最高法院“已经正式废除”；后半部分讲霍尔的 `polychronic` 文化侧重人际关系优先于准点，**把这两件事强行拼贴成因果事实纯属无中生有**！\n【FALSE vs NOT GIVEN 进阶秘诀】注意剑桥 Band 7.5+ 最爱考这种“原文同段两个真实词汇混搭嫁接”的 `NOT GIVEN` 题——词都在原文里，但它们之间的事件关系原文根本没发生过！"
+        },
+        {
+          "id": "read_04_q5",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph B.",
+          "options": [
+            "i. Legal debates over rehabilitating violent offenders",
+            "ii. Neural timekeepers and why emotion or routine distorts duration",
+            "iii. Inventing high-speed clocks for 1980s motor experiments",
+            "iv. How polychronic societies negotiate international business treaties",
+            "v. Replacing quartz wristwatches with atomic oscillators"
+          ],
+          "answer": "ii. Neural timekeepers and why emotion or routine distorts duration",
+          "locateParagraph": "B",
+          "evidenceQuote": "Unlike a mechanical wristwatch driven by a single quartz oscillator, human timekeeping is distributed across specialized neural circuits whose perceived speed fluctuates with neurochemistry and emotion.",
+          "explanationZh": "【人话破题】B 段首句总领全段：人类计时分散在专门的神经回路中，且受神经化学物质和情绪影响而波动。前半段介绍基底神经节（微观计时+多巴胺）与海马体/前额叶（宏观计时），即 `Neural timekeepers`；后半段解释急性危险下杏仁核高密度记忆让3秒像一辈子、而成年人重复日常让一年飞快压缩，即 `why emotion or routine distorts duration`。\n【干扰项排雷】`v` 掉进了首句机械表比喻的局部细节陷阱；`i`、`iv` 属于 E 段；`iii` 属于 C 段细节。故选 `ii`。"
+        },
+        {
+          "id": "read_04_q6",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph F.",
+          "options": [
+            "i. Decoding frontopolar cortex signals ten seconds early",
+            "ii. Dopamine deficiencies in motor-coordination disorders",
+            "iii. Limitations of artificial lab tasks and digital threats to reflective agency",
+            "iv. Why classical thermodynamics rejects subjective psychology",
+            "v. Training schoolchildren to memorize denser chronological landmarks"
+          ],
+          "answer": "iii. Limitations of artificial lab tasks and digital threats to reflective agency",
+          "locateParagraph": "F",
+          "evidenceQuote": "Despite the rhetorical force of deterministic brain scans, many philosophers and cognitive scientists warn against extrapolating sweeping existential conclusions from artificial laboratory tasks.",
+          "explanationZh": "【人话破题】F 段分两步收束全文：前半段指出哲学家与认知科学家批评实验室里毫无意义的抖手腕/按塑料按钮任务脱离了真实人生的重大深思决策（`Limitations of artificial lab tasks`）；后半段用 `Ironically` 转折指出，当下对人类自主意志与时间深度的真正威胁来自数字超连接带来的碎片化注意力（`digital threats to reflective agency`）。\n【结论】`iii` 完整概括了本段前后两大论点。"
+        },
+        {
+          "id": "read_04_q7",
+          "type": "MCQ",
+          "prompt": "According to Paragraph B, why do uneventful years often feel compressed when older adults look back on them?",
+          "options": [
+            "A. Aging causes the amygdala to remain permanently in a state of hyper-arousal.",
+            "B. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
+            "C. Older adults produce excessive bursts of dopamine during mundane household tasks.",
+            "D. The basal ganglia completely stop measuring millisecond intervals after middle age."
+          ],
+          "answer": "B. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
+          "locateParagraph": "B",
+          "evidenceQuote": "By contrast, adults entrenched in predictable daily routines record far fewer novel memory landmarks than children, causing uneventful years to feel startlingly compressed in hindsight.",
+          "explanationZh": "【人话破题】用 `uneventful years` 和 `compressed` 秒锁 B 段最后一句。\n【同义替换与排雷】原文 `entrenched in predictable daily routines record far fewer novel memory landmarks than children`（深陷可预测的日常惯例，记录的新奇记忆地标远少于儿童）完美对应 `B` 项！`A` 张冠李戴（杏仁核高度唤起是危机时刻觉得时间变慢的原因，刚好反了）；`C` 和 `D` 均属违背原文生理机制的捏造选项。"
+        },
+        {
+          "id": "read_04_q8",
+          "type": "MCQ",
+          "prompt": "What is the central claim of Daniel Wegner's epiphenomenalist view described in Paragraph D?",
+          "options": [
+            "A. Conscious will is a retrospective mental narrative accompanying brain activity rather than its true cause.",
+            "B. Humans can extend Libet's veto window from 100 milliseconds to ten full seconds through meditation.",
+            "C. Machine-learning algorithms will never be able to interpret human parietal cortex activity.",
+            "D. Conscious thought physically initiates every motor action before cortical neurons fire."
+          ],
+          "answer": "A. Conscious will is a retrospective mental narrative accompanying brain activity rather than its true cause.",
+          "locateParagraph": "D",
+          "evidenceQuote": "In his influential treatise The Illusion of Conscious Will, Harvard psychologist Daniel Wegner championed an epiphenomenalist framework, arguing that the feeling of willing an act is not its causal engine, but rather a retrospective mental authorship tag generated alongside underlying neural computations.",
+          "explanationZh": "【人话破题】用人名 `Daniel Wegner` 和术语 `epiphenomenalist`（副现象论——不用怕生僻学术词，破折号或逗号后面的 `arguing that...` 一定会用人话解释它的定义！）定位 D 段第二句。\n【同义替换】原文 `not its causal engine, but rather a retrospective mental authorship tag generated alongside underlying neural computations`（不是因果引擎，而是伴随底层神经计算生成的事后心理归属标签）精准替换为 `A` 项中的 `a retrospective mental narrative accompanying brain activity rather than its true cause`。`D` 与韦格纳的观点完全相反；`B`、`C` 无中生有。"
+        },
+        {
+          "id": "read_04_q9",
+          "type": "GAP",
+          "prompt": "Across longer timescales of days and decades, the hippocampus and prefrontal cortex build chronological narratives out of ________. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "episodic memories",
+          "acceptedAnswers": [
+            "episodic memories"
+          ],
+          "locateParagraph": "B",
+          "evidenceQuote": "Macro-timing across days and decades, conversely, relies on the hippocampus and prefrontal cortex weaving chronological narratives out of episodic memories.",
+          "explanationZh": "【人话破题】空格位于介词短语 `out of ________` 之后，需填名词或名词词组。用 `days and decades`、`hippocampus and prefrontal cortex` 锁定 B 段第三句。\n【原文对位】题干 `build chronological narratives out of` 对应原文 `weaving chronological narratives out of`，直接提取后面的双词名词短语 `episodic memories`（情景记忆）。"
+        },
+        {
+          "id": "read_04_q10",
+          "type": "GAP",
+          "prompt": "In Benjamin Libet's EEG recordings, an unconscious cortical electrical buildup known as the ________ appeared roughly 350 milliseconds before conscious intention. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "readiness potential",
+          "acceptedAnswers": [
+            "readiness potential"
+          ],
+          "locateParagraph": "C",
+          "evidenceQuote": "Startlingly, the recordings revealed a distinct electrical buildup in the motor cortex—termed the readiness potential—beginning roughly 350 milliseconds before participants reported any conscious intention to move.",
+          "explanationZh": "【人话破题】空格前有定冠词与定义提示词 `known as the ________`（被称为……），后面紧跟路标数字 `roughly 350 milliseconds`，秒锁 C 段第四句破折号之间的术语定义。\n【同义替换与提词】题干 `known as the` 替换了原文 `termed the`（被称为），紧跟其后的核心专有概念正是 `readiness potential`（准备电位），2 个单词，严丝合缝。"
+        }
+      ]
+    },
+    {
+      "id": "read_05",
+      "title": "Algorithmic Automation, Attention Economics, and the Cognitive Restructuring of Labor",
+      "topic": "人工智能、注意力经济与劳动力重构 (AI & Labor)",
+      "targetBand": 8.0,
+      "recommendedMinutes": 20,
+      "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "In the contemporary epoch—increasingly dubbed the Digital Anthropocene—human cognition faces a dual structural transformation across both leisure and production. On one front, human attention has been systematically transmuted from an intimate mental faculty into a fungible macroeconomic commodity; on the other, generative and predictive algorithms are rapidly reorganizing the division of cognitive labor. The conceptual seed of this transformation was planted in 1971 by polymath Herbert A. Simon, who postulated that an overabundance of information inexorably engenders a scarcity of attention. Half a century later, Simon's theoretical insight has been operationalized at planetary scale by algorithmic architectures engineered both to monetize granular user engagement and to automate white-collar analytical workflows once deemed uniquely human. Modern citizens consequently inhabit an unprecedented double bind: targeted after hours by attention-harvesting media feeds while increasingly governed during working hours by automated software pipelines.",
+          "zh": "在当今这个日益被称为“数字人类世”的时代，人类认知在休闲消费与生产劳动两个领域正面临双重结构性转型。一方面，人类的注意力已被系统性地从一种内在心智能力转化为可替代的宏观经济商品；另一方面，生成式与预测性算法正在迅速重组脑力劳动的分工体系。这一转型的思想种子最早由博学家赫伯特·西蒙于1971年播下，他提出：信息的极度过剩必然导致注意力的稀缺。半个世纪后的今天，西蒙的理论洞见已被全球规模的算法架构付诸实践——这些架构既被设计用来对用户的细颗粒度参与进行商业变现，也被用来自动化处理那些曾被视为人类独有的白领分析工作流。现代公民因此陷入了一种前所未有的双重夹击：下班后成为注意力收割型媒体信息流的围猎目标，上班时则日益受到自动化软件流水线的支配。"
+        },
+        {
+          "label": "B",
+          "en": "The core friction driving the attention marketplace stems from an immovable neurobiological bottleneck. Whereas global data generation and machine inference expand at an exponential velocity, the physiological capacity of the human cortex to filter sensory input remains strictly bounded by evolutionary constraints. Possessing roughly eighty-six billion neurons, the human brain can process only a narrow bandwidth of concurrent stimuli before cognitive overload precipitates prefrontal fatigue and executive dysfunction. Rapidly toggling between competing digital alerts exacts a steep metabolic switching cost, depleting working-memory reserves and impairing sustained comprehension. Major platform conglomerates actively exploit this biological asymmetry, deploying persuasive interface architectures that bypass slow, higher-order rational deliberation in order to stimulate the rapid, primitive dopaminergic reward pathways of the basal ganglia.",
+          "zh": "驱动注意力市场的核心摩擦源于一道不可逾越的神经生物学瓶颈。尽管全球数据生成量与机器推理能力呈指数级速度扩张，但人类大脑皮层过滤感官输入的生理容量依然严格受制于进化约束。人类大脑拥有约860亿个神经元，只能处理有限带宽的并发刺激，一旦超出阈值，认知过载便会诱发前额叶疲劳与执行功能障碍。在相互争夺注意力的数字提醒之间频繁切换，会付出高昂的代谢切换代价，耗尽工作记忆储备并损害持久理解力。大型平台巨头主动利用这一生物学上的不对称性，部署极具诱导性的界面架构，绕过缓慢的高阶理性深思，直接刺激基底神经节中快速而原始的多巴胺奖赏通路。"
+        },
+        {
+          "label": "C",
+          "en": "Foremost among these behavioural mechanisms is the variable ratio schedule of reinforcement, an operant conditioning paradigm formulated by psychologist B.F. Skinner in the mid-twentieth century. Interface conventions such as infinite scroll and the randomized delivery of social validation notifications convert everyday applications into pocket-sized behavioural slot machines, locking users into compulsive checking loops that erode volitional autonomy. Crucially, analogous conditioning mechanics have now migrated directly into the contemporary workplace through algorithmic management platforms. Across logistics warehouses, ride-hailing networks, and remote corporate offices alike, workers increasingly navigate automated task queues, keystroke and gaze telemetry, and real-time productivity nudges calibrated to extract continuous micro-bursts of cognitive effort. By replacing discretionary professional pacing with gamified performance dashboards, these systems compress reflective pauses out of the modern workday.",
+          "zh": "在这些行为操控机制中，最核心的是“可变比率强化程序”——这是心理学家B·F·斯金纳在20世纪中叶提出的操作性条件反射范式。“无限滚动”以及随机推送社交认同通知等界面设计惯例，将日常应用程序变成了口袋大小的行为老虎机，把用户锁死在强迫性的反复查看循环中，不断侵蚀其自主意志。尤为关键的是，类似的条件反射机制如今已通过“算法管理平台”直接迁移到了当代职场。无论是物流仓库、网约车网络，还是远程办公的企业写字楼，劳动者都日益置身于自动化任务队列、键盘敲击与视线遥测监控，以及实时生产力催促之中，这些系统经过精密校准，旨在持续榨取高强度的微时段脑力投入。通过用游戏化的绩效仪表盘取代自主掌控的职业节奏，这些系统将现代工作日中的深思停顿挤压殆尽。"
+        },
+        {
+          "label": "D",
+          "en": "Harvard sociologist Shoshana Zuboff has conceptualized the macroeconomic logic underlying this extraction as \"surveillance capitalism.\" Within this regime, digital conglomerates do not merely broker targeted advertising; they aggregate vast reservoirs of behavioural telemetry to train predictive models of human conduct, trading these speculative behavioral futures in opaque secondary markets. In Zuboff's formulation, human lived experience is treated as an uncompensated territory ruthlessly strip-mined for algorithmic capital accumulation. Transposed into enterprise labor markets, an equivalent extractive dynamic is unfolding. As knowledge workers interact with corporate software suites, their historical correspondence, code repositories, and diagnostic judgments serve as uncompensated training data for proprietary foundation models. Economists observe that this feedback loop is hollowing out middle-skill analytical tiers—such as junior legal discovery, routine financial auditing, and commercial copywriting—polarizing employment between precarious human-in-the-loop exception handlers and a small, highly compensated stratum of AI system architects.",
+          "zh": "哈佛大学社会学家肖莎娜·祖博夫将这一攫取模式背后的宏观经济逻辑概念化为“监控资本主义”。在这一体制下，数字巨头不仅撮合定向广告，还汇聚海量行为遥测数据来训练人类行为预测模型，并在不透明的二级市场中交易这些具有投机属性的“行为期货”。按照祖博夫的表述，人类的鲜活体验被视为一片无需支付补偿的无主领地，遭到算法资本积累的无情露天开采。当这一逻辑被移植到企业劳动力市场时，同等性质的攫取动态正在上演。当知识工作者使用企业软件套件时，他们过往的往来信函、代码库与诊断判断，都在无偿充当专有基础大模型的训练数据。经济学家观察到，这种反馈回路正在掏空中等技能分析岗位——例如初级法律文书审查、常规财务审计与商业文案撰写——使就业结构两极分化：一端是朝不保夕的“人在回路”异常处理员，另一端则是人数极少、薪酬极高的AI系统架构师。"
+        },
+        {
+          "label": "E",
+          "en": "The psychological and civic externalities of living and working inside algorithmic feedback loops are becoming unmistakably measurable. Organizational psychologists document an epidemic of \"continuous partial attention\"—a brittle, hyper-alert cognitive state in which individuals perpetually scan overlapping notification streams without ever attaining the unfragmented immersion required for complex conceptual synthesis, skill mastery, or empathetic dialogue. Longitudinal workforce studies link this chronic attentional fragmentation not only to elevated baseline cortisol and occupational burnout, but also to subtle cognitive deskilling, as practitioners who passively ratify automated recommendations gradually lose independent diagnostic acuity. Inside heavily automated firms, the disappearance of apprentice-level analytical tasks also weakens institutional memory and erodes informal mentorship pipelines. At the societal scale, democratic discourse suffers an analogous degradation, because emotionally incendiary micro-content reliably outcompetes nuanced, evidence-based argumentation in algorithmic ranking engines.",
+          "zh": "长期在算法反馈回路中生活与工作所引发的心理及公共社会外部性代价，正变得清晰可测。组织心理学家记录了一场名为“持续性局部注意”的流行病——这是一种脆弱而高度警觉的认知状态：个体永无休止地扫视重叠交错的通知流，却始终无法进入复杂概念整合、技能精进或共情对话所需的完整沉浸状态。针对劳动力的纵向追踪研究发现，这种长期的注意力碎片化不仅与基础皮质醇水平升高和职业倦怠密切相关，还会引发隐蔽的“认知退化（去技能化）”，因为习惯于被动批准自动化建议的从业者会逐渐丧失独立的诊断敏锐度。在高度自动化的企业内部，学徒级分析任务的消失也削弱了组织记忆，侵蚀了非正式的师徒传承链条。在宏观社会层面，民主公共讨论也遭受着类似的退化：由于煽动情绪的微型内容在算法排序引擎中总是稳稳压过严谨细腻、基于证据的深度论证。"
+        },
+        {
+          "label": "F",
+          "en": "Confronting this twin crisis of attentional exhaustion and labor precarity has catalysed a burgeoning movement around \"cognitive ergonomics\" and algorithmic governance. European Union lawmakers have pioneered statutory frameworks encompassing a workplace \"Right to Disconnect\", restrictions on manipulative dark-pattern interfaces, and mandatory transparency audits for automated hiring and worker-surveillance algorithms. Labour unions and professional guilds are likewise negotiating collective agreements around data provenance and participatory AI deployment. Yet regulatory guardrails alone cannot resolve the underlying structural tension so long as digital business models equate profitability with cognitive capture and unbridled labor displacement. Ultimately, building a humane technological economy requires realigning core engineering benchmarks—shifting design incentives away from raw time-on-site and automated throughput toward the measurable augmentation of human judgment, creative agency, and psychological well-being.",
+          "zh": "面对注意力枯竭与劳动不稳定性这两重危机，一场围绕“认知人体工学”与算法治理的新兴运动正在加速成型。欧盟立法者率先推出了多项法定框架，涵盖职场“断联权”、对操纵性“暗黑模式”界面的限制，以及对自动化招聘和员工监控算法的强制性透明度审计。工会与行业协会同样在围绕数据溯源归属及参与式AI部署开展集体谈判。然而，只要数字商业模式仍将盈利能力等同于“认知捕获”与无节制的人力替代，单靠监管护栏便无法消解深层的结构性张力。归根结底，构建以人为本的技术经济需要重新校准核心工程评估基准——将设计激励从单纯的“页面停留时长”和自动化吞吐量，转向切实增强人类的判断力、创造性自主权与心理福祉。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "excessive supply of information inevitably creates a shortage of human focus",
+          "inPassage": "an overabundance of information inexorably engenders a scarcity of attention",
+          "meaning": "信息的极度过剩必然引发注意力的稀缺（inexorably engenders = 必然导致）"
+        },
+        {
+          "inQuestion": "circumvent rational thought to trigger primitive brain reward circuits",
+          "inPassage": "bypass slow, higher-order rational deliberation in order to stimulate the rapid, primitive dopaminergic reward pathways",
+          "meaning": "绕过高阶理性深思以直接刺激原始的多巴胺奖赏通路"
+        },
+        {
+          "inQuestion": "unpredictable delivery of digital rewards traps users in repetitive checking",
+          "inPassage": "randomized delivery of social validation notifications ... locking users into compulsive checking loops",
+          "meaning": "随机推送的社交认同通知将用户锁死在强迫性的反复查看循环中"
+        },
+        {
+          "inQuestion": "workers' past outputs act as unpaid raw material to train corporate AI",
+          "inPassage": "their historical correspondence, code repositories, and diagnostic judgments serve as uncompensated training data for proprietary foundation models",
+          "meaning": "员工过往的信函、代码库与诊断判断无偿充当了专有基础大模型的训练数据"
+        },
+        {
+          "inQuestion": "eroding mid-level white-collar jobs and splitting the workforce into two extremes",
+          "inPassage": "hollowing out middle-skill analytical tiers ... polarizing employment",
+          "meaning": "掏空中等技能分析岗位，导致就业结构两极分化"
+        },
+        {
+          "inQuestion": "gradual loss of independent analytical sharpness from relying passively on AI suggestions",
+          "inPassage": "subtle cognitive deskilling, as practitioners who passively ratify automated recommendations gradually lose independent diagnostic acuity",
+          "meaning": "被动采纳自动化建议的从业者逐渐丧失独立诊断敏锐度（隐性认知退化）"
+        },
+        {
+          "inQuestion": "provocative short posts consistently beat careful reasoning in platform visibility",
+          "inPassage": "emotionally incendiary micro-content reliably outcompetes nuanced, evidence-based argumentation in algorithmic ranking engines",
+          "meaning": "煽动情绪的微型内容在算法排序引擎中总是胜过细腻严谨的证据论证"
+        },
+        {
+          "inQuestion": "legal protections allowing employees to detach from digital work networks after hours",
+          "inPassage": "statutory frameworks encompassing a workplace \"Right to Disconnect\"",
+          "meaning": "涵盖职场“断联权”的法定监管框架"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_05_q1",
+          "type": "TFNG",
+          "prompt": "Herbert A. Simon proposed in 1971 that expanding the volume of available information naturally increases human attentional capacity.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "A",
+          "evidenceQuote": "The conceptual seed of this transformation was planted in 1971 by polymath Herbert A. Simon, who postulated that an overabundance of information inexorably engenders a scarcity of attention.",
+          "explanationZh": "【人话破题】用年份 `1971` 和人名 `Herbert A. Simon` 秒锁 A 段第三句，重点看因果动词后的方向词：`increases`（增加）还是 `scarcity`（稀缺）？\n【高阶词汇拆解】原文 `postulated` = 提出假说；`overabundance` = 极度丰富/过剩；`inexorably engenders` = 不可避免地产生/导致；`scarcity of attention` = 注意力稀缺。人话翻译：信息越多，人的注意力就越不够用！\n【结论】题干说信息扩容会“自然增加人类注意力容量（`increases human attentional capacity`）”，与西蒙的定律**完全反义冲突**，判 `FALSE`。"
+        },
+        {
+          "id": "read_05_q2",
+          "type": "TFNG",
+          "prompt": "Persuasive platform interfaces are deliberately engineered to circumvent slow rational reflection and stimulate subcortical dopamine circuits.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "B",
+          "evidenceQuote": "Major platform conglomerates actively exploit this biological asymmetry, deploying persuasive interface architectures that bypass slow, higher-order rational deliberation in order to stimulate the rapid, primitive dopaminergic reward pathways of the basal ganglia.",
+          "explanationZh": "【人话破题】抓题干 `Persuasive platform interfaces`、`circumvent slow rational reflection` 和 `dopamine circuits`，定位 B 段末句。\n【C1-C2 同义替换】题干 `circumvent`（绕开/规避）= 原文 `bypass`；`slow rational reflection` = `slow, higher-order rational deliberation`；`stimulate subcortical dopamine circuits` = `stimulate the rapid, primitive dopaminergic reward pathways of the basal ganglia`（基底神经节属于皮层下奖赏结构）。\n【结论】逻辑与动作精准吻合，判 `TRUE`。"
+        },
+        {
+          "id": "read_05_q3",
+          "type": "TFNG",
+          "prompt": "Corporate knowledge workers typically receive direct financial royalties whenever their archived emails and code are used to train proprietary AI models.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "D",
+          "evidenceQuote": "As knowledge workers interact with corporate software suites, their historical correspondence, code repositories, and diagnostic judgments serve as uncompensated training data for proprietary foundation models.",
+          "explanationZh": "【人话破题】用 `knowledge workers`、`code` 和 `proprietary` 锁定 D 段第四句，紧盯核心定语修饰词！\n【一词定乾坤】题干说员工通常能拿到直接财务版税分红（`receive direct financial royalties`），而原文明确用了前缀否定词 **`uncompensated`（无偿的 / 未获补偿的）** 来修饰 `training data`！\n【避坑指南】冲击阅读 8.0-8.5 分的核心内功，就是对 `un- / in- / non- / devoid of` 等负向修饰词保持极高敏感度。有偿 vs 无偿直接对立，必判 `FALSE`。"
+        },
+        {
+          "id": "read_05_q4",
+          "type": "TFNG",
+          "prompt": "European Union transparency audits have forced more than half of major ride-hailing platforms to abandon algorithmic task queuing.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "F",
+          "evidenceQuote": "European Union lawmakers have pioneered statutory frameworks encompassing a workplace \"Right to Disconnect\", restrictions on manipulative dark-pattern interfaces, and mandatory transparency audits for automated hiring and worker-surveillance algorithms.",
+          "explanationZh": "【人话破题】用大写机构名 `European Union` 和 `transparency audits` 定位 F 段第二句（同时回扫 C 段出现过 `ride-hailing networks`）。\n【逻辑比对】F 段仅提到欧盟立法者率先推出了涵盖职场断联权、暗黑模式限制以及招聘/员工监控算法强制透明度审计的法定框架，**完全没有提及该审计是否已经迫使超过一半（`more than half`）的网约车平台放弃了算法派单**。\n【FALSE vs NOT GIVEN 核心边界】把 C 段的 `ride-hailing` 和 F 段的 `European Union transparency audits` 跨段捏造出一个带具体比例（`more than half`）的既成结果，原文无此量化数据与结果，果断判 `NOT GIVEN`！"
+        },
+        {
+          "id": "read_05_q5",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "options": [
+            "i. Neurosurgical remedies for prefrontal executive fatigue",
+            "ii. Operant conditioning across consumer apps and algorithmic workplaces",
+            "iii. Herbert Simon's early experiments on warehouse robotics",
+            "iv. Secondary financial markets for speculative advertising futures",
+            "v. Why remote corporate employees prefer keystroke telemetry"
+          ],
+          "answer": "ii. Operant conditioning across consumer apps and algorithmic workplaces",
+          "locateParagraph": "C",
+          "evidenceQuote": "Crucially, analogous conditioning mechanics have now migrated directly into the contemporary workplace through algorithmic management platforms.",
+          "explanationZh": "【人话破题】C 段呈现极工整的“消费端 → 职场端”递进结构：前半段介绍斯金纳操作性条件反射（`operant conditioning`）中的可变比率强化如何通过无限滚动把消费级 App 变成老虎机；中间以过渡词 `Crucially, analogous conditioning mechanics have now migrated directly into the contemporary workplace...` 把同一机制延伸到当代算法管理的职场监控与实时催促中。\n【结论】`ii` 不偏不倚地统摄了全段“消费端 App + 算法职场”两大板块。"
+        },
+        {
+          "id": "read_05_q6",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "options": [
+            "i. Surveillance capitalism, unpaid AI training, and labor polarization",
+            "ii. Rising cortisol levels among social-media teenagers",
+            "iii. European parliamentary debates over the Right to Disconnect",
+            "iv. How junior auditors outperform proprietary foundation models",
+            "v. Evolutionary limits of the eighty-six-billion-neuron brain"
+          ],
+          "answer": "i. Surveillance capitalism, unpaid AI training, and labor polarization",
+          "locateParagraph": "D",
+          "evidenceQuote": "Economists observe that this feedback loop is hollowing out middle-skill analytical tiers—such as junior legal discovery, routine financial auditing, and commercial copywriting—polarizing employment between precarious human-in-the-loop exception handlers and a small, highly compensated stratum of AI system architects.",
+          "explanationZh": "【人话破题】D 段按逻辑递进讲了三层紧密相连的内容：① 祖博夫“监控资本主义”与行为期货；② 企业知识员工历史数据无偿训练专有 AI 大模型；③ 这一反馈回路掏空中等技能分析岗位，造成就业两极分化（`polarizing employment`）。\n【干扰项排雷】`ii` 对应 E 段；`iii` 对应 F 段；`v` 对应 B 段；`iv` 与原文意思相反。`i` 完整命中 D 段三层核心骨架！"
+        },
+        {
+          "id": "read_05_q7",
+          "type": "MCQ",
+          "prompt": "According to Paragraph E, how can passive reliance on workplace automation contribute to \"cognitive deskilling\"?",
+          "options": [
+            "A. Workers spend too much office time debating political micro-content.",
+            "B. Professionals who routinely rubber-stamp algorithmic suggestions gradually lose sharp independent judgment.",
+            "C. Automated software blocks employees from viewing their own baseline cortisol reports.",
+            "D. Junior copywriters refuse to learn programming languages required for system architecture."
+          ],
+          "answer": "B. Professionals who routinely rubber-stamp algorithmic suggestions gradually lose sharp independent judgment.",
+          "locateParagraph": "E",
+          "evidenceQuote": "Longitudinal workforce studies link this chronic attentional fragmentation not only to elevated baseline cortisol and occupational burnout, but also to subtle cognitive deskilling, as practitioners who passively ratify automated recommendations gradually lose independent diagnostic acuity.",
+          "explanationZh": "【人话破题】用双引号概念词 `cognitive deskilling` 精准定位 E 段第三句后半截的 `as` 原因状语从句。\n【8分同义替换赏析】原文 `practitioners`（从业者）= 选项 `Professionals`；原文 `passively ratify automated recommendations`（被动批准/采纳自动化建议）= 选项极其地道的英语习语 `routinely rubber-stamp algorithmic suggestions`（习惯性给算法建议“盖橡皮图章/不加思考地照准”）；原文 `gradually lose independent diagnostic acuity`（逐渐丧失独立的诊断敏锐度）= 选项 `gradually lose sharp independent judgment`！`A` 把段末社会民主讨论张冠李戴到了职场退化原因上；`C`、`D` 无中生有。"
+        },
+        {
+          "id": "read_05_q8",
+          "type": "MCQ",
+          "prompt": "Why does the writer argue in Paragraph F that legislative regulations alone cannot solve the current cognitive and labor crisis?",
+          "options": [
+            "A. Because existing laws only apply to logistics warehouses rather than corporate offices.",
+            "B. Because human neurons naturally resist any form of ergonomic interface redesign.",
+            "C. Because underlying commercial incentives still tie profit to capturing attention and displacing workers.",
+            "D. Because European lawmakers have rejected audits for automated hiring software."
+          ],
+          "answer": "C. Because underlying commercial incentives still tie profit to capturing attention and displacing workers.",
+          "locateParagraph": "F",
+          "evidenceQuote": "Yet regulatory guardrails alone cannot resolve the underlying structural tension so long as digital business models equate profitability with cognitive capture and unbridled labor displacement.",
+          "explanationZh": "【人话破题】用题干 `regulations alone cannot solve` 对位 F 段第三句转折词 `Yet regulatory guardrails alone cannot resolve...`，紧盯条件从句 `so long as`（只要……就无法解决，即根本症结所在）。\n【同义替换】原文 `so long as digital business models equate profitability with cognitive capture and unbridled labor displacement`（只要数字商业模式仍将盈利等同于认知捕获与无节制的人力替代）精准对应 `C` 项！`D` 与原文第二句完全相反；`A`、`B` 无中生有。"
+        },
+        {
+          "id": "read_05_q9",
+          "type": "GAP",
+          "prompt": "Drawing on B.F. Skinner's operant conditioning principles, interface features such as ________ turn everyday apps into behavioural slot machines. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "infinite scroll",
+          "acceptedAnswers": [
+            "infinite scroll"
+          ],
+          "locateParagraph": "C",
+          "evidenceQuote": "Interface conventions such as infinite scroll and the randomized delivery of social validation notifications convert everyday applications into pocket-sized behavioural slot machines, locking users into compulsive checking loops that erode volitional autonomy.",
+          "explanationZh": "【人话破题】空格位于举例短语 `interface features such as ________` 之后，且后面紧跟谓语 `turn everyday apps into behavioural slot machines`。用 `B.F. Skinner` 和 `behavioural slot machines` 秒锁 C 段第一、二句。\n【原文对位】原文 `Interface conventions such as infinite scroll and the randomized delivery...`，注意字数上限为 **不超过两个词（NO MORE THAN TWO WORDS）**，因此提取 `such as` 后紧邻的双词专有界面功能名词 `infinite scroll`（无限滚动）！"
+        },
+        {
+          "id": "read_05_q10",
+          "type": "GAP",
+          "prompt": "Under surveillance capitalism, digital conglomerates aggregate user telemetry to construct predictive models and trade speculative ________ in opaque secondary markets. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "behavioral futures",
+          "acceptedAnswers": [
+            "behavioral futures"
+          ],
+          "locateParagraph": "D",
+          "evidenceQuote": "Within this regime, digital conglomerates do not merely broker targeted advertising; they aggregate vast reservoirs of behavioural telemetry to train predictive models of human conduct, trading these speculative behavioral futures in opaque secondary markets.",
+          "explanationZh": "【人话破题】空格前有动词和形容词 `trade speculative ________`，后接地点状语 `in opaque secondary markets`。用 `surveillance capitalism` 和 `opaque secondary markets` 锁定 D 段第二句末尾。\n【原文对位】原文 `trading these speculative behavioral futures in opaque secondary markets`，直接提取原词 `behavioral futures`（行为期货），2 个单词，完全匹配原文拼写！"
+        }
+      ]
+    },
+    {
+      "id": "read_06",
+      "title": "The Linguistic Decipherment of Linear Elamite and Early Phonetic Scripts",
+      "topic": "历史语言学与远古文字破译 (Linguistics)",
+      "targetBand": 8.5,
+      "recommendedMinutes": 20,
+      "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "For well over a century after French excavations first unearthed inscribed monuments at the ancient metropolis of Susa in 1901 and 1903, Linear Elamite stood among the most recalcitrant enigmas of Near Eastern epigraphy. Flourishing across southwestern Iran during the late third millennium BCE, the script was broadly coeval with early Mesopotamian Cuneiform yet defied every systematic attempt at reading. Arranged in angular geometric lines typically inscribed from right to left and top to bottom, its characters bore little visual resemblance to the wedge-shaped impressions of neighbouring Sumer and Akkad. Its resistance stemmed chiefly from an acute paucity of bilingual texts. Unlike Egyptian Hieroglyphs, whose decipherment benefited from the Rosetta Stone's direct isomorphic bridge to ancient Greek, the surviving corpus of Linear Elamite comprised scarcely forty fragmentary inscriptions incised onto limestone reliefs, clay cones, and precious metallic vessels—offering linguists an exceptionally narrow statistical sample from which to deduce phonological or grammatical regularities.",
+          "zh": "自1901年和1903年法国考古发掘首次在古老大都会苏萨出土带有铭文的纪念碑以来，在长达一个多世纪的时间里，“线形埃兰文字”一直是近东铭文学中最顽固的未解之谜之一。这种文字于公元前第三千纪晚期繁荣于今伊朗西南部地区，与早期美索不达米亚楔形文字大体处于同一时代，却令所有系统性的释读尝试屡屡受挫。其字符呈棱角分明的几何线条排列，通常自右向左、自上而下书写，在视觉形态上与邻近苏美尔和阿卡德的楔形压印截然不同。其破译阻力主要源于双语对照文献的极度匮乏。不同于埃及圣书体能够借助罗塞塔石碑获得通往古希腊语的直接同构桥梁，现存的线形埃兰铭文语料库仅有区区四十余件残缺铭文，散见于石灰岩浮雕、陶锥与贵金属器皿之上——为语言学家推演音系或语法规律提供的统计样本极其狭窄。"
+        },
+        {
+          "label": "B",
+          "en": "Early twentieth-century pioneers, notably German scholars Ferdinand Bork and Walther Hinz, ventured tentative phonetic readings by assuming that short monuments from Susa paired royal Akkadian cuneiform dedications with equivalent Elamite passages naming King Puzur-Susinak. Yet without independent cross-checks outside Susa, the majority of their proposed sign values remained unverifiable conjecture, and premature attempts to project Mesopotamian syllabic templates onto the script repeatedly collapsed into contradiction. The authentic breakthrough emerged not from a single dramatic tablet, but through the painstaking, cumulative investigations conducted between 2018 and 2022 by French archaeologist François Desset and an international team of epigraphers. Their turning point hinged upon eight intricately engraved silver beakers—known locally as gunagi vessels—originally recovered from royal funerary contexts in the Kamtiri region of southern Iran and preserved in private and museum collections.",
+          "zh": "20世纪初的先驱学者（尤其是德国学者费迪南德·博克与瓦尔特·欣茨）曾尝试过初步的语音释读：他们假设苏萨出土的短篇纪念碑将阿卡德语楔形文字的王室献词与提及普祖尔-苏西纳克国王的对等埃兰语段落并列铭刻。然而，由于缺乏苏萨以外的独立交叉验证，他们拟定的大多数符号音值始终停留在无法证实的猜想阶段，而过早将美索不达米亚音节模板生搬硬套到该文字上的尝试也屡屡陷入自相矛盾。真正的突破并非源于某块戏剧性的单一泥板，而是来自法国考古学家弗朗索瓦·德塞与一支国际铭文学家团队在2018年至2022年间开展的艰苦而循序渐进的研究。破译的转折点系于八只雕刻精美的银杯——当地称为“古纳吉（gunagi）器皿”——它们最初出土于伊朗南部卡姆蒂里地区的王室墓葬遗址，后保存于私人及博物馆馆藏之中。"
+        },
+        {
+          "label": "C",
+          "en": "Crucially, several of these Kamtiri silver beakers bore standardized royal inscriptions executed in both Mesopotamian Cuneiform and Linear Elamite, enumerating the names, dynastic lineages, and divine patronage of early second-millennium BCE sovereigns. Adopting a deductive logic reminiscent of Jean-François Champollion's analysis of Ptolemaic cartouches, Desset's team hunted for distinctive sign sequences featuring internal phoneme repetitions. By matching recurring geometric sign clusters against known cuneiform renderings of Elamite rulers such as Shilhaha and Eparti II—alongside the patron deity Napirisha—the researchers anchored indisputable phonetic values. When tested against previously unread stone inscriptions from Susa, these newly established readings yielded consistent Elamite grammatical suffixes and royal epithets. From these proper-noun footholds, they reconstructed a coherent alpha-syllabic grid combining pure vowels, standalone consonants, and consonant-vowel signs capable of rendering continuous spoken clauses.",
+          "zh": "最为关键的是，其中数只卡姆蒂里银杯上同时镌刻着美索不达米亚楔形文字与线形埃兰文字写就的规范王室铭文，列举了公元前第二千纪早期君主的名讳、王朝世系与神明庇佑头衔。德塞团队采用了令人联想到让-弗朗索瓦·商博良破译托勒密王名圈的演绎逻辑，专门搜寻内部带有音素重复特征的特殊符号序列。通过将反复出现的几何符号组合与已知楔形文字所记录的埃兰统治者名字（如希尔哈哈 `Shilhaha`、埃帕尔提二世 `Eparti II`）以及守护神纳皮里沙（`Napirisha`）逐一比对，研究人员锚定了无可辩驳的固定音值。当团队将这些新确立的音值代入此前无法释读的苏萨石刻铭文进行检验时，成功读出了高度一致的埃兰语语法词缀与王室尊号。以这些专有名词为支点，他们重构出了一套严密的“音素-音节混合（alpha-syllabic）”拼写网格，融合了纯元音、独立辅音与辅元音节符号，足以完整拼写连续的口语句子。"
+        },
+        {
+          "label": "D",
+          "en": "The historical implications of unlocking Linear Elamite profoundly disrupt long-standing historiographical orthodoxies regarding the birth of literacy. Throughout most of the twentieth century, Near Eastern scholarship subscribed to a unilinear diffusionist consensus: true writing was assumed to have crystallized solely in southern Mesopotamia around 3200 BCE, radiating outward to passive peripheral societies. Desset's structural findings point instead toward an endogenous, parallel evolution on the Iranian plateau. Graphic and chronological continuities indicate that Linear Elamite descended from Proto-Elamite—an archaic administrative script already flourishing at Susa and highland Iranian sites around 3100 BCE—demonstrating that Mesopotamia and Elam operated as coeval, autonomous laboratories of early script invention rather than master and imitator. This polycentric model elevates the Iranian plateau alongside Mesopotamia and Egypt as an independent cradle of Bronze Age bureaucratic statecraft.",
+          "zh": "破译线形埃兰文字所带来的历史影响，深刻动摇了学界关于文字起源的长期史学正统观念。在20世纪的大部分时间里，近东学术界普遍信奉一种“单线传播论”共识：真正的文字被认为于公元前3200年左右唯一起源于美索不达米亚南部，随后向周边被动接受辐射的边缘社会扩散。然而，德塞团队的结构性发现却指向了伊朗高原上一种内生的、平行演化的路径。字形与年代上的延续性表明，线形埃兰文字脱胎于“原始埃兰文字”——一种早在公元前3100年左右便已在苏萨及伊朗高原遗址繁荣应用的古老行政文字——这证明美索不达米亚与埃兰是早期文字发明进程中同时代、各自独立的实验室，而非宗师与模仿者的从属关系。这种多中心演化模型将伊朗高原提升至与美索不达米亚、古埃及并列的高度，确立了其作为青铜时代官僚国家治理体系独立摇篮的历史地位。"
+        },
+        {
+          "label": "E",
+          "en": "Equally striking is the sharp typological divergence separating Linear Elamite from its western neighbour. Early Mesopotamian Cuneiform functioned as a sprawling, heavily logophonetic architecture in which hundreds of polyvalent signs could denote entire words, silent semantic classifiers, or phonetic syllables depending on context—a cumbersome repertoire demanding years of elite scribal apprenticeship. Linear Elamite, by contrast, operated as an austerely streamlined, almost purely phonetic script employing an inventory of roughly eighty to one hundred abstract geometric signs. Representing the oldest purely phonetic writing system currently documented anywhere in the world—predating Mediterranean alphabets by over a millennium—this graphic economy minimized reading ambiguity and offered Iranian plateau courts a remarkably agile medium for royal, votive, and administrative communication. Although Linear Elamite eventually fell out of use around 1800 BCE as Akkadian and Elamite cuneiform gained diplomatic hegemony, its structural elegance anticipated later phonetic innovations by centuries.",
+          "zh": "同样令人瞩目的是线形埃兰文字与其西方邻邦在文字类型学上的鲜明分野。早期美索不达米亚楔形文字是一套庞杂而高度依赖“表意兼表音（语素-音节混合）”的体系，其中数百个多值符号可根据语境分别代表完整词汇、不发音的语义限定符或表音音节——这套繁琐的符号库需要书吏接受数年精英学徒训练方能掌握。相比之下，线形埃兰文字则是一套高度精简、几乎纯粹表音的文字系统，仅使用约80至100个抽象几何符号。作为目前全球有据可考的最古老纯表音文字系统（比地中海字母文字早了一千多年），这种符号上的经济性最大限度减少了阅读歧义，为伊朗高原宫廷提供了一种在王室诏命、祭祀献词与行政沟通中极为灵活高效的书写媒介。尽管随着阿卡德与埃兰楔形文字取得外交主导地位，线形埃兰文字最终于公元前1800年左右停止使用，但其结构上的精巧简约却比后世的表音文字创新超前了数个世纪。"
+        },
+        {
+          "label": "F",
+          "en": "Nevertheless, epigraphers emphasize a sobering distinction between deciphering a script and fully comprehending its underlying literature. Cracking the alpha-syllabic code allows scholars to vocalize Linear Elamite inscriptions aloud, yet rendering every sentence into fluent modern prose remains an arduous, unfinished endeavour. The fundamental obstacle lies in the Elamite tongue itself: linguists classify Elamite as a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian. Deprived of cognate dictionaries from living sister languages, philologists can translate formulaic royal blessings known from later cuneiform Elamite archives, but obscure verb conjugations and ceremonial vocabulary still resist certainty—requiring patient combinatorial analysis to recover the full intellectual voice of a civilization silent for four millennia. Future archaeological excavations across undisturbed highland Iranian mounds may yet yield longer administrative or bilingual inscriptions capable of illuminating Elamite syntax in full.",
+          "zh": "尽管如此，铭文学家仍清醒地强调：“破译一套文字符号”与“完全读懂其背后的文献内容”之间横亘着巨大鸿沟。解开音素-音节密码使学者们能够把线形埃兰铭文大声拼读出来，但要将每一句话都精准译为流畅的现代散文，仍是一项艰巨而未竟的事业。根本障碍在于埃兰语本身：语言学家将埃兰语归类为一种“孤立语言”，与闪米特语族、印欧语系乃至毗邻的苏美尔语均无任何已证实的谱系亲缘关系。由于缺乏现存亲属语言的同源词典可供参证，文献学家虽能借助后世楔形文字埃兰语档案译出程式化的王室祈福套语，但生僻的动词变位与礼仪词汇仍难以确证——唯有依靠耐心的组合语境分析，方能逐步找回这个沉寂了四千年之久的文明的完整思想之声。未来在未受盗扰的伊朗高原遗址土丘展开的考古发掘，仍有望出土篇幅更长的行政文献或双语铭文，从而全面照亮埃兰语的句法体系。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "stubbornly resisted every effort to read it despite being from the same era",
+          "inPassage": "broadly coeval with early Mesopotamian Cuneiform yet defied every systematic attempt at reading",
+          "meaning": "与早期美索不达米亚楔形文字大体同时代（coeval），却令所有系统性释读尝试受挫"
+        },
+        {
+          "inQuestion": "acute shortage of parallel inscriptions in two languages",
+          "inPassage": "an acute paucity of bilingual texts",
+          "meaning": "双语对照文献的极度匮乏（paucity = 匮乏/稀少）"
+        },
+        {
+          "inQuestion": "remained unconfirmed guesswork without external verification",
+          "inPassage": "without independent cross-checks outside Susa ... remained unverifiable conjecture",
+          "meaning": "缺乏苏萨以外的独立交叉验证，始终停留在无法证实的猜想（conjecture）阶段"
+        },
+        {
+          "inQuestion": "challenged traditional historical beliefs that writing spread outward from one single cradle",
+          "inPassage": "disrupt long-standing historiographical orthodoxies ... unilinear diffusionist consensus",
+          "meaning": "打破长期以来的史学正统观念（即认为文字从单一摇篮向外扩散的单线传播论共识）"
+        },
+        {
+          "inQuestion": "evolved independently within the region rather than through passive imitation",
+          "inPassage": "an endogenous, parallel evolution on the Iranian plateau ... rather than master and imitator",
+          "meaning": "在伊朗高原内生（endogenous）、平行演化，而非宗师与模仿者的从属关系"
+        },
+        {
+          "inQuestion": "cumbersome system mixing hundreds of word-signs and syllable symbols",
+          "inPassage": "sprawling, heavily logophonetic architecture in which hundreds of polyvalent signs could denote entire words ... or phonetic syllables",
+          "meaning": "庞杂而高度依赖语素-音节混合（表意兼表音）的文字架构"
+        },
+        {
+          "inQuestion": "compact inventory of signs representing sounds",
+          "inPassage": "austerely streamlined, almost purely phonetic script employing an inventory of roughly eighty to one hundred abstract geometric signs",
+          "meaning": "高度精简、仅用约80至100个抽象几何符号的纯表音文字系统"
+        },
+        {
+          "inQuestion": "possessing no proven family relationship with any known language group",
+          "inPassage": "a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian",
+          "meaning": "与其他已知语系均无任何已证实谱系亲缘关系的“孤立语言”"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_06_q1",
+          "type": "TFNG",
+          "prompt": "Early attempts to decode Linear Elamite benefited directly from Greek parallel translations carved onto the Rosetta Stone.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "A",
+          "evidenceQuote": "Unlike Egyptian Hieroglyphs, whose decipherment benefited from the Rosetta Stone's direct isomorphic bridge to ancient Greek, the surviving corpus of Linear Elamite comprised scarcely forty fragmentary inscriptions incised onto limestone reliefs, clay cones, and precious metallic vessels—offering linguists an exceptionally narrow statistical sample from which to deduce phonological or grammatical regularities.",
+          "explanationZh": "【人话破题】用专有名词 `Rosetta Stone`（罗塞塔石碑）和 `Greek` 秒锁 A 段第四句，一眼盯住句首介词 **`Unlike`（与……完全不同）**！\n【高分避坑铁律】剑桥阅读 Passage 3 最经典的偷梁换柱手法：原文说“**Unlike A**（受益于罗塞塔石碑的埃及圣书体），**B**（线形埃兰文字）极度缺乏双语文献”，题干却把 A 享有的待遇强加到 B 头上！两者处于 `Unlike` 明确对立两端，果断判 `FALSE`。"
+        },
+        {
+          "id": "read_06_q2",
+          "type": "TFNG",
+          "prompt": "François Desset's decipherment relied on eight engraved silver vessels that had originally been uncovered in royal burials in the Kamtiri region.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "B",
+          "evidenceQuote": "Their turning point hinged upon eight intricately engraved silver beakers—known locally as gunagi vessels—originally recovered from royal funerary contexts in the Kamtiri region of southern Iran and preserved in private and museum collections.",
+          "explanationZh": "【人话破题】用人名 `François Desset`、`eight` 和地名 `Kamtiri region` 定位 B 段最后两句。\n【8.5分学术同义替换】题干 `relied on` = 原文 `hinged upon`（系于/取决于）；`engraved silver vessels` = `intricately engraved silver beakers—known locally as gunagi vessels`；`originally been uncovered in royal burials` = `originally recovered from royal funerary contexts`（`funerary contexts` 即考古学中的“墓葬遗存/葬礼语境”）。\n【结论】每一处修饰均精准对应，判 `TRUE`。"
+        },
+        {
+          "id": "read_06_q3",
+          "type": "TFNG",
+          "prompt": "Desset's structural findings confirmed the twentieth-century consensus that all Near Eastern scripts radiated outward from southern Mesopotamia.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "D",
+          "evidenceQuote": "The historical implications of unlocking Linear Elamite profoundly disrupt long-standing historiographical orthodoxies regarding the birth of literacy.",
+          "explanationZh": "【人话破题】抓题干核心动词 `confirmed`（证实/巩固了）与 `radiated outward from southern Mesopotamia`，定位 D 段前三句。\n【逻辑比对】D 段开篇即指出破译结果**深刻打破/颠覆了（`profoundly disrupt`）**长期史学正统观念（即认为文字唯一起源于美索不达米亚南部并向外辐射的单线传播论），第三句更用 `instead` 指出线形埃兰文字是伊朗高原上源自原始埃兰文字的**内生平行演化（`endogenous, parallel evolution`）**！\n【结论】`confirmed`（证实）与 `profoundly disrupt ... point instead toward`（彻底打破并指向相反结论）直接矛盾，判 `FALSE`。"
+        },
+        {
+          "id": "read_06_q4",
+          "type": "TFNG",
+          "prompt": "Merchants and craftspeople in ancient Susa were legally required to pass examinations in Linear Elamite before conducting trade.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "E",
+          "evidenceQuote": "Representing the oldest purely phonetic writing system currently documented anywhere in the world—predating Mediterranean alphabets by over a millennium—this graphic economy minimized reading ambiguity and offered Iranian plateau courts a remarkably agile medium for royal, votive, and administrative communication.",
+          "explanationZh": "【人话破题】抓题干主体 `Merchants and craftspeople`（商人与工匠）以及极端法律细节 `legally required to pass examinations`（法律强制要求通过考试），回讲书写应用范围的 E 段核查。\n【逻辑比对】E 段只对比了美索不达米亚楔形文字需要数年精英书吏学徒训练，而线形埃兰文字因仅有 80-100 个纯表音符号，减少了阅读歧义，为伊朗高原宫廷的王室、祭祀和行政沟通提供了灵活媒介——**全文只字未提普通商人与工匠是否必须通过法律考试才能经商**！\n【结论】毫无文本依据的社会制度细节拓展，判 `NOT GIVEN`。"
+        },
+        {
+          "id": "read_06_q5",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "options": [
+            "i. Chemical preservation of tarnished silver artefacts in museums",
+            "ii. Why Walther Hinz abandoned his academic career at Susa",
+            "iii. Triangulating royal names to construct an alpha-syllabic phonetic grid",
+            "iv. Trade disputes between Ptolemaic Egypt and highland Iran",
+            "v. Declining literacy rates after the collapse of Proto-Elamite"
+          ],
+          "answer": "iii. Triangulating royal names to construct an alpha-syllabic phonetic grid",
+          "locateParagraph": "C",
+          "evidenceQuote": "From these proper-noun footholds, they reconstructed a coherent alpha-syllabic grid combining pure vowels, standalone consonants, and consonant-vowel signs capable of rendering continuous spoken clauses.",
+          "explanationZh": "【人话破题】C 段完整还原了德塞团队“如何破译”的核心方法论：利用卡姆蒂里银杯上的楔形文字与线形埃兰双语王室铭文 → 寻找像 `Shilhaha`（内部音素重复）这样的君主与神明专有名词进行交叉比对锚定音值（`Triangulating royal names`）→ 以此为支点重构出元音、辅音与音节结合的混合表音网格（`construct an alpha-syllabic phonetic grid`）。\n【干扰项排雷】`iv` 掉进了商博良破译托勒密王名圈的“类比方法陷阱”（原文只是借商博良类比破译思路，根本没讲埃及和伊朗做贸易！）；`i`、`ii`、`v` 均无中生有。故选 `iii`。"
+        },
+        {
+          "id": "read_06_q6",
+          "type": "HEADING",
+          "prompt": "Choose the most suitable heading for Paragraph F.",
+          "options": [
+            "i. Discovering living descendants of Elamite speakers in modern Iran",
+            "ii. Why phonetic decipherment still leaves deep semantic mysteries unresolved",
+            "iii. Replacing Mesopotamian Cuneiform with Mediterranean alphabets",
+            "iv. How limestone reliefs survived four millennia of desert erosion",
+            "v. Military alliances between Sumerian kings and Elamite dynasties"
+          ],
+          "answer": "ii. Why phonetic decipherment still leaves deep semantic mysteries unresolved",
+          "locateParagraph": "F",
+          "evidenceQuote": "Nevertheless, epigraphers emphasize a sobering distinction between deciphering a script and fully comprehending its underlying literature.",
+          "explanationZh": "【人话破题】F 段首句以转折词 `Nevertheless` 点出核心主旨：破译一套文字符号（能拼读出声音）与完全读懂文献语义之间存在清醒的区别。后文解释原因：埃兰语是没有任何已知亲属语言的“孤立语言”，没有同源词典可查，导致许多生僻动词变位和礼仪词汇的语义仍未彻底解开。\n【干扰项排雷】`i` 与原文 `no demonstrated genealogical kinship ... silent for four millennia` 直接相反；`iii`、`iv`、`v` 均偏离本段主旨，故选 `ii`。"
+        },
+        {
+          "id": "read_06_q7",
+          "type": "MCQ",
+          "prompt": "In Paragraph E, how is Linear Elamite contrasted structurally with early Mesopotamian Cuneiform?",
+          "options": [
+            "A. Linear Elamite required hundreds of silent semantic classifiers to avoid ambiguity.",
+            "B. Linear Elamite used a compact set of sound-based signs rather than hundreds of mixed word-and-syllable symbols.",
+            "C. Linear Elamite was borrowed directly from Mediterranean alphabets a millennium later.",
+            "D. Linear Elamite could record numeric tax tallies but could not represent spoken clauses."
+          ],
+          "answer": "B. Linear Elamite used a compact set of sound-based signs rather than hundreds of mixed word-and-syllable symbols.",
+          "locateParagraph": "E",
+          "evidenceQuote": "Linear Elamite, by contrast, operated as an austerely streamlined, almost purely phonetic script employing an inventory of roughly eighty to one hundred abstract geometric signs.",
+          "explanationZh": "【人话破题】看到题干 `contrasted structurally with`（在结构上与……形成对比），立刻回 E 段找对比路标词 `by contrast`！\n【高阶对比阅读法】E 段前半截描述美索不达米亚楔形文字：庞杂的语素-音节混合体系（`heavily logophonetic`），用数百个多值符号同时表词、做不发音限定符或表音节；`by contrast` 后描述线形埃兰文字：高度精简、仅用约 80-100 个几何符号的几乎纯表音系统（`almost purely phonetic script`）——完美对应 `B`！`A` 把楔形文字的特征安反了；`C` 时间彻底颠倒（原文说它**早于 `predating`** 地中海字母一千多年！）；`D` 与 C 段末句 `capable of rendering continuous spoken clauses` 相反。"
+        },
+        {
+          "id": "read_06_q8",
+          "type": "MCQ",
+          "prompt": "Why does translating every Linear Elamite inscription into modern prose remain difficult even after its phonetic values have been unlocked?",
+          "options": [
+            "A. Private collectors have refused to let linguists photograph the Kamtiri silver beakers.",
+            "B. The geometric signs represent musical tones rather than spoken human words.",
+            "C. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
+            "D. Later cuneiform archives never recorded any royal blessings in the Elamite language."
+          ],
+          "answer": "C. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
+          "locateParagraph": "F",
+          "evidenceQuote": "The fundamental obstacle lies in the Elamite tongue itself: linguists classify Elamite as a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian.",
+          "explanationZh": "【人话破题】题干问“为什么读得出音，却依然很难全文翻译成现代散文？”，直接对位 F 段第三句的因果路标短语 **`The fundamental obstacle lies in...`（根本障碍在于……）**！\n【同义替换与排雷】原文明确解释：埃兰语是一种孤立语言（`language isolate`），与闪米特、印欧或苏美尔语均无已证实的亲缘关系（`no demonstrated genealogical kinship`），因此缺乏现存亲属语言的同源词典来推导生僻词汇与动词变位——即 `C` 项。`D` 与原文 `translate formulaic royal blessings known from later cuneiform Elamite archives` 直接相反；`A`、`B` 均属荒谬干扰项。"
+        },
+        {
+          "id": "read_06_q9",
+          "type": "GAP",
+          "prompt": "For more than a century, systematic efforts to read Linear Elamite were frustrated primarily by an acute paucity of ________. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "bilingual texts",
+          "acceptedAnswers": [
+            "bilingual texts"
+          ],
+          "locateParagraph": "A",
+          "evidenceQuote": "Its resistance stemmed chiefly from an acute paucity of bilingual texts.",
+          "explanationZh": "【人话破题】空格前几乎原词重现了 `an acute paucity of ________`（……的极度匮乏），语法上必填复数名词或不可数名词。回 A 段第三句瞬间锁定。\n【原文对位】原文 `Its resistance stemmed chiefly from an acute paucity of bilingual texts.`，直接提取介词 `of` 后的双词名词短语 `bilingual texts`（双语对照文献），精准满分！"
+        },
+        {
+          "id": "read_06_q10",
+          "type": "GAP",
+          "prompt": "Even after its phonetic grid was reconstructed, full translation remains challenging because linguists classify Elamite as a ________. (NO MORE THAN TWO WORDS from the passage)",
+          "options": [],
+          "answer": "language isolate",
+          "acceptedAnswers": [
+            "language isolate"
+          ],
+          "locateParagraph": "F",
+          "evidenceQuote": "The fundamental obstacle lies in the Elamite tongue itself: linguists classify Elamite as a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian.",
+          "explanationZh": "【人话破题】空格前有 `linguists classify Elamite as a ________`（语言学家将埃兰语归类为一种……），不定冠词 `a` 锁定单数可数名词短语。用 `linguists classify Elamite as a` 秒锁 F 段第三句。\n【原文对位】紧随 `as a` 之后的核心语言学术语正是 `language isolate`（孤立语言），2 个单词，原词直填，完美收官！"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "stageId": 5,
+  "title": "Stage 5：全真模考与考前冲刺闭环期",
+  "overview": "具备 8.0 分的硬实力，与在高压考场上稳稳兑现 8.0–8.5 分的成绩单之间，还隔着最后一道“临场工程学”闭环！本阶段专为考前最后 4 周量身打造：彻底打通雅思机考（CD-IELTS）分屏高亮、Ctrl+C/V零误差移植与“骨架先行”电脑盲打改稿流；终结无效刷题海，用 1:3 的“四维病因归档复盘法”拔除每一颗隐形地雷；将在职成年人习惯的晚间英语兴奋生物钟精准锁定至上午 08:45–12:00；并将四大考场突发险情的危机公关SOP练成肌肉本能，助你胸有成竹、一次上岸 8.0！",
+  "modules": [
+    {
+      "moduleId": "s5_m1",
+      "title": "模块一：机考实战黑科技与错题归因闭环",
+      "lessons": [
+        {
+          "lessonId": "s5_m1_l1",
+          "title": "第1课：工欲善其事——雅思机考（CD-IELTS）界面实战黑科技与提速手势全攻略",
+          "durationMinutes": 45,
+          "skill": "strategy",
+          "summary": "吃透机考分屏高亮、Ctrl+C/V零拼写误差填空、听力2分钟收官红线与‘骨架先行’电脑写作流，白捡0.5分硬件红利",
+          "plainExplanation": "很多多年没进考场的成年朋友在报名时都会纠结：“老师，我是选传统纸笔考，还是选机考（CD-IELTS）？”只要你平时上班用电脑打字不费劲，我 100% 强烈推荐你报机考！想想看：纸笔考阅读要在八页卷子间疯狂翻页对题号，写作写歪一段拿橡皮擦得满卷黑印；而机考阅读左右分屏一目了然，填空题直接从原文复制粘贴实现零手抖拼错，写作随时剪切调句序还自动帮你实时算字数！但机考有一条和纸笔截然不同的生死红线——听力最后只有 **2 分钟**检查时间（绝无纸笔的 10 分钟誊写期）！今天这堂课带你把机考每一个快捷键红利榨干吃尽！",
+          "sections": [
+            {
+              "heading": "1. 机考 vs 纸笔终极利弊对照与听力“无10分钟誊写期”盲打工作流",
+              "contentMarkdown": "知己知彼方能百战不殆。先看清机考系统在四科上的机制红利与关键禁忌：\n\n| 对比维度 | 传统纸笔雅思（Paper-based） | 雅思机考（CD-IELTS，成年考生首选！） | 8.0 机考实战应对铁律 |\n| --- | --- | --- | --- |\n| **出分与场次** | 考后 13 天出分，仅周末固定场次 | **考后 3–5 天极速出分**，几乎天天有场次，口语常安排在同日 | 在职请假成本最低，状态正热一鼓作气考完 |\n| **听力收官时间** | 音频结束给 **10 分钟**把草稿誊写到答题卡 | 音频结束**仅给 2 分钟（120秒）**终检！无誊写环节！ | **严禁先写草稿纸最后再敲电脑**！必须边听边盲打入框！ |\n| **阅读呈现方式** | 文章与题目印在不同页，疯狂翻页易串行 | **左屏文章、右屏题目独立滚动**，同屏对照零翻页损耗 | 右键 `Highlight` 锚定专有名词与转折词，`Ctrl+C/V` 零拼错填词 |\n| **写作改稿体验** | 手写 420 词手腕酸痛，涂改卷面脏乱，人工数字数耗 2 分钟 | 纯键盘编辑（支持 `Ctrl+X / C / V / Z`），**右下角实时显示精确字数** | 注意：机考**无自动拼写红线纠错**！平时练笔必须关掉拼写检查！ |\n\n**机考听力“边听边敲 + 间隙秒补”零漏题标准手势：**\n1. **音频播放中**：左手轻搭 `Tab` 键，右手扶鼠标或盲打——填完第 1 空按一下 **`Tab` 键**，光标瞬间自动跳入第 2 空输入框，视线全程不离开屏幕题干！\n2. **遇长难词防卡壳技巧**：如果答案是 `meteorological` 或 `rehabilitation`，音频还在往下播来不及敲完整，**只在输入框敲前 4 个特征字母（如 `mete` 或 `reha`）立刻按 `Tab` 盯下一题**！等当前 Part 结束系统给的 30 秒停顿间隙，第一时间回头把缩写补全为完整单词！\n3. **最后 120 秒生死终检只干三件事**：① 看底部题号导航栏（已作答与未作答颜色不同），确保 40 题零漏选；② 逐个扫视填空题的**单复数 `-s` 与大小写**（专有名词首字母必大写；若拿不准大小写，机考填空**全部字母大写如 `GARDEN WORKSHOP` 完全合法且官方 100% 判对**！）；③ 删掉复制或快敲带入的多余空格。",
+              "examples": [
+                {
+                  "en": "During the thirty-second pause at the end of Part 3, immediately expand any shorthand fragments you typed and verify singular or plural agreement.",
+                  "zh": "在第三部分结束时的三十秒停顿间隙，立即将你刚才敲下的速记残片补全为完整单词，并核对单复数一致性。——【机考听力核心节奏】化整为零，把检查分散在四个 Part 各自的30秒间隙，绝不把烂摊子堆到最后2分钟！",
+                  "ttsText": "During the thirty-second pause at the end of Part 3, immediately expand any shorthand fragments you typed and verify singular or plural agreement."
+                },
+                {
+                  "en": "Typing fill-in-the-blank answers entirely in block capitals eliminates any hesitation over whether a venue name requires capitalization.",
+                  "zh": "将填空题答案全部用大写字母敲入，能够彻底消除对场馆名称是否需要首字母大写的犹豫。——【官方判分规则红利】雅思官方机考与纸笔均明确认可全大写答案（ALL CAPS），对易忘大写星期、月份、街道名的考生是绝佳防呆护盾。",
+                  "ttsText": "Typing fill-in-the-blank answers entirely in block capitals eliminates any hesitation over whether a venue name requires capitalization."
+                }
+              ]
+            },
+            {
+              "heading": "2. 阅读分屏猎杀术：三色思维高亮原则与 Ctrl+C / Ctrl+V 零误差移植神技",
+              "contentMarkdown": "机考阅读界面允许你选中任意文字点击右键选择 **`Highlight`（高亮涂黄）** 或 **`Notes`（添加便签）**。很多新手上了考场兴奋过度，把整段文章全涂成了“大黄脸”，结果回头找定位句比白底黑字还眼花！\n\n**8.5 分大师级“克制高亮三锚点法则”（每段高亮不超过 15% 字数）：**\n- **锚点一（硬定位坐标）**：只高亮人名姓氏、年份年代、大写机构名（如 `Dr. Vance`、`1970s`）——专供匹配观点题一眼回溯。\n- **锚点二（逻辑急转弯路标）**：只高亮 `However`、`Conversely`、`Yet`、`Contrary to popular belief` 这一个词——提醒自己出题考点就在它后面！\n- **锚点三（段落主旨核）**：做 List of Headings 时，只高亮首二句或转折句里的核心谓宾（共 4~5 个词），一眼锁定段魂。\n\n> [!IMPORTANT] **白捡 1~2 分的神技：阅读原词填空一律用 `Ctrl+C` + `Ctrl+V`！**\n> 雅思阅读所有无词库填空题（Summary / 句子填空 / 表格 / 流程图），答案 100% 是原文分毫不差的原词！哪怕这个单词只有 6 个字母（如 `archaeology` 或 `hygiene`），**也严禁自己手敲**！直接鼠标双击或拖选原文该词 → 按 **`Ctrl+C`** → 点进右侧答题框按 **`Ctrl+V`**！\n> **粘贴后必做 1 秒动作**：检查有没有把原文前面的冠词 `a / the` 或标点句号粘进去（例如题干框前已经印了 `an`，你粘进 `an ecosystem` 变成 `an an ecosystem` 就冤死了！）。",
+              "examples": [
+                {
+                  "en": "Copy-pasting technical terms like archaeological or Mediterranean directly from the passage guarantees zero spelling penalties under exam pressure.",
+                  "zh": "直接从阅读原文复制粘贴 archaeological 或 Mediterranean 这类专业词汇，能确保在考场高压下实现拼写零扣分。——【机考硬件红利】纸笔考每年有大批 8 分水平考生因为手抖漏写 Mediterranean 的双 r 或 archaeological 的 a 而痛失 8.5，机考一招根除！",
+                  "ttsText": "Copy-pasting technical terms like archaeological or Mediterranean directly from the passage guarantees zero spelling penalties under exam pressure."
+                },
+                {
+                  "en": "Over-highlighting entire paragraphs defeats the visual purpose of scanning; restrict your yellow markers strictly to proper nouns and contrast pivots.",
+                  "zh": "把整段文字过度涂黄会毁掉扫读的视觉检索意义；请将黄色高亮严格限制在专有名词与转折支点词上。——【机考界面纪律】满屏皆黄等于没有重点，精准点状高亮才是 54 分钟极限配速的导航灯。",
+                  "ttsText": "Over-highlighting entire paragraphs defeats the visual purpose of scanning; restrict your yellow markers strictly to proper nouns and contrast pivots."
+                }
+              ]
+            },
+            {
+              "heading": "3. 写作机考“骨架先行、血肉后填”极速改稿流",
+              "contentMarkdown": "纸笔写作只能从第一段第一个字顺着往下写，写到第三段发现跑题只能欲哭无泪；而机考赋予了你**像搭房子一样“先把四段承重梁敲在屏幕上，再往中间填砖瓦”**的降维优势！\n\n| Task 2 大作文 40 分钟机考时间轴 | 屏幕实操动作拆解 | 考场核心防呆控制 |\n| --- | --- | --- |\n| **`00:00 – 05:00`（敲出4行英文骨架）** | 不在草稿纸憋半天！审清题后直接在答题框分四段敲出 **4句核心句**：①首段总立场句；②Body 1 主题句；③Body 2 让步/递进主题句；④结尾总结句（约 85 词已落袋！） | 退后半步通读这 4 句话——它们完全回应了题干每一个小问吗？逻辑递进顺畅吗？**此时全文 TR 和 CC 7.5+ 底盘已锁死！** |\n| **`05:00 – 34:00`（回车填肉展开）** | 光标移回首段补 1 句背景改写；移到 Body 1 和 Body 2 主题句下方回车，依次填入“因果推导 + 具象例证 + 小结” | 随时瞄一眼右下角 `Word Count`：**大作文黄金字数为 275–315 词，小作文为 165–195 词**！绝不贪写 400+ 长文挤占精修时间！ |\n| **`34:00 – 40:00`（无痕外科精修）** | 执行《Stage 4 精修四刀法 + 六大语法审计》：用退格键秒换重复低分词、补 Hedging 词、严查打字颠倒字母（如 `teh -> the`、`governemnt -> government`） | 机考键盘盲打最易出现相邻字母手指抢拍（Typo），最后 3 分钟**逐词慢读捉打字虫**价值千金！ |\n\n> [!TIP] **考前 30 天打字脱敏必修课**\n> 平时练习机考写作，**严禁使用带自动首字母大写、语法波浪线和拼写联想的 Word 或手机输入法**！请直接使用纯文本记事本（Notepad）或本平台内置无纠错模拟写作舱，并且最好用标准有线薄膜键盘（考场多为戴尔/惠普标准长键程办公键盘，用惯超薄笔记本蝶式键盘的同学务必提前适应手感！）。",
+              "examples": [
+                {
+                  "en": "Drafting your four paragraph topic sentences directly onto the screen within the first five minutes anchors your essay structure and prevents mid-way digression.",
+                  "zh": "在前五分钟内将四个段落的主题句直接敲在屏幕上，能牢牢锚定文章骨架，彻底杜绝写到中途跑题偏航。——【骨架先行流】即便最后时间吃紧，四根逻辑支柱早已矗立，绝不会沦为残篇断章。",
+                  "ttsText": "Drafting your four paragraph topic sentences directly onto the screen within the first five minutes anchors your essay structure and prevents mid-way digression."
+                },
+                {
+                  "en": "Aim for roughly two hundred and ninety words of polished, error-free academic prose rather than four hundred words of unedited rambling.",
+                  "zh": "请把目标锁定在290词左右精雕细琢、零硬伤的学术佳作，而非400词未经修剪的冗长流水账。——【字数性价比铁律】雅思写作超过250词达标线后绝不按字数多少论英雄，留出6分钟消灭拼写Typo和语法硬伤回报率高出十倍！",
+                  "ttsText": "Aim for roughly two hundred and ninety words of polished, error-free academic prose rather than four hundred words of unedited rambling."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "机考听力生死红线：音频结束仅 120 秒（无10分钟誊写期）！全程盲打入框 + Tab键跳格，长词先敲4字母缩写，利用每Part末尾30秒间隙即时补全",
+            "阅读零拼错移植律：无词库填空 100% 选中原文 Ctrl+C / Ctrl+V，粘完立查前后是否多粘了冠词 a/the 或标点；高亮仅限专有名词与转折支点词",
+            "写作骨架先行公式：前5分钟在屏幕直接敲出4段核心句锁死 TR/CC，中间29分钟回车填肉控字数在280–310词，最后6分钟专捉盲打相邻字母颠倒 Typo",
+            "全真硬件脱敏法则：考前一个月关闭一切软件自动拼写红线与首字母自动大写，外接标准长键程薄膜办公键盘练出肌肉手感"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "按纸笔考老习惯，机考听力把 40 个答案全记在草稿纸上，等音频播完才开始往电脑输入框里打字",
+              "right": "音频播放同步直接盲打入框，草稿纸仅用于在配对题/多选题快速记两个逻辑关键词",
+              "why": "机考听力结束后倒计时只有短短 120 秒，120 秒根本不可能敲完 40 道题并核对拼写，时间一到系统强制自动锁卷提交，无数裸考机考者因此惨遭滑铁卢！"
+            },
+            {
+              "wrong": "阅读填空题框前已经印着 'a sustainable ______'，考生从原文复制了 'a habitat' 直接粘贴进去，未检查上下文变成 'a sustainable a habitat'",
+              "right": "每次 Ctrl+V 粘贴落框后，强制用 1 秒钟连同框前 2 个词、框后 2 个词默读一遍，确保语法无缝衔接且未超字数上限",
+              "why": "机考系统对填空题采取严格字符串与字数匹配，多余带入的冠词或介词不仅破坏句法，一旦触发字数超标（如 ONE WORD ONLY 粘进了两个词）直接系统判零分。"
+            },
+            {
+              "wrong": "平时在开了 Grammarly 或 Word 自动纠错的环境里练机考作文，误以为自己拼写零失误，上了真考场满篇 'governemnt / enviornment / recieve' 浑然不觉",
+              "right": "平时一律在纯文本无纠错环境下限时盲打，并专门整理个人“手指抢拍高频 Typo 清单”在最后 3 分钟逐一排查",
+              "why": "机考考场系统彻底屏蔽一切拼写提示；满篇盲打手误在考官评分表里等同于真实拼写错误（Spelling errors），密集出现会直接把 LR 从 7.5 拉低到 6.5。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s5_m1_l1_q1",
+              "question": "参加雅思机考（CD-IELTS）时，当听力第 4 部分（Part 4）最后一句音频播完后，系统还会给你多长时间检查并提交全部 40 道听力答案？",
+              "options": [
+                "和纸笔考试一样，有充裕的 10 分钟誊写时间",
+                "只有 2 分钟（120 秒）！时间一到系统自动锁卷进入阅读环节，因此做题时必须边听边直接把答案敲入屏幕答题框",
+                "没有任何时间，音频一停 0 秒立刻黑屏收卷",
+                "可以自己无限期暂停倒计时慢慢检查半小时"
+              ],
+              "answerIndex": 1,
+              "explanation": "这是机考与纸笔考最核心的规则差异！机考无答题卡誊写环节，末尾仅留 2 分钟终检，因此“边听边敲 + Tab 跳格 + 利用每 Part 间隙补全缩写”是机考听力 8.5+ 的生命线。"
+            },
+            {
+              "qId": "s5_m1_l1_q2",
+              "question": "机考阅读填空题要求 'ONE WORD ONLY'，题干为 'The resin acted as an effective ______ against moisture.' 你在左屏原文定位到 'tree resin served as a natural barrier protecting timber from dampness.' 最稳妥零失误的操作手势是？",
+              "options": [
+                "凭记忆在右屏手敲 barier（不小心少敲一个 r）",
+                "把 a natural barrier 三个词一起 Ctrl+C / Ctrl+V 粘进框里",
+                "在左屏精准双击选中单词 barrier，按 Ctrl+C 复制，点进右屏输入框按 Ctrl+V 粘贴，并花1秒默读确认 an effective barrier against moisture 词性与字数完全合规",
+                "把左屏整段全部涂黄然后随便猜一个词"
+              ],
+              "answerIndex": 2,
+              "explanation": "精准双击目标名词 barrier 进行 Ctrl+C / Ctrl+V 原词移植，既规避了手敲漏双写字母 r 的拼写惨剧，又严守了 ONE WORD ONLY 的字数红线。"
+            },
+            {
+              "qId": "s5_m1_l1_q3",
+              "question": "关于机考大作文（Task 2）的“骨架先行改稿流”与字数策略，下列哪项最符合 8.0 分考场时间经济学？",
+              "options": [
+                "前5分钟直接在答题框敲出四段核心句（总立场+两段分论点+结论句）锚定结构，随后回车填肉至 280–310 词，预留最后 6 分钟精修词伙并清零盲打 Typo",
+                "不列任何提纲，闷头狂敲 520 个词直到最后一秒钟被系统强行收卷，完全不检查",
+                "先在草稿纸上把 280 词全文手写一遍，再花 15 分钟往电脑上抄",
+                "依赖考场电脑自动帮你把拼错的单词改成正确拼写"
+              ],
+              "answerIndex": 0,
+              "explanation": "考场系统绝无自动拼写纠错；“前5分钟敲4句屏幕骨架 + 控字数290词左右 + 留6分钟做升格与除Typo审计”能最大化发挥电脑编辑器的结构与精修优势。"
+            }
+          ]
+        },
+        {
+          "lessonId": "s5_m1_l2",
+          "title": "第2课：刷10套题不如精吃1套题——模考错题“四维病因归档法”与3小时深度复盘SOP",
+          "durationMinutes": 45,
+          "skill": "mock",
+          "summary": "终结‘对完答案算个分就开下一套’的自欺式刷题，用外科病理级四维归因把每道错题变成实打实的涨分台阶",
+          "plainExplanation": "冲刺阶段最让我揪心的场景，就是看到很多起早贪黑的同学把《剑桥雅思 4–19》全刷完了，每天雷打不动做一套题、对完答案算个 7.0 分、叹口气明天再开一套新的，结果连刷十五套分数纹丝不动！请醒一醒：模考只是“上称量体重”，光天天站秤上量体重却不调整饮食训练，肉怎么可能掉？你今天错一道题，如果只拿一句轻飘飘的“哎呀我太粗心了”糊弄过去，到了真考场换个马甲你照样栽在同一条沟里！记住 Stage 5 铁律：**没有配足 3 小时病理级复盘的模考，纯属浪费珍贵的剑桥真题！精吃 1 套题的涨分威力，远胜盲刷 10 套题！**",
+          "sections": [
+            {
+              "heading": "1. 撕碎“粗心”遮羞布：听读错题“四维病因归档法”病理诊断表",
+              "contentMarkdown": "从今天起，你的错题本上**严禁出现“粗心 / 没注意”这两个字**！世上没有无缘无故的错题，每一道听读失分（包括做题时二选一纠结靠运气蒙对的**“星号伪对题”**！）都必须通过“不限时盲测 + 原文对照”精准归入以下四类病根之一，并按方抓药：\n\n| 四维病因代码 | 临床自测诊断标准（怎么判断属于哪一类？） | 精准靶向处方（开具唯一修正动作！） | 闭环验收标准 |\n| --- | --- | --- | --- |\n| **病因 A：核心词汇 / 熟词僻义盲区** | 给你无限时间盯着原文答案句看，你依然不认识那个核心词，或只知 `plant` 是植物不知是“工厂”、只知 `sound` 是声音不知是“稳健合理的” | 连带真题原句搭配（严禁孤立背单字！）录入平台错词本，标注熟词僻义高频语境 | 次日早晨遮住中文，1秒内报出该语境精准词义 |\n| **病因 B：语音连读 / 倍速反应盲区** | 听力专属：看听力原文每个词都像老熟人，一关文本放音频却糊成一团，或脑子还在想上个词导致答案滑过去了 | 截取该句前后 15 秒音频，从 `1.0x` → `1.25x` → `1.5x` 开口闭眼影子跟读 10 遍，直到口腔肌肉记住该连读声波 | 隔天 `1.4x` 盲听该段能零延迟脱口复述答案 |\n| **病因 C：剑桥同义替换链断裂** | 题干单词全认识，原文单词也全认识，但做题时硬是没反应过来两者是一回事（如题干 `reluctant to fund` = 原文 `shied away from financial commitment`） | 双栏对称抄入**《个人同义替换黄金账本》**（左栏题干表达，右栏剑桥原文替换），每日早晚遮右栏考自己 | 看到左栏表达能反射性说出 2 组剑桥等价替换 |\n| **病因 D：审题漏限定 / 常识脑补越界** | 单词连读替换全懂，却漏看了题干 `initially / NOT / ONE WORD`，或在 F/NG 里把“未提及比较对象”脑补成了 FALSE | 用红笔把漏看的题干限定词圈三圈；在《脑补戒律卡》记下自己本次越界推理的心理瞬间 | 下次模考审题率先划出时间、否定、范围限定锚点 |\n\n> [!IMPORTANT] **必须把“星号蒙对题”视同错题一并归档！**\n> 模考做题时，凡是心里没底、靠二选一猜答案的题，必须在题号旁打上 `*` 号！对答案时哪怕它侥幸对了，也**100% 当作错题走完四维归因**——因为考场上运气不会每次都站在你这边，消灭“伪对题”才是把听读焊死在 8.5–9.0 的秘诀！",
+              "examples": [
+                {
+                  "en": "Question: reluctant to commit financial resources. Passage: shied away from underwriting the expansion.",
+                  "zh": "题干：不愿投入资金资源。原文：回避为该扩建项目提供资金担保（underwrite 熟词僻义：出资担保；shy away from：退缩回避）。——【四维归因示范】若不认识 underwrite 归入【病因 A 熟词僻义】；若两词都认识却没连上线，归入【病因 C 同义替换断裂】双栏入账！",
+                  "ttsText": "The board shied away from underwriting the expansion, remaining reluctant to commit substantial financial resources."
+                },
+                {
+                  "en": "Labelling a missed answer as mere carelessness masks the underlying deficit, ensuring you will stumble over the exact same trap on test day.",
+                  "zh": "把错题贴上“纯粹粗心”的标签会掩盖底层的真实能力短板，保证你在考试当天会在一模一样的陷阱上再次摔跤。——【复盘心法】精准定性病因，每一道错题都是考前提前帮你排掉的一颗真考场地雷。",
+                  "ttsText": "Labelling a missed answer as mere carelessness masks the underlying deficit, ensuring you will stumble over the exact same trap on test day."
+                }
+              ]
+            },
+            {
+              "heading": "2. 黄金 180 分钟：一套全真模考后的标准化四科复盘流水线",
+              "contentMarkdown": "做完一套 2 小时 45 分钟的全真模考后，先起身喝杯水休息 20 分钟，随后严格按照以下 **180 分钟（3小时）计时沙漏**走完四科闭环，绝不在单一环节无底线拖延：\n\n| 复盘时段与科目 | 标准化高产动作清单（SOP） | 严令禁止的低效假努力 |\n| --- | --- | --- |\n| **`00 – 45 min`（听力精修）** | ① 不看文本重听错题与 `*` 题片段 2 遍尝试自救；② 开文本用三色标注（路标词/干扰诱饵句/同义替换答案句），完成四维归档；③ 对 Part 3/4 核心段做 `1.4x` 脱稿跟读 | 严禁把整篇 40 分钟音频原速从头发呆重放一遍，或抄写早已烂熟的简单句 |\n| **`45 – 100 min`（阅读解剖）** | ① 不查词典重读错题定位段，辨析是配速慌乱还是逻辑误判；② 摘录本套最具含金量的 **15 组剑桥同义替换**入账；③ 挑出 2 句卡住阅读节奏的 40 词长难句做括号剥离主干手术 | 严禁拿翻译软件把三篇阅读全文翻译成中文看故事，或死抠超纲博物学生僻专有名词 |\n| **`100 – 150 min`（写作重写闭环）** | ① 用本地智能诊断引擎 +《六大语法零硬伤清单》给刚才限时写的作文揪虫；② **核心动作：挑出写得最干瘪的 1 个主体段 + Overview，亲手用名物化与 Hedging 重写成 8.0 升级版**！ | 严禁看一眼参考范文感叹一句“人家写得真好”就关掉电脑——**不动手重写自己的烂段子永远涨不了 0.5 分**！ |\n| **`150 – 180 min`（口语回听二次打磨）** | ① 克服羞耻感回听刚才模考录下的 14 分钟音频；② 揪出过去时漏变、男女代词 `he/she` 混说和重复用 `very good` 的地方；③ 换上 3 个今日高分词伙，**重录一遍 2 分钟流畅完美版 Part 2 + 1 道 Part 3**！ | 严禁只练不录音、不回听，或者把修正稿写成逐字稿死背 |\n\n> [!TIP] **写作与口语“二次重写/重录”的神经科学魔力**\n> 第一次限时输出暴露的是你的“本能舒适区（6.5–7.0分水平）”；紧接着趁热打铁查完词伙与语法，针对**同一道题**亲手重写 1 段或重录 1 遍（8.0分水平），大脑会瞬间打通“从我的原意 → 8分地道表达”的神经突触桥梁！重写 1 篇的提分效果抵得上盲目新写 5 篇！",
+              "examples": [
+                {
+                  "en": "Rewriting your weakest body paragraph immediately after auditing its grammar and lexical gaps builds direct neural pathways from Band 7 habits to Band 8 mastery.",
+                  "zh": "在审计完语法与词伙短板后，立刻亲手重写你最薄弱的那个主体段，能在7分旧习惯与8分高阶掌控力之间建立最直接的神经通路。——【输出端提分秘籍】二次升格重写（Second-Draft Surgery）是所有写作8分得主的共同秘密。",
+                  "ttsText": "Rewriting your weakest body paragraph immediately after auditing its grammar and lexical gaps builds direct neural pathways from Band 7 habits to Band 8 mastery."
+                },
+                {
+                  "en": "Listening back to your own recorded speaking mock reveals fossilized tense slips and filler habits that you never notice in the heat of conversation.",
+                  "zh": "回听你自己的口语模考录音，能暴露出在热烈交谈当下根本察觉不到的顽固时态滑坡与口头禅习惯。——【口语自检铁律】录音是最诚实的免费雅思考官，听出自己的 he/she 混用三次，考场上就能彻底免疫。",
+                  "ttsText": "Listening back to your own recorded speaking mock reveals fossilized tense slips and filler habits that you never notice in the heat of conversation."
+                }
+              ]
+            },
+            {
+              "heading": "3. 模考趋势追踪看板：A类听读高分换算红线与写口模考自检清单",
+              "contentMarkdown": "在刷《剑桥雅思 15–19》套卷时，某天剑17考了阅读 8.5、隔天剑18遇到生僻考古题掉到 7.5 完全正常！切忌因单次波动崩溃，必须按**“连续 3 套模考滑动平均分”**及**“病因分布清零率”**追踪真实实力，并严守以下学术类（Academic）高分冲刺红线：\n\n| 冲刺目标档位 | 听力原始分红线（共40题） | A类阅读原始分红线（共40题） | 写作模考自检达标线 | 口语模考录音自检达标线 |\n| --- | --- | --- | --- | --- |\n| **稳 7.5 底座** | `32 – 34` 题 | `33 – 34` 题 | 四段结构完整，Overview 清晰，硬伤 ≤ 4 处 | 讲满 2 分钟不死卡，过去时偶有 1~2 处口误可自纠 |\n| **锁 8.0 黄金线** | **`35 – 36` 题** | **`35 – 36` 题** | 全文零跑题，含让步反驳 + 隐性指代，硬伤 ≤ 2 处 | 意群微停顿自然，点缀 3~4 处地道习语，零背诵感 |\n| **冲 8.5–9.0 封神线** | **`37 – 40` 题**（容错≤3题） | **`37 – 40` 题**（容错≤3题） | 名物化高密度 + Hedging 分寸精准，多数句完全零硬伤 | 对比重音与降升调潜台词饱满，Part 3 抽象思辨游刃有余 |\n\n**写完每套模考必填的 30 秒追踪小结：**\n1. **算滑动均分**：最近 3 套听读平均是否稳定在 `36.5+`（8.5分射程）？\n2. **看病因迁移**：如果第一周错题全在【病因 A 生词 + 病因 C 同义替换】，到第三周 A 和 C 已清零，只剩极个别【病因 D 刀锋判断】，说明你的底层实力已稳入 8.5 巅峰区！\n\n> [!TIP] **黄金心态转换公式**\n> 模考每揪出一道错题或 `*` 星号蒙对题，都值得给自己鼓掌——**幸好这颗雷是今天炸在书桌前，而不是下周六炸在考场上！**",
+              "examples": [
+                {
+                  "en": "Evaluate your readiness by tracking a three-test rolling average rather than overreacting to an isolated dip on an unfamiliar passage topic.",
+                  "zh": "请通过追踪连续三套模考的滑动平均分来评估备考成熟度，而非对某篇陌生题材造成的单次分数波动过度反应。——【冲刺定力】稳健的曲线源于稳定的SOP执行力，而非单次运气。",
+                  "ttsText": "Evaluate your readiness by tracking a three-test rolling average rather than overreacting to an isolated dip on an unfamiliar passage topic."
+                },
+                {
+                  "en": "Every error uncovered and eradicated during a mock test is one fewer mistake waiting to ambush you in the actual examination hall.",
+                  "zh": "模考中每挖出并根除一个错误，真实考场上等着伏击你的失误就少一个。——【黄金心态转换】在模考里错题值得高兴——幸好它是今天暴露在家里，而不是下周六暴露在考场上！",
+                  "ttsText": "Every error uncovered and eradicated during a mock test is one fewer mistake waiting to ambush you in the actual examination hall."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "1:3 模考复盘铁律：1套全真限时模考必须配足 180 分钟标准化深度复盘；不复盘的刷题只是反复测量旧水平",
+            "四维病因零借口归档：错题本彻底拉黑“粗心”二字，100% 归入 A生词僻义 / B连读倍速 / C同义替换断裂 / D漏限定词与脑补",
+            "星号伪对题连坐法则：模考时凡靠二选一猜答案的题必标 * 号，哪怕蒙对也一律视同错题走完四维归因拔除隐患",
+            "输出端二次升格闭环：写作复盘必挑 1 个薄弱段亲手重写至 8.0 名物化标准；口语复盘必回听录音揪出时态代词失误并重录 2 分钟完美版"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "考前两周每天狂刷 2 套完整真题，对完答案算个分数就把卷子扔一边，累计刷了 20 套却连一本个人同义替换账本都没有",
+              "right": "每周精选 2–3 套剑桥最新真题（剑16–19）严格全真模考，把 75% 的精力投入 3 小时四维病因清零与写作口语二次重写重录",
+              "why": "剑桥真题是极其珍贵的不可再生资源；不拔除病因的题海战术只会造成大脑疲劳麻木与低分习惯的反复固化。"
+            },
+            {
+              "wrong": "复盘阅读时，把整篇 900 词文章塞进翻译器看中文意思，甚至花半小时去背诵古罗马水泥化学成分等超纲专有名词",
+              "right": "只深挖出题句与题干之间的“同义替换映射链”及卡住理解的长难句语法骨架，果断略过带解释或纯属背景定位的生僻学科专名",
+              "why": "雅思阅读考的是跨学科通用学术语言转换能力，下一次考试绝不会再考同一个古罗马水泥专名，但 reluctant = shied away from 这类学术动词替换会考一百次！"
+            },
+            {
+              "wrong": "口语模考练习时由于害羞从不录音，或者录完音从不自己回听，自我感觉“我刚才讲得挺溜的应该有 7.5”",
+              "right": "每次模考必录音并硬着头皮回听，专门统计“过去时漏变次数、he/she 混用次数、uh/um 死卡次数与句尾心虚上扬次数”",
+              "why": "人在紧张开口时大脑算力全在想内容，听觉自我监控近乎失灵；只有回听录音才能站在考官视角揪出拉低 GRA 和 Pronunciation 的真实漏点。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s5_m1_l2_q1",
+              "question": "你在复盘一道剑桥阅读错题时发现：题干里的 'accelerate the deterioration of' 你认识，原文定位句里的 'hasten the decay of' 你平时背单词其实也见过，但限时做题时硬是没把这两组词对应起来。按照“四维病因归档法”，这道题应归入哪类病根并执行什么处方？",
+              "options": [
+                "写上“今天太粗心了，下次认真点就行”",
+                "归入【病因 C：剑桥同义替换链断裂】；立即将 accelerate = hasten 与 deterioration = decay 双栏对称录入《个人同义替换黄金账本》，早晚遮住右栏做1秒反射抽查",
+                "归入【病因 B：语音连读盲区】",
+                "把整篇文章抄写五遍"
+              ],
+              "answerIndex": 1,
+              "explanation": "单字看着眼熟但在高压阅读中无法瞬间完成语义等价连线，正是典型的【病因 C 同义替换链断裂】。唯有将其剥离出来双栏对照高频抽查，才能建立考场 1 秒识破马甲的条件反射。"
+            },
+            {
+              "qId": "s5_m1_l2_q2",
+              "question": "在 180 分钟模考标准化复盘流水线中，针对刚刚限时写完的那篇 7.0 分水平大作文，最能让你下一次实打实涨到 7.5–8.0 分的核心动作是什么？",
+              "options": [
+                "把考官范文从头到尾机械抄写一遍，不看自己写的作文",
+                "用诊断清单揪出自己作文里的语法虫与软弱词后，亲手挑出写得最平庸的 1 个主体段，运用名物化、Hedging 与精准词伙将其重写升格为 8.0 版本",
+                "把自己的作文删掉，立刻换个新题目再写三篇同样水平的 7.0 分流水账",
+                "只数一下字数够不够 250 词就结束复盘"
+              ],
+              "answerIndex": 1,
+              "explanation": "二次升格重写（Second-Draft Surgery）保留了你自己在考场上真实能想到的中文论点，只对其英文学术外壳做针对性升级，能最直接地重塑你的个人输出词伙库与句式本能。"
+            },
+            {
+              "qId": "s5_m1_l2_q3",
+              "question": "模考做题时，第 36 题和第 39 题你在两个选项间犹豫不决，最后凭直觉蒙了 B 和 NG，对答案发现竟然都蒙对了！在复盘时你应该怎么处理这两道题？",
+              "options": [
+                "既然做对了就不必浪费时间看，直接算进自己的真实实力里沾沾自喜",
+                "凭借做题时顺手标注的 * 星号标记，将这两道“伪对题”100% 视同错题走完四维病因归档，彻底搞清排除干扰项的铁证",
+                "以后做题全都靠直觉瞎蒙",
+                "把答案涂掉假装没做过"
+              ],
+              "answerIndex": 1,
+              "explanation": "二选一蒙对意味着有 50% 概率在真考场上错掉！通过星号标记法把“侥幸蒙对题”全部按错题标准清零，是消除成绩波动、稳锁听读 8.5–9.0 的职业选手铁律。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "moduleId": "s5_m2",
+      "title": "模块二：考前14天生物钟锁定与考场危机公关",
+      "lessons": [
+        {
+          "lessonId": "s5_m2_l1",
+          "title": "第3课：把巅峰状态锁在考场那一刻——考前14天生物钟校准、保温清单与全真模考日程表",
+          "durationMinutes": 40,
+          "skill": "mock",
+          "summary": "把在职成年人习惯的‘深夜学英语模式’强制切换至‘上午08:45巅峰脑力区’，带着四页浓缩救命卡从容出征",
+          "plainExplanation": "我带过很多平时晚间练习能稳拿 8.0 分的在职高手，第一次上考场听力 Part 1 居然稀里糊涂漏了三个简单词！事后一复盘才恍然大悟：他们过去半年每天都是晚上九点到十一点半学英语，大脑早就养成了“晚上十点英语神经才开机，早上九点还在中文赖床混沌期”的生物钟；结果考试当天早上八点半坐进冰冷的机考房，九点整耳机一响，大脑反应慢了整整半拍！考前最后 14 天，你的头号战略任务不再是贪多嚼不烂地背新词书，而是像奥运冠军赛前倒时差一样，把你的**英语巅峰兴奋区死死锚定在上午 08:45–12:00**，并把半年所学浓缩成四页随身救命卡！",
+          "sections": [
+            {
+              "heading": "1. 考前倒数 14 天三阶作战日程表（严守“考前72小时封盘铁律”）",
+              "contentMarkdown": "距离考试只剩两周时，节奏失控（要么疯狂熬夜刷偏题累垮身体，要么彻底松懈手生）是最大敌人。请严格按以下**“负荷冲顶 → 收口提纯 → 封盘蓄能”**三阶倒计时表推进：\n\n| 倒计时阶段 | 核心训练配额与生物钟要求 | 心理与生理红线纪律 |\n| --- | --- | --- |\n| **D-14 至 D-8（全真高压负荷周）** | 利用周末及调休上午 **`09:00 – 11:45`** 完成 3 套《剑17–19》无间断机考连测（听力→阅读→写作中间**严禁暂停上厕所或喝咖啡**，模拟真实耐力极限！）+ 当日下午完成 3 小时四维复盘 | 开始强制调整作息：每晚 `23:00` 前入睡，早晨 `07:15` 起床，戒除深夜十一点后刷题习惯 |\n| **D-7 至 D-4（精准收口提纯周）** | 完成最后 1–2 套定心模考；把过去积累的错词本、同义替换账本、口语 8 大故事母题过筛两遍——**划掉已 100% 秒熟的七成内容，提纯出最精华的“四页救命卡”** | 工作日若无法整套上午模考，必须在早晨 `07:45–08:30` 完成 1 篇阅读或 1 套听力 Part 3/4 激活晨间脑力 |\n| **D-3 至 D-1（封盘保温蓄能期）** | **执行 72 小时封盘铁律：绝不再做任何一套没见过的全新套题或市面野鸡预测难卷！**只用原速重听最熟悉的剑桥真题音频保温耳感，每日晨读 20 分钟自己的 8 分重写范文与口语故事关键词 | 考前夜清淡饮食（忌辛辣生冷与过量安眠保健品），准备好有效期内的**身份证件原件**，22:30 安心入睡 |\n\n> [!WARNING] **为什么考前 3 天必须强制“封盘禁刷生题”？**\n> 考前 48 小时人的实力已经定型，此时一旦去刷某套非官方偏怪模拟卷拿了个阅读 6.5，极易引发毁灭性的考前焦虑（“完了我全不会了！”），导致考场心态崩盘！考前三天只看**自己亲手攻克过的真题与升格好句**，带着满满的掌控感与自信心踏进考场，临场发挥至少上浮 0.5 分！",
+              "examples": [
+                {
+                  "en": "Simulating the exact three-hour morning marathon without pause conditions your prefrontal cortex to peak precisely at nine o'clock on exam day.",
+                  "zh": "不按暂停地全真模拟上午近三小时的连考马拉松，能驯化你的大脑前额叶皮层在考试当天上午九点整准时达到专注力巅峰。——【生物钟科学】连续 165 分钟高强度英文输入输出的脑力耐力，是靠考前无休连测练出来的。",
+                  "ttsText": "Simulating the exact three-hour morning marathon without pause conditions your prefrontal cortex to peak precisely at nine o'clock on exam day."
+                },
+                {
+                  "en": "Refrain from tackling unfamiliar mock papers during the final seventy-two hours; instead, consolidate confidence by revisiting your own upgraded essays and vocabulary ledger.",
+                  "zh": "在最后七十二小时内切勿再去啃陌生模考卷；相反，通过重温你自己升格过的范文与词汇账本来巩固巅峰自信。——【72小时封盘铁律】考前稳住心神与语感保温，远比临时多塞十个生僻词重要一百倍。",
+                  "ttsText": "Refrain from tackling unfamiliar mock papers during the final seventy-two hours; instead, consolidate confidence by revisiting your own upgraded essays and vocabulary ledger."
+                }
+              ]
+            },
+            {
+              "heading": "2. 考试当天早晨“45分钟英语神经热机 SOP”与生理防坑指南",
+              "contentMarkdown": "千万不要把考场听力 Part 1 的前 5 道题当成你今天第一次听英语的“热身垫脚石”——等你在第 6 题终于进入状态时，前面漏掉的 2 道简单题可能已经把你的 9.0 梦想毁了！**热机必须在进考场存包之前全部完成！**\n\n**考晨黄金时间轴（以常规上午 09:00 开考、08:15 截止入场为例）：**\n- **`06:50 – 07:20`（唤醒与稳糖早餐）**：起床洗漱。早餐黄金配方：**高蛋白慢碳水（鸡蛋 + 全麦面包/燕麦 + 少量温水）**！⚠️ **生理巨坑警告**：千万别空腹吃一大碗高糖汤面（十点半阅读Passage 3时血糖骤降会犯困头晕！），更**严禁在开考前1小时猛灌大杯冰美式咖啡或浓茶**——咖啡因强利尿叠加考场冷气刺激，无数考生在听力进行到第 25 分钟或阅读第 30 分钟时憋尿憋到冷汗直流、完全无法思考（而听力期间及最后10分钟严禁离场如厕）！如习惯提神，仅在 `07:10` 小啜三口浓咖啡，并在入场检录前排空膀胱！\n- **`07:30 – 08:00`（路上 30 分钟全英文屏障与热耳热嘴）**：**关掉手机微信、短视频和一切中文资讯！**戴上耳机用 `1.1x` 微快倍速播放一段你早已滚瓜烂熟的剑桥真题 Part 2 + Part 3 音频（不费脑力，纯粹唤醒听觉皮层英文解码通道），并低声用英文自言自语讲述 2 分钟今天早上的天气与心情，把舌头口腔肌肉彻底活动开。\n- **`08:05 – 08:20`（存包前最后一眼定心丸）**：扫一眼口袋里的《四页救命卡》第 1 页易错拼写词与第 3 页写作六大零硬伤口诀，深呼吸三次，存包自信入场！",
+              "examples": [
+                {
+                  "en": "Warming up your auditory cortex with familiar Cambridge recordings on the commute ensures your brain hits full decoding speed from the very first syllable of Part 1.",
+                  "zh": "在去考场的通勤路上用熟悉的剑桥录音给听觉皮层热身，能确保你的大脑从听力第一部分的第一个音节起就达到满格解码速度。——【考晨热耳铁律】绝对不拿真考题做冷启动热身！",
+                  "ttsText": "Warming up your auditory cortex with familiar Cambridge recordings on the commute ensures your brain hits full decoding speed from the very first syllable of Part 1."
+                },
+                {
+                  "en": "Swap a large diuretic iced coffee for a protein-rich breakfast and moderate sips of water so physical discomfort never hijacks your concentration mid-test.",
+                  "zh": "把利尿的大杯冰咖啡换成富含蛋白质的早餐与适量小口饮水，绝不让生理不适在考试中途劫持你的专注力。——【考场细节决定成败】后勤细节零失误是顶尖高手的标配。",
+                  "ttsText": "Swap a large diuretic iced coffee for a protein-rich breakfast and moderate sips of water so physical discomfort never hijacks your concentration mid-test."
+                }
+              ]
+            },
+            {
+              "heading": "3. 薄书读厚再读薄：亲手打造专属“四页 A4 救命保温卡”",
+              "contentMarkdown": "考前三天千万别背着五斤重的词典和十本讲义去酒店或考场门口制造焦虑。请把你过去几个月的全部心血，亲手浓缩打印在 **4 张正反面清爽的 A4 纸**上：\n\n| 救命卡页码 | 核心浓缩内容（严格限缩容量！） | 考前 48 小时使用方法 |\n| --- | --- | --- |\n| **第 1 页：听力拼写零容错黑名单** | 你个人曾拼错过的 **50 个魔鬼词**（如 `accommodation / questionnaire / maintenance / colleague / souvenir / schedule / calendar / environment / February / Wednesday`）+ 8 大永不可数名词 | 考前一晚让家人报中文或自己听音快速默写最后一遍，彻底封死低级拼写漏分 |\n| **第 2 页：阅读黄金同义替换 80 组** | 从你错题本里筛出的最浓缩 **80 对高频抽象替换链** + 顶部醒目印上“F/NG 反证互斥试金石”与“15+18+21=54分钟配速锚点” | 考晨候考前扫视 5 分钟，瞬间激活平行阅读与反脑补警戒线 |\n| **第 3 页：大小作文 8.0 定海神针卡** | 小作文四类图表 Overview 骨架各 2 句 + 大作文 **12 个名物化王牌谓语**（`exacerbate / underpin / erode / mitigate...`）+ **8 个 Hedging 降调词** + 底部印上“六大语法零硬伤交卷核查表” | 进考场存包前最后默念一遍，上场敲前5分钟四段骨架时行云流水 |\n| **第 4 页：口语 8 大故事锚点关键词卡** | 你打磨好的 8 个成年人真实故事，**每个故事只印 6 个英文画面触发词 + 2 个顺口自然习语**（如 `a far cry from / took a toll on / boils down to`）——**严禁印完整长句逐字稿！** | 口语候考前 30 分钟对着关键词在脑海里快速过一遍电影画面，保证上场既有高级词伙又100%鲜活自然零背诵痕迹！ |",
+              "examples": [
+                {
+                  "en": "Condensing months of notes onto four personalized A4 sheets transforms overwhelming anxiety into tangible, pocket-sized mastery.",
+                  "zh": "将数月笔记浓缩到四张个性化A4纸上，能把无从下手的考前焦虑转化为口袋里触手可及的笃定掌控感。——【极简保温哲学】考前看得完、记得住的才是真武器。",
+                  "ttsText": "Condensing months of notes onto four personalized A4 sheets transforms overwhelming anxiety into tangible, pocket-sized mastery."
+                },
+                {
+                  "en": "Jotting down six vivid keyword triggers rather than memorizing a word-for-word script keeps your Part 2 storytelling spontaneous and natural.",
+                  "zh": "只记下六个生动的画面触发关键词而非死背逐字稿，能让你的口语第二部分故事讲述保持鲜活即兴与自然松弛。——【防背诵模板铁律】雅思考官受过严格反背诵训练，一旦听出背逐字稿眼神发直、语调僵硬会严厉压分；关键词触发画面才是 8.0 正道！",
+                  "ttsText": "Jotting down six vivid keyword triggers rather than memorizing a word-for-word script keeps your Part 2 storytelling spontaneous and natural."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "考前14天生物钟倒时差律：强制切断深夜刷题习惯，把每日核心英文高专注时段前移至 07:45–12:00，完成至少3套上午9点无暂停连测",
+            "72小时封盘蓄能铁律：考前3天严禁触碰任何未做过的陌生偏怪模拟卷，只复盘个人错词账本、剑桥熟音频与亲手升格的8分好段",
+            "考晨45分钟热机公式：稳糖高蛋白早餐（控咖啡利尿防憋尿）+ 路上30分钟全英文屏障（1.1x真题熟音频热耳 + 2分钟开口自言自语热嘴）",
+            "四页A4救命浓缩卡：P1听力50个魔鬼易错拼写词 + P2阅读80组核心替换与54分表 + P3写作名物化/Hedging/六大零硬伤表 + P4口语8大故事画面关键词"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "考试前一天晚上十一点还在狂做网上下载的所谓“绝密押题魔鬼卷”，结果阅读错了 10 个心态彻底崩溃，整夜失眠第二天顶着黑眼圈进考场",
+              "right": "考前 72 小时果断封盘，只重温自己烂熟于心的剑桥真题精华与《四页救命卡》，考前夜 22:30 准时熄灯养足精神",
+              "why": "雅思听力阅读极其考验高速工作记忆与前额叶专注度；睡眠不足加信心受挫会让你的大脑解码速度下降 30%，直接断送 8.5 分好局。"
+            },
+            {
+              "wrong": "早上 08:30 进考场前一路都在刷中文工作微信群和搞笑短视频，直到 09:00 听力 Part 1 播第一题才开始强行切换英文频道",
+              "right": "从考晨 07:30 起开启“全英文隔离罩”，用 15–20 分钟剑桥熟音频和低声英文口语自述提前完成大脑双语切换预热",
+              "why": "成年人大脑从母语强势模式切换到外语高频解码模式需要约 15 分钟神经预热期；把预热留在考场外，才能保证 Part 1 第1题起零漏听。"
+            },
+            {
+              "wrong": "口语候考时拿着厚厚一沓印满完整句子的逐字稿狂背，上场后眼睛盯着天花板像背课文一样毫无眼神交流地狂吐稿子",
+              "right": "只带印有“每个故事6个英文关键词+地道词伙”的一页卡片，考场上看着考官眼睛像跟老朋友聊天一样有停顿、有重音地自然讲故事",
+              "why": "考官一旦判定考生在背诵预制逐字稿（Memorised script），会立刻在话题上突然变招打断，并在 Fluency 和 Pronunciation 上重扣僵硬背诵分。"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s5_m2_l1_q1",
+              "question": "对于平时常在晚上 21:00–23:30 学习英语的在职成年考生，考前 14 天最关键的生物钟校准动作是什么？",
+              "options": [
+                "继续熬夜到凌晨两点刷题，相信考试当天早上喝三罐红牛就能硬扛",
+                "在考前两周逐步早睡早起，利用周末上午严格按照 09:00–11:45 真实考场时间进行不暂停三科连测，并在工作日早晨通勤时段进行英文热耳，将大脑英语兴奋峰值锁定在上午",
+                "考前 14 天完全不碰英语，彻底放假休息",
+                "只练口语，完全不做听力和阅读计时训练"
+              ],
+              "answerIndex": 1,
+              "explanation": "人体认知兴奋度具有强烈的昼夜节律记忆；提前14天通过晨间英文输入与上午9点整套无休连测重塑节律，才能避免考场上午大脑迟钝走神。"
+            },
+            {
+              "qId": "s5_m2_l1_q2",
+              "question": "为什么 Stage 5 明确要求执行“考前 72 小时封盘铁律”（即考前最后3天不做任何全新的陌生模考套题，尤其是市面非官方难题卷）？",
+              "options": [
+                "因为考前3天做对的题不算分",
+                "考前3天硬实力已定型，此时刷逻辑存疑的非官方怪题一旦失手会引发灾难性的自我怀疑与焦虑失眠；重温个人错题账本、熟音频与升格好文才能兼顾语感保温与巅峰自信",
+                "因为剑桥真题不够做",
+                "因为考前3天看英文会忘掉中文"
+              ],
+              "answerIndex": 1,
+              "explanation": "顶尖竞技考前最后三天拼的是“稳定神经语感 + 零内耗巅峰自信 + 个人高频漏点最后清零”，封盘保温是经过无数 8.0+ 考生验证的科学铁律。"
+            },
+            {
+              "qId": "s5_m2_l1_q3",
+              "question": "考试当天早上 07:30 出发去考场前，下列哪套后勤与热身组合最科学稳妥？",
+              "options": [
+                "空腹猛灌一大杯 500ml 冰美式咖啡，路上刷半小时中文热点新闻",
+                "吃一顿鸡蛋全麦等稳糖高蛋白早餐（仅适量小口饮水防考中憋尿），路上屏蔽中文信息，戴耳机听 15 分钟熟悉的剑桥真题音频热耳并低声开口说 2 分钟英文热嘴，入场前排空膀胱并确认身份证件",
+                "吃一顿超辣火锅庆祝即将解放",
+                "在考场门口临时背一本从来没翻开过的 10000 词字典第 1 页"
+              ],
+              "answerIndex": 1,
+              "explanation": "稳糖早餐防十点半低血糖犯困、控水控利尿饮品防考中憋尿分心、熟音频热耳+低声热嘴提前激活英语解码神经，这套考晨 SOP 能让你从第一秒起就处于满血竞技状态！"
+            }
+          ]
+        },
+        {
+          "lessonId": "s5_m2_l2",
+          "title": "第4课：泰山崩于前而色不变——考场突发险情危机公关SOP与极限抢分预案",
+          "durationMinutes": 45,
+          "skill": "strategy",
+          "summary": "把听力连漏止损、阅读剩5分钟性价比抢分、大作文3分钟紧急封顶与口语怪题零扣分澄清演练成肌肉本能",
+          "plainExplanation": "在送你踏上 8.0 终极考场前的这最后一堂课，我想跟你聊点所有教材都避而不谈、却在真实考场天天上演的“惊魂时刻”：万一听力正播到第 23 题，你突然走神两秒发现音频已经在读第 25 题了怎么办？万一阅读 Passage 2 遇到硬茬，抬头一看倒计时只剩 5 分钟还有 7 道题空着怎么办？万一大作文还剩 3 分钟第二主体段还没写完怎么办？万一口语 Part 3 考官抛出一道连中文都没想过的奇葩冷门题怎么办？普通考生一遇意外瞬间手心冒汗、全线崩盘；而真正的 8.0 大师之所以稳如泰山，是因为他们脑子里早就装好了**四大险情零慌乱 B 计划（危机公关 SOP）**。带着这套护身符上场，任何风浪都夺不走你的 8.0！",
+          "sections": [
+            {
+              "heading": "1. 输入端险情自救：听力走神“0.5秒断尾求生术”与阅读最后5分钟“ROI极限抢分表”",
+              "contentMarkdown": "**🚨 险情一：听力突然走神或被某词卡住，猛然惊醒发现音频已经跳到了后面第 2 题！**\n- **毁灭性本能反应（❌）**：死盯着刚漏掉的第 23、24 题拼命回忆“刚才男的到底说了啥？”，结果音频接着往下走，第 25、26、27、28 题像多米诺骨牌一样连环崩盘，直接从 8.5 跌到 6.5！\n- **8.5分“0.5秒壁虎断尾求生SOP”（✅）**：**瞬间放弃已过之题，0.5 秒内把视线死死钉在当前音频正在播的那道题及下一题的定位词上！**心里默念定心咒：**“雅思听力错 3 题依然是 8.5 分！丢卒保车，我后面全拿下照样 8.5！”**至于漏掉的那两个空，等当前 Part 结束的 30 秒停顿期，根据空格前后的语法词性（缺单数名词还是形容词？）和场景常识迅速蒙一个最合语法的词填上，选择题按刚才残存印象果断盲选一个，绝不纠缠半秒！\n\n**🚨 险情二：阅读倒计时只剩最后 `05:00` 分钟，还有 Passage 3 末尾 7 道题没做完！**\n此时若按顺序慢吞吞精读全文必死无疑，必须立即启动**“按单位时间得分期望值（ROI）分级抢分协议”**：\n\n| 极限抢分优先级 | 分配时间 | 靶向题型与闪电猎杀手势 | 保底命中率 |\n| --- | --- | --- | --- |\n| **第一顺位（最肥的肉！）** | 前 `120 秒` | **局部无词库填空题（Summary / 图表 / 句子填空）**：顺序性极强且定位词明显！直接扫题干年代、数字或专名回原文定位，双击目标词 **`Ctrl+C / Ctrl+V` 秒粘 3~4 空**！ | **80% – 100%**（稳抢3分！） |\n| **第二顺位（快刀斩麻）** | 中 `100 秒` | **T/F/NG（或 Y/N/NG）判断题**：只挑题干里带专有名词、绝对词（`all / only`）或比较级的好定位题秒做 2 道；**实在没时间看原文的剩余判断题，全部统一选 `TRUE`（或 `YES`）**！ | 统一押单一高频项保底 **35%–45%**（严禁 T/F/NG 交叉乱花式猜导致全军覆没！） |\n| **第三顺位（零空白收官）** | 后 `80 秒` | **长单选 / 段落匹配题**：单选扫最后一段首尾句抓态度倾向词秒勾；最后 **20 秒**眼睛紧盯底部 1–40 题导航条，**确保 100% 全部填满点亮，零空白交卷**（雅思答错不倒扣分！） | **25%+** |",
+              "examples": [
+                {
+                  "en": "If your mind wanders during Listening and misses two items, sever your losses instantly and lock onto the next question anchor to protect your Band 8.5 ceiling.",
+                  "zh": "如果在听力中走神漏掉了两道题，请瞬间断尾止损并锁死下一题定位锚点，全力保住你8.5分的得分上限。——【断尾求生铁律】40题对37题即高达8.5分，绝不为已经流逝的2分赔上后面鲜活的15分！",
+                  "ttsText": "If your mind wanders during Listening and misses two items, sever your losses instantly and lock onto the next question anchor to protect your Band 8.5 ceiling."
+                },
+                {
+                  "en": "With five minutes remaining in Reading, prioritize localized gap-fill questions where scanning proper nouns yields guaranteed copy-paste marks within seconds.",
+                  "zh": "当阅读只剩最后五分钟时，优先抢攻局部填空题——扫读专有名词能在几十秒内通过复制粘贴稳拿保底分数。——【阅读极限ROI】放弃耗时五分钟才值1分的全文匹配题，先把3道十秒钟能粘出来的填空分揣进口袋！",
+                  "ttsText": "With five minutes remaining in Reading, prioritize localized gap-fill questions where scanning proper nouns yields guaranteed copy-paste marks within seconds."
+                }
+              ]
+            },
+            {
+              "heading": "2. 写作端险情自救：大作文只剩 3 分钟主体段还没收尾，“三句紧急封顶术”抢救 TR 7.5",
+              "contentMarkdown": "**🚨 险情三：大作文写得太投入，抬头一看屏幕右上角倒计时只剩 `03:00` 分钟！此时 Body 2 才写了一半，结尾段（Conclusion）还是空白（如果你没提前敲首课教的四段骨架，极易发生此险情）！**\n\n请牢记一条生死评分潜规则：**在雅思考官眼里，没有结尾段（No Conclusion）的大作文属于“结构未完成残篇”，TR 与 CC 会直接遭受毁灭性降级（往往跌至 5.5–6.0）！**反过来，只要你立刻给 Body 2 收口并补上一段哪怕只有 **1 句话（25~30词）的精炼独立结尾段**，全文结构瞬间完整闭合，照样能稳保 7.5！\n\n**180 秒“三句紧急封顶”标准动作：**\n1. **第 `0–50 秒`（砍例收尾 Body 2）**：果断放弃原本打算在 Body 2 写的冗长举例！直接在当前正在写的因果句末尾敲一个逗号，接上 **`..., thereby fostering long-term societal resilience.`**（分词结果状语利落画上句号）！\n2. **第 `50–120 秒`（回车独立成段，盲打 28 词万能高分封顶结论句）**：\n   直接调用肌肉记忆里的**双面平衡封顶公式**：\n   `In conclusion, while [反方/次要考量名物化短语] merits consideration, I firmly contend that [你的核心立场名物化主干], provided that [一句简洁配套条件].`\n   *（仅一句话，既有总结连接词、又有让步回顾、核心立场重申与条件升华，35秒敲完，学术完成度满分！）*\n3. **第 `120–180 秒`（字数红线与首尾捉虫）**：瞄一眼右下角 `Word Count`（确保已过 250 词安全线；若仅 242 词，回 Body 1 顺手插半句 `particularly in densely populated metropolises,` 瞬间破 250！），最后 30 秒把首段和刚敲的结尾段扫一眼消灭打字拼错字母，从容等待收卷！",
+              "examples": [
+                {
+                  "en": "In conclusion, while the short-term fiscal burden merits consideration, I firmly contend that subsidising renewable infrastructure is imperative, provided that funds are transparently audited.",
+                  "zh": "总而言之，尽管短期财政负担值得考量，但我坚定认为补贴可再生基础设施势在必行，前提是资金得到透明审计。——【35秒救命封顶神句】仅24个词！独立成段即可充当完美 Conclusion，同时聚齐了 In conclusion + while让步 + firmly contend核心立场 + provided that谨慎条件升华四大高分要素！",
+                  "ttsText": "In conclusion, while the short-term fiscal burden merits consideration, I firmly contend that subsidising renewable infrastructure is imperative, provided that funds are transparently audited."
+                },
+                {
+                  "en": "A concise, single-sentence conclusion paragraph preserves full structural integrity, whereas an unfinished body paragraph with no conclusion severely caps Task Response.",
+                  "zh": "一个精炼的单句结尾段能保全完整的篇章结构完整性，而写了一半却没有结尾段的残篇则会严重封死任务回应项（TR）的得分上限。——【考场弃车保帅智慧】宁要260词的完整闭环精品，绝不要320词无尾烂尾楼。",
+                  "ttsText": "A concise, single-sentence conclusion paragraph preserves full structural integrity, whereas an unfinished body paragraph with no conclusion severely caps Task Response."
+                }
+              ]
+            },
+            {
+              "heading": "3. 口语端险情自救：没听清追问、遭遇超纲怪题与被考官打断的 8.0 控场艺术",
+              "contentMarkdown": "**🚨 险情四：口语考场上没听懂考官问题，或遇到“人们为什么研究外星机器人/古代印章”这种中文都答不上来的奇葩冷门题，甚至正说着被考官抬手打断！**\n\n先破除中国考生最大的心理恐惧：**在雅思口语考场上，礼貌请考官重复问题，或者在 Part 3 请考官解释某一个生僻词的意思，扣不扣分？——官方考官手册明文规定：0 扣分！**真正扣大分的是“没听懂装懂、硬着头皮答非所问”，或者只会生硬蹦出一个单词 `What? / Pardon?`！请把下面四套 **8.0 母语级优雅控场话术**背成条件反射：\n\n| 口语考场突发险情 | 6.0 分慌乱失分表现（❌） | 8.0 分母语级优雅控场话术与策略（✅） |\n| --- | --- | --- |\n| **① 语速太快/视频卡顿没听清整句** | 愣在原地瞪眼沉默 5 秒，或干巴巴喊一声 `Pardon?` | 微笑自然倾身：**`Sorry, I didn't quite catch the last part—could you repeat the question, please?`**（零扣分！） |\n| **② 句子听懂了，唯独卡在1个生僻核心词** | 瞎猜词义胡乱作答，整段跑偏到十万八千里外 | 大方请求换词澄清（Part 3 允许考官改写问题！）：**`Could you rephrase that slightly, or clarify what you mean by \"[复述那个音]\"?`** |\n| **③ 听懂了，但题目极度奇葩冷门大脑空白** | 倒吸凉气 `Uh... um... I don't know...` 死卡 10 秒放弃治疗 | **坦诚破冰买时间 + 锚定人性底层需求（好奇心/省钱/社交认同）**：**`Well, I have to admit that's not something I ponder on a daily basis, / so let me think aloud for a second... / At its core, I suppose it boils down to...`** |\n| **④ 正说在兴头上被考官抬手说 `Thank you` 打断** | 吓得脸色煞白，以为考官嫌自己说得太烂，后面全程声音发抖 | **内心暗喜！**考官受严格时间脚本限制（Part 1 每题仅约20秒，Part 2 满2分钟必停）；被打断往往因为**你前几句已经充分展示了高分水平无需再测**！只需微笑点头连上新题！ |\n\n> [!TIP] **写给一路通关至此的你：你早已不是当年那个英语生疏的高中毕业生了！**\n> 回头看看你走过的六阶之路：从 Stage 0 重新矫正 48 个音标与五大句型，到 Stage 1 剥离 40 词长难句，到 Stage 2 摸透四科铁律，到 Stage 3 吃透剑桥同义替换与让步反驳，再到 Stage 4 与 Stage 5 锻造出零失误听读、名物化学术文体与沉稳的危机控场力——此刻坐在考场里的你，拥有成年人最宝贵的阅历厚度与最扎实的体系功底。挺直腰板，去把属于你的 **IELTS Band 8.0** 稳稳拿回来！",
+              "examples": [
+                {
+                  "en": "Sorry, the audio cut out for a split second—could you possibly rephrase that question for me?",
+                  "zh": "抱歉，刚才音频卡顿了一瞬间——您能稍微换个方式帮我重述一下这个问题吗？——【机考视频口语救命金句】国内雅思机考口语多采用高清视频连线真人考官，万一遇到耳机杂音或没听清，这句话地道得体、自信满分且完全零扣分！",
+                  "ttsText": "Sorry, the audio cut out for a split second. Could you possibly rephrase that question for me?"
+                },
+                {
+                  "en": "Well, I have to admit that's not a topic I ponder on a daily basis, so let me think aloud for a moment. At its core, I suppose human fascination with outer space boils down to our innate curiosity about the unknown.",
+                  "zh": "嗯，我得承认这不是我每天都会琢磨的话题，请允许我边想边聊两句。归根结底，我想人类对外太空的着迷源于我们对未知与生俱来的好奇心。——【奇葩怪题满分破冰示范】雅思考官考的是语言沟通能力而非天体物理学博士答辩！用坦诚买时间话语标记顺滑过渡，再归结到人类好奇心/经济效率/归属感三大万能底层人性，任何怪题瞬间迎刃而解！",
+                  "ttsText": "Well, I have to admit that's not a topic I ponder on a daily basis, so let me think aloud for a moment. At its core, I suppose human fascination with outer space boils down to our innate curiosity about the unknown."
+                },
+                {
+                  "en": "I'm not an expert in urban architecture by any stretch, though speaking from a commuter's perspective, functionality should always take precedence over sheer aesthetics.",
+                  "zh": "我无论如何也算不上城市建筑领域的专家，不过站在普通通勤者的视角来看，实用功能永远应当优先于纯粹的外观审美。——【成年人降维化怪题大招】遇到不懂的专业话题，一句 speaking from a consumer's / parent's / commuter's perspective 把宏大专业题拉回你最熟悉的日常生活体验视角，立刻有话可说、真实生动！",
+                  "ttsText": "I'm not an expert in urban architecture by any stretch, though speaking from a commuter's perspective, functionality should always take precedence over sheer aesthetics."
+                }
+              ]
+            }
+          ],
+          "keyFormulas": [
+            "听力0.5秒断尾求生律：发现漏题瞬间切断回忆，视线0.5秒钉死当前题与下一题锚点（错3题仍是8.5分！），漏空留待Part末尾30秒按词性回补",
+            "阅读5分钟极限ROI抢分序：第一顺位扫专名Ctrl+C/V抢局部填空（稳拿分）→ 第二顺位做易定位判断（没时间看的判断统一填TRUE/YES）→ 最后20秒确保40题零空白",
+            "大作文3分钟紧急封顶术：1句 , thereby V-ing 利落收束Body 2 + 回车独立敲出28词 In conclusion, while... I firmly contend..., provided that... 救命单句结尾段",
+            "口语怪题零扣分控场公式：没听清大方用 Could you rephrase that slightly? + 遇奇葩题用 not something I ponder daily 坦诚买时间 + 拉回普通人生活视角 boils down to"
+          ],
+          "commonPitfalls": [
+            {
+              "wrong": "阅读最后只剩 3 分钟还有 5 道 T/F/NG 没看，情急之下填成 TRUE, FALSE, NOT GIVEN, TRUE, FALSE 花式交叉猜答案",
+              "right": "对完全来不及看原文的剩余判断题，全部统一填写同一个选项（优先全填 TRUE 或 YES）",
+              "why": "从概率论角度看，花式交叉乱填极易完美避开所有正确答案得 0 分；而在剑桥真题分布中单一选项通常占 30%–45%，统一押 TRUE/YES 能稳稳锁住数学期望保底分！"
+            },
+            {
+              "wrong": "大作文最后 2 分钟为了把 Body 2 里的长例子写完，不写 Conclusion 结尾段就交卷了",
+              "right": "哪怕砍掉 Body 2 的例子，也必须留出 60 秒回车独立敲出 1 句完整的 In conclusion 总结升华段",
+              "why": "缺少结尾段会导致篇章宏观结构残缺，触发 TR 与 CC 评分表中的结构不完整硬上限惩罚；一句 25 词的高质量结尾段就能瞬间挽救整篇大作文的 7.5 分大局。"
+            },
+            {
+              "wrong": "口语考场上被考官说 'Thank you, let's move on' 打断，误以为自己犯了大错被嫌弃，心态崩塌导致后面回答结结巴巴",
+              "right": "完全不被打断影响，微笑点头保持松弛自信，立刻集中精力接住考官抛出的下一道更具挑战性的问题",
+              "why": "雅思口语考官有极其严格的秒表时间配额管控；当考官打断你时，绝大多数情况是因为你已经说满规定时长或已充分证明了当前维度的分数潜力，保持自信衔接才是 8.0 风范！"
+            }
+          ],
+          "quiz": [
+            {
+              "qId": "s5_m2_l2_q1",
+              "question": "考场听力进行到 Part 3 第 24 题时，你因走神两秒突然听到录音已经在讨论第 26 题的关键词了，第 24 和 25 题还是空白。此时唯一正确的 8.5 分自救动作是什么？",
+              "options": [
+                "闭上眼睛拼命回忆刚才第 24 题男女生说了什么，不管正在播放的第 26 题",
+                "0.5秒内立刻放弃对24、25题的回忆，视线死死锁定第26题及27题题干全力拿下后续所有题目，等Part 3结束的30秒停顿间隙再凭残存印象为24、25题补选最合理选项",
+                "举手要求监考老师把音频倒回去重放一遍",
+                "觉得今天肯定完蛋了，干脆放弃后面整个 Part 4"
+              ],
+              "answerIndex": 1,
+              "explanation": "雅思听力错3题依然高达 8.5 分！第一时间断尾求生保住第26–40题的 15 分，你的 8.5 分目标依然稳如磐石；恋战回忆只会引发连环踩踏事故。"
+            },
+            {
+              "qId": "s5_m2_l2_q2",
+              "question": "大作文距离强制交卷仅剩 2 分 30 秒，你正在写第二个主体段（Body 2）的解释句，原本还想举一个 50 词的例子，且结尾段（Conclusion）尚未动笔。此时你应该怎么做？",
+              "options": [
+                "继续慢慢把 50 词例子写完，不写结尾段也没关系",
+                "果断砍掉长例子，用半句分词结果状语（, thereby...）迅速给 Body 2 画上句号，立即回车独立成段，用 40 秒敲出一句精炼的 'In conclusion, while..., I firmly contend that..., provided that...' 完成全篇结构封顶，并用最后时间核对字数与拼写",
+                "把前面写好的第一段删掉重写",
+                "在结尾敲一句 'Sorry examiner, no time left!'"
+              ],
+              "answerIndex": 1,
+              "explanation": "拥有独立完整的 Conclusion 段是保住 TR 与 CC 7.5+ 的结构底线；单句高质量学术结尾仅需25–30词即可完成篇章闭环，是考场倒计时抢分性价比最高的操作。"
+            },
+            {
+              "qId": "s5_m2_l2_q3",
+              "question": "在口语 Part 3 中，考官问了你一个包含生僻词的问题，或者抛出了一个极其冷门的话题（如“公众是否应该资助深海古微生物研究”），下列哪种应对最符合 Band 8.0 的评分标准？",
+              "options": [
+                "假装听懂了，背诵一段完全无关的“我最喜欢的体育运动”模板",
+                "低头沉默 15 秒一声不吭，然后说 'No idea. Next question.'",
+                "若卡在生僻词，大方微笑用 'Could you rephrase that slightly?' 请考官换词解释（零扣分）；若话题冷门，用 'That's not something I ponder daily, so let me think aloud...' 自然买出3秒思考时间，再从纳税人预算优先级与人类科学好奇心视角从容切入",
+                "用中文问考官这个词是什么意思"
+              ],
+              "answerIndex": 2,
+              "explanation": "礼貌请求改写澄清 + 用地道话语标记坦诚买时间思考 + 切换到普通公民/消费者常识视角破题，展现的正是雅思口语 8.0 最看重的真实跨文化交际应变力与流利调度力！"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

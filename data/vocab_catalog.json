@@ -1,0 +1,147 @@
+{
+  "books": [
+    {
+      "id": "stage0_highschool",
+      "title": "高中核心唤醒词库",
+      "stage": 0,
+      "targetBand": "4.0 → 5.0",
+      "category": "foundation",
+      "sourceRepo": "KyleBing/english-vocabulary + RealKai42/qwerty-learner",
+      "description": "唤醒沉睡的高中3500+核心词，配英美双音标、高频短语搭配与双语例句，筑牢语法与听说读写第一块基石。",
+      "wordCount": 3741,
+      "file": "data/vocab/stage0_highschool.json"
+    },
+    {
+      "id": "stage1_cet4",
+      "title": "四级桥梁核心词库",
+      "stage": 1,
+      "targetBand": "5.0 → 5.5",
+      "category": "bridge",
+      "sourceRepo": "RealKai42/qwerty-learner + KyleBing/english-vocabulary",
+      "description": "从高中迈向雅思6分的核心桥梁词汇，补齐日常学术阅读与基础听力四级高频词。",
+      "wordCount": 4542,
+      "file": "data/vocab/stage1_cet4.json"
+    },
+    {
+      "id": "stage1_cet6_highfreq",
+      "title": "六级高频进阶词库",
+      "stage": 1,
+      "targetBand": "5.5 → 6.0",
+      "category": "bridge",
+      "sourceRepo": "RealKai42/qwerty-learner + KyleBing/english-vocabulary",
+      "description": "精选六级高频进阶词汇与完整词表融合，平滑衔接雅思学术阅读与写作核心表达。",
+      "wordCount": 4951,
+      "file": "data/vocab/stage1_cet6_highfreq.json"
+    },
+    {
+      "id": "stage1_phrases",
+      "title": "四六级及核心短语词组库",
+      "stage": 1,
+      "targetBand": "5.5 → 6.5",
+      "category": "phrases",
+      "sourceRepo": "RealKai42/qwerty-learner + KyleBing/english-vocabulary",
+      "description": "摆脱逐词翻译的中式英语！涵盖动词词组、介词固定搭配与高频学术短语，直接提升写作与口语地道度。",
+      "wordCount": 2400,
+      "file": "data/vocab/stage1_phrases.json"
+    },
+    {
+      "id": "stage2_ielts_bible",
+      "title": "雅思词汇真经核心库",
+      "stage": 2,
+      "targetBand": "6.0 → 7.0",
+      "category": "ielts_core",
+      "sourceRepo": "RealKai42/qwerty-learner + LynnShaw/vocabulary_for_ielts",
+      "description": "按自然地理、植物研究、动物保护、太空探索等22大雅思主题章节系统编排，建立全景主题词汇网。",
+      "wordCount": 3632,
+      "file": "data/vocab/stage2_ielts_bible.json"
+    },
+    {
+      "id": "stage2_listening_807",
+      "title": "王陆807雅思听力核心词",
+      "stage": 2,
+      "targetBand": "6.0 → 7.5",
+      "category": "listening",
+      "sourceRepo": "RealKai42/qwerty-learner",
+      "description": "雅思听力填空题必考高频词库，要求达到“听音零延迟秒拼、单复数零失误”的肌肉记忆标准。",
+      "wordCount": 4111,
+      "file": "data/vocab/stage2_listening_807.json"
+    },
+    {
+      "id": "stage2_listening_scenes",
+      "title": "雅思听力十大高频场景词",
+      "stage": 2,
+      "targetBand": "6.0 → 7.5",
+      "category": "listening",
+      "sourceRepo": "RealKai42/qwerty-learner",
+      "description": "覆盖租房住宿、银行保险、旅游交通、图书馆选课、医疗健康等雅思听力Part 1-4十大高频场景词伙。",
+      "wordCount": 1170,
+      "file": "data/vocab/stage2_listening_scenes.json"
+    },
+    {
+      "id": "stage2_oral_900",
+      "title": "雅思口语高频900句与表达",
+      "stage": 2,
+      "targetBand": "6.0 → 7.5",
+      "category": "speaking",
+      "sourceRepo": "RealKai42/qwerty-learner",
+      "description": "900句地道实用的雅思口语Part 1/2/3高频句型与鲜活表达，支持跟读模仿与核心词伙拆解。",
+      "wordCount": 900,
+      "file": "data/vocab/stage2_oral_900.json"
+    },
+    {
+      "id": "stage3_reading_538",
+      "title": "刘洪波雅思阅读538考点词",
+      "stage": 3,
+      "targetBand": "6.5 → 8.5",
+      "category": "reading",
+      "sourceRepo": "RealKai42/qwerty-learner",
+      "description": "深度融合刘洪波阅读538考点词与剑桥真题同义替换考点词，直击判断题、匹配题与填空题命脉。",
+      "wordCount": 382,
+      "file": "data/vocab/stage3_reading_538.json"
+    },
+    {
+      "id": "stage3_wanglu_corpus",
+      "title": "雅思王听力语料库核心拼写词库",
+      "stage": 3,
+      "targetBand": "7.0 → 8.5+",
+      "category": "listening",
+      "sourceRepo": "RealKai42/qwerty-learner + PipiTang233/wanglu-dictation-app",
+      "description": "完整整合语料库 Chapter 3 核心名词、Chapter 4 形容词副词、Chapter 5 吞音连读与 Chapter 11 综合语料，冲击听力8.5分必备。",
+      "wordCount": 5812,
+      "file": "data/vocab/stage3_wanglu_corpus.json"
+    },
+    {
+      "id": "stage3_awl_academic",
+      "title": "AWL 学术英语 570 核心词族",
+      "stage": 3,
+      "targetBand": "7.0 → 8.0",
+      "category": "academic",
+      "sourceRepo": "lpmi-13/machine_readable_wordlists + RealKai42/qwerty-learner",
+      "description": "国际权威 Academic Word List (Sublist 1-10) 570个核心学术词族全收录，附完整派生词族，阅读提速与写作7.5+核心利器。",
+      "wordCount": 570,
+      "file": "data/vocab/stage3_awl_academic.json"
+    },
+    {
+      "id": "stage4_ielts_real_high",
+      "title": "雅思真题高频核心词库",
+      "stage": 4,
+      "targetBand": "7.5 → 8.5",
+      "category": "sprint",
+      "sourceRepo": "RealKai42/qwerty-learner",
+      "description": "浓缩历年剑桥雅思真题超高频核心词汇与听力高频必考词，适合考前冲刺高密度查漏补缺。",
+      "wordCount": 1467,
+      "file": "data/vocab/stage4_ielts_real_high.json"
+    },
+    {
+      "id": "stage4_ielts_7000_adv",
+      "title": "冲击8.0分 雅思7000全覆盖高阶词库",
+      "stage": 4,
+      "targetBand": "7.5 → 8.5+",
+      "category": "advanced",
+      "sourceRepo": "RealKai42/qwerty-learner + KyleBing/english-vocabulary",
+      "description": "全面覆盖雅思C1-C2高阶学术词汇，配备词根词缀记忆法、地道学术搭配与双音标，彻底扫清阅读8.5+生词障碍。",
+      "wordCount": 5475,
+      "file": "data/vocab/stage4_ielts_7000_adv.json"
+    }
+  ]
+}

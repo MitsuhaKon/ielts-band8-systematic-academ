@@ -1,0 +1,1118 @@
+{
+  "title": "雅思长难句解剖手术室 (Sentence Surgery Lab)",
+  "description": "从雅思 5.5 到 8.5 四阶递进，精选 28 句真题级学术长难句。用『一刀切主干、二刀剥修饰、三刀偷句型』三步法，彻底打通阅读提速与写作 8.0 句法。",
+  "sourceAttribution": "Adapted & enriched from LuchoBazz/ielts-ai-dataset (CC BY 4.0) & xyli0805/ielts-materials",
+  "sentences": [
+    {
+      "id": "ss_01",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "环境与生态学",
+      "english": "Because coastal cities face rising sea levels each decade, municipal authorities must construct protective barriers that shield vulnerable residential neighbourhoods from severe seasonal storm surges.",
+      "trunk": {
+        "subject": "municipal authorities",
+        "verb": "must construct",
+        "objectOrComplement": "protective barriers",
+        "trunkTranslation": "市政当局必须建造防护屏障。"
+      },
+      "clauses": [
+        {
+          "type": "原因状语从句 (Because)",
+          "text": "Because coastal cities face rising sea levels each decade",
+          "zh": "因为沿海城市每十年都面临不断上升的海平面"
+        },
+        {
+          "type": "限制性定语从句 (that)",
+          "text": "that shield vulnerable residential neighbourhoods from severe seasonal storm surges",
+          "zh": "用来保护脆弱居民区免受严重季节性风暴潮侵袭的（防护屏障）"
+        }
+      ],
+      "fullTranslation": "由于沿海城市每十年都面临海平面上升的威胁，市政当局必须建造能够保护脆弱居民区免受严重季节性风暴潮侵袭的防护屏障。",
+      "writingTakeaway": "【先说人话】写环保措施题别只会写 Government should build walls！学会『前半句 Because 摆危机 + 主句提对策 + 尾巴 that 定语从句讲保护谁』。\n【写作句模】Because [环境/社会挑战], municipal authorities must construct/establish [具体措施] that shield [受保护群体] from [负面危害].",
+      "checkQuestion": {
+        "question": "剥离原因从句和后置定语从句后，这句话的核心主干（SVO）是什么？",
+        "options": [
+          "coastal cities face rising sea levels",
+          "municipal authorities must construct protective barriers",
+          "protective barriers shield vulnerable residential neighbourhoods",
+          "residential neighbourhoods suffer from seasonal storm surges"
+        ],
+        "answerIndex": 1,
+        "explanation": "句首 Because... 是交代背景原因的从句（逗号处第一刀切掉）；句尾 that shield... 是修饰 protective barriers 的定语从句（第二刀切掉）。剩下的核心骨架就是 municipal authorities must construct protective barriers！"
+      }
+    },
+    {
+      "id": "ss_02",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "科技与人工智能",
+      "english": "When automated translation tools first entered university classrooms, many experienced instructors worried about excessive dependency, which could weaken students' ability to express complex ideas independently.",
+      "trunk": {
+        "subject": "many experienced instructors",
+        "verb": "worried about",
+        "objectOrComplement": "excessive dependency",
+        "trunkTranslation": "许多经验丰富的教师担忧过度依赖。"
+      },
+      "clauses": [
+        {
+          "type": "时间状语从句 (When)",
+          "text": "When automated translation tools first entered university classrooms",
+          "zh": "当自动翻译工具最初进入大学课堂时"
+        },
+        {
+          "type": "非限制性定语从句 (which)",
+          "text": "which could weaken students' ability to express complex ideas independently",
+          "zh": "这种过度依赖可能会削弱学生独立表达复杂观点的能力"
+        }
+      ],
+      "fullTranslation": "当自动翻译工具最初进入大学课堂时，许多经验丰富的教师担忧学生产生过度依赖，因为这可能会削弱学生独立表达复杂观点的能力。",
+      "writingTakeaway": "【先说人话】想在科技类大作文里写“某技术带来负面隐患”？先写主句担忧某个现象，再打个逗号加 `, which could weaken...` 顺水推舟写出连锁危害，一句话轻松拿下复合句高分！\n【写作句模】When [新兴科技] first entered [场景], many [群体] worried about [负面现象], which could weaken [某人的核心能力].",
+      "checkQuestion": {
+        "question": "句尾逗号后的 \"which\" 指代并修饰的是前面哪一个概念？",
+        "options": [
+          "university classrooms",
+          "many experienced instructors",
+          "automated translation tools",
+          "excessive dependency"
+        ],
+        "answerIndex": 3,
+        "explanation": "让老师担忧、并且会削弱学生独立表达能力的不是“翻译工具本身”或“大学教室”，而是前文紧挨着的宾语核心词 excessive dependency（过度依赖）。"
+      }
+    },
+    {
+      "id": "ss_03",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "历史与考古学",
+      "english": "Although newspaper critics openly ridiculed Charles Pearson's subterranean railway proposal in 1845, private investors eventually financed the pioneering transit line to relieve severe street congestion across central London.",
+      "trunk": {
+        "subject": "private investors",
+        "verb": "financed",
+        "objectOrComplement": "the pioneering transit line",
+        "trunkTranslation": "私人投资者资助了这条开创性的交通线路。"
+      },
+      "clauses": [
+        {
+          "type": "让步状语从句 (Although)",
+          "text": "Although newspaper critics openly ridiculed Charles Pearson's subterranean railway proposal in 1845",
+          "zh": "尽管报界评论家在 1845 年公开嘲笑查尔斯·皮尔逊的地下铁路提案"
+        },
+        {
+          "type": "不定式目的状语 (to do)",
+          "text": "to relieve severe street congestion across central London",
+          "zh": "为了缓解伦敦市中心严重的街道交通拥堵"
+        }
+      ],
+      "fullTranslation": "尽管报界评论家在 1845 年公开嘲笑了查尔斯·皮尔逊的地下铁路提案，私人投资者最终还是出资修建了这条开创性的交通线路，以缓解伦敦市中心严重的街道拥堵。",
+      "writingTakeaway": "【先说人话】中文习惯说“虽然……但是……”，英文里用了 Although 就绝对不能在主句开头再写 but！句尾接 `to relieve...` 不定式直接点明行动目的，干净利落。\n【写作句模】Although [早期阻力/质疑], [行动主体] eventually financed/supported [创新项目] to relieve [现实痛点].",
+      "checkQuestion": {
+        "question": "根据句子结构，私人投资者资助修建地下铁路的最终目的是什么？",
+        "options": [
+          "缓解伦敦市中心严重的街道交通拥堵",
+          "反击报界评论家在 1845 年的公开嘲讽",
+          "彻底取代伦敦所有的地面马车运输公司",
+          "帮助查尔斯·皮尔逊竞选伦敦市政议员"
+        ],
+        "answerIndex": 0,
+        "explanation": "句尾不定式短语 to relieve severe street congestion across central London 作目的状语（to do = in order to do），直接回答“为什么要资助这条线路”。"
+      }
+    },
+    {
+      "id": "ss_04",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "认知与心理学",
+      "english": "Modern acoustic psychologists have documented a fascinating perceptual illusion inside concert venues, where warm wooden interiors create a richer musical impression even when physical sound measurements stay identical.",
+      "trunk": {
+        "subject": "Modern acoustic psychologists",
+        "verb": "have documented",
+        "objectOrComplement": "a fascinating perceptual illusion",
+        "trunkTranslation": "现代声学心理学家记录了一种奇妙的知觉错觉。"
+      },
+      "clauses": [
+        {
+          "type": "非限制性地点定语从句 (where)",
+          "text": "where warm wooden interiors create a richer musical impression",
+          "zh": "在音乐厅里，温暖的木质内饰会营造出更饱满的音乐听感"
+        },
+        {
+          "type": "让步状语从句 (even when)",
+          "text": "even when physical sound measurements stay identical",
+          "zh": "即便客观物理声学测量数据完全相同"
+        }
+      ],
+      "fullTranslation": "现代声学心理学家在音乐厅内记录到了一种奇妙的知觉错觉：在那里，即便客观物理声学测量数据完全一致，温暖的木质内饰依然能让听众产生更醇厚饱满的音乐听感。",
+      "writingTakeaway": "【先说人话】have documented（已记录/证实）比用烂了的 have found 高级得多！后面用 `, where...` 顺势展开该场所里发生的具体心理现象，再补 `even when...` 制造反差。\n【写作句模】Modern psychologists have documented a fascinating phenomenon inside [场所], where [现象] even when [反差条件].",
+      "checkQuestion": {
+        "question": "句中关系词 \"where\" 引导的从句为什么不用 \"which\"？",
+        "options": [
+          "因为前面的 illusion 是抽象心理概念",
+          "因为后面接了 even when 让步从句",
+          "因为先行词 concert venues 表地点，且从句内部主谓宾（interiors create impression）已经完整",
+          "因为非限制性定语从句逗号后面永远不能使用 which"
+        ],
+        "answerIndex": 2,
+        "explanation": "判断定语从句用 where 还是 which，关键看从句缺不缺主语或宾语：warm wooden interiors（主语）create（谓语）a richer musical impression（宾语）成分齐全，故用关系副词 where（相当于 in which）作地点状语。"
+      }
+    },
+    {
+      "id": "ss_05",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "经济与全球化",
+      "english": "If developing economies invest consistently in reliable broadband networks, small rural workshops can reach overseas consumers who previously lacked convenient access to authentic handcrafted merchandise.",
+      "trunk": {
+        "subject": "small rural workshops",
+        "verb": "can reach",
+        "objectOrComplement": "overseas consumers",
+        "trunkTranslation": "乡村小作坊能够触达海外消费者。"
+      },
+      "clauses": [
+        {
+          "type": "条件状语从句 (If)",
+          "text": "If developing economies invest consistently in reliable broadband networks",
+          "zh": "如果发展中经济体持续投资建设可靠的宽带网络"
+        },
+        {
+          "type": "限制性定语从句 (who)",
+          "text": "who previously lacked convenient access to authentic handcrafted merchandise",
+          "zh": "以前难以便捷买到正宗手工商品的（海外消费者）"
+        }
+      ],
+      "fullTranslation": "如果发展中经济体持续投资建设可靠的宽带网络，乡村小作坊就能直接触达那些以前难以便捷购买到正宗手工商品的海外消费者。",
+      "writingTakeaway": "【先说人话】大作文写“全球化/互联网的好处”时，用 `If` 真实条件句推演积极政策后果，注意遵循“主情从现”（从句一般现在时 invest，主句情态动词 can reach）！\n【写作句模】If [国家/政府] invest consistently in [基础设施], [受益群体] can reach/access [新机遇] who/which previously lacked [过往短板].",
+      "checkQuestion": {
+        "question": "在这句条件复合句中，主句真正讨论的受益主体（主语）是谁？",
+        "options": [
+          "small rural workshops",
+          "developing economies",
+          "reliable broadband networks",
+          "overseas consumers"
+        ],
+        "answerIndex": 0,
+        "explanation": "逗号前 If developing economies invest... 是条件状语从句；逗号后 small rural workshops（乡村小作坊）才是整个主句的主语，谓语是 can reach。"
+      }
+    },
+    {
+      "id": "ss_06",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "教育与社会流动性",
+      "english": "Providing subsidised vocational courses for mid-career workers strengthens regional social mobility because practical technical qualifications unlock stable employment pathways that rapid automation cannot easily replace.",
+      "trunk": {
+        "subject": "Providing subsidised vocational courses",
+        "verb": "strengthens",
+        "objectOrComplement": "regional social mobility",
+        "trunkTranslation": "提供有补贴的职业课程能够增强区域社会流动性。"
+      },
+      "clauses": [
+        {
+          "type": "介词短语后置修饰",
+          "text": "for mid-career workers",
+          "zh": "面向职业生涯中期劳动者的（职业课程）"
+        },
+        {
+          "type": "原因状语从句 (because)",
+          "text": "because practical technical qualifications unlock stable employment pathways",
+          "zh": "因为实用的技术资质能够打通稳定的就业通道"
+        },
+        {
+          "type": "限制性定语从句 (that)",
+          "text": "that rapid automation cannot easily replace",
+          "zh": "快速自动化难以轻易取代的（就业通道）"
+        }
+      ],
+      "fullTranslation": "为职业生涯中期的劳动者提供有补贴的职业培训课程能够增强区域社会流动性，因为实用的技术资质可以打通快速自动化难以轻易取代的稳定就业通道。",
+      "writingTakeaway": "【先说人话】想把“做某事很重要”写得地道？直接用动名词 `Providing / Investing in...` 当主语！千万记住：**一件事当主语按单数算**，后面的谓语动词必须加 `-s`（strengthens）！\n【写作句模】Providing [教育/公共服务] for [目标人群] strengthens [积极社会效益] because [具体机制] that [深层优势].",
+      "checkQuestion": {
+        "question": "为什么主句谓语动词 \"strengthens\" 必须用第三人称单数形式？",
+        "options": [
+          "因为紧挨着它的 workers 是复数但表示一个整体",
+          "因为后面的 mobility 是不可数名词",
+          "因为真正的主语是动名词短语 Providing subsidised vocational courses（做某件事视作单数）",
+          "因为 because 从句里使用了一般现在时"
+        ],
+        "answerIndex": 2,
+        "explanation": "主谓一致黄金铁律：介词短语 for mid-career workers 只是修饰语，不能决定谓语单复数；句首动名词短语 Providing... 作主语表示“提供课程这件事”，谓语动词一律用单数 strengthens！"
+      }
+    },
+    {
+      "id": "ss_07",
+      "difficulty": "Stage 1 基础唤醒 → 雅思 5.5",
+      "sourceTopic": "公共卫生与生命科学",
+      "english": "Medical researchers who monitored sedentary office commuters over five consecutive years recorded remarkable cardiovascular improvements whenever participants replaced short daily car journeys with brisk morning walks.",
+      "trunk": {
+        "subject": "Medical researchers",
+        "verb": "recorded",
+        "objectOrComplement": "remarkable cardiovascular improvements",
+        "trunkTranslation": "医学研究人员记录到了显著的心血管健康改善。"
+      },
+      "clauses": [
+        {
+          "type": "限制性定语从句 (who)",
+          "text": "who monitored sedentary office commuters over five consecutive years",
+          "zh": "连续五年追踪久坐办公通勤族的（医学研究人员）"
+        },
+        {
+          "type": "时间/条件状语从句 (whenever)",
+          "text": "whenever participants replaced short daily car journeys with brisk morning walks",
+          "zh": "每当参与者用清晨快走替代日常短途驾车出行时"
+        }
+      ],
+      "fullTranslation": "连续五年追踪久坐办公通勤族的医学研究人员发现，每当参与者用清晨快走替代日常短途驾车出行时，其心血管健康指标都会出现显著改善。",
+      "writingTakeaway": "【先说人话】阅读里一看到主语人名/身份后面紧跟 `who...`，千万别把 who 里面的动词当成全句主干！先把 `who...` 括号括起来跳过去，第二个出现的真动词（recorded）才是主句大老板！\n【写作句模】[研究者/专家] who monitored [研究对象] over [时间跨度] recorded remarkable improvements whenever [积极行为改变].",
+      "checkQuestion": {
+        "question": "这句长句中一共出现了三个过去式动词（monitored, recorded, replaced），哪一个才是统治全句的主句谓语？",
+        "options": [
+          "monitored",
+          "recorded",
+          "replaced",
+          "三个动词并列作主句谓语"
+        ],
+        "answerIndex": 1,
+        "explanation": "monitored 被关在 who 引导的定语从句里；replaced 被关在 whenever 引导的时间状语从句里；只有中间的 recorded 没有任何从属连词束缚，是全句唯一的主句谓语动词！"
+      }
+    },
+    {
+      "id": "ss_08",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "环境与生态学",
+      "english": "Although urban expansion has undeniably boosted economic productivity, the ecological toll exacted on surrounding wetlands remains a pressing concern that policymakers can no longer afford to ignore.",
+      "trunk": {
+        "subject": "the ecological toll",
+        "verb": "remains",
+        "objectOrComplement": "a pressing concern",
+        "trunkTranslation": "生态代价仍然是一个紧迫的担忧。"
+      },
+      "clauses": [
+        {
+          "type": "让步状语从句",
+          "text": "Although urban expansion has undeniably boosted economic productivity",
+          "zh": "尽管城市扩张不可否认地促进了经济生产力"
+        },
+        {
+          "type": "过去分词后置定语",
+          "text": "exacted on surrounding wetlands",
+          "zh": "对周边湿地所造成的（代价）"
+        },
+        {
+          "type": "定语从句",
+          "text": "that policymakers can no longer afford to ignore",
+          "zh": "政策制定者再也无法承受去忽视的（担忧）"
+        }
+      ],
+      "fullTranslation": "尽管城市扩张不可否认地提升了经济生产力，但其对周边湿地造成的生态代价，仍是政策制定者再也无法忽视的紧迫隐患。",
+      "writingTakeaway": "【先说人话】这是雅思大作文“双边讨论/利弊权衡”开篇王炸句！先大方承认反方合理处（undeniably boosted...），再亮出核心隐忧（exacted on... = 对……造成的沉重代价）。\n【写作8分句模】Although [让步事实], the [核心名词] + [过去分词后置修饰] + remains a pressing concern that [定语从句].",
+      "checkQuestion": {
+        "question": "这句话真正的主句主语（Subject）是谁？",
+        "options": [
+          "urban expansion",
+          "economic productivity",
+          "the ecological toll",
+          "policymakers"
+        ],
+        "answerIndex": 2,
+        "explanation": "Although 引导的是从句，逗号后面的 the ecological toll 才是整个句子的核心主语，exacted on surrounding wetlands 是修饰它的过去分词后置定语。"
+      }
+    },
+    {
+      "id": "ss_09",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "科技与人工智能",
+      "english": "Before construction crews lay a single brick, modern acoustic engineers execute advanced computer simulations tracing thousands of virtual sound rays, allowing architects to refine balcony angles for optimal musical clarity.",
+      "trunk": {
+        "subject": "modern acoustic engineers",
+        "verb": "execute",
+        "objectOrComplement": "advanced computer simulations",
+        "trunkTranslation": "现代声学工程师运行先进的计算机模拟。"
+      },
+      "clauses": [
+        {
+          "type": "时间状语从句 (Before)",
+          "text": "Before construction crews lay a single brick",
+          "zh": "在施工队砌下第一块砖之前"
+        },
+        {
+          "type": "现在分词后置定语 (V-ing)",
+          "text": "tracing thousands of virtual sound rays",
+          "zh": "追踪成千上万条虚拟声线的（计算机模拟）"
+        },
+        {
+          "type": "现在分词结果状语 (allowing...)",
+          "text": "allowing architects to refine balcony angles for optimal musical clarity",
+          "zh": "从而使建筑师能够微调挑台角度以获得最佳音乐清晰度"
+        }
+      ],
+      "fullTranslation": "在施工队砌下第一块砖之前，现代声学工程师就会运行追踪数千条虚拟声线的先进计算机模拟程序，从而使建筑师能够微调楼座挑台角度以实现最佳音乐清晰度。",
+      "writingTakeaway": "【先说人话】两个 `-ing` 用法大不同：紧贴在名词 simulations 后面的 `tracing...` 没打逗号，是“主动定语（追踪声线的模拟）”；句尾打了逗号的 `, allowing sb. to do...` 是雅思写作最百搭的“顺理成章结果状语”！\n【写作句模】Before [传统行动], modern specialists execute [数字化手段] tracing/analysing [对象], allowing [受益方] to refine [优化目标].",
+      "checkQuestion": {
+        "question": "句中两个现在分词短语 \"tracing...\" 与 \", allowing...\" 分别承担什么语法功能？",
+        "options": [
+          "两者都是并列谓语动词",
+          "两者都是修饰 engineers 的伴随状语",
+          "tracing 是原因状语，allowing 是让步状语",
+          "tracing 作后置定语修饰 simulations，逗号后的 allowing 作结果状语说明整件事带来的积极成效"
+        ],
+        "answerIndex": 3,
+        "explanation": "改编自《音乐厅声学建筑》。无逗号紧贴名词的 tracing thousands of virtual sound rays 相当于 which trace...（后置定语）；逗号隔开的 allowing architects to refine... 相当于 which allows...（整句自然产生的结果状语）。"
+      }
+    },
+    {
+      "id": "ss_10",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "历史与考古学",
+      "english": "Despite hazardous geological conditions beneath Victorian streets, the cylindrical tunnelling shield invented by James Henry Greathead revolutionised underground construction, enabling labourers to excavate deep tube lines without disturbing buildings overhead.",
+      "trunk": {
+        "subject": "the cylindrical tunnelling shield",
+        "verb": "revolutionised",
+        "objectOrComplement": "underground construction",
+        "trunkTranslation": "圆柱形盾构机彻底革新了地下施工。"
+      },
+      "clauses": [
+        {
+          "type": "介词短语让步状语 (Despite + NP)",
+          "text": "Despite hazardous geological conditions beneath Victorian streets",
+          "zh": "尽管维多利亚时代街道下方地质条件险恶"
+        },
+        {
+          "type": "过去分词后置定语 (done by)",
+          "text": "invented by James Henry Greathead",
+          "zh": "由詹姆斯·亨利·格雷特黑德发明的（圆柱形盾构机）"
+        },
+        {
+          "type": "现在分词结果状语 (enabling...)",
+          "text": "enabling labourers to excavate deep tube lines without disturbing buildings overhead",
+          "zh": "使工人们能够在不惊动地面建筑的情况下开挖深层地铁隧道"
+        }
+      ],
+      "fullTranslation": "尽管维多利亚时代街道下方的地质条件十分险恶，由詹姆斯·亨利·格雷特黑德发明的圆柱形盾构机仍彻底革新了地下工程建设，使工人们得以在不干扰地面建筑的情况下开挖深层地铁线路。",
+      "writingTakeaway": "【先说人话】记住黄金对比：`Despite` 后面只能跟名词短语（hazardous geological conditions），绝不跟完整句子！主语加个 `invented/proposed by...` 后置标签，句尾接 `, enabling sb. to do...`，科技历史题瞬间冲上 7.0！\n【写作句模】Despite [重重困难名词短语], the [核心技术/政策] invented/introduced by [主体] revolutionised [领域], enabling [人群] to [突破性成果].",
+      "checkQuestion": {
+        "question": "很多考生容易把 \"invented\" 误当成主句谓语动词。为什么它不是谓语？",
+        "options": [
+          "因为 James Henry Greathead 并不是盾构机的真正发明者",
+          "因为 shield 是被发明的，若作被动谓语必须有 was invented，单独出现 invented by... 只能是过去分词后置定语",
+          "因为 Despite 后面必须使用虚拟语气",
+          "因为句尾的 enabling 才是整句话唯一的谓语动词"
+        ],
+        "answerIndex": 1,
+        "explanation": "盾构机不会自己“主动发明”别人！如果 invented 是过去式谓语，后面必须接它发明的宾语；这里紧跟 by James Henry Greathead 表被动且无助动词 was，因此它只是修饰 shield 的后置定语，真正的过去式谓语动词是后面的 revolutionised！"
+      }
+    },
+    {
+      "id": "ss_11",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "认知与心理学",
+      "english": "By deliberately placing themselves in vulnerable physical positions during playful wrestling, juvenile mammals rehearse unexpected emotional shocks inside a safe environment, cultivating neurological flexibility that proves vital for adult survival.",
+      "trunk": {
+        "subject": "juvenile mammals",
+        "verb": "rehearse",
+        "objectOrComplement": "unexpected emotional shocks",
+        "trunkTranslation": "幼年哺乳动物预演突如其来的情绪冲击。"
+      },
+      "clauses": [
+        {
+          "type": "方式状语 (By + V-ing)",
+          "text": "By deliberately placing themselves in vulnerable physical positions during playful wrestling",
+          "zh": "通过在嬉戏摔跤时故意将自己置于脆弱不利的身体位置"
+        },
+        {
+          "type": "现在分词结果状语 (cultivating...)",
+          "text": "cultivating neurological flexibility",
+          "zh": "从而培养出神经系统的灵活性"
+        },
+        {
+          "type": "限制性定语从句 (that)",
+          "text": "that proves vital for adult survival",
+          "zh": "被证明对成年后生存至关重要的（神经灵活性）"
+        }
+      ],
+      "fullTranslation": "通过在嬉戏打闹中故意将自己置于脆弱不利的身体姿态，幼年哺乳动物得以在安全的环境中预演突如其来的身心冲击，进而培养出对成年后生存至关重要的神经应变灵活性。",
+      "writingTakeaway": "【先说人话】想写“通过做 A，某人实现了 B，进而培养了 C”？句首用 `By + V-ing` 写具体做法，主句写核心动作，句尾用 `, cultivating / fostering + 抽象能力 + that proves vital for...` 收尾，论证链条层层递进！\n【写作句模】By [具体实践方式 V-ing], [主体] [核心动作], cultivating [高阶素养] that proves vital for [长远目标].",
+      "checkQuestion": {
+        "question": "改编自《动物玩耍演化之谜》的这句话揭示了幼兽在玩耍中“故意示弱（处于不利姿势）”的真正生物学意义是什么？",
+        "options": [
+          "在安全环境中预演突发冲击，锻炼成年求生所需的神经应变灵活性",
+          "向捕食者展示自身虚弱以博取群体中成年首领的同情",
+          "减少玩耍时的体力消耗以保存脂肪度过寒冬",
+          "彻底消除群体内部成年后发生任何竞争的可能性"
+        ],
+        "answerIndex": 0,
+        "explanation": "紧抓主干 juvenile mammals rehearse unexpected emotional shocks（预演突发冲击）+ 结果分词状语 cultivating neurological flexibility that proves vital for adult survival，即可精准锁定“认知灵活性假说”的核心要义。"
+      }
+    },
+    {
+      "id": "ss_12",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "经济与全球化",
+      "english": "Whereas traditional assembly hubs competed primarily through inexpensive manual labour, contemporary export powerhouses increasingly prioritise automated supply chains whose global competitiveness rests on continuous patent innovation and specialised engineering talent.",
+      "trunk": {
+        "subject": "contemporary export powerhouses",
+        "verb": "prioritise",
+        "objectOrComplement": "automated supply chains",
+        "trunkTranslation": "当代出口强国优先发展自动化供应链。"
+      },
+      "clauses": [
+        {
+          "type": "对比状语从句 (Whereas)",
+          "text": "Whereas traditional assembly hubs competed primarily through inexpensive manual labour",
+          "zh": "传统的组装中心主要依靠廉价体力劳动开展竞争（而……）"
+        },
+        {
+          "type": "所有格定语从句 (whose)",
+          "text": "whose global competitiveness rests on continuous patent innovation and specialised engineering talent",
+          "zh": "其全球竞争力建立在持续专利创新与专业工程人才之上的（自动化供应链）"
+        }
+      ],
+      "fullTranslation": "传统组装制造中心主要依赖廉价体力劳动参与竞争，而当代出口强国则日益优先布局自动化供应链——这类供应链的全球竞争力建立在持续的专利创新与专业工程人才之上。",
+      "writingTakeaway": "【先说人话】大小作文写“古今对比 / 两类模式对比”时，赶紧把干瘪的 `A is..., but B is...` 升级为句首 `Whereas A..., B...`！另外记住：**`whose` 不仅能指人，也能指物**（whose global competitiveness = 供应链的全球竞争力）！\n【写作句模】Whereas [传统模式/对象 A] relied primarily on [旧要素], [现代模式/对象 B] increasingly prioritise [新要素] whose [属性] rests on [核心驱动力].",
+      "checkQuestion": {
+        "question": "句中关系代词 \"whose\" 在这里表达的是谁的 \"global competitiveness\"（全球竞争力）？",
+        "options": [
+          "traditional assembly hubs（传统组装中心）",
+          "inexpensive manual labour（廉价体力劳动）",
+          "specialised engineering talent（专业工程人才）",
+          "automated supply chains（自动化供应链）"
+        ],
+        "answerIndex": 3,
+        "explanation": "whose 引导定语从句修饰紧挨着它的先行词 automated supply chains（自动化供应链），意为“这些自动化供应链的全球竞争力取决于……”，注意无生命名词同样可以使用 whose 表所属关系。"
+      }
+    },
+    {
+      "id": "ss_13",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "教育与社会流动性",
+      "english": "Having recognised the widening digital divide between affluent metropolitan schools and remote rural classrooms, educational policymakers introduced targeted infrastructure grants designed to equip disadvantaged adolescents with essential computational literacy.",
+      "trunk": {
+        "subject": "educational policymakers",
+        "verb": "introduced",
+        "objectOrComplement": "targeted infrastructure grants",
+        "trunkTranslation": "教育政策制定者推出了定向基础设施拨款。"
+      },
+      "clauses": [
+        {
+          "type": "完成分词状语 (Having done)",
+          "text": "Having recognised the widening digital divide between affluent metropolitan schools and remote rural classrooms",
+          "zh": "在认识到富裕大都市学校与偏远乡村课堂之间日益扩大的数字鸿沟之后"
+        },
+        {
+          "type": "过去分词后置定语 (designed to)",
+          "text": "designed to equip disadvantaged adolescents with essential computational literacy",
+          "zh": "旨在为弱势青少年配备必备计算素养的（定向基础设施拨款）"
+        }
+      ],
+      "fullTranslation": "在深刻认识到富裕都市学校与偏远乡村课堂之间不断扩大的数字鸿沟后，教育决策者推出了旨在帮助弱势青少年掌握必备计算机素养的定向基础设施专项拨款。",
+      "writingTakeaway": "【先说人话】为什么句首用 `Having recognised...` 而不是普通的 `Recognising...`？因为它强调“先认识到问题，随后才推出政策”的先后因果顺序！这是 6.5 冲 7.5 极具高级感的句首开场方式。\n【写作句模】Having recognised the widening gap/problem of [社会痛点], policymakers introduced [针对性举措] designed to equip [群体] with [核心能力].",
+      "checkQuestion": {
+        "question": "句首 \"Having recognised...\"（现在分词的完成式）没有写主语，它在逻辑上的动作发出者是谁？",
+        "options": [
+          "affluent metropolitan schools",
+          "educational policymakers",
+          "targeted infrastructure grants",
+          "disadvantaged adolescents"
+        ],
+        "answerIndex": 1,
+        "explanation": "英语分词状语的铁律是“分词逻辑主语必须等于主句主语”！逗号后主句主语是 educational policymakers（教育决策者），正是他们先认识到了数字鸿沟（Having recognised...），随后推出了专项拨款（introduced...）。"
+      }
+    },
+    {
+      "id": "ss_14",
+      "difficulty": "Stage 2 进阶破冰 → 雅思 6.5",
+      "sourceTopic": "公共卫生与生命科学",
+      "english": "Unlike our immutable genetic blueprint inherited from biological parents, the human epigenome operates as an adaptable molecular switchboard, continuously adjusting gene expression according to nutritional habits and chronic psychological stress.",
+      "trunk": {
+        "subject": "the human epigenome",
+        "verb": "operates as",
+        "objectOrComplement": "an adaptable molecular switchboard",
+        "trunkTranslation": "人类表观基因组如同一个可调节的分子配电盘般运作。"
+      },
+      "clauses": [
+        {
+          "type": "介词短语对比状语 + 过去分词定语 (Unlike...)",
+          "text": "Unlike our immutable genetic blueprint inherited from biological parents",
+          "zh": "与我们从亲生父母那里遗传来的不可改变的基因蓝图不同"
+        },
+        {
+          "type": "现在分词伴随/解释状语 (continuously adjusting...)",
+          "text": "continuously adjusting gene expression according to nutritional habits and chronic psychological stress",
+          "zh": "根据营养习惯和长期心理压力持续不断地调节基因表达"
+        }
+      ],
+      "fullTranslation": "与我们从父母那里遗传而来的固定不变的基因蓝图不同，人类表观基因组的运作方式就像一块可灵活调节的分子开关面板，会根据饮食营养习惯与长期心理压力持续不断地动态调整基因表达。",
+      "writingTakeaway": "【先说人话】科普说明或对比议论时，句首用 `Unlike A, B operates as...` 瞬间立住鲜明对比，句尾跟一个 `, continuously V-ing...` 动态描绘它是怎么运作的，画面感与学术感拉满！\n【写作句模】Unlike [传统固定事物 A], [动态事物 B] operates as [生动学术比喻], continuously adjusting [对象] according to [外部变量].",
+      "checkQuestion": {
+        "question": "改编自《表观遗传学》的这句话通过 \"Unlike\" 突出了人类表观基因组（epigenome）的什么核心特征？",
+        "options": [
+          "一旦从父母处遗传便终生固定无法更改",
+          "能够彻底改写并替换底层的 DNA 双螺旋序列",
+          "具有高度可塑性，会根据饮食与心理压力等后天环境持续调节基因表达开关",
+          "只在胎儿发育期起作用，成年后便完全停止响应外界刺激"
+        ],
+        "answerIndex": 2,
+        "explanation": "Unlike 将 immutable genetic blueprint（不可改变的遗传基因蓝图）与 adaptable molecular switchboard, continuously adjusting gene expression...（可适应的分子开关面板，持续根据营养和压力调节基因表达）做鲜明对比。"
+      }
+    },
+    {
+      "id": "ss_15",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "历史与考古学",
+      "english": "It was not until 1902 that archaeologist Valerios Stais, while inspecting the heavily corroded bronze artefact in Athens, spotted a precisely cut gear wheel embedded deep inside the calcified fragment.",
+      "trunk": {
+        "subject": "archaeologist Valerios Stais",
+        "verb": "spotted",
+        "objectOrComplement": "a precisely cut gear wheel",
+        "trunkTranslation": "考古学家瓦莱里奥斯·斯泰斯发现了一个切割精密的齿轮。"
+      },
+      "clauses": [
+        {
+          "type": "强调句型时间框架 (It was not until... that...)",
+          "text": "It was not until 1902 that",
+          "zh": "直到 1902 年才……（强调历史转折时间点）"
+        },
+        {
+          "type": "状语从句省略插入语 (while + V-ing)",
+          "text": "while inspecting the heavily corroded bronze artefact in Athens",
+          "zh": "在雅典检查那件严重腐蚀的青铜文物时"
+        },
+        {
+          "type": "过去分词后置定语 (embedded...)",
+          "text": "embedded deep inside the calcified fragment",
+          "zh": "深嵌在钙化残块内部的（精密齿轮）"
+        }
+      ],
+      "fullTranslation": "直到 1902 年，考古学家瓦莱里奥斯·斯泰斯在雅典检查这件严重腐蚀的青铜文物时，才注意到一个深嵌在钙化残块内部、切割极为精密的齿轮。",
+      "writingTakeaway": "【先说人话】看到 `It is/was ... that ...` 强调句，怎么一秒验明正身？**把 `It was` 和 `that` 像拆包装盒一样直接拿掉**，剩下的话如果语法完全通顺（Not until 1902, Stais spotted a gear wheel），那就是强调句无疑！而且这里在主谓之间塞进 `, while V-ing...,` 插入语，句式极具层次感！\n【写作句模】It was not until [关键时间/事件] that [主体], while [背景动作 V-ing], [核心突破性动词 + 宾语].",
+      "checkQuestion": {
+        "question": "在拆解 \"It was not until 1902 that...\" 这类强调句并夹带双逗号插入语时，最科学的阅读切分顺序是什么？",
+        "options": [
+          "剥掉 It was... that 强调外壳，跳过双逗号之间的 while inspecting...，直接接通 Valerios Stais spotted a gear wheel",
+          "把 It 当作指代前文沉船的真实主语，was 当作全句唯一核心事件",
+          "把 inspecting 当作主句谓语，spotted 当作修饰 Athens 的后置定语",
+          "把 embedded 当作与 spotted 并列的第二个主动谓语动词"
+        ],
+        "answerIndex": 0,
+        "explanation": "改编自《安提基特拉机械》真题。It was not until 1902 that 是强调时间点的句法包装壳，双逗号间 while inspecting... 是状语从句省略（= while he was inspecting...），剥离后核心语义主干即 Valerios Stais spotted a precisely cut gear wheel。"
+      }
+    },
+    {
+      "id": "ss_16",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "环境与生态学",
+      "english": "Deep mechanical tillage, a conventional industrial practice widely employed across modern farms for seasonal weed control, routinely slices through delicate mycorrhizal fungal networks, thereby destroying the subterranean biological matrix upon which natural drought resilience and nutrient retention depend.",
+      "trunk": {
+        "subject": "Deep mechanical tillage",
+        "verb": "slices through",
+        "objectOrComplement": "delicate mycorrhizal fungal networks",
+        "trunkTranslation": "深层机械耕作切断了脆弱的菌根真菌网络。"
+      },
+      "clauses": [
+        {
+          "type": "名词同位语插入语",
+          "text": "a conventional industrial practice widely employed across modern farms for seasonal weed control",
+          "zh": "一种在现代农场广泛用于季节性除草的传统工业化农耕做法（解释何为深层机械耕作）"
+        },
+        {
+          "type": "副词 + 现在分词结果状语 (thereby V-ing)",
+          "text": "thereby destroying the subterranean biological matrix",
+          "zh": "进而摧毁了地下生物基质"
+        },
+        {
+          "type": "介词 + 关系代词定语从句 (upon which)",
+          "text": "upon which natural drought resilience and nutrient retention depend",
+          "zh": "自然抗旱韧性与养分保持能力所赖以维系的（地下生物基质）"
+        }
+      ],
+      "fullTranslation": "深层机械耕作——一种在现代农场广泛用于季节性除草的传统工业化农耕手段——会频繁切断脆弱的菌根真菌网络，进而摧毁自然抗旱能力与养分保持能力所赖以维系的地下生物基质。",
+      "writingTakeaway": "【先说人话】碰到生词术语（比如 tillage）别慌！雅思出题人往往会在紧接着的两个逗号中间放一个“人话解释同位语（a conventional industrial practice...）”白送给你！更要偷师句尾的 `upon which B depends`（B 所依赖的 A），写环境生态链大作文直接封神！\n【写作句模】[核心现象/行为], a conventional practice employed for [用途], routinely undermines [直接对象], thereby destroying the [根基] upon which [长远利益] depend(s).",
+      "checkQuestion": {
+        "question": "句尾 \"upon which natural drought resilience and nutrient retention depend\" 中的介词 \"upon\" 是根据什么决定的？",
+        "options": [
+          "固定跟在生物学术语 matrix 后面表示空间位置在表面之上",
+          "与前面的副词 thereby 构成固定连词词组 thereby... upon",
+          "用来替代表示因果关系的短语连词 because of",
+          "由从句末尾动词的固定搭配 depend upon（依赖于……）将介词提前到 which 前面构成的"
+        ],
+        "answerIndex": 3,
+        "explanation": "在“介词 + which”定语从句中，介词的选择主要看从句谓语动词与先行词的搭配：还原从句为 natural drought resilience depends upon the subterranean biological matrix（自然抗旱力依赖于地下生物基质），把 upon 连同关系代词 which 一起提到从句句首，即构成 upon which... depends！"
+      }
+    },
+    {
+      "id": "ss_17",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "认知与心理学",
+      "english": "Modern judicial institutions rest firmly on the foundational philosophical assumption that rational citizens possess independent conscious agency, a premise through which courts justify holding offenders morally accountable for deliberate criminal acts.",
+      "trunk": {
+        "subject": "Modern judicial institutions",
+        "verb": "rest firmly on",
+        "objectOrComplement": "the foundational philosophical assumption",
+        "trunkTranslation": "现代司法制度坚定地建立在这一基础哲学假设之上。"
+      },
+      "clauses": [
+        {
+          "type": "同位语从句 (解释 assumption 具体内容)",
+          "text": "that rational citizens possess independent conscious agency",
+          "zh": "即理性公民拥有独立的意识自主权"
+        },
+        {
+          "type": "概括性同位语 + 介词定语从句 (a premise through which)",
+          "text": "a premise through which courts justify holding offenders morally accountable for deliberate criminal acts",
+          "zh": "法院正是凭此前提才有理由追究违法者对蓄意犯罪行为的道德责任"
+        }
+      ],
+      "fullTranslation": "现代司法制度坚定地建立在一项基础哲学假设之上——即理性公民拥有独立的意识自主权；正是凭借这一前提，法院才有充分理由判定蓄意犯罪者须为其行为承担道德与法律责任。",
+      "writingTakeaway": "【先说人话】怎么分清“定语从句”和“同位语从句”？看 `that` 后面缺不缺零件！`rational citizens possess independent conscious agency` 主谓宾齐全、不缺任何成分，它是在把前面抽象外壳名词 `assumption（假设）` 里的具体内容摊开给你看——这就是同位语从句！句尾再加 `, a premise through which...` 概括承接，是 7.5–8.0 议论文顶级衔接术！\n【写作句模】[社会制度] rest firmly on the foundational assumption that [核心信念完整句], a premise through which [制度如何运作].",
+      "checkQuestion": {
+        "question": "句中 \"that rational citizens possess independent conscious agency\" 属于什么从句？为什么？",
+        "options": [
+          "定语从句，因为 that 在从句中充当 possess 的宾语",
+          "结果状语从句，与前面的 firmly 构成如此……以至于结构",
+          "同位语从句，因为从句主谓宾完整不缺成分，用来直接揭示抽象名词 assumption 的具体内容",
+          "主语从句，因为前面的 Modern judicial institutions 只是形式主语"
+        ],
+        "answerIndex": 2,
+        "explanation": "改编自《自由意志的幻觉》。跟在 assumption, belief, notion, fact, claim 等抽象外壳名词后，且从句内部成分完整（citizens possess agency）、that 不充当任何句子成分时，即为同位语从句。"
+      }
+    },
+    {
+      "id": "ss_18",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "科技与人工智能",
+      "english": "With peri-urban arable farmland shrinking rapidly under relentless demographic and industrial pressure, controlled-environment vertical agriculture provides a resource-efficient food production model in which stacked hydroponic crops thrive year-round using minimal freshwater, recycled mineral nutrients, and zero chemical pesticides.",
+      "trunk": {
+        "subject": "controlled-environment vertical agriculture",
+        "verb": "provides",
+        "objectOrComplement": "a resource-efficient food production model",
+        "trunkTranslation": "受控环境垂直农业提供了一种资源高效的粮食生产模式。"
+      },
+      "clauses": [
+        {
+          "type": "with 独立主格结构 (With + 名词 + 现在分词)",
+          "text": "With peri-urban arable farmland shrinking rapidly under relentless demographic and industrial pressure",
+          "zh": "随着城市周边可耕农田在持续的人口与工业扩张压力下迅速萎缩"
+        },
+        {
+          "type": "介词 + which 定语从句 (in which)",
+          "text": "in which stacked hydroponic crops thrive year-round using minimal freshwater, recycled mineral nutrients, and zero chemical pesticides",
+          "zh": "在该生产模式中，多层水培作物仅需极少淡水与循环矿物质养分且无需化学农药即可全年茁壮生长"
+        }
+      ],
+      "fullTranslation": "随着城市周边可耕种农田在持续的人口增长与工业压力下迅速萎缩，受控环境垂直农业提供了一种资源集约型粮食生产模式——在该模式中，多层堆叠的水培作物仅靠极少量淡水与循环矿物质养分且无需任何化学农药即可全年茁壮生长。",
+      "writingTakeaway": "【先说人话】大作文第一段怎么优雅交代时代大背景？别再用烂大街的 `Nowadays, with the development of...` 了！升级成【With + 具体名词 + 现在分词（主动变化 shrinking / soaring）或过去分词（被动状态）】，一句话既有动态画面又有高阶独立主格语法分！\n【写作句模】With [资源/社会现状名词] shrinking/escalating rapidly under [压力源], [创新方案] provides a [积极形容词] model in which [具体运作优势].",
+      "checkQuestion": {
+        "question": "句首 \"With peri-urban arable farmland shrinking rapidly...\" 为什么用的是现在分词 shrinking 而不是过去分词 shrunk 或谓语动词 shrinks？",
+        "options": [
+          "因为 With 是介词，后面不能接完整谓语动词 shrinks，且 farmland（可耕地）与不及物动词 shrink（萎缩）是主动正在进行的关系，构成 With + N + doing 独立主格结构",
+          "因为 shrinking 在这里是全句的主语动名词",
+          "因为 With 引导的是一个完整的条件状语从句",
+          "因为后面主句使用了一般现在时，句首必须用进行时态作谓语"
+        ],
+        "answerIndex": 0,
+        "explanation": "With 是介词而非连词，其后绝对不能直接带谓语动词（如 shrinks，这是中国考生写作高频错句！），而必须用非谓语分词：耕地“正在持续萎缩”为主动进行，故用现在分词 shrinking 构成独立主格作原因/背景状语。"
+      }
+    },
+    {
+      "id": "ss_19",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "经济与全球化",
+      "english": "What distinguishes contemporary surveillance capitalism, first conceptualised by sociologist Shoshana Zuboff, lies in its systematic extraction of granular behavioural data, through which digital conglomerates trade predictive models of future consumer choices.",
+      "trunk": {
+        "subject": "What distinguishes contemporary surveillance capitalism",
+        "verb": "lies in",
+        "objectOrComplement": "its systematic extraction of granular behavioural data",
+        "trunkTranslation": "当代监控资本主义的独特之处在于其对细粒度行为数据的系统性攫取。"
+      },
+      "clauses": [
+        {
+          "type": "过去分词非限制性插入定语",
+          "text": "first conceptualised by sociologist Shoshana Zuboff",
+          "zh": "最初由社会学家肖莎娜·祖博夫提出概念化的（监控资本主义）"
+        },
+        {
+          "type": "介词 + which 非限制性定语从句 (through which)",
+          "text": "through which digital conglomerates trade predictive models of future consumer choices",
+          "zh": "科技巨头正是通过这些行为数据来交易关于未来消费者选择的预测模型"
+        }
+      ],
+      "fullTranslation": "最早由社会学家肖莎娜·祖博夫提出概念的当代“监控资本主义”，其根本特征在于系统性地榨取细粒度的个人行为数据；数字科技巨头正是利用这些数据，在市场上交易能够预测消费者未来行为选择的算法模型。",
+      "writingTakeaway": "【先说人话】想凸显某个核心论点，除了 `It is... that...`，更地道隐蔽的高分利器是 **`What`-主语从句（伪强调句 What-cleft）**：`What distinguishes A / What matters most lies in B`（A 最与众不同的地方 / 最关键的核心在于 B），瞬间把普通平铺句拉升到剑桥考官范文水准！\n【写作句模】What distinguishes [核心探讨概念], [可选插入背景], lies in its [核心本质名词短语], through which [深层运行后果].",
+      "checkQuestion": {
+        "question": "这句话的主语不是一个普通名词，而是一个从句。请问主句的谓语动词在哪里？",
+        "options": [
+          "distinguishes",
+          "lies in",
+          "conceptualised",
+          "trade"
+        ],
+        "answerIndex": 1,
+        "explanation": "改编自 Band 9《注意力经济学》。What distinguishes contemporary surveillance capitalism 整个名词语块充当主语从句，双逗号中间 first conceptualised... 是过去分词插入语，紧随第二个逗号之后的 lies in（在于）才是全句真正的核心谓语！"
+      }
+    },
+    {
+      "id": "ss_20",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "教育与社会流动性",
+      "english": "With standardised university entrance examinations increasingly criticised for favouring privileged urban applicants, educational sociologists have questioned the entrenched meritocratic belief that raw test scores accurately reflect innate intellectual potential.",
+      "trunk": {
+        "subject": "educational sociologists",
+        "verb": "have questioned",
+        "objectOrComplement": "the entrenched meritocratic belief",
+        "trunkTranslation": "教育社会学家质疑了这一根深蒂固的精英优绩主义信念。"
+      },
+      "clauses": [
+        {
+          "type": "with 独立主格结构 (With + 名词 + 过去分词)",
+          "text": "With standardised university entrance examinations increasingly criticised for favouring privileged urban applicants",
+          "zh": "随着标准化大学入学考试因偏袒家境优渥的城市考生而日益受到批评"
+        },
+        {
+          "type": "同位语从句 (that 解释 belief)",
+          "text": "that raw test scores accurately reflect innate intellectual potential",
+          "zh": "即原始考试分数能够准确反映天生智力潜能（的信念）"
+        }
+      ],
+      "fullTranslation": "随着标准化大学入学考试因偏袒优渥城市家庭考生而日益饱受批评，教育社会学家开始质疑那种根深蒂固的优绩主义信念——即认为单凭原始考试分数就能准确反映一个人的天生智力潜能。",
+      "writingTakeaway": "【先说人话】对比第 18 句的 `With farmland shrinking`（主动用 `-ing`），这一句因为“高考是被外界批评”，所以用的是 **过去分词 `With examinations criticised...`**！再配上大作文驳论文最好用的王牌组合 `have questioned the entrenched belief that...`（质疑了认为……的固有观念），一招破敌！\n【写作句模】With [现行制度] increasingly criticised for [弊端], sociologists have questioned the entrenched belief that [传统片面观点完整句].",
+      "checkQuestion": {
+        "question": "句首独立主格结构中为什么使用 \"criticised\"（过去分词）而不是 \"criticising\"（现在分词）？",
+        "options": [
+          "因为这是整个句子的一般过去时谓语动词",
+          "因为介词 With 后面只能接过去分词",
+          "因为 favouring 已经是现在分词，同一分句不能出现两个 -ing",
+          "因为逻辑主语 examinations（考试）是“被人们批评”的承受者，表被动状态必须用过去分词"
+        ],
+        "answerIndex": 3,
+        "explanation": "判断 With + 宾语 + 分词 用 doing 还是 done，只需看宾语与分词的主被动关系：examinations（入学考试）不能主动批评别人，而是“被批评（be criticised）”，故用过去分词 criticised。"
+      }
+    },
+    {
+      "id": "ss_21",
+      "difficulty": "Stage 3 学术攻坚 → 雅思 7.5",
+      "sourceTopic": "公共卫生与生命科学",
+      "english": "Epidemiological investigations of adults conceived during severe wartime famines reveal a striking epigenetic mechanism whereby prenatal caloric deprivation permanently alters metabolic gene methylation, predisposing surviving offspring to chronic cardiovascular disease.",
+      "trunk": {
+        "subject": "Epidemiological investigations",
+        "verb": "reveal",
+        "objectOrComplement": "a striking epigenetic mechanism",
+        "trunkTranslation": "流行病学调查揭示了一种惊人的表观遗传机制。"
+      },
+      "clauses": [
+        {
+          "type": "介词 + 过去分词后置定语",
+          "text": "of adults conceived during severe wartime famines",
+          "zh": "针对在战时严重饥荒期间受孕的成年人的（流行病学调查）"
+        },
+        {
+          "type": "关系副词定语从句 (whereby = by which)",
+          "text": "whereby prenatal caloric deprivation permanently alters metabolic gene methylation",
+          "zh": "凭此机制，产前热量匮乏会永久改变代谢基因的甲基化模式"
+        },
+        {
+          "type": "现在分词结果状语 (predisposing...)",
+          "text": "predisposing surviving offspring to chronic cardiovascular disease",
+          "zh": "从而使幸存后代更容易罹患慢性心血管疾病"
+        }
+      ],
+      "fullTranslation": "针对战时严重饥荒期间受孕成年人的流行病学追踪调查揭示了一种惊人的表观遗传机制：产前营养热量匮乏会通过该机制永久改变代谢基因的甲基化模式，从而导致幸存后代在成年后极易罹患慢性心血管疾病。",
+      "writingTakeaway": "【先说人话】记下 C1/C2 学术写作两个殿堂级神词：① **`whereby`**（= by which / through which，意为“凭借这一机制/政策/过程”），接在 mechanism / system / policy 后面稳拿高分；② **`predispose sb. to sth.`**（使某人易患某种疾病或易陷入某种不良倾向）！\n【写作句模】Investigations of [研究样本] reveal a striking mechanism/process whereby [核心因果过程], predisposing [群体] to [长期健康或社会风险].",
+      "checkQuestion": {
+        "question": "句中关系词 \"whereby\" 在学术英语长难句中最接近下列哪组词的含义与语法作用？",
+        "options": [
+          "although（尽管，表让步转折）",
+          "whereas（然而，表正反对比）",
+          "by which / through which（凭借该机制/通过该方式，引导定语从句修饰前面的 mechanism）",
+          "in case（以防万一，表预防条件）"
+        ],
+        "answerIndex": 2,
+        "explanation": "改编自《表观遗传学：荷兰饥饿之冬研究》。whereby 是正式学术英语高频关系副词，专门紧跟在 mechanism, process, system, arrangement, policy 等词后引导定语从句，完全等价于 by which 或 through which。"
+      }
+    },
+    {
+      "id": "ss_22",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "环境与生态学",
+      "english": "Not only do heavy synthetic nitrogen fertilisers fracture delicate subterranean fungal networks within agricultural topsoil, but they also trap industrialised commercial farms inside a costly, destructive spiral of chemical dependency that progressively degrades natural soil fertility over successive harvests.",
+      "trunk": {
+        "subject": "heavy synthetic nitrogen fertilisers",
+        "verb": "fracture",
+        "objectOrComplement": "delicate subterranean fungal networks",
+        "trunkTranslation": "大量合成氮肥破坏了脆弱的地下真菌网络。"
+      },
+      "clauses": [
+        {
+          "type": "否定词句首部分倒装结构 (Not only + do)",
+          "text": "Not only do",
+          "zh": "不仅……（Not only 置于句首触发助动词 do 提前至主语之前）"
+        },
+        {
+          "type": "递进并列分句 (but... also...)",
+          "text": "but they also trap industrialised commercial farms inside a costly, destructive spiral of chemical dependency",
+          "zh": "而且它们还将工业化商业农场困在代价高昂且极具破坏性的化学依赖恶性循环之中"
+        },
+        {
+          "type": "限制性定语从句 (that)",
+          "text": "that progressively degrades natural soil fertility over successive harvests",
+          "zh": "在连续多季收割中逐步侵蚀土壤天然肥力的（恶性循环）"
+        }
+      ],
+      "fullTranslation": "大量施用合成氮肥不仅会切断农田表土层中脆弱的地下真菌网络，而且还会将工业化商业农场死死困在一种代价高昂、在连续收割中逐步侵蚀土壤天然肥力的“化学依赖”恶性循环之中。",
+      "writingTakeaway": "【先说人话】冲击写作 8.0，整篇大作文里放 **一句** `Not only` 句首倒装就能让考官眼前一亮！防错秘诀只有两条：① **前倒后不倒**——只有紧跟 `Not only` 的前半句要像一般疑问句一样把 `do/does/did/can/has` 拎到主语前，后面的 `but they also trap...` 保持正常语序！② 别忘写主语代词 `they` 或 `it`！\n【写作8.5句模】Not only do/does [负面做法主语] [动词原形 + 直接危害], but they/it also trap [受害对象] inside a destructive spiral of [深层隐患] that [长远恶果].",
+      "checkQuestion": {
+        "question": "观察这句 \"Not only... but also...\" 句首倒装句，下列关于其语序规则的说法哪项完全正确？",
+        "options": [
+          "前后两个分句都必须把助动词 do 提前到主语前面",
+          "遵循“前倒后不倒”原则：前半句因 Not only 居句首采用助动词提前的部分倒装（do... fertilisers fracture），后半句（but they also trap）保持正常陈述语序",
+          "倒装时必须把实义动词 fracture 直接搬到主语 heavy synthetic nitrogen fertilisers 前面构成完全倒装",
+          "因为使用了 Not only，全句表达的是对合成化肥效果的全面否定（即既不破坏真菌也不造成依赖）"
+        ],
+        "answerIndex": 1,
+        "explanation": "改编自 Band 8《土壤微生物组》。Not only 位于句首强调递进（“不仅……而且……”而非否定语义），语法上严格执行“前分句部分倒装（Not only + 助动词/情态动词 + 主语 + 动词原形）、后分句正常陈述语序”。"
+      }
+    },
+    {
+      "id": "ss_23",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "历史与考古学",
+      "english": "Little did Greek sponge divers sheltering from a violent storm near Antikythera in 1901 suspect the extraordinary astronomical sophistication of the corroded bronze lump recovered from the ancient Roman shipwreck, whose interlocking miniature gears rivalled eighteenth-century European mechanical clocks.",
+      "trunk": {
+        "subject": "Greek sponge divers",
+        "verb": "suspect",
+        "objectOrComplement": "the extraordinary astronomical sophistication of the corroded bronze lump",
+        "trunkTranslation": "希腊采海绵潜水员（几乎没有）料想到那块腐蚀青铜块惊人的天文学精密程度。"
+      },
+      "clauses": [
+        {
+          "type": "否定副词句首部分倒装 (Little + did)",
+          "text": "Little did",
+          "zh": "几乎没有 / 丝毫未曾（否定副词 Little 居句首触发助动词 did 提前）"
+        },
+        {
+          "type": "现在分词后置定语 (sheltering...)",
+          "text": "sheltering from a violent storm near Antikythera in 1901",
+          "zh": "1901 年在安提基特拉岛附近躲避猛烈风暴的（潜水员）"
+        },
+        {
+          "type": "过去分词后置定语 (recovered...)",
+          "text": "recovered from the ancient Roman shipwreck",
+          "zh": "从古罗马沉船中打捞出来的（腐蚀青铜块）"
+        },
+        {
+          "type": "所有格非限制性定语从句 (whose)",
+          "text": "whose interlocking miniature gears rivalled eighteenth-century European mechanical clocks",
+          "zh": "其咬合精密的内部微型齿轮足以媲美十八世纪的欧洲机械钟表"
+        }
+      ],
+      "fullTranslation": "1901 年在安提基特拉岛附近避风的希腊采海绵潜水员丝毫没有料到，他们从古代沉船中打捞出的那块锈迹斑斑的青铜块竟蕴含着如此惊人的天文学精密构造——其内部微型齿轮的复杂程度足以媲美 18 世纪的欧洲钟表。",
+      "writingTakeaway": "【先说人话】阅读里看到句首蹦出 `Little did / Seldom do / Rarely has`，千万别把 `Little` 翻译成“小小的”！这里的 `Little` 是半否定副词，意思是**“几乎没有、丝毫未曾”**！还原正常语序其实就是 `Greek sponge divers little suspected...`。而且注意看主语后面跟 `sheltering`（主动避风），宾语后面跟 `recovered`（被打捞），一主一被两大分词对称嵌套！\n【写作8.5句模】Little did [早期人们/大众] suspect/anticipate the extraordinary [深远影响名词化短语] of [某事物], whose [核心特质] would eventually [震撼后果].",
+      "checkQuestion": {
+        "question": "这句高阶倒装长难句开头的 \"Little did Greek sponge divers... suspect\" 准确表达的意思是什么？",
+        "options": [
+          "这些希腊潜水员当时丝毫没有意识到（几乎未曾料想到）这块青铜块非凡的天文学精密程度",
+          "体型娇小的希腊潜水员怀疑这块青铜块是十八世纪伪造的赝品",
+          "希腊潜水员只花了一点点时间就弄懂了青铜块内部微型齿轮的天文原理",
+          "请问希腊潜水员是什么时候开始怀疑沉船年代的？"
+        ],
+        "answerIndex": 0,
+        "explanation": "改编自《安提基特拉机械》。Little 置于句首并触发助动词 did 提前（Little did + 主语 + 动词原形），并非提问，也不是形容潜水员体型小，而是典型的否定副词倒装，意为“（主语）丝毫不知道 / 根本没料到……”。"
+      }
+    },
+    {
+      "id": "ss_24",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "科技与人工智能",
+      "english": "So pervasive remains chronic attentional fragmentation across contemporary algorithmic platforms that many university undergraduates struggle to sustain the unfragmented cognitive immersion required for rigorous analytical reasoning and nuanced democratic debate.",
+      "trunk": {
+        "subject": "chronic attentional fragmentation",
+        "verb": "remains",
+        "objectOrComplement": "So pervasive",
+        "trunkTranslation": "慢性注意力碎片化依然如此普遍。"
+      },
+      "clauses": [
+        {
+          "type": "介词短语范围状语",
+          "text": "across contemporary algorithmic platforms",
+          "zh": "在当代各类算法平台之上"
+        },
+        {
+          "type": "结果状语从句 (So... that...)",
+          "text": "that many university undergraduates struggle to sustain the unfragmented cognitive immersion",
+          "zh": "以至于许多大学本科生难以维持完整不间断的认知沉浸状态"
+        },
+        {
+          "type": "过去分词后置定语 (required for...)",
+          "text": "required for rigorous analytical reasoning and nuanced democratic debate",
+          "zh": "严谨分析推理与深入民主讨论所需要的（深度认知沉浸）"
+        }
+      ],
+      "fullTranslation": "慢性注意力碎片化在当代各类算法平台上依然如此无孔不入，以至于许多大学本科生已难以维持严谨分析推理与理性深入的公共讨论所必需的深度不间断专注力。",
+      "writingTakeaway": "【先说人话】普通 6 分考生写：`Attentional fragmentation remains so pervasive that students struggle to focus.` 8.5 分大神怎么改？直接把表语 **`So pervasive` 拎到句首放大招**，系动词 `remains / is` 跟在后面，把真正的主语 `chronic attentional fragmentation` 倒装到后面去！气势恢宏，考官根本无法抗拒！\n【写作8.5句模】So pervasive/profound remains [核心严峻问题主语] across [范围] that [受害群体] struggle to sustain the [珍贵能力] required for [高阶目标].",
+      "checkQuestion": {
+        "question": "在表语前置倒装句 \"So pervasive remains chronic attentional fragmentation... that...\" 中，主句真正的主语是谁？",
+        "options": [
+          "So pervasive",
+          "contemporary algorithmic platforms",
+          "many university undergraduates",
+          "chronic attentional fragmentation"
+        ],
+        "answerIndex": 3,
+        "explanation": "改编自 Band 9《数字人类世注意力经济学》。正常语序为 Chronic attentional fragmentation（主语）remains（系动词）so pervasive（表语）that...；为强调程度之深将 So pervasive 提至句首，引发系动词 remains 倒装到主语 chronic attentional fragmentation 之前。"
+      }
+    },
+    {
+      "id": "ss_25",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "认知与心理学",
+      "english": "Compelling though early neurobiological experiments on spontaneous wrist movements appeared, contemporary philosophers firmly reject the sweeping deterministic claim that sterile laboratory tasks can adequately illuminate complex human moral deliberation.",
+      "trunk": {
+        "subject": "contemporary philosophers",
+        "verb": "reject",
+        "objectOrComplement": "the sweeping deterministic claim",
+        "trunkTranslation": "当代哲学家坚决否定这一以偏概全的决定论主张。"
+      },
+      "clauses": [
+        {
+          "type": "形容词前置让步倒装从句 (Adj + though + S + V)",
+          "text": "Compelling though early neurobiological experiments on spontaneous wrist movements appeared",
+          "zh": "尽管早期关于自发手腕动作的神经生物学实验看似极具说服力"
+        },
+        {
+          "type": "同位语从句 (that 解释 claim)",
+          "text": "that sterile laboratory tasks can adequately illuminate complex human moral deliberation",
+          "zh": "即无菌实验室里的简单任务就足以阐明复杂的人类道德审思过程"
+        }
+      ],
+      "fullTranslation": "尽管早期针对自发手腕动作的神经生物学实验看似颇具说服力，当代哲学家仍坚决驳斥那种以偏概全的决定论主张——即认为无菌实验室里的简单机械任务便足以阐明现实中复杂的人类道德权衡与审思。",
+      "writingTakeaway": "【先说人话】写驳论文立敌方靶子时，`Although...` 用腻了怎么办？试试 C2 级王炸 **让步倒装：`Adj. + as/though + 主语 + 系动词`**！把原本在句末的表语 `compelling（有说服力的）` 直接拍在句首第一个词：`Compelling though these arguments appear,...`（= Although these arguments appear compelling,...），紧接着主句犀利反驳 `firmly reject the sweeping claim that...`，学术锋芒毕露！\n【写作8.5句模】Compelling/Plausible though [反方论据或表象] appear(ed), critics firmly reject the sweeping claim that [反方过度外推的结论].",
+      "checkQuestion": {
+        "question": "句首 \"Compelling though early neurobiological experiments... appeared\" 还原为最常见的正常语序应该是什么？",
+        "options": [
+          "Because compelling neurobiological experiments appeared early",
+          "Although early neurobiological experiments on spontaneous wrist movements appeared compelling",
+          "Unless early neurobiological experiments compelled philosophers to appear",
+          "So compelling did early neurobiological experiments appear that"
+        ],
+        "answerIndex": 1,
+        "explanation": "改编自《自由意志的幻觉》。英语中 though / as 引导让步状语从句时，可将表语形容词（Compelling）提前至句首构成让步倒装，完全等价于 Although early neurobiological experiments... appeared compelling。"
+      }
+    },
+    {
+      "id": "ss_26",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "公共卫生与生命科学",
+      "english": "Far from being disrupted by turbulent cellular warmth, subatomic quantum coherence, actively harnessed within bacterial photosynthetic complexes, enables near-perfect solar energy transport unattainable through classical biochemical pathways alone.",
+      "trunk": {
+        "subject": "subatomic quantum coherence",
+        "verb": "enables",
+        "objectOrComplement": "near-perfect solar energy transport",
+        "trunkTranslation": "亚原子量子相干性实现了近乎完美的太阳能传输。"
+      },
+      "clauses": [
+        {
+          "type": "否定介词 + 被动动名词状语 (Far from being done)",
+          "text": "Far from being disrupted by turbulent cellular warmth",
+          "zh": "非但没有被躁动温热的细胞环境所破坏"
+        },
+        {
+          "type": "过去分词非限制性插入定语 (actively harnessed...)",
+          "text": "actively harnessed within bacterial photosynthetic complexes",
+          "zh": "在细菌光合作用复合体内部被主动加以利用的（量子相干性）"
+        },
+        {
+          "type": "形容词短语后置定语 (unattainable...)",
+          "text": "unattainable through classical biochemical pathways alone",
+          "zh": "单靠经典生物化学途径根本无法企及的（近乎完美的能量传输）"
+        }
+      ],
+      "fullTranslation": "亚原子层面的量子相干性非但没有被温热躁动的细胞内部环境所破坏，反而在细菌光合作用复合体中被主动加以利用，从而实现了单靠经典生物化学途径根本无法企及的近乎完美的太阳能传输效率。",
+      "writingTakeaway": "【先说人话】这句汇聚了 C2 学术英语的三大王牌：① **双被动非谓语连击**（句首 `Far from being disrupted` 非但没被破坏 + 主语后 `, actively harnessed...,` 反而被主动利用）；② **高密度名词化**（`near-perfect solar energy transport` 一串名词短语代替啰嗦从句）；③ **形容词短语后置修饰**（`unattainable through... alone` = which cannot be attained...）！\n【写作8.5句模】Far from being undermined/disrupted by [看似不利因素], [核心机制/政策], actively harnessed within [载体], enables [卓越成效名词化] unattainable through [传统单一手段] alone.",
+      "checkQuestion": {
+        "question": "这句高密度 C2 学术句中连续出现了三个长修饰块，它们分别修饰谁？",
+        "options": [
+          "句首 Far from being disrupted... 与双逗号间 actively harnessed... 逻辑上均指向主语 subatomic quantum coherence；句尾 unattainable... 后置修饰宾语 transport",
+          "三个修饰块全部用来修饰句尾的 classical biochemical pathways",
+          "being disrupted 是主句谓语，enables 是从句谓语",
+          "actively harnessed 是修饰 cellular warmth 的定语"
+        ],
+        "answerIndex": 0,
+        "explanation": "改编自 Band 9《量子生物学》。谁“非但没被细胞热量破坏”？主语量子相干性！谁“在光合复合体中被主动利用”？还是主语量子相干性！什么东西“单靠经典生化途径无法企及”？紧挨在它前面的宾语 near-perfect solar energy transport！"
+      }
+    },
+    {
+      "id": "ss_27",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "经济与全球化",
+      "english": "Were multinational corporations legally compelled to internalise the hidden ecological externalities generated by carbon-intensive global supply chains, speculative quarterly margins would undergo a sharp downward correction, triggering decisive institutional capital reallocation toward low-carbon technologies and regenerative circular manufacturing.",
+      "trunk": {
+        "subject": "speculative quarterly margins",
+        "verb": "would undergo",
+        "objectOrComplement": "a sharp downward correction",
+        "trunkTranslation": "投机性的季度利润率将经历一次大幅向下修正。"
+      },
+      "clauses": [
+        {
+          "type": "省略 if 的虚拟语气倒装条件从句 (Were + S + to do)",
+          "text": "Were multinational corporations legally compelled to internalise the hidden ecological externalities",
+          "zh": "倘若跨国企业被法律强制要求将隐性生态外部成本内部化（计入自身账目）"
+        },
+        {
+          "type": "过去分词后置定语 (generated by...)",
+          "text": "generated by carbon-intensive global supply chains",
+          "zh": "由高碳密集型全球供应链所产生的（隐性生态外部成本）"
+        },
+        {
+          "type": "现在分词结果状语 (triggering...)",
+          "text": "triggering decisive institutional capital reallocation toward low-carbon technologies and regenerative circular manufacturing",
+          "zh": "进而触发机构资本向低碳技术与再生循环制造业的果断重新配置"
+        }
+      ],
+      "fullTranslation": "倘若跨国公司真正将高碳供应链所产生的隐性生态外部成本计入自身运营账目，其投机性的短期季度利润率必将经历显著回调，进而触发全球资本果断向再生型循环制造业重新配置。",
+      "writingTakeaway": "【先说人话】阅读遇到句首突然来一个 `Were sb. to do...` / `Had sb. done...` / `Should sb. do...` 又没有问号？千万别慌，这是 **把 `If` 省掉之后把 `Were / Had / Should` 提到句首的高级虚拟条件句**！`Were multinational corporations to internalise...` 完全等于 `If multinational corporations were to internalise...`（对未来不大可能轻易发生之事的严谨学术推演），在大作文结尾段做政策假设推演简直是降维打击！\n【写作8.5句模】Were [政府/跨国企业] to [理想改革举措] generated by [问题源头], [现有扭曲指标] would undergo [深刻调整], triggering decisive [积极系统性转型].",
+      "checkQuestion": {
+        "question": "句首没有连词 if 却以 \"Were multinational corporations to internalise...\" 开头，这在语法上属于什么结构？",
+        "options": [
+          "针对过去历史事实的一般疑问句",
+          "主谓一致错误，corporations 后面漏写了过去进行时的 V-ing",
+          "省略 if 的将来虚拟条件句倒装（= If multinational corporations were to internalise...），用于对假设政策情境进行严谨推演",
+          "表语前置的让步状语从句"
+        ],
+        "answerIndex": 2,
+        "explanation": "源自开源语法指南 Conditional Inversion 核心考点：当虚拟条件从句中含有 were / had / should 时，可省略 if 并将 were / had / should 提至主语前（Were + 主语 + to do），主句搭配 would + 动词原形（would undergo）。"
+      }
+    },
+    {
+      "id": "ss_28",
+      "difficulty": "Stage 4 巅峰冲八 → 雅思 8.5",
+      "sourceTopic": "教育与社会流动性",
+      "english": "Not until national fiscal reforms systematically redress the structural funding disparities entrenched for decades across historically marginalised school districts can public higher education genuinely fulfil its foundational democratic promise of equitable intergenerational social mobility across all socioeconomic strata.",
+      "trunk": {
+        "subject": "public higher education",
+        "verb": "fulfil",
+        "objectOrComplement": "its foundational democratic promise",
+        "trunkTranslation": "公立高等教育（才能真正）兑现其根本性的民主承诺。"
+      },
+      "clauses": [
+        {
+          "type": "Not until 前置条件/时间从句（触发主句倒装）",
+          "text": "Not until national fiscal reforms systematically redress the structural funding disparities",
+          "zh": "直到国家财政改革系统性地纠正了结构性经费差距……"
+        },
+        {
+          "type": "过去分词后置定语 (entrenched...)",
+          "text": "entrenched for decades across historically marginalised school districts",
+          "zh": "数十年来在历史边缘化学区根深蒂固的（结构性经费差距）"
+        },
+        {
+          "type": "介词 + 高密度名词化后置修饰 (of...)",
+          "text": "of equitable intergenerational social mobility across all socioeconomic strata",
+          "zh": "关于跨越所有社会经济阶层的公平代际社会流动性的（民主承诺）"
+        }
+      ],
+      "fullTranslation": "唯有当国家财政改革系统性地纠正了数十年来在历史边缘化学区根深蒂固的结构性教育经费差距之后，公立高等教育才能真正兑现其跨越所有社会经济阶层、促进公平代际社会流动的根本民主承诺。",
+      "writingTakeaway": "【先说人话】作为整个长难句手术室的压轴大魔王，这句话教你最容易找错主干的陷阱：**`Not until` 很长很长时，到底从哪一个词开始才是主句？！** 秘诀就是瞪大眼睛在后半段找**突然蹦到名词前面的情态动词或助动词（`can` / `will` / `did` / `does`）**！看到 `...districts` 后面突然出现 `can public higher education genuinely fulfil...`，宾果！`can` 就是主句倒装的信号灯，`public higher education ... fulfil its foundational democratic promise` 就是主句真身！\n【写作8.5收官句模】Not until [根本性改革措施] redress the structural [深层积弊] entrenched across [领域] can [核心社会事业] genuinely fulfil its promise of [崇高社会目标名词化].",
+      "checkQuestion": {
+        "question": "在这句没有逗号分隔的 38 词 \"Not until...\" 倒装长句中，读者应该凭什么标志词一秒切分出“从句结束、主句开始”的边界？",
+        "options": [
+          "看到动词 redress 就意味着主句已经开始",
+          "看到过去分词 entrenched 就意味着主句已经开始",
+          "看到介词 across 就意味着从句结束",
+          "看到突然提前到主语 public higher education 前面的情态动词 can（can public higher education genuinely fulfil...），它正是 Not until 触发主句部分倒装的精确分界点"
+        ],
+        "answerIndex": 3,
+        "explanation": "Not until 引导长从句置于句首且无逗号时，从句内部保持正常语序（reforms redress disparities entrenched across... districts），一旦出现提前至主语前的情态动词/助动词（can public higher education... fulfil），即为从句终结、主句开启的黄金路标！"
+      }
+    }
+  ]
+}
