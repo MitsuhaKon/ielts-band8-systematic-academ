@@ -1,9 +1,10 @@
 # Raw upstream GitHub clones & downloads (reproducible via scripts / documented in data/github_sources.json)
 raw_github/
 
-# Personal local study progress & runtime user state
+# Personal local study progress & multi-user isolated runtime profiles
 data/user_state.json
 data/user_state.json.tmp*
+data/users/
 
 # Node / OS / Editor artifacts
 node_modules/

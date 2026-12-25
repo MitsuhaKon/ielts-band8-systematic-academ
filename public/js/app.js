@@ -10,7 +10,10 @@
 
   const STORAGE_KEYS = {
     ACCENT: 'ielts8_accent',
-    THEME: 'ielts8_theme'
+    THEME: 'ielts8_theme',
+    AUTH_TOKEN: 'ielts8_auth_token',
+    AUTH_USER: 'ielts8_auth_user',
+    GUEST_ID: 'ielts8_guest_id'
   };
 
   let _cleanups = [];
@@ -25,6 +28,14 @@
   const savedAccent = safeStorageGet(STORAGE_KEYS.ACCENT) || 'en-GB';
   const savedTheme = safeStorageGet(STORAGE_KEYS.THEME) || 'light';
 
+  function safeStorageSet(key, val) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(key, val);
+    } catch (_) {
+      /* ignore private mode quota errors */
+    }
+  }
+
   function safeStorageGet(key) {
     try {
       return window.localStorage ? window.localStorage.getItem(key) : null;
@@ -33,12 +44,53 @@
     }
   }
 
-  function safeStorageSet(key, val) {
+  function safeStorageRemove(key) {
     try {
-      if (window.localStorage) window.localStorage.setItem(key, val);
+      if (window.localStorage) window.localStorage.removeItem(key);
     } catch (_) {
-      /* ignore private mode quota errors */
+      /* ignore */
     }
+  }
+
+  function getOrCreateGuestId() {
+    let gid = safeStorageGet(STORAGE_KEYS.GUEST_ID);
+    if (gid && /^guest_[a-f0-9]{12,48}$/.test(gid)) return gid;
+    const hexChars = '0123456789abcdef';
+    let rand = '';
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      const arr = new Uint8Array(12);
+      window.crypto.getRandomValues(arr);
+      for (let i = 0; i < arr.length; i++) {
+        rand += arr[i].toString(16).padStart(2, '0');
+      }
+    } else {
+      for (let j = 0; j < 24; j++) {
+        rand += hexChars[Math.floor(Math.random() * 16)];
+      }
+    }
+    gid = 'guest_' + rand;
+    safeStorageSet(STORAGE_KEYS.GUEST_ID, gid);
+    return gid;
+  }
+
+  const savedAuthToken = safeStorageGet(STORAGE_KEYS.AUTH_TOKEN) || '';
+  let savedAuthUser = null;
+  try {
+    const rawUser = safeStorageGet(STORAGE_KEYS.AUTH_USER);
+    if (rawUser) savedAuthUser = JSON.parse(rawUser);
+  } catch (_) {
+    savedAuthUser = null;
+  }
+  const browserGuestId = getOrCreateGuestId();
+
+  function buildAuthHeaders(baseHeaders) {
+    const headers = Object.assign({}, baseHeaders || {});
+    headers['X-IELTS-Guest-Id'] = browserGuestId;
+    const tok = (window.App && window.App.state && window.App.state.authToken) || savedAuthToken || '';
+    if (tok) {
+      headers['X-IELTS-Token'] = tok;
+    }
+    return headers;
   }
 
   /* ------------------------------------------------------------------------
@@ -273,12 +325,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     API Fetch Helpers
+     API Fetch Helpers (Automatically carries Multi-User Auth & Guest Isolation)
      ------------------------------------------------------------------------ */
   async function apiGet(url) {
     const res = await fetch(url, {
       method: 'GET',
-      headers: { Accept: 'application/json' }
+      headers: buildAuthHeaders({ Accept: 'application/json' })
     });
     let data = null;
     const text = await res.text();
@@ -299,10 +351,10 @@
   async function apiPost(url, bodyObj) {
     const res = await fetch(url, {
       method: 'POST',
-      headers: {
+      headers: buildAuthHeaders({
         Accept: 'application/json',
         'Content-Type': 'application/json'
-      },
+      }),
       body: JSON.stringify(bodyObj || {})
     });
     let data = null;
@@ -1586,6 +1638,13 @@
     }
 
     // Accent toggle
+    const authBtn = document.getElementById('user-auth-btn');
+    if (authBtn) {
+      authBtn.addEventListener('click', function () {
+        openAuthModal();
+      });
+    }
+
     const accentBtn = document.getElementById('accent-toggle');
     if (accentBtn) {
       accentBtn.addEventListener('click', function () {
@@ -1640,12 +1699,180 @@
   }
 
   /* ------------------------------------------------------------------------
+     Multi-User Profile Switcher & Passcode Isolation UI
+     ------------------------------------------------------------------------ */
+  function updateAuthHeaderBadge() {
+    const btn = document.getElementById('user-auth-btn');
+    const lbl = document.getElementById('user-auth-label');
+    if (!btn || !lbl) return;
+    const u = App.state.currentUser;
+    if (u && u.displayName) {
+      btn.classList.remove('is-guest');
+      btn.classList.add('is-logged-in');
+      lbl.textContent = '🎓 ' + u.displayName + ' (专属档案)';
+    } else {
+      btn.classList.remove('is-logged-in');
+      btn.classList.add('is-guest');
+      lbl.textContent = '👤 访客空间 · 登录同步';
+    }
+  }
+
+  async function syncAuthSessionOnBoot() {
+    if (!App.state.authToken) {
+      App.state.currentUser = null;
+      updateAuthHeaderBadge();
+      return;
+    }
+    try {
+      const me = await apiGet('/api/auth/me');
+      if (me && me.authenticated && me.user) {
+        App.state.currentUser = me.user;
+        safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(me.user));
+      } else {
+        App.state.authToken = '';
+        App.state.currentUser = null;
+        safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
+        safeStorageRemove(STORAGE_KEYS.AUTH_USER);
+      }
+    } catch (_) {
+      /* keep local session if temporarily offline */
+    }
+    updateAuthHeaderBadge();
+  }
+
+  function openAuthModal() {
+    const cur = App.state.currentUser;
+    const ovStats = (App.state.overview && App.state.overview.stats) || {};
+    const mastered = Number(ovStats.masteredWordsCount || 0) + Number(ovStats.learningWordsCount || 0);
+    const doneLessons = Number(ovStats.completedLessonsCount || 0);
+
+    const currentCardHtml = cur
+      ? '<div class="callout callout-emerald mb-md">' +
+          '<div class="flex-between flex-wrap gap-sm">' +
+            '<div>' +
+              '<div class="callout-title">🎓 当前已登录专属空间：' + escapeHtml(cur.displayName) + '</div>' +
+              '<p class="text-xs text-secondary">您的背词记忆曲线（' + mastered + ' 词）、完课记录（' + doneLessons + ' 课）、生词错词本与作文草稿均已独立加密隔离保存。在手机、Mac mini 或其他电脑输入相同昵称和口令即可实时同步。</p>' +
+            '</div>' +
+            '<button type="button" id="auth-logout-btn" class="btn btn-rose btn-sm">退出当前账号</button>' +
+          '</div>' +
+        '</div>'
+      : '<div class="callout callout-info mb-md">' +
+          '<div class="callout-title">🔒 一人一档 · 多用户进度隔离 &amp; 跨设备云同步</div>' +
+          '<p class="text-sm">多人共用本平台时，输入您的<strong>学习昵称 + 4位以上简易口令</strong>即可进入独立空间，互不干扰！<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案（并自动继承您当前浏览器的临时进度）。<br/>• <strong>多端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可无缝接续学习。</p>' +
+        '</div>';
+
+    const formHtml =
+      currentCardHtml +
+      '<form id="auth-login-form" autocomplete="off">' +
+        '<div class="mb-sm">' +
+          '<label class="font-bold text-sm" for="auth-nickname-input">' + (cur ? '切换其他学习昵称' : '您的学习昵称') + '</label>' +
+          '<input id="auth-nickname-input" type="text" class="input mt-xs" maxlength="24" placeholder="例如：小明 / Leon / 王姐（支持中英文与数字）" required />' +
+        '</div>' +
+        '<div class="mb-md">' +
+          '<label class="font-bold text-sm" for="auth-passcode-input">简易专属口令（4～32 位）</label>' +
+          '<input id="auth-passcode-input" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入至少 4 位口令（用于防止他人误入您的进度）" required />' +
+        '</div>' +
+        '<div id="auth-error-msg" class="callout callout-rose mb-md hidden" style="padding:10px 14px;font-size:13.5px;"></div>' +
+        '<div class="flex justify-end gap-sm" style="justify-content:flex-end;">' +
+          '<button type="button" id="auth-cancel-btn" class="btn btn-secondary">取消</button>' +
+          '<button type="submit" id="auth-submit-btn" class="btn btn-primary">🚀 ' + (cur ? '切换 / 登录该档案' : '创建 / 登录专属档案') + '</button>' +
+        '</div>' +
+      '</form>';
+
+    openModal({
+      title: '👤 学习者专属档案（多用户进度隔离）',
+      bodyHtml: formHtml
+    });
+
+    const cancelBtn = document.getElementById('auth-cancel-btn');
+    if (cancelBtn) cancelBtn.onclick = closeModal;
+
+    const logoutBtn = document.getElementById('auth-logout-btn');
+    if (logoutBtn) {
+      logoutBtn.onclick = async function () {
+        logoutBtn.disabled = true;
+        try {
+          await apiPost('/api/auth/logout', {});
+        } catch (_) {
+          /* ignore */
+        }
+        App.state.authToken = '';
+        App.state.currentUser = null;
+        safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
+        safeStorageRemove(STORAGE_KEYS.AUTH_USER);
+        updateAuthHeaderBadge();
+        closeModal();
+        await refreshOverview();
+        await navigate(App.state.currentView || 'dashboard', App.state.currentParams || {}, true);
+        toast('已退出账号，当前切回本浏览器独立访客空间。', 'info');
+      };
+    }
+
+    const form = document.getElementById('auth-login-form');
+    const nickInput = document.getElementById('auth-nickname-input');
+    const passInput = document.getElementById('auth-passcode-input');
+    const errBox = document.getElementById('auth-error-msg');
+    const submitBtn = document.getElementById('auth-submit-btn');
+
+    if (nickInput) setTimeout(function () { nickInput.focus(); }, 40);
+
+    if (form) {
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        if (errBox) errBox.classList.add('hidden');
+        const nickname = nickInput ? nickInput.value.trim() : '';
+        const passcode = passInput ? passInput.value.trim() : '';
+        if (!nickname || passcode.length < 4) {
+          if (errBox) {
+            errBox.textContent = '请输入昵称，并设置至少 4 位口令。';
+            errBox.classList.remove('hidden');
+          }
+          return;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '正在验证并加载档案...';
+        }
+        try {
+          const res = await apiPost('/api/auth/login', { nickname: nickname, passcode: passcode });
+          App.state.authToken = res.token || '';
+          App.state.currentUser = res.user || { displayName: nickname };
+          safeStorageSet(STORAGE_KEYS.AUTH_TOKEN, App.state.authToken);
+          safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(App.state.currentUser));
+          updateAuthHeaderBadge();
+          closeModal();
+          await refreshOverview();
+          await navigate(App.state.currentView || 'dashboard', App.state.currentParams || {}, true);
+          toast(
+            res.isNewAccount
+              ? ('🎉 已创建专属隔离学习档案：「' + App.state.currentUser.displayName + '」！记住口令即可多设备同步。')
+              : ('👋 欢迎回来，' + App.state.currentUser.displayName + '！已为您加载专属学习进度。'),
+            'success'
+          );
+        } catch (err) {
+          if (errBox) {
+            errBox.textContent = err && err.message ? err.message : '登录失败，请重试';
+            errBox.classList.remove('hidden');
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '🚀 ' + (cur ? '切换 / 登录该档案' : '创建 / 登录专属档案');
+          }
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Public Global App Contract
      ------------------------------------------------------------------------ */
   const App = {
     state: {
       overview: null,
       userState: null,
+      authToken: savedAuthToken,
+      currentUser: savedAuthUser,
+      guestId: browserGuestId,
       accent: savedAccent,
       theme: savedTheme,
       currentView: 'dashboard',
@@ -1664,6 +1891,7 @@
     toggleNotebookWord: toggleNotebookWord,
     saveProgress: saveProgress,
     refreshOverview: refreshOverview,
+    openAuthModal: openAuthModal,
     escapeHtml: escapeHtml,
     renderMarkdown: renderMarkdown,
     toast: toast,
@@ -1677,6 +1905,8 @@
 
   document.addEventListener('DOMContentLoaded', async function () {
     initShellBindings();
+    updateAuthHeaderBadge();
+    await syncAuthSessionOnBoot();
     await refreshOverview();
     const initial = parseHash(window.location.hash);
     await navigate(initial.viewId, initial.params, true);

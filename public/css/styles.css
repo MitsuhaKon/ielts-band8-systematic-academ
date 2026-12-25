@@ -555,6 +555,24 @@ button.header-chip:hover {
   color: var(--indigo);
 }
 
+.user-chip.is-guest {
+  background: var(--bg-surface-alt);
+  border-color: var(--navy-border);
+  color: var(--navy);
+}
+
+.user-chip.is-logged-in {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+  font-weight: 700;
+}
+button.user-chip.is-logged-in:hover {
+  border-color: var(--emerald);
+  background: var(--emerald);
+  color: #ffffff;
+}
+
 /* Main View Container */
 .main-view {
   flex: 1;

@@ -30,18 +30,21 @@ function loadJson(relPath) {
   return JSON.parse(raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw);
 }
 
-function httpRequest(port, method, urlPath, bodyObj = null) {
+function httpRequest(port, method, urlPath, bodyObj = null, extraHeaders = {}) {
   return new Promise((resolve, reject) => {
     const payload = bodyObj ? Buffer.from(JSON.stringify(bodyObj), 'utf8') : null;
+    const headers = Object.assign(
+      {},
+      payload ? { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': payload.length } : {},
+      extraHeaders
+    );
     const req = http.request(
       {
         hostname: '127.0.0.1',
         port,
         path: urlPath,
         method,
-        headers: payload
-          ? { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': payload.length }
-          : {}
+        headers
       },
       res => {
         const chunks = [];
@@ -166,8 +169,43 @@ async function main() {
       `Writing analyzer expected >= 7.5 on Band 8.5 essay, got ${JSON.stringify(analyzeRes.json && analyzeRes.json.scores)}`);
 
     console.log(`  OK: All ${endpoints.length + 2} live HTTP & REST API checks passed! (Band 8.5 model essay scored ${analyzeRes.json.scores.overall})`);
+
+    console.log('=== [5/5] Multi-User Passcode Auth & Progress Isolation Tests ===');
+    const userA = await httpRequest(testPort, 'POST', '/api/auth/login', { nickname: '测试学员张三', passcode: 'pass1234' });
+    assert(userA.status === 200 && userA.json && userA.json.token, 'User A registration failed');
+
+    const userB = await httpRequest(testPort, 'POST', '/api/auth/login', { nickname: '测试学员李四', passcode: 'pass5678' });
+    assert(userB.status === 200 && userB.json && userB.json.token, 'User B registration failed');
+
+    const wrongPass = await httpRequest(testPort, 'POST', '/api/auth/login', { nickname: '测试学员张三', passcode: 'wrong0000' });
+    assert(wrongPass.status === 401, `Expected 401 on wrong passcode, got ${wrongPass.status}`);
+
+    // User A completes a lesson and stars a word
+    await httpRequest(
+      testPort,
+      'POST',
+      '/api/user/progress',
+      { action: 'completeLesson', lessonId: 's0_m1_l1', quizScore: 100 },
+      { 'X-IELTS-Token': userA.json.token }
+    );
+    await httpRequest(
+      testPort,
+      'POST',
+      '/api/vocab/notebook',
+      { word: 'paramount', listType: 'starred', action: 'add' },
+      { 'X-IELTS-Token': userA.json.token }
+    );
+
+    const ovA = await httpRequest(testPort, 'GET', '/api/overview', null, { 'X-IELTS-Token': userA.json.token });
+    const ovB = await httpRequest(testPort, 'GET', '/api/overview', null, { 'X-IELTS-Token': userB.json.token });
+
+    assert(ovA.json.stats.completedLessonsCount === 1 && ovA.json.stats.notebookCount === 1, 'User A isolated progress not saved');
+    assert(ovB.json.stats.completedLessonsCount === 0 && ovB.json.stats.notebookCount === 0, 'User B leaked User A progress!');
+    console.log('  OK: Multi-user scrypt passcode auth & 100% isolated user profiles verified!');
   } finally {
     await new Promise(resolve => server.close(resolve));
+    fs.rmSync(path.join(ROOT, 'data', 'users'), { recursive: true, force: true });
+    fs.rmSync(path.join(ROOT, 'data', 'user_state.json'), { force: true });
   }
 
   console.log('\n🎉 ALL VERIFICATION CHECKS PASSED 100%!');

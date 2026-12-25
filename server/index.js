@@ -8,6 +8,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { URL } = require('url');
 
 const fsrs = require('./fsrs');
@@ -18,6 +19,9 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const USER_STATE_PATH = path.join(DATA_DIR, 'user_state.json');
+const USERS_DIR = path.join(DATA_DIR, 'users');
+const GUESTS_DIR = path.join(USERS_DIR, 'guests');
+const ACCOUNTS_REGISTRY_PATH = path.join(USERS_DIR, '_accounts.json');
 
 const DEFAULT_SCORE_BLUEPRINT = {
   overall: 8.0,
@@ -552,10 +556,96 @@ function generateStemCandidates(cleanLower) {
 }
 
 // ============================================================================
-// 3. Persistent User State (data/user_state.json)
+// 3. Multi-User Isolated Persistent State & Lightweight Passcode Auth
 // ============================================================================
 
-let userStateMemory = null;
+const userStateCache = new Map();
+let accountsRegistryMemory = null;
+
+function atomicWriteJson(targetPath, dataObj) {
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  const serialized = JSON.stringify(dataObj, null, 2);
+  const tmpPath = `${targetPath}.tmp.${process.pid}.${Math.random().toString(36).slice(2, 7)}`;
+  try {
+    fs.writeFileSync(tmpPath, serialized, 'utf8');
+    fs.renameSync(tmpPath, targetPath);
+  } catch (_) {
+    fs.writeFileSync(targetPath, serialized, 'utf8');
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch (__) {
+      /* ignore */
+    }
+  }
+}
+
+function getAccountsRegistry() {
+  if (!accountsRegistryMemory) {
+    let loaded = null;
+    if (fs.existsSync(ACCOUNTS_REGISTRY_PATH)) {
+      try {
+        const raw = fs.readFileSync(ACCOUNTS_REGISTRY_PATH, 'utf8');
+        const clean = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
+        loaded = JSON.parse(clean);
+      } catch (_) {
+        loaded = null;
+      }
+    }
+    accountsRegistryMemory = {
+      users: (loaded && loaded.users && typeof loaded.users === 'object') ? loaded.users : {},
+      sessions: (loaded && loaded.sessions && typeof loaded.sessions === 'object') ? loaded.sessions : {}
+    };
+  }
+  return accountsRegistryMemory;
+}
+
+function saveAccountsRegistry() {
+  if (!accountsRegistryMemory) return;
+  atomicWriteJson(ACCOUNTS_REGISTRY_PATH, accountsRegistryMemory);
+}
+
+function userKeyToStatePath(userKey) {
+  const hash = crypto.createHash('sha256').update(String(userKey)).digest('hex').slice(0, 20);
+  return path.join(USERS_DIR, `u_${hash}.json`);
+}
+
+function resolveRequestUser(req) {
+  const token = String(req.headers['x-ielts-token'] || '').trim();
+  if (token) {
+    const reg = getAccountsRegistry();
+    const sess = reg.sessions[token];
+    if (sess && sess.userKey && reg.users[sess.userKey]) {
+      const acc = reg.users[sess.userKey];
+      return {
+        authenticated: true,
+        token,
+        user: {
+          userKey: acc.userKey,
+          displayName: acc.displayName
+        },
+        storagePath: userKeyToStatePath(acc.userKey)
+      };
+    }
+  }
+
+  const guestId = String(req.headers['x-ielts-guest-id'] || '').trim().toLowerCase();
+  if (/^guest_[a-f0-9]{12,48}$/.test(guestId)) {
+    return {
+      authenticated: false,
+      isGuest: true,
+      guestId,
+      user: null,
+      storagePath: path.join(GUESTS_DIR, `${guestId}.json`)
+    };
+  }
+
+  return {
+    authenticated: false,
+    isGuest: false,
+    user: null,
+    storagePath: USER_STATE_PATH
+  };
+}
 
 function formatLocalDate(date = new Date()) {
   const y = date.getFullYear();
@@ -624,58 +714,72 @@ function normalizeUserState(raw) {
   };
 }
 
-function saveUserState(state) {
-  state.updatedAt = new Date().toISOString();
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const serialized = JSON.stringify(state, null, 2);
-  const tmpPath = `${USER_STATE_PATH}.tmp.${process.pid}`;
-
-  try {
-    fs.writeFileSync(tmpPath, serialized, 'utf8');
-    fs.renameSync(tmpPath, USER_STATE_PATH);
-  } catch (_) {
-    fs.writeFileSync(USER_STATE_PATH, serialized, 'utf8');
-    try {
-      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
-    } catch (__) {
-      // ignore tmp cleanup failure
-    }
-  }
+function attachStoragePath(stateObj, targetPath) {
+  Object.defineProperty(stateObj, '__storagePath', {
+    value: targetPath,
+    enumerable: false,
+    writable: true,
+    configurable: true
+  });
+  return stateObj;
 }
 
-function getUserState() {
-  if (!userStateMemory) {
+function saveUserState(state, explicitPath) {
+  const targetPath = explicitPath || (state && state.__storagePath) || USER_STATE_PATH;
+  state.updatedAt = new Date().toISOString();
+  attachStoragePath(state, targetPath);
+  userStateCache.set(targetPath, state);
+  atomicWriteJson(targetPath, state);
+}
+
+function getUserState(storagePath = USER_STATE_PATH) {
+  let state = userStateCache.get(storagePath);
+  if (!state) {
     let loaded = null;
-    if (fs.existsSync(USER_STATE_PATH)) {
+    if (fs.existsSync(storagePath)) {
       try {
-        const raw = fs.readFileSync(USER_STATE_PATH, 'utf8');
+        const raw = fs.readFileSync(storagePath, 'utf8');
         const clean = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
         loaded = JSON.parse(clean);
       } catch (_) {
         loaded = null;
       }
     }
-    userStateMemory = normalizeUserState(loaded);
-    if (!fs.existsSync(USER_STATE_PATH)) {
+    state = attachStoragePath(normalizeUserState(loaded), storagePath);
+    userStateCache.set(storagePath, state);
+    if (!fs.existsSync(storagePath)) {
       try {
-        saveUserState(userStateMemory);
+        saveUserState(state, storagePath);
       } catch (_) {
-        // non-fatal if directory temporarily locked
+        // non-fatal
       }
     }
   }
 
   const today = formatLocalDate();
-  if (!Array.isArray(userStateMemory.dailyTasksByDate[today]) || userStateMemory.dailyTasksByDate[today].length === 0) {
-    userStateMemory.dailyTasksByDate[today] = createDefaultDailyTasks();
+  if (!Array.isArray(state.dailyTasksByDate[today]) || state.dailyTasksByDate[today].length === 0) {
+    state.dailyTasksByDate[today] = createDefaultDailyTasks();
     try {
-      saveUserState(userStateMemory);
+      saveUserState(state, storagePath);
     } catch (_) {
       // non-fatal
     }
   }
 
-  return userStateMemory;
+  return state;
+}
+
+function hasAnyStudyActivity(state) {
+  if (!state || typeof state !== 'object') return false;
+  return (
+    (Array.isArray(state.completedLessons) && state.completedLessons.length > 0) ||
+    (state.vocabProgress && Object.keys(state.vocabProgress).length > 0) ||
+    (Array.isArray(state.starredWords) && state.starredWords.length > 0) ||
+    (Array.isArray(state.mistakeWords) && state.mistakeWords.length > 0) ||
+    Boolean(state.diagnosticResult) ||
+    (Array.isArray(state.practiceHistory) && state.practiceHistory.length > 0) ||
+    (state.essayDrafts && Object.keys(state.essayDrafts).length > 0)
+  );
 }
 
 function markStudiedToday(state) {
@@ -1045,13 +1149,122 @@ async function handleApiRequest(req, res, parsedUrl) {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
+      'Access-Control-Allow-Headers': 'Content-Type, X-IELTS-Token, X-IELTS-Guest-Id'
     });
     res.end();
     return;
   }
 
-  const state = getUserState();
+  const reqUser = resolveRequestUser(req);
+
+  // 0. Multi-User Auth Endpoints (/api/auth/me, /api/auth/login, /api/auth/logout)
+  if (method === 'GET' && pathname === '/api/auth/me') {
+    sendJson(res, 200, {
+      ok: true,
+      authenticated: reqUser.authenticated,
+      isGuest: Boolean(reqUser.isGuest),
+      user: reqUser.user || null
+    });
+    return;
+  }
+
+  if (method === 'POST' && pathname === '/api/auth/login') {
+    const body = await readJsonBody(req);
+    const displayName = String(body.nickname || '').trim().replace(/\s+/g, ' ');
+    const passcode = String(body.passcode || '').trim();
+
+    if (!displayName || displayName.length < 1 || displayName.length > 24) {
+      sendJson(res, 400, { ok: false, error: '请输入 1～24 位学习昵称（支持中文、英文或数字）。' });
+      return;
+    }
+    if (!/^[A-Za-z0-9\u4e00-\u9fa5_\-\s·]+$/.test(displayName)) {
+      sendJson(res, 400, { ok: false, error: '昵称仅支持中文、英文字母、数字、下划线或连字符。' });
+      return;
+    }
+    if (!passcode || passcode.length < 4 || passcode.length > 32) {
+      sendJson(res, 400, { ok: false, error: '请设置 4～32 位简易口令，用于保护和跨设备同步您的专属学习进度。' });
+      return;
+    }
+
+    const userKey = displayName.toLowerCase();
+    const reg = getAccountsRegistry();
+    const existingAcc = reg.users[userKey];
+    let isNewAccount = false;
+
+    if (!existingAcc) {
+      isNewAccount = true;
+      const salt = crypto.randomBytes(16).toString('hex');
+      const passHash = crypto.scryptSync(passcode, salt, 32).toString('hex');
+      const nowIso = new Date().toISOString();
+      reg.users[userKey] = {
+        userKey,
+        displayName,
+        salt,
+        passHash,
+        createdAt: nowIso,
+        lastLoginAt: nowIso
+      };
+
+      // Migrate current guest browser activity into the brand-new account seamlessly!
+      const newAccountPath = userKeyToStatePath(userKey);
+      if (reqUser.isGuest && fs.existsSync(reqUser.storagePath) && !fs.existsSync(newAccountPath)) {
+        const guestState = getUserState(reqUser.storagePath);
+        if (hasAnyStudyActivity(guestState)) {
+          const cloned = normalizeUserState(JSON.parse(JSON.stringify(guestState)));
+          saveUserState(cloned, newAccountPath);
+        } else {
+          getUserState(newAccountPath);
+        }
+      } else {
+        getUserState(newAccountPath);
+      }
+    } else {
+      const candidateBuf = crypto.scryptSync(passcode, existingAcc.salt, 32);
+      const storedBuf = Buffer.from(existingAcc.passHash, 'hex');
+      if (storedBuf.length !== candidateBuf.length || !crypto.timingSafeEqual(storedBuf, candidateBuf)) {
+        sendJson(res, 401, {
+          ok: false,
+          error: `昵称「${existingAcc.displayName}」已被注册且口令不匹配！若是您本人请核对口令；若是新学习者请换一个昵称。`
+        });
+        return;
+      }
+      existingAcc.lastLoginAt = new Date().toISOString();
+    }
+
+    const token = crypto.randomBytes(24).toString('hex');
+    reg.sessions[token] = {
+      userKey,
+      createdAt: new Date().toISOString()
+    };
+    saveAccountsRegistry();
+
+    const acc = reg.users[userKey];
+    sendJson(res, 200, {
+      ok: true,
+      isNewAccount,
+      token,
+      user: {
+        userKey: acc.userKey,
+        displayName: acc.displayName
+      }
+    });
+    return;
+  }
+
+  if (method === 'POST' && pathname === '/api/auth/logout') {
+    const token = String(req.headers['x-ielts-token'] || '').trim();
+    if (token) {
+      const reg = getAccountsRegistry();
+      if (reg.sessions[token]) {
+        delete reg.sessions[token];
+        saveAccountsRegistry();
+      }
+    }
+    sendJson(res, 200, { ok: true });
+    return;
+  }
+
+  const state = getUserState(reqUser.storagePath);
   const today = formatLocalDate();
   const nowMs = Date.now();
 
@@ -1139,6 +1352,8 @@ async function handleApiRequest(req, res, parsedUrl) {
         repositories: Array.isArray(sourcesData.repositories) ? sourcesData.repositories : []
       },
       userSummary: {
+        currentUser: reqUser.user || null,
+        authenticated: reqUser.authenticated,
         selectedPlanId: state.selectedPlanId,
         diagnosticResult: state.diagnosticResult,
         streakDays,
