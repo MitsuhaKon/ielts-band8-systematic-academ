@@ -1104,8 +1104,8 @@
           '<button type="button" class="icon-btn" data-pop-close="1">✕</button>' +
         '</div>' +
         '<div class="popover-phonetics">' +
-          '<button type="button" class="tts-btn" data-pop-tts="en-GB">🇬🇧 英音朗读</button>' +
-          '<button type="button" class="tts-btn" data-pop-tts="en-US">🇺🇸 美音朗读</button>' +
+          '<button type="button" class="tts-btn" data-pop-tts="en-GB">UK 英音</button>' +
+          '<button type="button" class="tts-btn" data-pop-tts="en-US">US 美音</button>' +
         '</div>' +
         '<p class="text-sm text-muted">词库查询暂不可用：' + escapeHtml(err.message) + '</p>';
       bindPopoverInteractive(inner, { word: cleaned, bookId: '', isStarred: false, isMistake: false });
@@ -1165,7 +1165,7 @@
           return (
             '<div class="text-sm mb-xs" style="padding:6px 8px;background:var(--bg-surface-alt);border-radius:6px;">' +
               '<div class="font-serif">' + escapeHtml(s.en) +
-              ' <button type="button" class="tts-btn" style="padding:1px 7px;font-size:11px;" data-pop-sent="' + idx + '">🔊</button></div>' +
+              ' <button type="button" class="tts-btn" style="padding:1px 7px;font-size:11px;" data-pop-sent="' + idx + '">朗读</button></div>' +
               (s.zh ? '<div class="text-xs text-muted mt-xs">' + escapeHtml(s.zh) + '</div>' : '') +
             '</div>'
           );
@@ -1180,11 +1180,11 @@
       const b85 = Array.isArray(s.band85) ? s.band85.join(', ') : (s.band85 || '');
       synHtml =
         '<div class="popover-syn-chain">' +
-          '<div class="font-bold mb-xs">🚀 雅思同义替换升格链 (' + escapeHtml(s.basicWord || info.word) + ')</div>' +
+          '<div class="font-bold mb-xs">雅思同义替换升格链 (' + escapeHtml(s.basicWord || info.word) + ')</div>' +
           (b6 ? '<div><span class="badge badge-outline">6.0</span> ' + escapeHtml(b6) + '</div>' : '') +
           (b75 ? '<div class="mt-xs"><span class="badge badge-navy">7.5</span> ' + escapeHtml(b75) + '</div>' : '') +
           (b85 ? '<div class="mt-xs"><span class="badge badge-gold">8.5</span> <strong>' + escapeHtml(b85) + '</strong></div>' : '') +
-          (s.usageNote ? '<div class="text-xs text-muted mt-xs">💡 ' + escapeHtml(s.usageNote) + '</div>' : '') +
+          (s.usageNote ? '<div class="text-xs text-muted mt-xs">' + escapeHtml(s.usageNote) + '</div>' : '') +
         '</div>';
     }
 
@@ -1200,19 +1200,19 @@
         '<button type="button" class="icon-btn" style="width:28px;height:28px;" data-pop-close="1" aria-label="关闭">✕</button>' +
       '</div>' +
       '<div class="popover-phonetics">' +
-        '<button type="button" class="tts-btn" data-pop-tts="en-GB">🇬🇧 英 ' + escapeHtml(info.ukphone || '朗读') + '</button>' +
-        '<button type="button" class="tts-btn" data-pop-tts="en-US">🇺🇸 美 ' + escapeHtml(info.usphone || '朗读') + '</button>' +
+        '<button type="button" class="tts-btn" data-pop-tts="en-GB">UK ' + escapeHtml(info.ukphone || '英音') + '</button>' +
+        '<button type="button" class="tts-btn" data-pop-tts="en-US">US ' + escapeHtml(info.usphone || '美音') + '</button>' +
       '</div>' +
       transHtml +
       phrasesHtml +
       sentencesHtml +
       synHtml +
       '<div class="popover-actions">' +
-        '<button type="button" class="btn btn-sm ' + (info.isStarred ? 'btn-gold' : 'btn-secondary') + '" data-pop-notebook="starred">' +
-          (info.isStarred ? '⭐ 已在生词本' : '⭐ 加入生词本') +
+        '<button type="button" class="btn btn-sm ' + (info.isStarred ? 'btn-primary' : 'btn-secondary') + '" data-pop-notebook="starred">' +
+          (info.isStarred ? '已收藏生词' : '收藏生词') +
         '</button>' +
         '<button type="button" class="btn btn-sm ' + (info.isMistake ? 'btn-rose' : 'btn-secondary') + '" data-pop-notebook="mistakes">' +
-          (info.isMistake ? '⚠️ 已在错词本' : '⚠️ 加入错词本') +
+          (info.isMistake ? '已在错词本' : '记入错词本') +
         '</button>' +
       '</div>';
 
@@ -1255,11 +1255,11 @@
           if (listType === 'starred') {
             info.isStarred = !info.isStarred;
             btn.className = 'btn btn-sm ' + (info.isStarred ? 'btn-gold' : 'btn-secondary');
-            btn.textContent = info.isStarred ? '⭐ 已在生词本' : '⭐ 加入生词本';
+            btn.textContent = info.isStarred ? '已在生词本' : '加入生词本';
           } else {
             info.isMistake = !info.isMistake;
             btn.className = 'btn btn-sm ' + (info.isMistake ? 'btn-rose' : 'btn-secondary');
-            btn.textContent = info.isMistake ? '⚠️ 已在错词本' : '⚠️ 加入错词本';
+            btn.textContent = info.isMistake ? '已在错词本' : '加入错词本';
           }
         } catch (err) {
           toast(err.message || '操作失败', 'error');
@@ -1327,15 +1327,11 @@
     const container = document.getElementById('toast-container');
     if (!container || !message) return;
     const kind = type || 'info';
-    const icon =
-      kind === 'success' ? '✅'
-        : kind === 'warning' ? '⚠️'
-        : kind === 'error' ? '❌'
-        : '💡';
+    const cleanMsg = String(message).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/u, '').trim() || String(message);
 
     const el = document.createElement('div');
     el.className = 'toast-item toast-' + kind;
-    el.innerHTML = '<span>' + icon + '</span><span style="flex:1;">' + escapeHtml(message) + '</span>';
+    el.innerHTML = '<span class="toast-dot" aria-hidden="true"></span><span style="flex:1;">' + escapeHtml(cleanMsg) + '</span>';
     container.appendChild(el);
 
     setTimeout(function () {
@@ -1553,7 +1549,7 @@
         '<div class="card">' +
           '<div class="card-body">' +
             '<div class="callout callout-rose">' +
-              '<div class="callout-title">⚠️ 加载模块时遇到问题</div>' +
+              '<div class="callout-title">加载模块时遇到问题</div>' +
               '<p>' + escapeHtml(err && err.message ? err.message : String(err)) + '</p>' +
               '<div class="mt-md flex gap-sm">' +
                 '<button type="button" class="btn btn-primary btn-sm" id="retry-view-btn">重试加载</button>' +
@@ -1593,7 +1589,7 @@
 
     const lbl = document.getElementById('accent-label');
     if (lbl) {
-      lbl.textContent = acc === 'en-US' ? '🇺🇸 美音 US' : '🇬🇧 英音 UK';
+      lbl.textContent = acc === 'en-US' ? 'US 美音' : 'UK 英音';
     }
   }
 
@@ -1657,7 +1653,7 @@
       accentBtn.addEventListener('click', function () {
         const next = App.state.accent === 'en-GB' ? 'en-US' : 'en-GB';
         applyAccent(next);
-        toast('已切换全局默认发音为：' + (next === 'en-GB' ? '🇬🇧 英式发音 (RP)' : '🇺🇸 美式发音 (GA)'), 'info');
+        toast('默认发音已切换为：' + (next === 'en-GB' ? '英式发音 (RP)' : '美式发音 (GA)'), 'info');
       });
     }
 
@@ -1716,11 +1712,11 @@
     if (u && u.displayName) {
       btn.classList.remove('is-guest');
       btn.classList.add('is-logged-in');
-      lbl.textContent = '🎓 ' + u.displayName + ' (专属档案)';
+      lbl.textContent = u.displayName + ' · 专属档案';
     } else {
       btn.classList.remove('is-logged-in');
       btn.classList.add('is-guest');
-      lbl.textContent = '👤 访客空间 · 登录同步';
+      lbl.textContent = '访客 · 登录同步';
     }
   }
 
@@ -1757,36 +1753,36 @@
       ? '<div class="callout callout-emerald mb-md">' +
           '<div class="flex-between flex-wrap gap-sm">' +
             '<div>' +
-              '<div class="callout-title">🎓 当前已登录专属空间：' + escapeHtml(cur.displayName) + '</div>' +
+              '<div class="callout-title">当前已登录专属空间：' + escapeHtml(cur.displayName) + '</div>' +
               '<p class="text-xs text-secondary">您的背词记忆曲线（' + mastered + ' 词）、完课记录（' + doneLessons + ' 课）、生词错词本与作文草稿均已独立加密隔离保存。在手机、Mac mini 或其他电脑输入相同昵称和口令即可实时同步。</p>' +
             '</div>' +
             '<button type="button" id="auth-logout-btn" class="btn btn-rose btn-sm">退出当前账号</button>' +
           '</div>' +
         '</div>'
-      : '<div class="callout callout-info mb-md">' +
-          '<div class="callout-title">🔒 一人一档 · 多用户进度隔离 &amp; 跨设备云同步</div>' +
-          '<p class="text-sm">多人共用本平台时，输入您的<strong>学习昵称 + 4位以上简易口令</strong>即可进入独立空间，互不干扰！<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案（并自动继承您当前浏览器的临时进度）。<br/>• <strong>多端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可无缝接续学习。</p>' +
+      : '<div class="callout mb-md">' +
+          '<div class="callout-title">一人一档 · 多用户进度隔离与多端同步</div>' +
+          '<p class="text-sm text-secondary">多人共用本平台时，输入您的<strong>学习昵称 + 4位以上简易口令</strong>即可进入独立空间，互不干扰。<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案，并继承当前浏览器的临时进度。<br/>• <strong>跨端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可接续学习。</p>' +
         '</div>';
 
     const formHtml =
       currentCardHtml +
       '<form id="auth-login-form" autocomplete="off">' +
         '<div class="mb-sm">' +
-          '<label class="font-bold text-sm" for="auth-nickname-input">' + (cur ? '切换其他学习昵称' : '您的学习昵称') + '</label>' +
+          '<label class="font-bold text-sm" for="auth-nickname-input">' + (cur ? '切换其他学习昵称' : '学习昵称') + '</label>' +
           '<input id="auth-nickname-input" type="text" class="input mt-xs" maxlength="24" placeholder="例如：小明 / Leon / 王姐（支持中英文与数字）" required />' +
         '</div>' +
         '<div class="mb-md">' +
           '<label class="font-bold text-sm" for="auth-passcode-input">简易专属口令（4～32 位）</label>' +
-          '<input id="auth-passcode-input" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入至少 4 位口令（用于防止他人误入您的进度）" required />' +
+          '<input id="auth-passcode-input" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入至少 4 位口令（防止他人误入您的进度）" required />' +
         '</div>' +
         '<div id="auth-error-msg" class="callout callout-rose mb-md hidden" style="padding:10px 14px;font-size:13.5px;"></div>' +
-        '<div class="flex justify-end gap-sm" style="justify-content:flex-end;">' +
+        '<div class="flex gap-sm" style="justify-content:flex-end;">' +
           '<button type="button" id="auth-cancel-btn" class="btn btn-secondary">取消</button>' +
-          '<button type="submit" id="auth-submit-btn" class="btn btn-primary">🚀 ' + (cur ? '切换 / 登录该档案' : '创建 / 登录专属档案') + '</button>' +
+          '<button type="submit" id="auth-submit-btn" class="btn btn-primary">' + (cur ? '切换 / 登录该档案' : '进入专属学习档案') + '</button>' +
         '</div>' +
       '</form>';
 
-    openModal('👤 学习者专属档案（多用户进度隔离）', formHtml, { maxWidth: '520px' });
+    openModal('学习者专属档案', formHtml, { maxWidth: '500px' });
 
     const cancelBtn = document.getElementById('auth-cancel-btn');
     if (cancelBtn) cancelBtn.onclick = closeModal;
@@ -1849,8 +1845,8 @@
           await navigate(App.state.currentView || 'dashboard', App.state.currentParams || {}, true);
           toast(
             res.isNewAccount
-              ? ('🎉 已创建专属隔离学习档案：「' + App.state.currentUser.displayName + '」！记住口令即可多设备同步。')
-              : ('👋 欢迎回来，' + App.state.currentUser.displayName + '！已为您加载专属学习进度。'),
+              ? ('已创建专属隔离学习档案：「' + App.state.currentUser.displayName + '」！记住口令即可多设备同步。')
+              : ('欢迎回来，' + App.state.currentUser.displayName + '！已为您加载专属学习进度。'),
             'success'
           );
         } catch (err) {
@@ -1860,7 +1856,7 @@
           }
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = '🚀 ' + (cur ? '切换 / 登录该档案' : '创建 / 登录专属档案');
+            submitBtn.textContent = '' + (cur ? '切换 / 登录该档案' : '创建 / 登录专属档案');
           }
         }
       });

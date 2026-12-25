@@ -296,12 +296,12 @@
         : 0;
 
     const continueBtnText = lastLesson && lastLesson.title
-      ? '▶ 继续上次课程：' + lastLesson.title.slice(0, 18) + (lastLesson.title.length > 18 ? '...' : '')
-      : '▶ 从 Stage ' + recommendedStageId + ' 开始系统学习';
+      ? '继续学习：' + lastLesson.title.slice(0, 18) + (lastLesson.title.length > 18 ? '...' : '')
+      : '开始 Stage ' + recommendedStageId + ' 系统课程';
 
     const diagBtnText = diagResult
-      ? ('📊 查看入学定级报告 (预估 ' + (diagResult.estimatedBand || '6.0') + ' 分)')
-      : '🧭 先做 30 题五阶入学摸底';
+      ? ('入学定级报告（预估 ' + (diagResult.estimatedBand || '6.0') + ' 分）')
+      : '30 题入学摸底定级';
 
     function renderChecklistItemsHtml() {
       if (!dailyTasks.length) {
@@ -314,7 +314,7 @@
               '<input type="checkbox" data-task-toggle="' + esc(task.id) + '" ' + (task.done ? 'checked' : '') + ' />' +
               '<span class="task-label-text">' + esc(task.title) + '</span>' +
             '</label>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-task-go="' + esc(task.id) + '">去完成 →</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-task-go="' + esc(task.id) + '">前往</button>' +
           '</div>'
         );
       }).join('');
@@ -323,116 +323,112 @@
     const doneTasksCount = dailyTasks.filter(function (t) { return t.done; }).length;
 
     container.innerHTML =
-      /* 1. Hero Banner */
-      '<section class="hero-banner">' +
-        '<div class="hero-kicker">🎓 专为多年未学英语 · 高中起点成年学习者定制</div>' +
-        '<h1 class="hero-title">从零唤醒高中英语地基，系统重塑直达雅思 8.0</h1>' +
-        '<p class="hero-desc">' +
-          '拒绝晦涩语法黑话与假大空模板！遵循<strong>「先说人话讲透底层逻辑 → 剑桥真题级输入拉动输出 → 四科闭环实训」</strong>科学路径，整合 13 本权威开源词库（' +
-          formatNumber(totalUniqueWords) + ' 独立词根 / ' + formatNumber(totalEntriesAcrossBooks) + ' 词条）与机考全真模拟舱，陪伴你稳扎稳打一次上岸 8.0。' +
-        '</p>' +
-        '<div class="hero-actions no-lookup">' +
-          '<button type="button" id="hero-continue-btn" class="btn btn-gold btn-lg">' + esc(continueBtnText) + '</button>' +
-          '<button type="button" id="hero-diag-btn" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">' +
-            esc(diagBtnText) +
-          '</button>' +
-          '<button type="button" id="hero-fsrs-btn" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.08);color:#dbeafe;border-color:rgba(255,255,255,0.2);">' +
-            '⚡ 开始今日 FSRS 刷词' +
-          '</button>' +
+      /* 1. Editorial Hero + Integrated Band 8.0 Score Blueprint Matrix */
+      '<section class="editorial-hero">' +
+        '<div class="editorial-hero-left">' +
+          '<div>' +
+            '<div class="editorial-eyebrow">' +
+              '<span class="editorial-eyebrow-dot" aria-hidden="true"></span>' +
+              '<span>高中英语起点 · 六阶系统重塑体系</span>' +
+            '</div>' +
+            '<h1 class="editorial-title">从零唤醒英语地基，循序进阶雅思 8.0</h1>' +
+            '<p class="editorial-desc">' +
+              '摒弃晦涩语法黑话与万能套话模板。以「直白讲透底层逻辑 → 剑桥学术语料输入 → 四科机考闭环实训」为主线，整合 13 本开源分级词库（' +
+              formatNumber(totalUniqueWords) + ' 独立词条 / ' + formatNumber(totalEntriesAcrossBooks) + ' 精校词项），稳步建立学术英语能力。' +
+            '</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="editorial-actions no-lookup">' +
+              '<button type="button" id="hero-continue-btn" class="btn btn-primary btn-lg">' + esc(continueBtnText) + '</button>' +
+              '<button type="button" id="hero-diag-btn" class="btn btn-secondary btn-lg">' + esc(diagBtnText) + '</button>' +
+              '<button type="button" id="hero-fsrs-btn" class="btn btn-secondary btn-lg">今日 FSRS 单词记忆</button>' +
+            '</div>' +
+            '<div class="editorial-lookup-strip no-lookup">' +
+              '<span>全站任意英文<strong>双击即查</strong>，点击体验：</span>' +
+              '<button type="button" id="demo-lookup-btn" class="lookup-demo-word">pivotal</button>' +
+              '<button type="button" class="lookup-demo-word" data-demo-word="ameliorate">ameliorate</button>' +
+              '<button type="button" class="lookup-demo-word" data-demo-word="ubiquitous">ubiquitous</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
-        '<div class="hero-tip">' +
-          '<span>💡 <strong>全站双击即查黑科技：</strong>在任何课程、例句或阅读真题中<strong>双击或划选任意英文单词</strong>即可秒弹双音标发音与 8.5 分同义替换链！点此立即试一试 👉</span>' +
-          '<button type="button" id="demo-lookup-btn" class="badge badge-gold no-lookup" style="cursor:pointer;font-size:12.5px;padding:3px 10px;">pivotal (点我秒查)</button>' +
+
+        '<div class="editorial-score-panel">' +
+          '<div class="score-panel-top">' +
+            '<div class="score-panel-overall">' +
+              '<span class="score-panel-big">' + Number(blueprint.overall || 8.0).toFixed(1) + '</span>' +
+              '<span class="score-panel-label">目标总分 Target Band</span>' +
+            '</div>' +
+            '<span class="badge badge-outline">均分 7.75 进位 8.0</span>' +
+          '</div>' +
+          '<div class="score-matrix-2x2 no-lookup">' +
+            '<button type="button" class="score-matrix-item" data-nav="listening" title="前往听力精听舱">' +
+              '<span class="score-matrix-skill">听力 Listening</span>' +
+              '<span class="score-matrix-val">' + Number(blueprint.listening || 8.5).toFixed(1) + '</span>' +
+            '</button>' +
+            '<button type="button" class="score-matrix-item" data-nav="reading" title="前往阅读机考舱">' +
+              '<span class="score-matrix-skill">阅读 Reading</span>' +
+              '<span class="score-matrix-val">' + Number(blueprint.reading || 8.5).toFixed(1) + '</span>' +
+            '</button>' +
+            '<button type="button" class="score-matrix-item" data-nav="writing" title="前往写作工坊">' +
+              '<span class="score-matrix-skill">写作 Writing</span>' +
+              '<span class="score-matrix-val">' + Number(blueprint.writing || 7.5).toFixed(1) + '</span>' +
+            '</button>' +
+            '<button type="button" class="score-matrix-item" data-nav="speaking" title="前往口语模考舱">' +
+              '<span class="score-matrix-skill">口语 Speaking</span>' +
+              '<span class="score-matrix-val">' + Number(blueprint.speaking || 7.5).toFixed(1) + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="score-panel-note">' +
+            '成年学习者高容错配分策略：客观输入项（听/读）冲刺 8.5 奠定基本盘，主观输出项（写/说）稳扎 7.0–7.5 即可总分进位 8.0。' +
+          '</div>' +
         '</div>' +
       '</section>' +
 
-      /* 2. 4 KPI Stat Cards */
+      /* 2. 4 Clean Metric Tiles (Zero Rainbow Left Stripes) */
       '<section class="grid-4 mb-lg">' +
-        '<div class="stat-card stat-indigo">' +
-          '<div class="stat-label">已掌握 / 学习中词汇量</div>' +
-          '<div class="stat-value">' + formatNumber(masteredVocab + learningVocab) + ' <span class="text-sm text-muted" style="font-weight:500;">/ ' + formatNumber(totalUniqueWords) + '</span></div>' +
+        '<div class="stat-card">' +
+          '<div class="stat-label"><span>词汇掌握进度</span><span class="badge badge-outline">13 本词库</span></div>' +
+          '<div class="stat-value">' + formatNumber(masteredVocab + learningVocab) + ' <span class="text-sm text-muted font-sans" style="font-weight:500;">/ ' + formatNumber(totalUniqueWords) + '</span></div>' +
           '<div class="stat-meta">' +
             '<span>已牢记 ' + formatNumber(masteredVocab) + ' · 学习中 ' + formatNumber(learningVocab) + '</span>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-nav="vocab" data-tab="fsrs">去刷词 →</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-nav="vocab" data-tab="fsrs">背词</button>' +
           '</div>' +
         '</div>' +
 
-        '<div class="stat-card stat-emerald">' +
-          '<div class="stat-label">已完成系统课程节数</div>' +
-          '<div class="stat-value">' + completedLessonsCount + ' <span class="text-sm text-muted" style="font-weight:500;">/ ' + (totalLessons || 48) + ' 课</span></div>' +
+        '<div class="stat-card">' +
+          '<div class="stat-label"><span>系统课程进度</span><span class="badge badge-outline">Stage 0–5</span></div>' +
+          '<div class="stat-value">' + completedLessonsCount + ' <span class="text-sm text-muted font-sans" style="font-weight:500;">/ ' + (totalLessons || 40) + ' 课</span></div>' +
           '<div class="stat-meta">' +
-            '<span>六阶渐进体系 (Stage 0–5)</span>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-nav="curriculum">去上课 →</button>' +
+            '<span>六阶渐进精讲讲义</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-nav="curriculum">上课</button>' +
           '</div>' +
         '</div>' +
 
-        '<div class="stat-card stat-gold">' +
-          '<div class="stat-label">今日待复习单词 (FSRS)</div>' +
-          '<div class="stat-value">' + formatNumber(dueVocab) + ' <span class="text-sm text-muted" style="font-weight:500;">词</span></div>' +
+        '<div class="stat-card">' +
+          '<div class="stat-label"><span>FSRS 待复习队列</span><span class="badge badge-outline">抗遗忘</span></div>' +
+          '<div class="stat-value">' + formatNumber(dueVocab) + ' <span class="text-sm text-muted font-sans" style="font-weight:500;">词</span></div>' +
           '<div class="stat-meta">' +
-            '<span>抗遗忘黄金记忆窗口</span>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-nav="vocab" data-tab="fsrs">立即复习 →</button>' +
+            '<span>间隔重复记忆窗口</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-nav="vocab" data-tab="fsrs">复习</button>' +
           '</div>' +
         '</div>' +
 
-        '<div class="stat-card stat-rose">' +
-          '<div class="stat-label">生词本与错词本沉淀</div>' +
-          '<div class="stat-value">' + formatNumber(starredCount + mistakesCount) + ' <span class="text-sm text-muted" style="font-weight:500;">词</span></div>' +
+        '<div class="stat-card">' +
+          '<div class="stat-label"><span>个人词本沉淀</span><span class="badge badge-outline">重点攻坚</span></div>' +
+          '<div class="stat-value">' + formatNumber(starredCount + mistakesCount) + ' <span class="text-sm text-muted font-sans" style="font-weight:500;">词</span></div>' +
           '<div class="stat-meta">' +
-            '<span>⭐ 生词 ' + starredCount + ' · ⚠️ 错词 ' + mistakesCount + '</span>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-nav="vocab" data-tab="notebook">管理 →</button>' +
+            '<span>生词 ' + starredCount + ' · 错词 ' + mistakesCount + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-nav="vocab" data-tab="notebook">管理</button>' +
           '</div>' +
         '</div>' +
       '</section>' +
 
-      /* 3. Two-Column Section: 8.0 Score Blueprint + Today's Actionable Checklist */
+      /* 3. Two-Column Section: Today's Checklist + Direct Skill Studios */
       '<section class="grid-2 mb-lg">' +
-        /* 8.0 Blueprint Card */
-        '<div class="card">' +
-          '<div class="card-header">' +
-            '<h2 class="card-title">🎯 雅思 8.0 黄金科学配分蓝图</h2>' +
-            '<span class="badge badge-gold">7.75 进位 = 总分 8.0</span>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<div class="blueprint-grid mb-md">' +
-              '<div class="blueprint-cell overall">' +
-                '<div class="blueprint-band">' + Number(blueprint.overall || 8.0).toFixed(1) + '</div>' +
-                '<div class="blueprint-skill">目标总分 Overall</div>' +
-              '</div>' +
-              '<div class="blueprint-cell">' +
-                '<div class="blueprint-band">' + Number(blueprint.listening || 8.5).toFixed(1) + '</div>' +
-                '<div class="blueprint-skill">🎧 听力 Listening</div>' +
-              '</div>' +
-              '<div class="blueprint-cell">' +
-                '<div class="blueprint-band">' + Number(blueprint.reading || 8.5).toFixed(1) + '</div>' +
-                '<div class="blueprint-skill">📖 阅读 Reading</div>' +
-              '</div>' +
-              '<div class="blueprint-cell">' +
-                '<div class="blueprint-band">' + Number(blueprint.writing || 7.5).toFixed(1) + '</div>' +
-                '<div class="blueprint-skill">✍️ 写作 Writing</div>' +
-              '</div>' +
-              '<div class="blueprint-cell">' +
-                '<div class="blueprint-band">' + Number(blueprint.speaking || 7.5).toFixed(1) + '</div>' +
-                '<div class="blueprint-skill">🗣️ 口语 Speaking</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="callout callout-gold">' +
-              '<div class="callout-title">💡 为什么这是中国成年考生容错率最高的冲 8 公式？</div>' +
-              '<p class="text-sm">' + esc(blueprint.rationale || '') + '</p>' +
-            '</div>' +
-            '<div class="flex flex-wrap gap-sm mt-md">' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-nav="listening">练听力 8.5 精听舱</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-nav="reading">练阅读 8.5 机考舱</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-nav="writing">练写作 7.5 智能批改</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-nav="speaking">练口语 8大万能故事</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
         /* Today's Actionable Checklist */
         '<div class="card">' +
           '<div class="card-header">' +
-            '<h2 class="card-title">✅ 今日冲 8 行动清单</h2>' +
+            '<h2 class="card-title">今日学习清单</h2>' +
             '<span id="daily-task-counter" class="badge badge-emerald">已完成 ' + doneTasksCount + ' / ' + dailyTasks.length + '</span>' +
           '</div>' +
           '<div class="card-body">' +
@@ -440,9 +436,43 @@
               renderChecklistItemsHtml() +
             '</div>' +
             '<form id="add-daily-task-form" class="flex gap-sm no-lookup">' +
-              '<input id="new-daily-task-input" type="text" class="input" placeholder="添加今日自定义学习小目标（例如：背完王陆语料库第3章第2节）..." />' +
-              '<button type="submit" class="btn btn-primary">＋ 添加</button>' +
+              '<input id="new-daily-task-input" type="text" class="input" placeholder="添加今日学习小目标（例如：完成王陆语料库第 3 章听写）..." />' +
+              '<button type="submit" class="btn btn-secondary">添加</button>' +
             '</form>' +
+          '</div>' +
+        '</div>' +
+
+        /* Direct Skill Simulators Entry Card */
+        '<div class="card">' +
+          '<div class="card-header">' +
+            '<h2 class="card-title">核心专项与模考训练舱</h2>' +
+            '<span class="badge badge-outline">全真机考交互</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="skill-quick-grid no-lookup">' +
+              '<button type="button" class="skill-quick-tile" data-nav="sentence-surgery">' +
+                '<div class="skill-quick-head"><span>长难句手术室</span><span class="text-muted text-xs">28 句</span></div>' +
+                '<span class="skill-quick-desc">一键剥离主谓宾主干与多重嵌套从句，打通阅读速度与高分句法。</span>' +
+              '</button>' +
+              '<button type="button" class="skill-quick-tile" data-nav="reading">' +
+                '<div class="skill-quick-head"><span>阅读真题机考舱</span><span class="text-muted text-xs">双栏同屏</span></div>' +
+                '<span class="skill-quick-desc">1:1 还原机考分屏高亮、倒计时判分、原文证据定位与同义替换复盘。</span>' +
+              '</button>' +
+              '<button type="button" class="skill-quick-tile" data-nav="listening">' +
+                '<div class="skill-quick-head"><span>听力精听模考舱</span><span class="text-muted text-xs">Part 1–4</span></div>' +
+                '<span class="skill-quick-desc">多角色英美澳音色变速播报、王陆干扰项陷阱提示与盲听逐句跟读。</span>' +
+              '</button>' +
+              '<button type="button" class="skill-quick-tile" data-nav="writing-speaking">' +
+                '<div class="skill-quick-head"><span>写作批改与口语舱</span><span class="text-muted text-xs">四维评分</span></div>' +
+                '<span class="skill-quick-desc">图表/议论文四维诊断与中式表达升格；8 大成年人串题母题与录音自检。</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="callout mt-md" style="padding:11px 14px;">' +
+              '<div class="flex-between flex-wrap gap-xs">' +
+                '<span class="text-xs text-secondary">需要定制专属作息周期？支持 6 个月集训、9 个月在职稳健、12 个月长线方案。</span>' +
+                '<button type="button" class="btn btn-ghost btn-sm" data-nav="diagnostic" data-tab="plans">查看作息表</button>' +
+              '</div>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</section>' +
@@ -451,15 +481,16 @@
       '<section class="card mb-lg">' +
         '<div class="card-header">' +
           '<div>' +
-            '<h2 class="card-title">🗺️ 六阶通关路线图总览 (Stage 0 → Stage 5)</h2>' +
-            '<p class="text-xs text-muted mt-xs">从音标连读与高中 3500 词唤醒起步，逐阶打通长难句、同义替换、学术名物化写作与全真机考闭环</p>' +
+            '<h2 class="card-title">六阶通关路线图 (Stage 0 → Stage 5)</h2>' +
+            '<p class="text-xs text-muted mt-xs">从 48 国际音标连读与高中 3500 词唤醒起步，逐阶攻克长难句、剑桥同义替换、学术名物化写作与考前冲刺</p>' +
           '</div>' +
-          '<button type="button" class="btn btn-primary btn-sm" data-nav="diagnostic" data-tab="plans">查看 6/9/12 个月作息规划 →</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-nav="curriculum">进入课程目录</button>' +
         '</div>' +
         '<div class="card-body">' +
           '<div class="grid-3">' +
             stages.map(function (st) {
               const sid = st.stageId;
+              const seqCode = 'STAGE 0' + sid;
               const stLessons = Array.isArray(st.lessons)
                 ? st.lessons
                 : Array.isArray(st.modules)
@@ -484,13 +515,13 @@
                 '<div class="stage-card">' +
                   '<div>' +
                     '<div class="flex-between mb-xs">' +
-                      '<span class="badge badge-navy">' + esc(st.code || ('STAGE ' + sid)) + '</span>' +
-                      '<span class="badge badge-gold">🎯 ' + esc(st.targetBand || '') + '</span>' +
+                      '<span class="stage-seq-num">' + esc(seqCode) + '</span>' +
+                      '<span class="badge badge-outline">' + esc(st.targetBand || '') + '</span>' +
                     '</div>' +
-                    '<h3 style="font-size:16.5px;" class="mb-xs">' + esc(st.title || '') + '</h3>' +
+                    '<h3 style="font-size:16px;" class="mb-xs">' + esc(st.title || '') + '</h3>' +
                     '<p class="text-xs text-muted mb-sm">' + esc(st.subtitle || '') + '</p>' +
                     '<div class="text-xs text-secondary mb-sm">' +
-                      '⏱️ 建议周期：<strong>' + esc(st.recommendedWeeks || 4) + ' 周</strong> · 每日约 <strong>' + esc(st.dailyMinutes || 90) + ' 分钟</strong>' +
+                      '建议周期 <strong>' + esc(st.recommendedWeeks || 4) + ' 周</strong> · 每日 <strong>' + esc(st.dailyMinutes || 90) + ' 分钟</strong>' +
                     '</div>' +
                     (milestones.length
                       ? '<ul class="stage-milestones mb-sm">' +
@@ -502,21 +533,21 @@
                     (recBooks.length
                       ? '<div class="flex flex-wrap gap-xs mt-xs">' +
                           recBooks.slice(0, 2).map(function (bid) {
-                            return '<span class="badge badge-outline" style="font-size:11px;">📗 ' + esc(BOOK_TITLES[bid] || bid) + '</span>';
+                            return '<span class="badge badge-outline" style="font-size:11px;">' + esc(BOOK_TITLES[bid] || bid) + '</span>';
                           }).join('') +
                         '</div>'
                       : '') +
                   '</div>' +
                   '<div>' +
                     '<div class="flex-between text-xs text-muted mb-xs">' +
-                      '<span>课程进度：' + stDone + ' / ' + stTotal + ' 课</span>' +
-                      '<strong>' + pct + '%</strong>' +
+                      '<span>完成度 ' + stDone + ' / ' + stTotal + ' 课</span>' +
+                      '<strong class="tabular-nums">' + pct + '%</strong>' +
                     '</div>' +
                     '<div class="progress-track mb-sm">' +
                       '<div class="progress-fill ' + (pct === 100 ? 'emerald' : '') + '" style="width:' + pct + '%"></div>' +
                     '</div>' +
-                    '<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-stage-jump="' + esc(sid) + '">' +
-                      '进入 ' + esc(st.code || ('Stage ' + sid)) + ' 课程 →' +
+                    '<button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-stage-jump="' + esc(sid) + '">' +
+                      '进入 Stage ' + esc(sid) + ' 课程' +
                     '</button>' +
                   '</div>' +
                 '</div>'
@@ -530,29 +561,29 @@
       '<section class="card">' +
         '<div class="card-header">' +
           '<div>' +
-            '<h2 class="card-title">📦 GitHub 开源词库与真实学术语料溯源面板</h2>' +
-            '<p class="text-xs text-muted mt-xs">100% 本地离线部署 · 聚合 ' + repositories.length + ' 大知名 GitHub 开源英语与雅思数据集 · 共 ' + formatNumber(totalUniqueWords) + ' 独立词条 / ' + formatNumber(totalEntriesAcrossBooks) + ' 跨书精校词条</p>' +
+            '<h2 class="card-title">GitHub 开源词库与学术语料溯源</h2>' +
+            '<p class="text-xs text-muted mt-xs">本地离线驱动 · 聚合 ' + repositories.length + ' 个开源英语与雅思项目 · 共 ' + formatNumber(totalUniqueWords) + ' 独立词条 / ' + formatNumber(totalEntriesAcrossBooks) + ' 跨书词项</p>' +
           '</div>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-nav="vocab">浏览 13 本开源词书 →</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-nav="vocab">浏览 13 本词书</button>' +
         '</div>' +
         '<div class="card-body">' +
           (repositories.length
             ? '<div class="grid-2">' +
                 repositories.map(function (repo) {
                   return (
-                    '<div class="card" style="background:var(--bg-surface-alt);">' +
-                      '<div class="card-body" style="padding:15px 18px;">' +
+                    '<div class="card" style="background:var(--bg-surface-alt);box-shadow:none;">' +
+                      '<div class="card-body" style="padding:14px 16px;">' +
                         '<div class="flex-between flex-wrap gap-xs mb-xs">' +
-                          '<strong style="font-size:14.5px;color:var(--navy);">' + esc(repo.repo || repo.id) + '</strong>' +
+                          '<strong style="font-size:14px;color:var(--text-primary);">' + esc(repo.repo || repo.id) + '</strong>' +
                           '<div class="flex items-center gap-xs">' +
-                            (repo.stars ? '<span class="badge badge-gold">★ ' + formatNumber(repo.stars) + '</span>' : '') +
-                            '<span class="badge badge-emerald">' + esc(repo.license || 'Open Source') + '</span>' +
+                            (repo.stars ? '<span class="badge badge-outline">Stars ' + formatNumber(repo.stars) + '</span>' : '') +
+                            '<span class="badge badge-outline">' + esc(repo.license || 'Open Source') + '</span>' +
                           '</div>' +
                         '</div>' +
                         '<p class="text-sm text-secondary mb-xs">' + esc(repo.usage || repo.description || '') + '</p>' +
                         '<div class="flex-between text-xs text-muted mt-xs">' +
-                          '<span>本地路径：<code>' + esc(repo.localRawPath || 'raw_github/') + '</code></span>' +
-                          (repo.url ? '<a href="' + esc(repo.url) + '" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>' : '') +
+                          '<span>路径：<code>' + esc(repo.localRawPath || 'raw_github/') + '</code></span>' +
+                          (repo.url ? '<a href="' + esc(repo.url) + '" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>' : '') +
                         '</div>' +
                       '</div>' +
                     '</div>'
@@ -595,6 +626,13 @@
         App.lookupWord('pivotal', demoLookupBtn);
       });
     }
+
+    container.querySelectorAll('[data-demo-word]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const w = btn.getAttribute('data-demo-word');
+        if (w) App.lookupWord(w, btn);
+      });
+    });
 
     container.querySelectorAll('[data-nav]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -896,17 +934,17 @@
       container.innerHTML =
         '<div class="page-header">' +
           '<div>' +
-            '<h1 class="page-title">🧭 入学摸底定级与冲 8.0 作息规划</h1>' +
+            '<h1 class="page-title">入学摸底定级与冲 8.0 作息规划</h1>' +
             '<p class="page-subtitle">精准定位 A2(高中) → C2(雅思8.0) 五阶真实能力断层，匹配最适合你的起始课程与每日时间表</p>' +
           '</div>' +
         '</div>' +
 
         '<div class="tabs-bar no-lookup">' +
           '<button type="button" class="tab-btn ' + (activeTab === 'test' ? 'active' : '') + '" data-diag-tab="test">' +
-            '📝 30题五阶自适应摸底测试' +
+            '30题五阶自适应摸底测试' +
           '</button>' +
           '<button type="button" class="tab-btn ' + (activeTab === 'plans' ? 'active' : '') + '" data-diag-tab="plans">' +
-            '📅 6 / 9 / 12 个月专属冲8作息规划' +
+            '6 / 9 / 12 个月专属冲8作息规划' +
           '</button>' +
         '</div>' +
 
@@ -957,7 +995,7 @@
               '<span class="badge badge-navy">最新诊断报告</span>' +
               '<h2 class="card-title">您的五阶英语能力画像与冲 8.0 处方</h2>' +
             '</div>' +
-            '<button type="button" id="retake-diag-btn" class="btn btn-secondary btn-sm">🔄 重新开始完整测试</button>' +
+            '<button type="button" id="retake-diag-btn" class="btn btn-secondary btn-sm">重新开始完整测试</button>' +
           '</div>' +
           '<div class="card-body">' +
             '<div class="grid-3 mb-md">' +
@@ -983,18 +1021,18 @@
             '<div class="grid-2">' +
               '<div class="card" style="background:var(--bg-surface-alt);">' +
                 '<div class="card-body">' +
-                  '<h3 style="font-size:15px;" class="mb-sm">📊 五阶难度梯度能力拆解 (A2 → C2)</h3>' +
+                  '<h3 style="font-size:15px;" class="mb-sm">五阶难度梯度能力拆解 (A2 → C2)</h3>' +
                   barsHtml +
                 '</div>' +
               '</div>' +
               '<div class="callout callout-gold" style="display:flex;flex-direction:column;justify-content:space-between;">' +
                 '<div>' +
-                  '<div class="callout-title">🩺 个性化冲 8.0 诊断处方</div>' +
+                  '<div class="callout-title">个性化冲 8.0 诊断处方</div>' +
                   '<p class="text-sm">' + esc(rep.prescription || '') + '</p>' +
                 '</div>' +
                 '<div class="flex flex-wrap gap-sm mt-md">' +
-                  '<button type="button" id="go-study-plans-btn" class="btn btn-primary btn-sm">📅 匹配专属每日作息方案 →</button>' +
-                  '<button type="button" id="go-rec-vocab-btn" class="btn btn-secondary btn-sm">📚 前往对应阶段开源词书</button>' +
+                  '<button type="button" id="go-study-plans-btn" class="btn btn-primary btn-sm">匹配专属每日作息方案 →</button>' +
+                  '<button type="button" id="go-rec-vocab-btn" class="btn btn-secondary btn-sm">前往对应阶段开源词书</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -1025,7 +1063,7 @@
           reviewHtml =
             '<div class="card">' +
               '<div class="card-header">' +
-                '<h3 class="card-title">📖 逐题答案与名师中文精析 (' + filteredQs.length + ' 题)</h3>' +
+                '<h3 class="card-title">逐题答案与名师中文精析 (' + filteredQs.length + ' 题)</h3>' +
                 '<div class="pill-group no-lookup">' +
                   '<button type="button" class="pill-btn ' + (!reviewOnlyWrong ? 'active' : '') + '" data-review-filter="all">全部题目</button>' +
                   '<button type="button" class="pill-btn ' + (reviewOnlyWrong ? 'active' : '') + '" data-review-filter="wrong">仅看错题/未答</button>' +
@@ -1033,7 +1071,7 @@
               '</div>' +
               '<div class="card-body">' +
                 (filteredQs.length === 0
-                  ? '<div class="callout callout-emerald">🎉 太厉害了！您在本次测试中全部答对，没有任何错题！</div>'
+                  ? '<div class="callout callout-emerald">太厉害了！您在本次测试中全部答对，没有任何错题！</div>'
                   : filteredQs.map(function (q) {
                       const chosen = userAnswers[q.idx];
                       const isRight = chosen === q.correctIndex;
@@ -1075,7 +1113,7 @@
                               }).join('') +
                             '</div>' +
                             (q.explanation
-                              ? '<div class="callout callout-gold text-sm"><strong>💡 解析：</strong>' + esc(q.explanation) + '</div>'
+                              ? '<div class="callout callout-gold text-sm"><strong>解析：</strong>' + esc(q.explanation) + '</div>'
                               : '') +
                           '</div>' +
                         '</div>'
@@ -1112,7 +1150,7 @@
             '<div class="card-body">' +
               (q.passage
                 ? '<div class="callout callout-info mb-md">' +
-                    '<div class="text-xs font-bold text-muted mb-xs">📄 阅读微语境 / 背景短文（支持双击查词，建议测试时凭真实语感作答）：</div>' +
+                    '<div class="text-xs font-bold text-muted mb-xs">阅读微语境 / 背景短文（支持双击查词，建议测试时凭真实语感作答）：</div>' +
                     '<div class="font-serif">' + esc(q.passage) + '</div>' +
                   '</div>'
                 : '') +
@@ -1146,7 +1184,7 @@
       panel.innerHTML =
         (savedReport
           ? '<div class="callout callout-info mb-md flex-between flex-wrap gap-sm">' +
-              '<span>📌 您有一份历史摸底记录（预估 Band ' + esc(savedReport.estimatedBand) + ' · 推荐 Stage ' + esc(savedReport.recommendedStage) + '）。正在进行新一轮摸底测试。</span>' +
+              '<span>您有一份历史摸底记录（预估 Band ' + esc(savedReport.estimatedBand) + ' · 推荐 Stage ' + esc(savedReport.recommendedStage) + '）。正在进行新一轮摸底测试。</span>' +
               '<button type="button" id="cancel-retake-btn" class="btn btn-secondary btn-sm">返回查看上次报告</button>' +
             '</div>'
           : '') +
@@ -1159,7 +1197,7 @@
                 '<div class="flex-between flex-wrap gap-sm mb-xs">' +
                   '<span class="text-sm font-bold">作答进度：已答 ' + answeredCount + ' / ' + questions.length + ' 题 (' + pctDone + '%)</span>' +
                   '<button type="button" id="toggle-exam-mode-btn" class="btn btn-ghost btn-sm no-lookup">' +
-                    (viewAllMode ? '🎯 切换为逐题专注模式' : '📜 切换为全卷一览模式') +
+                    (viewAllMode ? '切换为逐题专注模式' : '切换为全卷一览模式') +
                   '</button>' +
                 '</div>' +
                 '<div class="progress-track"><div class="progress-fill" style="width:' + pctDone + '%"></div></div>' +
@@ -1174,7 +1212,7 @@
           /* Right Question Navigator Card */
           '<div class="card no-lookup" style="position:sticky;top:82px;">' +
             '<div class="card-header">' +
-              '<h3 class="card-title" style="font-size:14.8px;">🧩 题号导航盘</h3>' +
+              '<h3 class="card-title" style="font-size:14.8px;">题号导航盘</h3>' +
               '<span class="badge badge-outline">' + answeredCount + '/' + questions.length + '</span>' +
             '</div>' +
             '<div class="card-body">' +
@@ -1193,7 +1231,7 @@
                 '当前梯度：<strong>' + esc(curTierMeta.code) + '</strong>（全卷覆盖 A2 高中 → C2 雅思8分 5个梯度）' +
               '</div>' +
               '<button type="button" id="submit-diag-btn" class="btn btn-emerald" style="width:100%;">' +
-                '🚀 交卷并生成冲8诊断报告' +
+                '交卷并生成冲8诊断报告' +
               '</button>' +
             '</div>' +
           '</div>' +
@@ -1412,7 +1450,7 @@
         '<div class="card">' +
           '<div class="card-header">' +
             '<div>' +
-              '<h2 class="card-title">⏰ ' + esc(currentPlan.name) + ' — 分阶段每日作息执行表</h2>' +
+              '<h2 class="card-title">' + esc(currentPlan.name) + ' — 分阶段每日作息执行表</h2>' +
               '<p class="text-xs text-muted mt-xs">适合人群：' + esc(currentPlan.targetUser || '') + '</p>' +
             '</div>' +
             '<button type="button" class="btn btn-gold btn-sm no-lookup" id="plan-start-course-btn">立即按此方案开始上课 →</button>' +
@@ -1423,7 +1461,7 @@
                   const routines = Array.isArray(phaseObj.dailyRoutine) ? phaseObj.dailyRoutine : [];
                   return (
                     '<div class="mb-lg">' +
-                      '<h3 style="font-size:15.8px;color:var(--navy);" class="mb-sm">🚩 ' + esc(phaseObj.phase || '') + '</h3>' +
+                      '<h3 style="font-size:15.8px;color:var(--navy);" class="mb-sm">' + esc(phaseObj.phase || '') + '</h3>' +
                       '<div class="table-responsive" style="border:1px solid var(--border-color);border-radius:var(--radius-md);">' +
                         '<table class="data-table">' +
                           '<thead>' +

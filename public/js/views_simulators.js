@@ -346,7 +346,7 @@
     } catch (err) {
       container.innerHTML =
         '<div class="callout callout-rose">' +
-          '<div class="callout-title">⚠️ 无法加载长难句手术室数据</div>' +
+          '<div class="callout-title">无法加载长难句手术室数据</div>' +
           '<p>' + esc(err.message) + '</p>' +
         '</div>';
       return;
@@ -359,7 +359,7 @@
     if (!allSentences.length) {
       container.innerHTML =
         '<div class="empty-state">' +
-          '<h3>✂️ 长难句手术室语料正在准备中</h3>' +
+          '<h3> 长难句手术室语料正在准备中</h3>' +
           '<p class="mt-xs">本地长难句 JSON 尚未写入词条，请稍后刷新重试。</p>' +
         '</div>';
       return;
@@ -428,7 +428,7 @@
         '<div class="page-header">' +
           '<div>' +
             '<div class="flex items-center gap-sm flex-wrap">' +
-              '<h1 class="page-title">✂️ ' + esc((labRes && labRes.title) || '雅思长难句解剖手术室') + '</h1>' +
+              '<h1 class="page-title"> ' + esc((labRes && labRes.title) || '雅思长难句解剖手术室') + '</h1>' +
               '<span class="badge badge-emerald">已攻克 ' + solvedCount + ' / ' + allSentences.length + ' 句</span>' +
             '</div>' +
             '<p class="page-subtitle">' +
@@ -436,7 +436,7 @@
             '</p>' +
           '</div>' +
           (labRes && labRes.sourceAttribution
-            ? '<span class="badge badge-outline" title="' + esc(labRes.sourceAttribution) + '">📚 开源语料精校</span>'
+            ? '<span class="badge badge-outline" title="' + esc(labRes.sourceAttribution) + '">开源语料精校</span>'
             : '') +
         '</div>' +
 
@@ -501,9 +501,9 @@
               '<span class="badge badge-outline">' + wordTotal + ' 词</span>' +
             '</div>' +
             '<div class="flex items-center gap-xs flex-wrap">' +
-              '<button type="button" class="tts-btn" data-ss-speak="en-GB" data-rate="1">🇬🇧 英音朗读</button>' +
-              '<button type="button" class="tts-btn" data-ss-speak="en-US" data-rate="1">🇺🇸 美音朗读</button>' +
-              '<button type="button" class="tts-btn" data-ss-speak="en-GB" data-rate="0.8">🐢 0.8x 慢速跟读</button>' +
+              '<button type="button" class="tts-btn" data-ss-speak="en-GB" data-rate="1">UK 英音朗读</button>' +
+              '<button type="button" class="tts-btn" data-ss-speak="en-US" data-rate="1">US 美音朗读</button>' +
+              '<button type="button" class="tts-btn" data-ss-speak="en-GB" data-rate="0.8">0.8x 慢速跟读</button>' +
               '<button type="button" class="btn btn-ghost btn-sm" id="ss-stop-tts">⏹ 停止</button>' +
             '</div>' +
           '</div>' +
@@ -512,31 +512,31 @@
           '<div id="ss-sentence-display" class="surgery-text" style="padding:14px 16px;background:var(--bg-surface-alt);border-radius:var(--radius-md);border:1px solid var(--border-color);">' +
             buildSurgicalSentenceHtml(sent, state.showTrunk, state.showClauses) +
           '</div>' +
-          '<div class="text-xs text-muted mt-xs no-lookup">💡 提示：先盲读找主句谓语动词，再依次打开下方手术开关核对；点击句中任意英文单词可即刻查词并加入生词本。</div>' +
+          '<div class="text-xs text-muted mt-xs no-lookup">提示：先盲读找主句谓语动词，再依次打开下方手术开关核对；点击句中任意英文单词可即刻查词并加入生词本。</div>' +
 
           /* 4 Interactive Surgical Switches */
           '<div class="surgery-toggle-bar mt-md no-lookup">' +
             '<button type="button" class="surgery-toggle-btn' + (state.showTrunk ? ' active' : '') + '" data-ss-toggle="showTrunk">' +
-              '🎯 高亮主句主干 SVO' +
+              '高亮主句主干 SVO' +
             '</button>' +
             '<button type="button" class="surgery-toggle-btn' + (state.showClauses ? ' active' : '') + '" data-ss-toggle="showClauses">' +
-              '🧩 拆解从句与修饰语 (' + ((sent.clauses && sent.clauses.length) || 0) + '处)' +
+              '拆解从句与修饰语 (' + ((sent.clauses && sent.clauses.length) || 0) + '处)' +
             '</button>' +
             '<button type="button" class="surgery-toggle-btn' + (state.showTranslation ? ' active' : '') + '" data-ss-toggle="showTranslation">' +
-              '🇨🇳 查看全文精译' +
+              ' 查看全文精译' +
             '</button>' +
             '<button type="button" class="surgery-toggle-btn' + (state.showTakeaway ? ' active' : '') + '" data-ss-toggle="showTakeaway">' +
-              '✍️ 8分写作句模提炼' +
+              '8分写作句模提炼' +
             '</button>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="ss-toggle-all">' +
-              (allToggledOn ? '🙈 收起全部解析（回到盲读）' : '✨ 一键展开四维拆解') +
+              (allToggledOn ? '收起全部解析（回到盲读）' : '一键展开四维拆解') +
             '</button>' +
           '</div>' +
 
           /* Revealed Panel 1: Trunk SVO */
           (state.showTrunk && sent.trunk
             ? '<div class="callout callout-info mt-md">' +
-                '<div class="callout-title">🎯 第一刀：剥离修饰，锁定主句核心骨架 (SVO Trunk)</div>' +
+                '<div class="callout-title">第一刀：剥离修饰，锁定主句核心骨架 (SVO Trunk)</div>' +
                 '<div class="flex flex-wrap items-center gap-sm mt-xs mb-xs font-serif" style="font-size:16px;">' +
                   '<span class="hl-subject"><span class="svo-tag svo-tag-s">S 主语</span>' + esc(sent.trunk.subject) + '</span>' +
                   '<span class="text-muted">+</span>' +
@@ -552,7 +552,7 @@
           /* Revealed Panel 2: Clauses Step-by-Step */
           (state.showClauses && Array.isArray(sent.clauses) && sent.clauses.length
             ? '<div class="mt-md">' +
-                '<div class="text-sm font-bold mb-xs">🧩 第二刀：逐层剥离从句与后置修饰成分</div>' +
+                '<div class="text-sm font-bold mb-xs">第二刀：逐层剥离从句与后置修饰成分</div>' +
                 '<div class="flex-col gap-sm">' +
                   sent.clauses.map(function (cl, cIdx) {
                     const colorIdx = cIdx % 4;
@@ -560,10 +560,10 @@
                       '<div class="clause-step-card clause-color-' + colorIdx + '">' +
                         '<div class="flex-between flex-wrap gap-xs mb-xs no-lookup">' +
                           '<span class="badge badge-gold">切分 #' + (cIdx + 1) + ' · ' + esc(cl.type || '修饰结构') + '</span>' +
-                          '<button type="button" class="tts-btn" data-ss-clause-tts="' + cIdx + '">🔊 朗读此分句</button>' +
+                          '<button type="button" class="tts-btn" data-ss-clause-tts="' + cIdx + '">朗读此分句</button>' +
                         '</div>' +
                         '<div class="font-serif font-bold" style="font-size:15.5px;">' + esc(cl.text || '') + '</div>' +
-                        '<div class="text-sm text-secondary mt-xs">🇨🇳 ' + esc(cl.zh || '') + '</div>' +
+                        '<div class="text-sm text-secondary mt-xs"> ' + esc(cl.zh || '') + '</div>' +
                       '</div>'
                     );
                   }).join('') +
@@ -574,7 +574,7 @@
           /* Revealed Panel 3: Full Translation */
           (state.showTranslation && sent.fullTranslation
             ? '<div class="callout callout-emerald mt-md">' +
-                '<div class="callout-title">🇨🇳 全文学术信达雅精译</div>' +
+                '<div class="callout-title"> 全文学术信达雅精译</div>' +
                 '<p class="text-sm">' + esc(sent.fullTranslation) + '</p>' +
               '</div>'
             : '') +
@@ -583,8 +583,8 @@
           (state.showTakeaway && sent.writingTakeaway
             ? '<div class="callout callout-gold mt-md">' +
                 '<div class="flex-between flex-wrap gap-xs mb-xs no-lookup">' +
-                  '<div class="callout-title" style="margin-bottom:0;">✍️ 第三刀：反哺雅思写作 8.0 句式模板提炼</div>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="ss-copy-template">📋 复制写作句模</button>' +
+                  '<div class="callout-title" style="margin-bottom:0;">第三刀：反哺雅思写作 8.0 句式模板提炼</div>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" id="ss-copy-template">复制写作句模</button>' +
                 '</div>' +
                 '<div class="text-sm" style="white-space:pre-line;">' + esc(sent.writingTakeaway) + '</div>' +
               '</div>'
@@ -595,11 +595,11 @@
         (checkQ
           ? '<div class="card no-lookup">' +
               '<div class="card-header">' +
-                '<h2 class="card-title">⚡ 随堂主干快检（检验你是否真正抓准了核心结构）</h2>' +
+                '<h2 class="card-title">随堂主干快检（检验你是否真正抓准了核心结构）</h2>' +
                 (hasAnsweredQuiz
                   ? (selectedAnsIdx === correctIdx
-                      ? '<span class="badge badge-emerald">✅ 本句已通关</span>'
-                      : '<span class="badge badge-rose">⚠️ 请对照解析复盘</span>')
+                      ? '<span class="badge badge-emerald">本句已通关</span>'
+                      : '<span class="badge badge-rose">请对照解析复盘</span>')
                   : '<span class="badge badge-outline">点击选项即刻判分</span>') +
               '</div>' +
               '<div class="card-body">' +
@@ -623,7 +623,7 @@
                 (hasAnsweredQuiz
                   ? '<div class="callout ' + (selectedAnsIdx === correctIdx ? 'callout-emerald' : 'callout-rose') + ' mt-md">' +
                       '<div class="callout-title">' +
-                        (selectedAnsIdx === correctIdx ? '🎉 一刀命中主干！' : '💡 别灰心，看人话拆解怎么避坑：') +
+                        (selectedAnsIdx === correctIdx ? '一刀命中主干！' : '别灰心，看人话拆解怎么避坑：') +
                       '</div>' +
                       '<p class="text-sm">' + esc(checkQ.explanation || '') + '</p>' +
                       (currentIndexInFiltered < filtered.length - 1
@@ -865,7 +865,7 @@
     } catch (err) {
       container.innerHTML =
         '<div class="callout callout-rose">' +
-          '<div class="callout-title">⚠️ 无法加载阅读真题机考数据</div>' +
+          '<div class="callout-title">无法加载阅读真题机考数据</div>' +
           '<p>' + esc(err.message) + '</p>' +
         '</div>';
       return;
@@ -878,7 +878,7 @@
     if (!passages.length) {
       container.innerHTML =
         '<div class="empty-state">' +
-          '<h3>📖 阅读机考篇章正在准备中</h3>' +
+          '<h3>阅读机考篇章正在准备中</h3>' +
           '<p class="mt-xs">本地阅读模考数据尚未就绪，请稍后刷新重试。</p>' +
         '</div>';
       return;
@@ -957,13 +957,13 @@
             state.remainingSec -= 1;
             updateTimerDomOnly();
             if (state.remainingSec === 180) {
-              App.toast('⏰ 距离建议交卷时间仅剩 3 分钟，请检查未填题号！', 'warning');
+              App.toast('距离建议交卷时间仅剩 3 分钟，请检查未填题号！', 'warning');
             }
           } else {
             stopReadingTimer();
             state.timerRunning = false;
             updateTimerDomOnly();
-            App.toast('⏰ 本篇建议计时结束！您可以点击「交卷并查看8.5分精析」。', 'info');
+            App.toast('本篇建议计时结束！您可以点击「交卷并查看8.5分精析」。', 'info');
           }
         }, 1000);
       }
@@ -984,7 +984,7 @@
           '</div>' +
           '<h2 style="font-size:21px;font-family:var(--font-serif);">' + esc(passage.title) + '</h2>' +
           (passage.sourceAttribution
-            ? '<div class="text-xs text-muted mt-xs no-lookup">📚 ' + esc(passage.sourceAttribution) + ' · 单击/双击任意英文词即查释义，拖选词句后点顶部「荧光笔」可高亮标记</div>'
+            ? '<div class="text-xs text-muted mt-xs no-lookup">' + esc(passage.sourceAttribution) + ' · 单击/双击任意英文词即查释义，拖选词句后点顶部「荧光笔」可高亮标记</div>'
             : '') +
         '</div>' +
         paras.map(function (para) {
@@ -1001,13 +1001,13 @@
                   '<span class="cd-para-badge">' + esc(lbl) + '</span>' +
                   '<span class="text-xs font-bold text-muted" style="font-family:var(--font-sans);">Paragraph ' + esc(lbl) + '</span>' +
                   (isEvFocus
-                    ? '<span class="badge badge-emerald" style="margin-left:8px;">🎯 第 ' + esc(state.activeEvidence.qNum) + ' 题原文出题证据句</span>'
+                    ? '<span class="badge badge-emerald" style="margin-left:8px;">第 ' + esc(state.activeEvidence.qNum) + ' 题原文出题证据句</span>'
                     : '') +
                 '</div>' +
                 '<div class="flex items-center gap-xs">' +
-                  '<button type="button" class="btn btn-ghost btn-sm" style="font-family:var(--font-sans);padding:2px 8px;font-size:11.5px;" data-para-tts="' + esc(lbl) + '">🔊 朗读本段</button>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" style="font-family:var(--font-sans);padding:2px 8px;font-size:11.5px;" data-para-tts="' + esc(lbl) + '">朗读本段</button>' +
                   '<button type="button" class="btn btn-ghost btn-sm" style="font-family:var(--font-sans);padding:2px 8px;font-size:11.5px;" data-para-note="' + esc(lbl) + '">' +
-                    (noteText ? '📝 修改段意批注' : '📝 记段意') +
+                    (noteText ? '修改段意批注' : '记段意') +
                   '</button>' +
                 '</div>' +
               '</div>' +
@@ -1015,10 +1015,10 @@
                 buildReadingParagraphHtml(para.en, evQuotes, usrHls) +
               '</div>' +
               (noteText
-                ? '<div class="cd-para-note no-lookup"><strong>📌 段落笔记 (' + esc(lbl) + ')：</strong>' + esc(noteText) + '</div>'
+                ? '<div class="cd-para-note no-lookup"><strong>段落笔记 (' + esc(lbl) + ')：</strong>' + esc(noteText) + '</div>'
                 : '') +
               (state.showBilingualZh && para.zh
-                ? '<div class="cd-para-zh no-lookup"><strong>🇨🇳 精读参考译文：</strong>' + esc(para.zh) + '</div>'
+                ? '<div class="cd-para-zh no-lookup"><strong> 精读参考译文：</strong>' + esc(para.zh) + '</div>'
                 : '') +
             '</div>'
           );
@@ -1038,7 +1038,7 @@
         btn.addEventListener('click', function () {
           const lbl = btn.getAttribute('data-para-note');
           const prev = state.paraNotes[lbl] || '';
-          App.openModal('📝 Paragraph ' + lbl + ' 结构与段意速记', (
+          App.openModal('Paragraph ' + lbl + ' 结构与段意速记', (
             '<p class="text-sm text-muted mb-sm">做 List of Headings 和段落信息匹配题时，养成用 5~10 个字概括本段核心转折的好习惯：</p>' +
             '<textarea id="cd-modal-note-input" class="textarea" placeholder="例如：无损3D CT技术揭开内部30枚齿轮与操作铭文...">' + esc(prev) + '</textarea>'
           ), {
@@ -1092,13 +1092,13 @@
         '<div class="page-header">' +
           '<div>' +
             '<div class="flex items-center gap-sm flex-wrap">' +
-              '<h1 class="page-title">📖 雅思学术阅读 CD-IELTS 全真双栏机考舱</h1>' +
+              '<h1 class="page-title">雅思学术阅读 CD-IELTS 全真双栏机考舱</h1>' +
               '<span class="badge badge-navy">' + passages.length + ' 篇 C1/C2 精校模拟篇章</span>' +
             '</div>' +
             '<p class="page-subtitle">1:1 还原雅思机考左文右题同屏体验 · 支持荧光笔划词标记、单词即点即查、交卷后一键滚动定位原文证据句与同义替换表</p>' +
           '</div>' +
           '<button type="button" class="btn btn-secondary btn-sm no-lookup" id="cd-toggle-cards-btn">' +
-            (state.showSelectorCards ? '🔼 收起题库选篇栏（专注机考）' : '🔽 展开全部 ' + passages.length + ' 篇题库卡片') +
+            (state.showSelectorCards ? '收起题库选篇栏（专注机考）' : '展开全部 ' + passages.length + ' 篇题库卡片') +
           '</button>' +
         '</div>' +
 
@@ -1123,7 +1123,7 @@
                       '<div class="text-xs text-muted mt-xs">' + esc(psg.topic || '') + '</div>' +
                     '</div>' +
                     '<div class="flex-between text-xs text-muted" style="border-top:1px solid var(--border-color);padding-top:7px;width:100%;">' +
-                      '<span>⏱ ' + (psg.recommendedMinutes || 20) + ' 分钟 · ' + qLen + ' 题</span>' +
+                      '<span>' + (psg.recommendedMinutes || 20) + ' 分钟 · ' + qLen + ' 题</span>' +
                       '<span title="' + esc(psg.sourceAttribution || '') + '">开源精校 ↗</span>' +
                     '</div>' +
                   '</button>'
@@ -1142,7 +1142,7 @@
             '</select>' +
 
             '<div class="cd-timer-box">' +
-              '<span>⏱</span>' +
+              '<span></span>' +
               '<span id="cd-timer-digits" class="cd-timer-digits' + (state.remainingSec <= 180 ? ' urgent' : '') + '">' + formatMMSS(state.remainingSec) + '</span>' +
               '<button type="button" class="btn btn-gold btn-sm" style="padding:3px 9px;font-size:12px;" id="cd-timer-toggle">' +
                 (state.timerRunning ? '⏸ 暂停' : '▶ 开始计时') +
@@ -1152,15 +1152,15 @@
           '</div>' +
 
           '<div class="flex items-center gap-xs flex-wrap">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="cd-font-cycle-btn" title="切换阅读区字号">🔤 ' + FONT_SIZES[state.fontSizeIndex].label + '</button>' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="cd-highlight-btn" title="先在左侧文章拖选词句，再点击此按钮涂上荧光笔">🖍️ 荧光笔标记</button>' +
-            '<button type="button" class="btn btn-ghost btn-sm" style="color:#e2e8f0;" id="cd-clear-hl-btn" title="清除本篇荧光笔标记">🧹 清标记</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="cd-font-cycle-btn" title="切换阅读区字号">' + FONT_SIZES[state.fontSizeIndex].label + '</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="cd-highlight-btn" title="先在左侧文章拖选词句，再点击此按钮涂上荧光笔">荧光笔标记</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" style="color:#e2e8f0;" id="cd-clear-hl-btn" title="清除本篇荧光笔标记">清标记</button>' +
             '<button type="button" class="btn ' + (state.showBilingualZh ? 'btn-gold' : 'btn-secondary') + ' btn-sm" id="cd-bilingual-btn">' +
-              (state.showBilingualZh ? '🇨🇳 隐藏译文' : '🇨🇳 精读对照开关') +
+              (state.showBilingualZh ? ' 隐藏译文' : ' 精读对照开关') +
             '</button>' +
             (!state.submitted
-              ? '<button type="button" class="btn btn-emerald btn-sm" id="cd-submit-btn">✅ 交卷并查看8.5分精析 (' + answeredCount + '/' + questions.length + ')</button>'
-              : '<button type="button" class="btn btn-rose btn-sm" id="cd-redo-btn">🔄 重做本篇模考</button>') +
+              ? '<button type="button" class="btn btn-emerald btn-sm" id="cd-submit-btn">交卷并查看8.5分精析 (' + answeredCount + '/' + questions.length + ')</button>'
+              : '<button type="button" class="btn btn-rose btn-sm" id="cd-redo-btn">重做本篇模考</button>') +
           '</div>' +
         '</div>' +
 
@@ -1175,13 +1175,13 @@
                       '<span style="font-size:10px;font-weight:700;">预估Band</span>' +
                     '</div>' +
                     '<div>' +
-                      '<h3 style="font-size:18px;">🎯 本篇阅读模考成绩单：答对 <span style="color:var(--emerald);">' + correctCount + ' / ' + questions.length + '</span> 题（正确率 ' + Math.round((correctCount / Math.max(1, questions.length)) * 100) + '%）</h3>' +
-                      '<p class="text-sm text-secondary mt-xs">用时 ' + formatMMSS(elapsedSec) + ' · 已为您开启<strong>「🔍 一键定位原文证据」</strong>与<strong>「剑桥同义替换复盘表」</strong>，点击右侧任一题目的定位按钮即可联动左侧高亮脉冲！</p>' +
+                      '<h3 style="font-size:18px;">本篇阅读模考成绩单：答对 <span style="color:var(--emerald);">' + correctCount + ' / ' + questions.length + '</span> 题（正确率 ' + Math.round((correctCount / Math.max(1, questions.length)) * 100) + '%）</h3>' +
+                      '<p class="text-sm text-secondary mt-xs">用时 ' + formatMMSS(elapsedSec) + ' · 已为您开启<strong>「一键定位原文证据」</strong>与<strong>「剑桥同义替换复盘表」</strong>，点击右侧任一题目的定位按钮即可联动左侧高亮脉冲！</p>' +
                     '</div>' +
                   '</div>' +
                   '<div class="flex gap-xs flex-wrap">' +
                     '<button type="button" class="btn btn-secondary btn-sm" id="cd-post-bilingual-btn">' +
-                      (state.showBilingualZh ? '隐藏左栏分段精译' : '🇨🇳 展开左栏全文双语对照') +
+                      (state.showBilingualZh ? '隐藏左栏分段精译' : ' 展开左栏全文双语对照') +
                     '</button>' +
                   '</div>' +
                 '</div>' +
@@ -1189,7 +1189,7 @@
                 (paraphraseTable.length
                   ? '<details class="mt-md" open>' +
                       '<summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:14.5px;padding:8px 0;">' +
-                        '🔁 本题剑桥同义替换复盘表（共 ' + paraphraseTable.length + ' 组阅读 8.5 分核心同意改写，点击折叠/展开）' +
+                        '本题剑桥同义替换复盘表（共 ' + paraphraseTable.length + ' 组阅读 8.5 分核心同意改写，点击折叠/展开）' +
                       '</summary>' +
                       '<div class="table-responsive mt-xs" style="border:1px solid var(--border-color);border-radius:var(--radius-md);">' +
                         '<table class="data-table">' +
@@ -1198,8 +1198,8 @@
                             paraphraseTable.map(function (row, rIdx) {
                               return (
                                 '<tr>' +
-                                  '<td class="font-serif"><strong>' + esc(row.inQuestion || '') + '</strong> <button type="button" class="tts-btn" style="padding:1px 6px;font-size:11px;" data-pt-q="' + rIdx + '">🔊</button></td>' +
-                                  '<td class="font-serif" style="color:var(--emerald);"><strong>' + esc(row.inPassage || '') + '</strong> <button type="button" class="tts-btn" style="padding:1px 6px;font-size:11px;" data-pt-p="' + rIdx + '">🔊</button></td>' +
+                                  '<td class="font-serif"><strong>' + esc(row.inQuestion || '') + '</strong> <button type="button" class="tts-btn" style="padding:1px 6px;font-size:11px;" data-pt-q="' + rIdx + '">朗读</button></td>' +
+                                  '<td class="font-serif" style="color:var(--emerald);"><strong>' + esc(row.inPassage || '') + '</strong> <button type="button" class="tts-btn" style="padding:1px 6px;font-size:11px;" data-pt-p="' + rIdx + '">朗读</button></td>' +
                                   '<td class="text-sm text-secondary">' + esc(row.meaning || '') + '</td>' +
                                 '</tr>'
                               );
@@ -1335,12 +1335,12 @@
                     (state.submitted
                       ? '<div class="flex items-center gap-xs">' +
                           (isOk
-                            ? '<span class="badge badge-emerald">✅ 正确</span>'
-                            : '<span class="badge badge-rose">❌ 错误</span>') +
+                            ? '<span class="badge badge-emerald">正确</span>'
+                            : '<span class="badge badge-rose">错误</span>') +
                           (q.locateParagraph
                             ? '<button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px;font-size:12px;"' +
                                 ' data-cd-locate="' + esc(q.id) + '" data-cd-qnum="' + (qIdx + 1) + '">' +
-                                '🔍 定位原文证据 (段 ' + esc(q.locateParagraph) + ')' +
+                                '定位原文证据 (段 ' + esc(q.locateParagraph) + ')' +
                               '</button>'
                             : '') +
                         '</div>'
@@ -1372,7 +1372,7 @@
             (!state.submitted
               ? '<div class="mt-md no-lookup">' +
                   '<button type="button" class="btn btn-emerald btn-lg" style="width:100%;" id="cd-bottom-submit-btn">' +
-                    '✅ 完成作答，立即交卷查看 8.5 分逐题精析' +
+                    '完成作答，立即交卷查看 8.5 分逐题精析' +
                   '</button>' +
                 '</div>'
               : '') +
@@ -1427,7 +1427,7 @@
       if (fontBtn) {
         fontBtn.addEventListener('click', function () {
           state.fontSizeIndex = (state.fontSizeIndex + 1) % FONT_SIZES.length;
-          fontBtn.textContent = '🔤 ' + FONT_SIZES[state.fontSizeIndex].label;
+          fontBtn.textContent = '' + FONT_SIZES[state.fontSizeIndex].label;
           const leftEl = document.getElementById('cd-reading-left');
           if (leftEl) leftEl.style.fontSize = FONT_SIZES[state.fontSizeIndex].px;
         });
@@ -1462,7 +1462,7 @@
           }
           sel.removeAllRanges();
           renderLeftPassageInner(passage);
-          App.toast('🖍️ 已在 Paragraph ' + lbl + ' 添加荧光笔高亮标记', 'success');
+          App.toast('已在 Paragraph ' + lbl + ' 添加荧光笔高亮标记', 'success');
         });
       }
 
@@ -1505,7 +1505,7 @@
           band: Number(band)
         });
         renderReadingFull();
-        App.toast('🎉 交卷成功！本篇得分 ' + finalCorrect + '/' + questions.length + '（预估 Band ' + band + '）', 'success');
+        App.toast('交卷成功！本篇得分 ' + finalCorrect + '/' + questions.length + '（预估 Band ' + band + '）', 'success');
       }
 
       const subBtn = document.getElementById('cd-submit-btn');
@@ -1529,7 +1529,7 @@
           if (v !== undefined && String(v).trim() !== '') cnt++;
         });
         const sb = document.getElementById('cd-submit-btn');
-        if (sb) sb.textContent = '✅ 交卷并查看8.5分精析 (' + cnt + '/' + questions.length + ')';
+        if (sb) sb.textContent = '交卷并查看8.5分精析 (' + cnt + '/' + questions.length + ')';
       }
 
       container.querySelectorAll('[data-cd-choice]').forEach(function (btn) {
@@ -1627,9 +1627,9 @@
 
   function formatAccentBadge(accent) {
     const a = String(accent || 'en-GB').toLowerCase();
-    if (a.includes('au')) return '🇦🇺 澳音 AU';
-    if (a.includes('us')) return '🇺🇸 美音 US';
-    return '🇬🇧 英音 UK';
+    if (a.includes('au')) return 'AU 澳音 AU';
+    if (a.includes('us')) return 'US 美音';
+    return 'UK 英音';
   }
 
   window.Views.renderListening = async function (container, params) {
@@ -1660,7 +1660,7 @@
     } catch (err) {
       container.innerHTML =
         '<div class="callout callout-rose">' +
-          '<div class="callout-title">⚠️ 无法加载听力模考数据</div>' +
+          '<div class="callout-title">无法加载听力模考数据</div>' +
           '<p>' + esc(err.message) + '</p>' +
         '</div>';
       return;
@@ -1673,7 +1673,7 @@
     if (!units.length) {
       container.innerHTML =
         '<div class="empty-state">' +
-          '<h3>🎧 听力精听单元正在准备中</h3>' +
+          '<h3>听力精听单元正在准备中</h3>' +
           '<p class="mt-xs">本地听力模考数据尚未就绪，请稍后刷新重试。</p>' +
         '</div>';
       return;
@@ -1758,7 +1758,7 @@
       const speakerEl = document.getElementById('ls-current-speaker');
       if (speakerEl) {
         speakerEl.textContent = curTurn.speaker
-          ? ('🎙️ ' + curTurn.speaker + ' (' + formatAccentBadge(curTurn.accent) + ')')
+          ? ('' + curTurn.speaker + ' (' + formatAccentBadge(curTurn.accent) + ')')
           : '就绪';
       }
 
@@ -1809,13 +1809,13 @@
         '<div class="page-header">' +
           '<div>' +
             '<div class="flex items-center gap-sm flex-wrap">' +
-              '<h1 class="page-title">🎧 雅思听力多角色精听与王陆陷阱模考舱</h1>' +
+              '<h1 class="page-title">雅思听力多角色精听与王陆陷阱模考舱</h1>' +
               '<span class="badge badge-navy">Part 1–4 全场景覆盖 (' + units.length + '套)</span>' +
             '</div>' +
             '<p class="page-subtitle">分角色英/美/澳多口音连续语音合成 · 支持 0.8x–1.5x 变速、盲听模糊开关、单句点读跟读与王陆改口陷阱拆解</p>' +
           '</div>' +
           '<button type="button" class="btn btn-secondary btn-sm no-lookup" id="ls-toggle-selector">' +
-            (state.showSelector ? '🔼 收起单元卡片' : '🔽 展开 Part 1–4 单元卡片') +
+            (state.showSelector ? '收起单元卡片' : '展开 Part 1–4 单元卡片') +
           '</button>' +
         '</div>' +
 
@@ -1839,7 +1839,7 @@
                       '<div class="text-xs text-muted mt-xs">' + esc((u.scenario || '').slice(0, 68)) + ((u.scenario || '').length > 68 ? '...' : '') + '</div>' +
                     '</div>' +
                     '<div class="flex-between text-xs text-muted" style="border-top:1px solid var(--border-color);padding-top:7px;width:100%;">' +
-                      '<span>🎙️ ' + (Array.isArray(u.transcript) ? u.transcript.length : 0) + ' 句对话 · ' + (Array.isArray(u.questions) ? u.questions.length : 0) + ' 题</span>' +
+                      '<span>' + (Array.isArray(u.transcript) ? u.transcript.length : 0) + ' 句对话 · ' + (Array.isArray(u.questions) ? u.questions.length : 0) + ' 题</span>' +
                       '<span title="' + esc(u.sourceAttribution || '') + '">王陆陷阱精校</span>' +
                     '</div>' +
                   '</button>'
@@ -1852,7 +1852,7 @@
         '<div class="audio-player-bar mb-md no-lookup">' +
           '<div class="flex items-center gap-xs flex-wrap">' +
             '<button type="button" class="btn btn-emerald btn-sm" id="ls-play-pause-btn">▶ 播放多角色音频</button>' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="ls-replay-turn-btn" title="重听当前高亮句子">🔁 重播当前句</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="ls-replay-turn-btn" title="重听当前高亮句子">重播当前句</button>' +
             '<button type="button" class="btn btn-ghost btn-sm" style="color:#e2e8f0;" id="ls-prev-turn-btn" title="上一句">⏮</button>' +
             '<button type="button" class="btn btn-ghost btn-sm" style="color:#e2e8f0;" id="ls-next-turn-btn" title="下一句">⏭</button>' +
             '<button type="button" class="btn btn-ghost btn-sm" style="color:#fca5a5;" id="ls-stop-btn" title="停止播放">⏹ 停止</button>' +
@@ -1860,7 +1860,7 @@
 
           '<div style="flex:1;min-width:210px;">' +
             '<div class="flex-between text-xs mb-xs" style="color:#dbeafe;">' +
-              '<span id="ls-current-speaker">🎙️ ' + esc(curTurn.speaker ? (curTurn.speaker + ' (' + formatAccentBadge(curTurn.accent) + ')') : '准备就绪') + '</span>' +
+              '<span id="ls-current-speaker">' + esc(curTurn.speaker ? (curTurn.speaker + ' (' + formatAccentBadge(curTurn.accent) + ')') : '准备就绪') + '</span>' +
               '<strong id="ls-turn-counter">Turn ' + (transcript.length ? state.currentTurnIdx + 1 : 0) + ' / ' + transcript.length + '</strong>' +
             '</div>' +
             '<div class="progress-track" id="ls-progress-track" style="background:rgba(255,255,255,0.18);cursor:pointer;" title="点击进度条可跳转对话位置">' +
@@ -1884,12 +1884,12 @@
         /* Scenario Callout & View Mode Switch */
         '<div class="flex-between flex-wrap gap-sm mb-md no-lookup">' +
           '<div class="text-sm text-secondary" style="max-width:780px;">' +
-            '<strong>🎬 场景导读：</strong>' + esc(unit.scenario || unit.title) +
+            '<strong>场景导读：</strong>' + esc(unit.scenario || unit.title) +
           '</div>' +
           '<div class="pill-group">' +
-            '<button type="button" class="pill-btn' + (state.layoutMode === 'split' ? ' active' : '') + '" data-ls-layout="split">🖥️ 双栏联动同屏</button>' +
-            '<button type="button" class="pill-btn' + (state.layoutMode === 'exam' ? ' active' : '') + '" data-ls-layout="exam">📝 专注做题模考区</button>' +
-            '<button type="button" class="pill-btn' + (state.layoutMode === 'transcript' ? ' active' : '') + '" data-ls-layout="transcript">🎧 沉浸逐句精听区</button>' +
+            '<button type="button" class="pill-btn' + (state.layoutMode === 'split' ? ' active' : '') + '" data-ls-layout="split">双栏联动同屏</button>' +
+            '<button type="button" class="pill-btn' + (state.layoutMode === 'exam' ? ' active' : '') + '" data-ls-layout="exam">专注做题模考区</button>' +
+            '<button type="button" class="pill-btn' + (state.layoutMode === 'transcript' ? ' active' : '') + '" data-ls-layout="transcript">沉浸逐句精听区</button>' +
           '</div>' +
         '</div>' +
 
@@ -1900,18 +1900,18 @@
           (showExamCol
             ? '<div class="' + (state.layoutMode === 'split' ? 'split-right' : 'card card-body') + '" style="font-family:var(--font-sans);">' +
                 '<div class="flex-between flex-wrap gap-xs mb-md no-lookup" style="padding-bottom:10px;border-bottom:1px solid var(--border-color);">' +
-                  '<h2 class="card-title">📝 做题模考区 (' + questions.length + ' 题)</h2>' +
+                  '<h2 class="card-title">做题模考区 (' + questions.length + ' 题)</h2>' +
                   (!state.submitted
                     ? '<button type="button" class="btn btn-primary btn-sm" id="ls-quick-blind-btn" title="做题时开启右侧英文盲听模糊，模拟真实考场">' +
-                        (state.showEn ? '🙈 一键开启盲听模考' : '👁️ 已开启盲听模式') +
+                        (state.showEn ? '一键开启盲听模考' : '已开启盲听模式') +
                       '</button>'
                     : '<span class="badge badge-emerald">得分 ' + correctCount + ' / ' + questions.length + ' · 预估 Band ' + estBand + '</span>') +
                 '</div>' +
 
                 (state.submitted
                   ? '<div class="callout callout-emerald mb-md no-lookup">' +
-                      '<div class="callout-title">🎯 听力模考成绩：' + correctCount + ' / ' + questions.length + '（预估听力 Band ' + estBand + '）</div>' +
-                      '<p class="text-xs">请重点复盘下方每道题的<strong>「⚠️ 王陆陷阱警示」</strong>——雅思听力 8.5 分不是靠听懂每个生词，而是靠对自我修正、否定排除和单复数的条件反射！</p>' +
+                      '<div class="callout-title">听力模考成绩：' + correctCount + ' / ' + questions.length + '（预估听力 Band ' + estBand + '）</div>' +
+                      '<p class="text-xs">请重点复盘下方每道题的<strong>「王陆陷阱警示」</strong>——雅思听力 8.5 分不是靠听懂每个生词，而是靠对自我修正、否定排除和单复数的条件反射！</p>' +
                     '</div>'
                   : '') +
 
@@ -1965,7 +1965,7 @@
                           '<span class="badge badge-outline">' + (qType === 'MCQ' ? '选择题 MCQ' : '填空题 GAP') + '</span>' +
                         '</div>' +
                         (state.submitted
-                          ? (isOk ? '<span class="badge badge-emerald">✅ 正确</span>' : '<span class="badge badge-rose">❌ 失分</span>')
+                          ? (isOk ? '<span class="badge badge-emerald">正确</span>' : '<span class="badge badge-rose">失分</span>')
                           : '') +
                       '</div>' +
                       '<div class="font-serif" style="font-size:15px;">' + esc(q.prompt || '') + '</div>' +
@@ -1981,7 +1981,7 @@
                             '</div>' +
                             (q.trapNote
                               ? '<div class="callout callout-gold mt-xs" style="padding:10px 13px;font-size:13px;">' +
-                                  '<div class="callout-title" style="font-size:13px;">⚠️ 王陆陷阱警示</div>' +
+                                  '<div class="callout-title" style="font-size:13px;">王陆陷阱警示</div>' +
                                   '<div>' + esc(q.trapNote) + '</div>' +
                                 '</div>'
                               : '') +
@@ -1998,8 +1998,8 @@
 
                 '<div class="flex gap-sm mt-md no-lookup">' +
                   (!state.submitted
-                    ? '<button type="button" class="btn btn-emerald" style="flex:1;" id="ls-submit-btn">✅ 提交答案并查看陷阱精析</button>'
-                    : '<button type="button" class="btn btn-rose" style="flex:1;" id="ls-reset-exam-btn">🔄 清空答案重新模考</button>') +
+                    ? '<button type="button" class="btn btn-emerald" style="flex:1;" id="ls-submit-btn">提交答案并查看陷阱精析</button>'
+                    : '<button type="button" class="btn btn-rose" style="flex:1;" id="ls-reset-exam-btn">清空答案重新模考</button>') +
                 '</div>' +
               '</div>'
             : '') +
@@ -2008,16 +2008,16 @@
           (showTransCol
             ? '<div id="ls-transcript-pane" class="' + (state.layoutMode === 'split' ? 'split-left' : 'card card-body') + '" style="font-family:var(--font-sans);font-size:15px;line-height:1.65;">' +
                 '<div class="flex-between flex-wrap gap-xs mb-md no-lookup" style="padding-bottom:10px;border-bottom:1px solid var(--border-color);">' +
-                  '<h2 class="card-title">🎧 逐句精听与跟读区（点击任意句即刻跳转跟读）</h2>' +
+                  '<h2 class="card-title">逐句精听与跟读区（点击任意句即刻跳转跟读）</h2>' +
                   '<div class="flex flex-wrap gap-xs">' +
                     '<button type="button" class="btn btn-sm ' + (state.showEn ? 'btn-primary' : 'btn-secondary') + '" id="ls-tog-en">' +
-                      (state.showEn ? '👁️ 英文原文：开' : '🙈 盲听模式（英文模糊）') +
+                      (state.showEn ? '英文原文：开' : '盲听模式（英文模糊）') +
                     '</button>' +
                     '<button type="button" class="btn btn-sm ' + (state.showZh ? 'btn-primary' : 'btn-secondary') + '" id="ls-tog-zh">' +
-                      (state.showZh ? '🇨🇳 中文译文：开' : '🇨🇳 中文译文：关') +
+                      (state.showZh ? ' 中文译文：开' : ' 中文译文：关') +
                     '</button>' +
                     '<button type="button" class="btn btn-sm ' + (state.showSignal ? 'btn-gold' : 'btn-secondary') + '" id="ls-tog-sig">' +
-                      (state.showSignal ? '🔔 考点信号解析：开' : '🔔 考点信号：关') +
+                      (state.showSignal ? '考点信号解析：开' : '考点信号：关') +
                     '</button>' +
                   '</div>' +
                 '</div>' +
@@ -2035,13 +2035,13 @@
                             '<span class="badge badge-purple">' + formatAccentBadge(turn.accent) + '</span>' +
                           '</div>' +
                           '<div class="flex items-center gap-xs">' +
-                            '<button type="button" class="tts-btn" data-ls-single="' + tIdx + '" title="仅朗读这一句用于影子跟读">🔊 单句跟读</button>' +
+                            '<button type="button" class="tts-btn" data-ls-single="' + tIdx + '" title="仅朗读这一句用于影子跟读">单句跟读</button>' +
                             '<button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:12px;" data-ls-seek="' + tIdx + '">▶ 从此连播</button>' +
                           '</div>' +
                         '</div>' +
                         '<div class="transcript-en font-serif" style="font-size:15.8px;line-height:1.72;">' + esc(turn.en || '') + '</div>' +
                         (state.showZh && turn.zh
-                          ? '<div class="transcript-zh text-sm text-secondary mt-xs">🇨🇳 ' + esc(turn.zh) + '</div>'
+                          ? '<div class="transcript-zh text-sm text-secondary mt-xs"> ' + esc(turn.zh) + '</div>'
                           : '') +
                         (state.showSignal && turn.keySignal
                           ? '<div class="mt-xs no-lookup" style="background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:6px;padding:7px 10px;font-size:12.6px;color:var(--text-primary);">' +
@@ -2247,7 +2247,7 @@
             band: Number(band)
           });
           renderListeningFull();
-          App.toast('🎉 听力判分完成！答对 ' + score + '/' + questions.length + '（预估 Band ' + band + '）', 'success');
+          App.toast('听力判分完成！答对 ' + score + '/' + questions.length + '（预估 Band ' + band + '）', 'success');
         });
       }
 
@@ -2666,9 +2666,9 @@
     const isCyclic = Boolean(cd.isCyclic || cd.cyclic || cd.cycle);
     return (
       '<div class="flex-between flex-wrap gap-xs mb-xs">' +
-        '<span class="badge badge-navy">⚙️ 工序总步数：' + rawSteps.length + ' Stages</span>' +
+        '<span class="badge badge-navy">工序总步数：' + rawSteps.length + ' Stages</span>' +
         '<span class="badge ' + (isCyclic ? 'badge-emerald' : 'badge-gold') + '">' +
-          (isCyclic ? '🔄 闭环循环流程 (Cyclic Process)' : '➡️ 线性生产/自然流程 (Linear Process)') +
+          (isCyclic ? '闭环循环流程 (Cyclic Process)' : '➡️ 线性生产/自然流程 (Linear Process)') +
         '</span>' +
       '</div>' +
       '<div class="process-flow-grid">' +
@@ -2683,7 +2683,7 @@
             '<div class="process-step-card">' +
               '<div class="flex-between items-center">' +
                 '<span class="badge badge-navy">Step ' + esc(stepNum) + '</span>' +
-                '<span class="font-bold" style="color:var(--gold);font-size:15px;">' + (!isLast ? '→' : (isCyclic ? '↺' : '🏁')) + '</span>' +
+                '<span class="font-bold" style="color:var(--gold);font-size:15px;">' + (!isLast ? '→' : (isCyclic ? '↺' : '')) + '</span>' +
               '</div>' +
               '<div class="font-bold text-sm" style="color:var(--text-primary);">' + esc(title) + '</div>' +
               (desc ? '<div class="text-xs text-secondary" style="line-height:1.5;">' + esc(desc) + '</div>' : '') +
@@ -2816,7 +2816,7 @@
         '<div class="map-panel-card">' +
           '<div class="flex-between items-center">' +
             '<span class="font-bold text-sm">' + esc(pTitle) + '</span>' +
-            '<span class="badge ' + (isAfter ? 'badge-emerald' : 'badge-navy') + '">🧭 N ↑</span>' +
+            '<span class="badge ' + (isAfter ? 'badge-emerald' : 'badge-navy') + '">N ↑</span>' +
           '</div>' +
           '<div class="map-spatial-grid">' +
             cells.map(function (c) {
@@ -2847,7 +2847,7 @@
       '</div>' +
       (Array.isArray(keyChanges) && keyChanges.length
         ? '<div class="mt-sm text-xs text-secondary" style="background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:7px;padding:9px 12px;">' +
-            '<strong>🗺️ 核心空间变迁采分点：</strong>' +
+            '<strong>核心空间变迁采分点：</strong>' +
             keyChanges.map(function (ch) {
               return typeof ch === 'string' ? esc(ch) : esc(ch.change || ch.description || ch.en || '');
             }).join(' ； ') +
@@ -2878,7 +2878,7 @@
 
     return (
       '<div class="sim-chart-box no-lookup">' +
-        (chartTitle ? '<div class="font-bold text-sm mb-xs" style="text-align:center;color:var(--navy);">📊 ' + esc(chartTitle) + '</div>' : '') +
+        (chartTitle ? '<div class="font-bold text-sm mb-xs" style="text-align:center;color:var(--navy);">' + esc(chartTitle) + '</div>' : '') +
         inner +
       '</div>'
     );
@@ -3017,7 +3017,7 @@
               '<span style="font-size:10px;font-weight:700;">Overall</span>' +
             '</div>' +
             '<div>' +
-              '<h3 style="font-size:18px;">🩺 雅思官方四维考官智能诊断报告</h3>' +
+              '<h3 style="font-size:18px;">雅思官方四维考官智能诊断报告</h3>' +
               '<p class="text-xs text-secondary mt-xs">基于剑桥官方 Writing Band Descriptors 量化评估（总分按四项均分四舍五入至 0.5 分档）</p>' +
             '</div>' +
           '</div>' +
@@ -3046,7 +3046,7 @@
           /* Priority Next-Step Action Plan */
           (actionPlan.length
             ? '<div class="callout callout-gold mb-md">' +
-                '<div class="callout-title">🎯 下一步冲 8.0 优先提分行动清单 (Next-Step Action Plan)</div>' +
+                '<div class="callout-title">下一步冲 8.0 优先提分行动清单 (Next-Step Action Plan)</div>' +
                 '<ol style="margin:6px 0 0 18px;padding:0;font-size:13.5px;">' +
                   actionPlan.map(function (step) { return '<li class="mb-xs">' + esc(step) + '</li>'; }).join('') +
                 '</ol>' +
@@ -3065,7 +3065,7 @@
                 '<span class="badge badge-purple">词汇多样性: ' + Math.round((met.lexicalDiversity || 0) * 100) + '%</span>' +
               '</div>' +
 
-              '<div class="text-xs mb-xs"><strong>🎓 已检出 AWL 高阶学术词（点击可查词）：</strong>' +
+              '<div class="text-xs mb-xs"><strong>已检出 AWL 高阶学术词（点击可查词）：</strong>' +
                 (awlWords.length
                   ? awlWords.map(function (w) {
                       return '<button type="button" class="badge badge-emerald mr-xs" style="cursor:pointer;margin:2px;" data-wr-lookup="' + esc(w) + '">' + esc(w) + '</button>';
@@ -3074,15 +3074,15 @@
               '</div>' +
 
               (markers.length
-                ? '<div class="text-xs mb-xs no-lookup"><strong>🔗 已检出逻辑衔接路标：</strong>' +
+                ? '<div class="text-xs mb-xs no-lookup"><strong>已检出逻辑衔接路标：</strong>' +
                     markers.map(function (m) { return '<span class="badge badge-outline" style="margin:2px;">' + esc(m) + '</span>'; }).join('') +
                   '</div>'
                 : '') +
 
-              '<div class="text-xs mt-xs no-lookup"><strong>🧱 6大高分句法结构覆盖度 (' + gramFound.length + '/6)：</strong>' +
+              '<div class="text-xs mt-xs no-lookup"><strong>6大高分句法结构覆盖度 (' + gramFound.length + '/6)：</strong>' +
                 '<div class="flex flex-wrap gap-xs mt-xs">' +
-                  gramFound.map(function (g) { return '<span class="badge badge-emerald">✅ ' + esc(g) + '</span>'; }).join('') +
-                  gramMissing.map(function (g) { return '<span class="badge badge-outline" style="opacity:0.75;">🎯 待融入: ' + esc(g) + '</span>'; }).join('') +
+                  gramFound.map(function (g) { return '<span class="badge badge-emerald">' + esc(g) + '</span>'; }).join('') +
+                  gramMissing.map(function (g) { return '<span class="badge badge-outline" style="opacity:0.75;">待融入: ' + esc(g) + '</span>'; }).join('') +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -3091,7 +3091,7 @@
           /* Chinglish Upgrade Suggestions + One-Click Replace */
           (upgrades.length
             ? '<div class="mb-md">' +
-                '<div class="font-bold text-sm mb-xs" style="color:var(--rose);">🚨 扫描到 ' + upgrades.length + ' 处中式英语 / 万能套话（点击候选词可一键替换进左侧草稿！）</div>' +
+                '<div class="font-bold text-sm mb-xs" style="color:var(--rose);">扫描到 ' + upgrades.length + ' 处中式英语 / 万能套话（点击候选词可一键替换进左侧草稿！）</div>' +
                 '<div class="flex-col gap-sm">' +
                   upgrades.map(function (u, uIdx) {
                     const reps = Array.isArray(u.replacements) ? u.replacements : [];
@@ -3106,37 +3106,37 @@
                             return (
                               '<button type="button" class="btn btn-secondary btn-sm" style="padding:3px 10px;font-size:12.2px;border-color:var(--emerald);color:var(--emerald);"' +
                                 ' data-wr-apply-up="' + uIdx + '" data-wr-rep="' + esc(rep) + '" title="点击一键替换草稿中的 ' + esc(u.matchedText) + '">' +
-                                '⚡ ' + esc(rep) +
+                                '' + esc(rep) +
                               '</button>'
                             );
                           }).join('') +
                         '</div>' +
-                        '<div class="text-xs text-secondary">💡 ' + esc(u.explanation || '') + '</div>' +
+                        '<div class="text-xs text-secondary">' + esc(u.explanation || '') + '</div>' +
                       '</div>'
                     );
                   }).join('') +
                 '</div>' +
               '</div>'
-            : '<div class="callout callout-emerald mb-md"><div class="callout-title">✨ 零中式万能套话 (Zero Chinglish Clichés)</div><p class="text-xs">未检出诸如 with the development of / every coin has two sides 等低分模板套话，书面语域非常干净！</p></div>') +
+            : '<div class="callout callout-emerald mb-md"><div class="callout-title">零中式万能套话 (Zero Chinglish Clichés)</div><p class="text-xs">未检出诸如 with the development of / every coin has two sides 等低分模板套话，书面语域非常干净！</p></div>') +
 
           /* Accuracy Warnings & Repeated Words */
           (warnings.length || repeated.length
             ? '<div class="mb-md">' +
-                '<div class="font-bold text-sm mb-xs">⚠️ 语法红线与高频重复词预警</div>' +
+                '<div class="font-bold text-sm mb-xs">语法红线与高频重复词预警</div>' +
                 '<div class="flex-col gap-xs">' +
                   warnings.map(function (w) {
                     const isHigh = w.severity === 'high';
                     return (
                       '<div class="callout ' + (isHigh ? 'callout-rose' : 'callout-gold') + '" style="padding:10px 14px;font-size:13px;">' +
-                        '<div class="font-bold">' + (isHigh ? '🛑 高危语法扣分点：' : '⚠️ 学术书面语规范：') + esc(w.message) + '</div>' +
-                        '<div class="text-xs mt-xs">🔧 修正方案：' + esc(w.suggestion || '') + '</div>' +
+                        '<div class="font-bold">' + (isHigh ? '高危语法扣分点：' : '学术书面语规范：') + esc(w.message) + '</div>' +
+                        '<div class="text-xs mt-xs">修正方案：' + esc(w.suggestion || '') + '</div>' +
                       '</div>'
                     );
                   }).join('') +
                   repeated.map(function (rw) {
                     return (
                       '<div class="callout callout-info" style="padding:10px 14px;font-size:13px;">' +
-                        '<div>🔁 ' + esc(rw.suggestion || ('单词 "' + rw.word + '" 重复了 ' + rw.count + ' 次')) + '</div>' +
+                        '<div>' + esc(rw.suggestion || ('单词 "' + rw.word + '" 重复了 ' + rw.count + ' 次')) + '</div>' +
                       '</div>'
                     );
                   }).join('') +
@@ -3146,7 +3146,7 @@
 
           /* Detailed 4D Breakdown Accordions */
           '<details open>' +
-            '<summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:14.5px;padding:6px 0;">📋 展开四维评分细则逐项点评 (TR / CC / LR / GRA)</summary>' +
+            '<summary style="cursor:pointer;font-weight:800;color:var(--navy);font-size:14.5px;padding:6px 0;">展开四维评分细则逐项点评 (TR / CC / LR / GRA)</summary>' +
             '<div class="flex-col gap-sm mt-xs">' +
               dimOrder.map(function (dk) {
                 const d = dims[dk] || {};
@@ -3160,9 +3160,9 @@
                         '<strong style="color:var(--navy);">' + esc(d.name || dk.toUpperCase()) + '</strong>' +
                         '<span class="badge badge-navy">Band ' + Number(d.score || 0).toFixed(1) + '</span>' +
                       '</div>' +
-                      strengths.map(function (s) { return '<div class="text-xs mb-xs" style="color:var(--emerald);">✅ ' + esc(s) + '</div>'; }).join('') +
-                      weaknesses.map(function (w) { return '<div class="text-xs mb-xs" style="color:var(--rose);">⚠️ ' + esc(w) + '</div>'; }).join('') +
-                      improvements.map(function (im) { return '<div class="text-xs text-secondary mb-xs">💡 ' + esc(im) + '</div>'; }).join('') +
+                      strengths.map(function (s) { return '<div class="text-xs mb-xs" style="color:var(--emerald);">' + esc(s) + '</div>'; }).join('') +
+                      weaknesses.map(function (w) { return '<div class="text-xs mb-xs" style="color:var(--rose);">' + esc(w) + '</div>'; }).join('') +
+                      improvements.map(function (im) { return '<div class="text-xs text-secondary mb-xs">' + esc(im) + '</div>'; }).join('') +
                     '</div>' +
                   '</div>'
                 );
@@ -3341,7 +3341,7 @@
         };
       }).filter(function (r) { return r.lowBand; });
 
-      App.openModal('📕 中式英语去模板化 → 雅思 8.0 学术升格速查手册 (' + rules.length + ' 条)', (
+      App.openModal('中式英语去模板化 → 雅思 8.0 学术升格速查手册 (' + rules.length + ' 条)', (
         '<div class="mb-md">' +
           '<input id="ch-manual-search" type="text" class="input" placeholder="输入常见低分表达检索（如 more and more / development / opinion / coin）..." />' +
         '</div>' +
@@ -3367,17 +3367,17 @@
               return (
                 '<div class="upgrade-card">' +
                   '<div class="flex-between flex-wrap gap-xs mb-xs">' +
-                    '<span class="chinglish-mark">❌ ' + esc(r.lowBand) + '</span>' +
+                    '<span class="chinglish-mark">' + esc(r.lowBand) + '</span>' +
                     '<span class="badge badge-gold">' + esc(r.category) + '</span>' +
                   '</div>' +
-                  '<div class="text-sm mb-xs"><strong>✅ Band 8.0 替换：</strong>' +
+                  '<div class="text-sm mb-xs"><strong>Band 8.0 替换：</strong>' +
                     r.replacements.map(function (rep) {
                       return '<span class="badge badge-emerald" style="margin:2px;">' + esc(rep) + '</span>';
                     }).join(' ') +
                   '</div>' +
-                  '<div class="text-xs text-secondary">💡 ' + esc(r.explanation) + '</div>' +
-                  (r.badExample ? '<div class="text-xs text-muted mt-xs font-serif">⚠️ 低分原句：' + esc(r.badExample) + '</div>' : '') +
-                  (r.band8Example ? '<div class="text-xs mt-xs font-serif" style="color:var(--emerald);">🌟 8.0 示范：' + esc(r.band8Example) + '</div>' : '') +
+                  '<div class="text-xs text-secondary">' + esc(r.explanation) + '</div>' +
+                  (r.badExample ? '<div class="text-xs text-muted mt-xs font-serif">低分原句：' + esc(r.badExample) + '</div>' : '') +
+                  (r.band8Example ? '<div class="text-xs mt-xs font-serif" style="color:var(--emerald);">8.0 示范：' + esc(r.band8Example) + '</div>' : '') +
                 '</div>'
               );
             }).join('');
@@ -3428,14 +3428,14 @@
       }
       if (typeof outlineVal === 'object') {
         const OUTLINE_LABELS = {
-          intro: '🎯 首段引入与立场 (Introduction)',
-          introduction: '🎯 首段引入与立场 (Introduction)',
-          overview: '🔭 宏观趋势概述 (Overview)',
-          body1: '📌 主体段一 (Body Paragraph 1)',
-          body2: '📌 主体段二 (Body Paragraph 2)',
-          body3: '📌 主体段三 (Body Paragraph 3)',
-          concession: '⚖️ 让步反驳与辩证融合 (Concession & Synthesis)',
-          conclusion: '🏁 结论收束段 (Conclusion)'
+          intro: '首段引入与立场 (Introduction)',
+          introduction: '首段引入与立场 (Introduction)',
+          overview: '宏观趋势概述 (Overview)',
+          body1: '主体段一 (Body Paragraph 1)',
+          body2: '主体段二 (Body Paragraph 2)',
+          body3: '主体段三 (Body Paragraph 3)',
+          concession: '让步反驳与辩证融合 (Concession & Synthesis)',
+          conclusion: '结论收束段 (Conclusion)'
         };
         return '<div class="flex-col gap-xs">' +
           Object.keys(outlineVal).map(function (k) {
@@ -3485,14 +3485,14 @@
         '<div class="flex-between flex-wrap gap-sm mb-md no-lookup">' +
           '<div class="pill-group">' +
             '<button type="button" class="pill-btn' + (state.taskType === 'task1' ? ' active' : '') + '" data-wr-task="task1">' +
-              '📊 Task 1 图表/流程/地图小作文 (' + task1Prompts.length + '题)' +
+              'Task 1 图表/流程/地图小作文 (' + task1Prompts.length + '题)' +
             '</button>' +
             '<button type="button" class="pill-btn' + (state.taskType === 'task2' ? ' active' : '') + '" data-wr-task="task2">' +
-              '🏛️ Task 2 议论文大作文 (' + task2Prompts.length + '题)' +
+              'Task 2 议论文大作文 (' + task2Prompts.length + '题)' +
             '</button>' +
           '</div>' +
           '<button type="button" class="btn btn-gold btn-sm" id="wr-open-chinglish-btn">' +
-            '📕 中式英语去模板化速查手册 (' + (rawChinglish.length || 45) + '+条)' +
+            '中式英语去模板化速查手册 (' + (rawChinglish.length || 45) + '+条)' +
           '</button>' +
         '</div>' +
 
@@ -3512,7 +3512,7 @@
                 '</select>' +
               '</div>' +
             '</div>'
-          : '<div class="callout callout-info mb-md">💡 题库文件正在后台加载中，您当前可直接在自由写作模式下体验完整的<strong>本地四维考官智能批改引擎</strong>与样本范文诊断！</div>') +
+          : '<div class="callout callout-info mb-md">题库文件正在后台加载中，您当前可直接在自由写作模式下体验完整的<strong>本地四维考官智能批改引擎</strong>与样本范文诊断！</div>') +
 
         /* 2-Column Writing Studio Workspace */
         '<div class="writing-workspace">' +
@@ -3536,7 +3536,7 @@
                 (curPrompt && curPrompt.title ? '<h3 class="mb-xs" style="font-size:17px;">' + esc(curPrompt.title) + '</h3>' : '') +
                 '<div class="callout callout-info" style="font-family:var(--font-serif);font-size:15.2px;line-height:1.7;">' +
                   esc(promptTextEn) +
-                  (promptTextZh ? '<div class="text-xs text-secondary mt-xs" style="font-family:var(--font-sans);">🇨🇳 题意审读：' + esc(promptTextZh) + '</div>' : '') +
+                  (promptTextZh ? '<div class="text-xs text-secondary mt-xs" style="font-family:var(--font-sans);"> 题意审读：' + esc(promptTextZh) + '</div>' : '') +
                 '</div>' +
 
                 /* Inline Pure-SVG Visual Chart for Task 1 */
@@ -3547,7 +3547,7 @@
                 /* Outline & Band 8 Collocations */
                 (outlineZh
                   ? '<details class="mt-md" open>' +
-                      '<summary style="cursor:pointer;font-weight:700;color:var(--navy);font-size:14px;">🧭 8.0分审题逻辑与四段式黄金大纲</summary>' +
+                      '<summary style="cursor:pointer;font-weight:700;color:var(--navy);font-size:14px;">8.0分审题逻辑与四段式黄金大纲</summary>' +
                       '<div class="text-sm text-secondary mt-xs" style="background:var(--bg-surface-alt);padding:11px 14px;border-radius:8px;white-space:pre-line;">' +
                         formatPromptOutlineHtml(outlineZh) +
                       '</div>' +
@@ -3556,14 +3556,14 @@
 
                 (collocations.length
                   ? '<div class="mt-md">' +
-                      '<div class="text-xs font-bold text-muted mb-xs">💎 本题高分学术词伙弹药库（点击可发音）：</div>' +
+                      '<div class="text-xs font-bold text-muted mb-xs">本题高分学术词伙弹药库（点击可发音）：</div>' +
                       '<div class="flex flex-wrap gap-xs no-lookup">' +
                         collocations.map(function (col, cIdx) {
                           const en = typeof col === 'string' ? col : (col.en || col.phrase || col.collocation || '');
                           const zh = typeof col === 'object' ? (col.zh || col.meaning || '') : '';
                           return (
                             '<button type="button" class="badge badge-navy" style="cursor:pointer;padding:4px 9px;" data-wr-col-tts="' + esc(en) + '" title="' + esc(zh) + '">' +
-                              '🔊 ' + esc(en) + (zh ? ' · ' + esc(zh) : '') +
+                              '' + esc(en) + (zh ? ' · ' + esc(zh) : '') +
                             '</button>'
                           );
                         }).join('') +
@@ -3577,10 +3577,10 @@
             (models.length
               ? '<div class="card">' +
                   '<div class="card-header">' +
-                    '<h3 class="card-title">🏆 三档同题范文升格对比（看懂 6.0 → 7.5 → 8.5 差在哪）</h3>' +
+                    '<h3 class="card-title">三档同题范文升格对比（看懂 6.0 → 7.5 → 8.5 差在哪）</h3>' +
                     (models.length >= 2
                       ? '<button type="button" class="btn btn-secondary btn-sm no-lookup" id="wr-compare-mode-btn">' +
-                          (state.compareSideBySide ? '📑 切回单篇精读标签' : '⚖️ 6.0 vs 8.5 同屏并排对比') +
+                          (state.compareSideBySide ? '切回单篇精读标签' : '6.0 vs 8.5 同屏并排对比') +
                         '</button>'
                       : '') +
                   '</div>' +
@@ -3616,22 +3616,22 @@
                                     '<span class="badge badge-outline">' + countEnglishWords(activeModel.text) + ' 词</span>' +
                                   '</div>' +
                                   '<div class="flex gap-xs">' +
-                                    '<button type="button" class="tts-btn" id="wr-model-tts-btn">🇬🇧 朗读本篇范文</button>' +
-                                    '<button type="button" class="btn btn-ghost btn-sm" id="wr-model-copy-btn">📋 复制</button>' +
+                                    '<button type="button" class="tts-btn" id="wr-model-tts-btn">UK 朗读本篇范文</button>' +
+                                    '<button type="button" class="btn btn-ghost btn-sm" id="wr-model-copy-btn">复制</button>' +
                                   '</div>' +
                                 '</div>' +
                                 '<div class="font-serif" style="white-space:pre-line;font-size:15.2px;line-height:1.82;padding:14px 16px;background:var(--bg-surface-alt);border-radius:var(--radius-md);border:1px solid var(--border-color);">' +
                                   esc(activeModel.text) +
                                 '</div>' +
                                 (activeModel.critiqueZh
-                                  ? '<div class="callout callout-gold mt-sm text-sm"><strong>👨‍⚖️ 中文考官总评：</strong>' + esc(activeModel.critiqueZh) + '</div>'
+                                  ? '<div class="callout callout-gold mt-sm text-sm"><strong>‍中文考官总评：</strong>' + esc(activeModel.critiqueZh) + '</div>'
                                   : '') +
                                 ((activeModel.trNote || activeModel.ccNote || activeModel.lrNote || activeModel.graNote)
                                   ? '<div class="grid-2 mt-sm text-xs">' +
-                                      (activeModel.trNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>🎯 TR/TA：</strong>' + esc(activeModel.trNote) + '</div>' : '') +
-                                      (activeModel.ccNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>🔗 CC：</strong>' + esc(activeModel.ccNote) + '</div>' : '') +
-                                      (activeModel.lrNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>💎 LR：</strong>' + esc(activeModel.lrNote) + '</div>' : '') +
-                                      (activeModel.graNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>🧱 GRA：</strong>' + esc(activeModel.graNote) + '</div>' : '') +
+                                      (activeModel.trNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>TR/TA：</strong>' + esc(activeModel.trNote) + '</div>' : '') +
+                                      (activeModel.ccNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>CC：</strong>' + esc(activeModel.ccNote) + '</div>' : '') +
+                                      (activeModel.lrNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>LR：</strong>' + esc(activeModel.lrNote) + '</div>' : '') +
+                                      (activeModel.graNote ? '<div class="card card-body" style="padding:10px 12px;"><strong>GRA：</strong>' + esc(activeModel.graNote) + '</div>' : '') +
                                     '</div>'
                                   : '') +
                               '</div>'
@@ -3647,11 +3647,11 @@
             '<div class="card no-lookup">' +
               '<div class="card-header" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;">' +
                 '<div class="flex items-center gap-sm">' +
-                  '<span class="font-bold">⌨️ 实战限时写作舱</span>' +
+                  '<span class="font-bold">实战限时写作舱</span>' +
                   '<span id="wr-draft-status" class="text-xs" style="color:#bfdbfe;">本地草稿自动保存</span>' +
                 '</div>' +
                 '<div class="cd-timer-box">' +
-                  '<span>⏱</span>' +
+                  '<span></span>' +
                   '<span id="wr-timer-digits" class="cd-timer-digits">' + formatMMSS(state.wrRemainingSec) + '</span>' +
                   '<button type="button" class="btn btn-gold btn-sm" style="padding:3px 9px;font-size:12px;" id="wr-timer-toggle">' +
                     (state.wrTimerRunning ? '⏸ 暂停' : '▶ 开始计时') +
@@ -3664,12 +3664,12 @@
                 /* Quick Demo Fill Buttons */
                 '<div class="flex flex-wrap items-center justify-between gap-xs mb-sm">' +
                   '<div class="flex flex-wrap gap-xs">' +
-                    '<button type="button" class="btn btn-secondary btn-sm" id="wr-demo-60-btn">📋 一键填入6.0分样本体验批改</button>' +
-                    '<button type="button" class="btn btn-secondary btn-sm" id="wr-demo-85-btn">🌟 一键填入8.5分范文体验批改</button>' +
+                    '<button type="button" class="btn btn-secondary btn-sm" id="wr-demo-60-btn">一键填入6.0分样本体验批改</button>' +
+                    '<button type="button" class="btn btn-secondary btn-sm" id="wr-demo-85-btn">一键填入8.5分范文体验批改</button>' +
                   '</div>' +
                   '<div class="flex gap-xs">' +
-                    '<button type="button" class="btn btn-ghost btn-sm" id="wr-save-draft-btn">💾 保存草稿</button>' +
-                    '<button type="button" class="btn btn-ghost btn-sm" id="wr-clear-draft-btn">🗑️ 清空</button>' +
+                    '<button type="button" class="btn btn-ghost btn-sm" id="wr-save-draft-btn">保存草稿</button>' +
+                    '<button type="button" class="btn btn-ghost btn-sm" id="wr-clear-draft-btn">清空</button>' +
                   '</div>' +
                 '</div>' +
 
@@ -3690,7 +3690,7 @@
                 '</div>' +
 
                 '<button type="button" class="btn btn-primary btn-lg mt-md" style="width:100%;" id="wr-analyze-btn"' + (state.analyzing ? ' disabled' : '') + '>' +
-                  (state.analyzing ? '⏳ 正在执行 TR/CC/LR/GRA 四维智能扫描...' : '🚀 启动四维考官智能诊断 (TR/TA · CC · LR · GRA)') +
+                  (state.analyzing ? '正在执行 TR/CC/LR/GRA 四维智能扫描...' : '启动四维考官智能诊断 (TR/TA · CC · LR · GRA)') +
                 '</button>' +
               '</div>' +
             '</div>' +
@@ -3698,7 +3698,7 @@
             /* Annotated Essay Highlight Preview (if Chinglish detected) */
             (state.diagnosticResult && Array.isArray(state.diagnosticResult.upgradeSuggestions) && state.diagnosticResult.upgradeSuggestions.length
               ? '<div class="card mt-md">' +
-                  '<div class="card-header"><h3 class="card-title">🔍 全文低分套话 / Chinglish 原位荧光标注</h3></div>' +
+                  '<div class="card-header"><h3 class="card-title">全文低分套话 / Chinglish 原位荧光标注</h3></div>' +
                   '<div class="card-body">' +
                     buildAnnotatedEssayHtml(state.essayText, state.diagnosticResult.upgradeSuggestions) +
                   '</div>' +
@@ -3719,7 +3719,7 @@
         if (!storyAnchors.length) {
           bodyHtml =
             '<div class="empty-state">' +
-              '<h3>🧬 8大成年人万能串题母题库正在加载中</h3>' +
+              '<h3>8大成年人万能串题母题库正在加载中</h3>' +
               '<p class="mt-xs">口语数据文件写入完成后刷新即可查看全部 8 个高分串题故事。</p>' +
             '</div>';
         } else {
@@ -3739,7 +3739,7 @@
 
           bodyHtml =
             '<div class="callout callout-gold mb-md">' +
-              '<div class="callout-title">🧬 为什么成年考生绝不能死背 50 篇题卡答案？</div>' +
+              '<div class="callout-title">为什么成年考生绝不能死背 50 篇题卡答案？</div>' +
               '<p class="text-sm">雅思口语每季度 50+ 道 Part 2 题卡，本质都能归结为<strong>「人物、破局经历、认知作品、新技能、治愈空间、旧物情感、难忘旅程、社区环保」8 个真实生活母题</strong>。吃透下面 8 个接地气、不假大空的 Band 8.0 故事核，现场只需改头换尾 2 句话即可无缝串讲！</p>' +
             '</div>' +
 
@@ -3770,28 +3770,28 @@
                   '<h2 class="card-title" style="font-size:19px;">' + esc(title) + '</h2>' +
                 '</div>' +
                 '<div class="flex gap-xs flex-wrap no-lookup">' +
-                  '<button type="button" class="tts-btn" data-sp-anc-tts="en-GB" data-rate="1">🇬🇧 英音示范</button>' +
-                  '<button type="button" class="tts-btn" data-sp-anc-tts="en-US" data-rate="1">🇺🇸 美音示范</button>' +
-                  '<button type="button" class="tts-btn" data-sp-anc-tts="en-GB" data-rate="0.85">🐢 0.85x 跟读</button>' +
+                  '<button type="button" class="tts-btn" data-sp-anc-tts="en-GB" data-rate="1">UK 英音示范</button>' +
+                  '<button type="button" class="tts-btn" data-sp-anc-tts="en-US" data-rate="1">US 美音示范</button>' +
+                  '<button type="button" class="tts-btn" data-sp-anc-tts="en-GB" data-rate="0.85">0.85x 跟读</button>' +
                   '<button type="button" class="btn btn-ghost btn-sm" id="sp-anc-stop-tts">⏹</button>' +
                   '<button type="button" class="btn ' + (state.anchorShowZh ? 'btn-primary' : 'btn-secondary') + ' btn-sm" id="sp-anc-zh-btn">' +
-                    (state.anchorShowZh ? '🇨🇳 隐藏译文' : '🇨🇳 显示译文') +
+                    (state.anchorShowZh ? ' 隐藏译文' : ' 显示译文') +
                   '</button>' +
                 '</div>' +
               '</div>' +
 
               '<div class="card-body">' +
                 (personaZh
-                  ? '<div class="callout callout-info mb-md"><strong>🪪 核心人设与真实感立意：</strong>' + esc(personaZh) + '</div>'
+                  ? '<div class="callout callout-info mb-md"><strong>核心人设与真实感立意：</strong>' + esc(personaZh) + '</div>'
                   : '') +
 
                 (cueCards.length
                   ? '<div class="mb-md no-lookup">' +
-                      '<div class="text-xs font-bold text-muted mb-xs">🎯 一鱼多吃 · 点击下方题卡标签可定位对应嫁接改口技巧：</div>' +
+                      '<div class="text-xs font-bold text-muted mb-xs">一鱼多吃 · 点击下方题卡标签可定位对应嫁接改口技巧：</div>' +
                       '<div class="flex flex-wrap gap-xs">' +
                         cueCards.map(function (cc, ccIdx) {
                           const lbl = typeof cc === 'string' ? cc : (cc.topic || cc.title || cc.cueCard || '');
-                          return '<button type="button" class="badge badge-emerald" style="cursor:pointer;padding:4px 10px;" data-sp-cue-badge="' + ccIdx + '">🏷️ ' + esc(lbl) + '</button>';
+                          return '<button type="button" class="badge badge-emerald" style="cursor:pointer;padding:4px 10px;" data-sp-cue-badge="' + ccIdx + '">' + esc(lbl) + '</button>';
                         }).join('') +
                       '</div>' +
                     '</div>'
@@ -3802,13 +3802,13 @@
                 '</div>' +
 
                 (state.anchorShowZh && storyZh
-                  ? '<div class="cd-para-zh mt-sm" style="white-space:pre-line;"><strong>🇨🇳 中文自然对照：</strong>' + esc(storyZh) + '</div>'
+                  ? '<div class="cd-para-zh mt-sm" style="white-space:pre-line;"><strong> 中文自然对照：</strong>' + esc(storyZh) + '</div>'
                   : '') +
 
                 /* Reusable Band 8 Chunks */
                 (chunks.length
                   ? '<div class="mt-md">' +
-                      '<h3 class="text-sm font-bold mb-xs">💎 可迁移 8.0 地道口语词伙 (Reusable Lexical Chunks)</h3>' +
+                      '<h3 class="text-sm font-bold mb-xs">可迁移 8.0 地道口语词伙 (Reusable Lexical Chunks)</h3>' +
                       '<div class="grid-2">' +
                         chunks.map(function (ch) {
                           const en = typeof ch === 'string' ? ch : (ch.en || ch.chunk || ch.phrase || '');
@@ -3818,10 +3818,10 @@
                             '<div class="card card-body" style="padding:11px 14px;background:var(--bg-surface-alt);">' +
                               '<div class="flex-between items-center">' +
                                 '<strong class="font-serif" style="color:var(--navy);">' + esc(en) + '</strong>' +
-                                '<button type="button" class="tts-btn no-lookup" style="padding:1px 7px;font-size:11px;" data-sp-chunk-tts="' + esc(en) + '">🔊</button>' +
+                                '<button type="button" class="tts-btn no-lookup" style="padding:1px 7px;font-size:11px;" data-sp-chunk-tts="' + esc(en) + '">朗读</button>' +
                               '</div>' +
                               (zh ? '<div class="text-xs text-secondary mt-xs">' + esc(zh) + '</div>' : '') +
-                              (note ? '<div class="text-xs text-muted mt-xs">💡 ' + esc(note) + '</div>' : '') +
+                              (note ? '<div class="text-xs text-muted mt-xs">' + esc(note) + '</div>' : '') +
                             '</div>'
                           );
                         }).join('') +
@@ -3832,7 +3832,7 @@
                 /* Adaptation Guide */
                 (adaptRaw && ((Array.isArray(adaptRaw) && adaptRaw.length) || typeof adaptRaw === 'string' || typeof adaptRaw === 'object')
                   ? '<div id="sp-adapt-guide-section" class="mt-md">' +
-                      '<h3 class="text-sm font-bold mb-xs">🔀 跨题嫁接指南（遇到不同题卡怎么改开头和结尾？）</h3>' +
+                      '<h3 class="text-sm font-bold mb-xs">跨题嫁接指南（遇到不同题卡怎么改开头和结尾？）</h3>' +
                       (typeof adaptRaw === 'string'
                         ? '<div class="callout callout-gold text-sm" style="white-space:pre-line;">' + esc(adaptRaw) + '</div>'
                         : Array.isArray(adaptRaw)
@@ -3846,9 +3846,9 @@
                                 const sampleLine = ad.openingSentence || ad.pivotSentenceEn || ad.sampleEn || ad.en || '';
                                 return (
                                   '<div class="upgrade-card" id="sp-adapt-item-' + adIdx + '">' +
-                                    '<div class="font-bold text-sm" style="color:var(--navy);">🎯 当抽到题卡：' + esc(targetTopic) + '</div>' +
-                                    (howTo ? '<div class="text-xs text-secondary mt-xs">🔧 嫁接思路：' + esc(howTo) + '</div>' : '') +
-                                    (sampleLine ? '<div class="font-serif text-sm mt-xs" style="color:var(--emerald);">🗣️ 扣题点睛句："' + esc(sampleLine) + '"</div>' : '') +
+                                    '<div class="font-bold text-sm" style="color:var(--navy);">当抽到题卡：' + esc(targetTopic) + '</div>' +
+                                    (howTo ? '<div class="text-xs text-secondary mt-xs">嫁接思路：' + esc(howTo) + '</div>' : '') +
+                                    (sampleLine ? '<div class="font-serif text-sm mt-xs" style="color:var(--emerald);">扣题点睛句："' + esc(sampleLine) + '"</div>' : '') +
                                   '</div>'
                                 );
                               }).join('') +
@@ -3857,7 +3857,7 @@
                               Object.keys(adaptRaw).map(function (k, adIdx) {
                                 return (
                                   '<div class="upgrade-card" id="sp-adapt-item-' + adIdx + '">' +
-                                    '<div class="font-bold text-sm" style="color:var(--navy);">🎯 ' + esc(k) + '</div>' +
+                                    '<div class="font-bold text-sm" style="color:var(--navy);">' + esc(k) + '</div>' +
                                     '<div class="text-xs text-secondary mt-xs">' + esc(adaptRaw[k]) + '</div>' +
                                   '</div>'
                                 );
@@ -3872,7 +3872,7 @@
         if (!topicSets.length) {
           bodyHtml =
             '<div class="empty-state">' +
-              '<h3>🎙️ 15套全真 Part 1/2/3 口语题库正在加载中</h3>' +
+              '<h3>15套全真 Part 1/2/3 口语题库正在加载中</h3>' +
               '<p class="mt-xs">题库文件就绪后刷新即可进入全真计时与麦克风录音模考室。</p>' +
             '</div>';
         } else {
@@ -3902,7 +3902,7 @@
                       }).join('') +
                     '</select>' +
                   '</div>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="sp-reveal-all-qa-btn">👁️ 一键展开本套全部 6.5 vs 8.0 范答</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" id="sp-reveal-all-qa-btn">一键展开本套全部 6.5 vs 8.0 范答</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -3910,7 +3910,7 @@
             /* PART 1 */
             '<div class="card mb-md">' +
               '<div class="card-header">' +
-                '<h2 class="card-title">💬 Part 1 日常快问快答（自然交流，切忌背书腔 · 3–4句话为佳）</h2>' +
+                '<h2 class="card-title">Part 1 日常快问快答（自然交流，切忌背书腔 · 3–4句话为佳）</h2>' +
                 '<span class="badge badge-navy">' + p1List.length + ' Questions</span>' +
               '</div>' +
               '<div class="card-body flex-col gap-sm">' +
@@ -3933,7 +3933,7 @@
                           esc(qText) +
                         '</div>' +
                         '<div class="flex gap-xs no-lookup">' +
-                          '<button type="button" class="tts-btn" data-sp-say="' + esc(qText) + '">🔊 听考官提问</button>' +
+                          '<button type="button" class="tts-btn" data-sp-say="' + esc(qText) + '">听考官提问</button>' +
                           '<button type="button" class="btn btn-sm ' + (shown ? 'btn-ghost' : 'btn-primary') + '" data-sp-p1-rev="' + esc(key) + '">' +
                             (shown ? '收起对比答案' : '先自己开口 → 查看 6.5 vs 8.0 回答') +
                           '</button>' +
@@ -3945,7 +3945,7 @@
                             '<div class="band-col-65">' +
                               '<div class="flex-between mb-xs no-lookup">' +
                                 '<span class="badge badge-navy">6.5分 实用好记版</span>' +
-                                '<button type="button" class="tts-btn" data-sp-say="' + esc(typeof a65 === 'object' ? a65.en : a65) + '">🔊 朗读</button>' +
+                                '<button type="button" class="tts-btn" data-sp-say="' + esc(typeof a65 === 'object' ? a65.en : a65) + '">朗读</button>' +
                               '</div>' +
                               '<div class="font-serif text-sm" style="line-height:1.72;">' + esc(typeof a65 === 'object' ? a65.en : a65) + '</div>' +
                               (typeof a65 === 'object' && a65.zh ? '<div class="text-xs text-muted mt-xs">' + esc(a65.zh) + '</div>' : '') +
@@ -3953,7 +3953,7 @@
                             '<div class="band-col-80">' +
                               '<div class="flex-between mb-xs no-lookup">' +
                                 '<span class="badge badge-emerald">8.0分 地道高分版</span>' +
-                                '<button type="button" class="tts-btn" data-sp-say="' + esc(typeof a80 === 'object' ? a80.en : a80) + '">🔊 朗读</button>' +
+                                '<button type="button" class="tts-btn" data-sp-say="' + esc(typeof a80 === 'object' ? a80.en : a80) + '">朗读</button>' +
                               '</div>' +
                               '<div class="font-serif text-sm" style="line-height:1.72;">' + esc(typeof a80 === 'object' ? a80.en : a80) + '</div>' +
                               (typeof a80 === 'object' && a80.zh ? '<div class="text-xs text-muted mt-xs">' + esc(a80.zh) + '</div>' : '') +
@@ -3962,11 +3962,11 @@
                           (highs.length || tip
                             ? '<div class="mt-xs text-xs text-secondary">' +
                                 (highs.length
-                                  ? '<div>💎 <strong>高分习语词伙：</strong>' + highs.map(function (h) {
+                                  ? '<div><strong>高分习语词伙：</strong>' + highs.map(function (h) {
                                       return '<span class="badge badge-outline" style="margin:2px;">' + esc(typeof h === 'string' ? h : (h.en || h.phrase || '') + (h.zh ? ' ' + h.zh : '')) + '</span>';
                                     }).join('') + '</div>'
                                   : '') +
-                                (tip ? '<div class="mt-xs">🎙️ <strong>发音与语调提示：</strong>' + esc(tip) + '</div>' : '') +
+                                (tip ? '<div class="mt-xs"><strong>发音与语调提示：</strong>' + esc(tip) + '</div>' : '') +
                               '</div>'
                             : '')
                         : '') +
@@ -3979,7 +3979,7 @@
             /* PART 2 CUE CARD SIMULATOR + REAL MICROPHONE RECORDER */
             '<div class="card mb-md">' +
               '<div class="card-header" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;">' +
-                '<h2 class="card-title" style="color:#fff;">🎙️ Part 2 个人陈述题卡模考 &amp; 真实麦克风录音自评室</h2>' +
+                '<h2 class="card-title" style="color:#fff;">Part 2 个人陈述题卡模考 &amp; 真实麦克风录音自评室</h2>' +
                 '<span class="badge badge-gold">1分钟准备 + 2分钟独白</span>' +
               '</div>' +
               '<div class="card-body">' +
@@ -3989,7 +3989,7 @@
                     '<div class="flex-between items-center mb-xs">' +
                       '<span class="badge badge-gold">CANDIDATE TASK CARD</span>' +
                       (p2.linkedAnchorId || p2.anchorHint
-                        ? '<span class="badge badge-emerald">🧬 可套用母题: ' + esc(p2.anchorHint || p2.linkedAnchorId) + '</span>'
+                        ? '<span class="badge badge-emerald">可套用母题: ' + esc(p2.anchorHint || p2.linkedAnchorId) + '</span>'
                         : '') +
                     '</div>' +
                     '<h3 class="font-serif mb-sm" style="font-size:18px;">' + esc(p2.topic || p2.prompt || p2.title || ts.title || 'Describe an unforgettable experience') + '</h3>' +
@@ -3999,7 +3999,7 @@
                           bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
                         '</ul>'
                       : '') +
-                    '<label class="text-xs font-bold text-muted no-lookup" for="sp-p2-scratchpad">📝 1分钟英文关键词草稿纸（只记动词词伙与转折词，切忌写整句！）：</label>' +
+                    '<label class="text-xs font-bold text-muted no-lookup" for="sp-p2-scratchpad">1分钟英文关键词草稿纸（只记动词词伙与转折词，切忌写整句！）：</label>' +
                     '<textarea id="sp-p2-scratchpad" class="textarea mt-xs no-lookup" style="min-height:90px;font-size:13.5px;" placeholder="e.g. initially overwhelmed -> sought guidance -> turning point -> lasting impact...">' +
                       esc(state.part2Scratchpad) +
                     '</textarea>' +
@@ -4010,7 +4010,7 @@
                     '<div class="card-body flex-col justify-between" style="height:100%;">' +
                       '<div class="no-lookup">' +
                         '<div class="flex-between items-center mb-sm">' +
-                          '<span class="font-bold text-sm">⏱ 考场计时器：' +
+                          '<span class="font-bold text-sm">考场计时器：' +
                             (state.spTimerMode === 'prep' ? '【1分钟构思准备】'
                               : state.spTimerMode === 'speak' ? '【2分钟正式陈述】'
                               : '待启动') +
@@ -4018,15 +4018,15 @@
                           '<span id="sp-timer-display" class="font-mono font-bold" style="font-size:26px;color:var(--navy);">' + formatMMSS(state.spRemainingSec) + '</span>' +
                         '</div>' +
                         '<div class="flex flex-wrap gap-xs mb-md">' +
-                          '<button type="button" class="btn btn-gold btn-sm" id="sp-start-prep-btn">⏱️ 启动 1:00 准备倒计时</button>' +
-                          '<button type="button" class="btn btn-primary btn-sm" id="sp-start-speak-btn">🗣️ 启动 2:00 答题倒计时</button>' +
+                          '<button type="button" class="btn btn-gold btn-sm" id="sp-start-prep-btn">启动 1:00 准备倒计时</button>' +
+                          '<button type="button" class="btn btn-primary btn-sm" id="sp-start-speak-btn">启动 2:00 答题倒计时</button>' +
                           '<button type="button" class="btn btn-ghost btn-sm" id="sp-stop-timer-btn">⏹ 停止/重置</button>' +
                         '</div>' +
 
                         '<hr style="border:none;border-top:1px solid var(--border-color);margin:14px 0;" />' +
 
                         '<div class="flex-between items-center mb-sm">' +
-                          '<span class="font-bold text-sm">🎤 本地麦克风真实录音回放</span>' +
+                          '<span class="font-bold text-sm">本地麦克风真实录音回放</span>' +
                           '<span id="sp-rec-badge" class="' + (state.isRecording ? 'recording-indicator' : 'hidden') + '">' +
                             '正在录音 <span id="sp-rec-time">' + formatMMSS(state.recSeconds) + '</span>' +
                           '</span>' +
@@ -4034,7 +4034,7 @@
 
                         '<div class="flex flex-wrap gap-xs mb-sm">' +
                           '<button type="button" class="btn ' + (state.isRecording ? 'btn-secondary' : 'btn-rose') + ' btn-sm" id="sp-rec-start-btn"' + (state.isRecording ? ' disabled' : '') + '>' +
-                            '🔴 开始麦克风录音' +
+                            '开始麦克风录音' +
                           '</button>' +
                           '<button type="button" class="btn btn-primary btn-sm" id="sp-rec-stop-btn"' + (!state.isRecording ? ' disabled' : '') + '>' +
                             '⏹ 停止并生成回放' +
@@ -4044,16 +4044,16 @@
                         '<div id="sp-audio-playback-wrap" class="' + (activeAudioBlobUrl ? '' : 'hidden') + ' mt-sm">' +
                           '<audio id="sp-audio-player" controls src="' + esc(activeAudioBlobUrl || '') + '" style="width:100%;height:38px;"></audio>' +
                           '<div class="flex-between text-xs text-muted mt-xs">' +
-                            '<span>🎧 自己听一遍：重点检查过去时态一致、he/she单三与停顿填充词！</span>' +
+                            '<span>自己听一遍：重点检查过去时态一致、he/she单三与停顿填充词！</span>' +
                             (activeAudioBlobUrl
-                              ? '<a href="' + esc(activeAudioBlobUrl) + '" download="ielts_part2_practice.webm" class="font-bold">💾 下载录音</a>'
+                              ? '<a href="' + esc(activeAudioBlobUrl) + '" download="ielts_part2_practice.webm" class="font-bold">下载录音</a>'
                               : '') +
                           '</div>' +
                         '</div>' +
                       '</div>' +
 
                       '<div class="text-xs text-muted mt-md no-lookup">' +
-                        '💡 录音数据 100% 仅保存在您当前浏览器的本地内存中，绝不上传任何外部服务器。' +
+                        '录音数据 100% 仅保存在您当前浏览器的本地内存中，绝不上传任何外部服务器。' +
                       '</div>' +
                     '</div>' +
                   '</div>' +
@@ -4063,19 +4063,19 @@
                 ((p2Ans65 || p2Ans80)
                   ? '<div class="mt-md">' +
                       '<button type="button" class="btn btn-secondary btn-sm no-lookup" id="sp-toggle-p2-model-btn">' +
-                        (state.showPart2Model ? '🙈 收起 Part 2 示范独白' : '🌟 展开本卡 6.5分 vs 8.0分 完整 2 分钟示范独白') +
+                        (state.showPart2Model ? '收起 Part 2 示范独白' : '展开本卡 6.5分 vs 8.0分 完整 2 分钟示范独白') +
                       '</button>' +
                       (state.showPart2Model
                         ? '<div class="band-compare-grid mt-sm">' +
                             (p2Ans65
                               ? '<div class="band-col-65">' +
-                                  '<div class="flex-between mb-xs no-lookup"><span class="badge badge-navy">Part 2 · 6.5分实用版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof p2Ans65 === 'object' ? p2Ans65.en : p2Ans65) + '">🔊 朗读</button></div>' +
+                                  '<div class="flex-between mb-xs no-lookup"><span class="badge badge-navy">Part 2 · 6.5分实用版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof p2Ans65 === 'object' ? p2Ans65.en : p2Ans65) + '">朗读</button></div>' +
                                   '<div class="font-serif text-sm" style="white-space:pre-line;line-height:1.76;">' + esc(typeof p2Ans65 === 'object' ? p2Ans65.en : p2Ans65) + '</div>' +
                                 '</div>'
                               : '') +
                             (p2Ans80
                               ? '<div class="band-col-80">' +
-                                  '<div class="flex-between mb-xs no-lookup"><span class="badge badge-emerald">Part 2 · 8.0分地道故事版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof p2Ans80 === 'object' ? p2Ans80.en : p2Ans80) + '">🔊 朗读</button></div>' +
+                                  '<div class="flex-between mb-xs no-lookup"><span class="badge badge-emerald">Part 2 · 8.0分地道故事版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof p2Ans80 === 'object' ? p2Ans80.en : p2Ans80) + '">朗读</button></div>' +
                                   '<div class="font-serif text-sm" style="white-space:pre-line;line-height:1.76;">' + esc(typeof p2Ans80 === 'object' ? p2Ans80.en : p2Ans80) + '</div>' +
                                 '</div>'
                               : '') +
@@ -4089,7 +4089,7 @@
             /* PART 3 DEEP DIALECTICAL Q&As */
             '<div class="card">' +
               '<div class="card-header">' +
-                '<h2 class="card-title">🧠 Part 3 深度辩证追问（冲 7.5–8.0 决胜场：跳出个人经历，谈社会结构与分情况讨论）</h2>' +
+                '<h2 class="card-title">Part 3 深度辩证追问（冲 7.5–8.0 决胜场：跳出个人经历，谈社会结构与分情况讨论）</h2>' +
                 '<span class="badge badge-purple">' + p3List.length + ' Questions</span>' +
               '</div>' +
               '<div class="card-body flex-col gap-sm">' +
@@ -4110,7 +4110,7 @@
                           esc(qText) +
                         '</div>' +
                         '<div class="flex gap-xs no-lookup">' +
-                          '<button type="button" class="tts-btn" data-sp-say="' + esc(qText) + '">🔊 听追问</button>' +
+                          '<button type="button" class="tts-btn" data-sp-say="' + esc(qText) + '">听追问</button>' +
                           '<button type="button" class="btn btn-sm ' + (shown ? 'btn-ghost' : 'btn-primary') + '" data-sp-p3-rev="' + esc(key) + '">' +
                             (shown ? '收起辩证解析' : '揭晓思辨角度 & 6.5 vs 8.0 回答') +
                           '</button>' +
@@ -4119,19 +4119,19 @@
 
                       (shown
                         ? (angleZh
-                            ? '<div class="callout callout-gold mt-sm text-xs"><strong>🧭 成年人高维破题角度：</strong>' + esc(angleZh) + '</div>'
+                            ? '<div class="callout callout-gold mt-sm text-xs"><strong>成年人高维破题角度：</strong>' + esc(angleZh) + '</div>'
                             : '') +
                           '<div class="band-compare-grid">' +
                             '<div class="band-col-65">' +
-                              '<div class="flex-between mb-xs no-lookup"><span class="badge badge-navy">6.5分 稳健说理版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof a65 === 'object' ? a65.en : a65) + '">🔊 朗读</button></div>' +
+                              '<div class="flex-between mb-xs no-lookup"><span class="badge badge-navy">6.5分 稳健说理版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof a65 === 'object' ? a65.en : a65) + '">朗读</button></div>' +
                               '<div class="font-serif text-sm" style="line-height:1.72;">' + esc(typeof a65 === 'object' ? a65.en : a65) + '</div>' +
                             '</div>' +
                             '<div class="band-col-80">' +
-                              '<div class="flex-between mb-xs no-lookup"><span class="badge badge-emerald">8.0分 辩证学术版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof a80 === 'object' ? a80.en : a80) + '">🔊 朗读</button></div>' +
+                              '<div class="flex-between mb-xs no-lookup"><span class="badge badge-emerald">8.0分 辩证学术版</span><button type="button" class="tts-btn" data-sp-say="' + esc(typeof a80 === 'object' ? a80.en : a80) + '">朗读</button></div>' +
                               '<div class="font-serif text-sm" style="line-height:1.72;">' + esc(typeof a80 === 'object' ? a80.en : a80) + '</div>' +
                             '</div>' +
                           '</div>' +
-                          (tip ? '<div class="text-xs text-secondary mt-xs">🎙️ <strong>语调重音提示：</strong>' + esc(tip) + '</div>' : '')
+                          (tip ? '<div class="text-xs text-secondary mt-xs"><strong>语调重音提示：</strong>' + esc(tip) + '</div>' : '')
                         : '') +
                     '</div>'
                   );
@@ -4144,7 +4144,7 @@
         if (!examinerSamples.length) {
           bodyHtml =
             '<div class="empty-state">' +
-              '<h3>🏆 GitHub 开源考官真实评分样本库正在加载中</h3>' +
+              '<h3>GitHub 开源考官真实评分样本库正在加载中</h3>' +
               '<p class="mt-xs">源自 adrianfacerr/ielts-speaking-ai-accuracy (CC BY 4.0) 的考官实测样本写入后即可查看。</p>' +
             '</div>';
         } else {
@@ -4159,7 +4159,7 @@
           bodyHtml =
             '<div class="callout callout-info mb-md flex-between flex-wrap gap-sm">' +
               '<div>' +
-                '<div class="callout-title">🏆 GitHub 开源真实考官定级样本校准库 (CC BY 4.0)</div>' +
+                '<div class="callout-title">GitHub 开源真实考官定级样本校准库 (CC BY 4.0)</div>' +
                 '<p class="text-xs">数据源：<code>adrianfacerr/ielts-speaking-ai-accuracy</code> · 对比官方公布的 Band 5.0 → Band 8.5 真实口语作答录音转写与中文考官四维提分拆解。</p>' +
               '</div>' +
               '<div class="pill-group no-lookup">' +
@@ -4194,7 +4194,7 @@
                       '</div>' +
                       '<div class="flex items-center gap-xs no-lookup">' +
                         (transcriptText
-                          ? '<button type="button" class="tts-btn" data-sp-say="' + esc(transcriptText) + '">🇬🇧 朗读样本实录</button>'
+                          ? '<button type="button" class="tts-btn" data-sp-say="' + esc(transcriptText) + '">UK 朗读样本实录</button>'
                           : '') +
                         (smp.sourceUrl
                           ? '<a href="' + esc(smp.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="text-xs">官方出处 ↗</a>'
@@ -4211,13 +4211,13 @@
                           '</div>'
                         : '') +
                       (transcriptZh
-                        ? '<div class="text-xs text-secondary mt-xs">🇨🇳 参考译文：' + esc(transcriptZh) + '</div>'
+                        ? '<div class="text-xs text-secondary mt-xs"> 参考译文：' + esc(transcriptZh) + '</div>'
                         : '') +
                       (cnAnalysis
-                        ? '<div class="callout callout-info mt-sm text-sm"><strong>👨‍⚖️ 考官评分依据拆解：</strong>' + esc(cnAnalysis) + '</div>'
+                        ? '<div class="callout callout-info mt-sm text-sm"><strong>‍考官评分依据拆解：</strong>' + esc(cnAnalysis) + '</div>'
                         : '') +
                       (vHighlights.length
-                        ? '<div class="mt-sm text-xs"><strong>💎 样本亮点表达：</strong>' +
+                        ? '<div class="mt-sm text-xs"><strong>样本亮点表达：</strong>' +
                             vHighlights.map(function (vh) {
                               const txt = typeof vh === 'string' ? vh : ((vh.en || vh.word || vh.phrase || '') + (vh.zh || vh.meaning ? ' (' + (vh.zh || vh.meaning) + ')' : ''));
                               return '<span class="badge badge-emerald" style="margin:2px;">' + esc(txt) + '</span>';
@@ -4225,7 +4225,7 @@
                           '</div>'
                         : '') +
                       (upTip
-                        ? '<div class="callout callout-gold mt-sm text-xs"><strong>🚀 冲 8.0 升格锦囊：</strong>' + esc(upTip) + '</div>'
+                        ? '<div class="callout callout-gold mt-sm text-xs"><strong>冲 8.0 升格锦囊：</strong>' + esc(upTip) + '</div>'
                         : '') +
                     '</div>' +
                   '</div>'
@@ -4238,13 +4238,13 @@
       return (
         '<div class="tabs-bar no-lookup">' +
           '<button type="button" class="tab-btn' + (state.spSubTab === 'anchors' ? ' active' : '') + '" data-sp-subtab="anchors">' +
-            '🧬 8大成年人万能串题母题 (' + storyAnchors.length + ')' +
+            '8大成年人万能串题母题 (' + storyAnchors.length + ')' +
           '</button>' +
           '<button type="button" class="tab-btn' + (state.spSubTab === 'simulator' ? ' active' : '') + '" data-sp-subtab="simulator">' +
-            '🎙️ Part 1 / 2 / 3 全真模考与录音室 (' + topicSets.length + '套)' +
+            'Part 1 / 2 / 3 全真模考与录音室 (' + topicSets.length + '套)' +
           '</button>' +
           '<button type="button" class="tab-btn' + (state.spSubTab === 'samples' ? ' active' : '') + '" data-sp-subtab="samples">' +
-            '🏆 GitHub 开源考官真实评分样本库 (' + examinerSamples.length + ')' +
+            'GitHub 开源考官真实评分样本库 (' + examinerSamples.length + ')' +
           '</button>' +
         '</div>' +
         bodyHtml
@@ -4255,15 +4255,15 @@
       container.innerHTML =
         '<div class="page-header">' +
           '<div>' +
-            '<h1 class="page-title">✍️ 雅思写作 8.0 智能工坊 &amp; 🗣️ 口语串题模考舱</h1>' +
+            '<h1 class="page-title">雅思写作 8.0 智能工坊 &amp; 口语串题模考舱</h1>' +
             '<p class="page-subtitle">输出项稳 7.5 冲 8.0 双引擎：本地四维写作考官批改 + 纯 SVG 图表渲染 + 8大成年人串题母题 + Web 真实麦克风录音自评</p>' +
           '</div>' +
           '<div class="pill-group no-lookup" style="padding:5px;">' +
             '<button type="button" class="pill-btn' + (state.mainTab === 'writing' ? ' active' : '') + '" style="padding:8px 18px;font-size:14px;" data-ws-maintab="writing">' +
-              '✍️ 写作 8.0 智能工坊' +
+              '写作 8.0 智能工坊' +
             '</button>' +
             '<button type="button" class="pill-btn' + (state.mainTab === 'speaking' ? ' active' : '') + '" style="padding:8px 18px;font-size:14px;" data-ws-maintab="speaking">' +
-              '🗣️ 口语模考与串题舱' +
+              '口语模考与串题舱' +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -4385,7 +4385,7 @@
                 writingTimerId = null;
                 state.wrTimerRunning = false;
                 updateWritingTimerDom();
-                App.toast('⏰ 写作计时结束！请点击「启动四维考官智能诊断」获取评分报告。', 'info');
+                App.toast('写作计时结束！请点击「启动四维考官智能诊断」获取评分报告。', 'info');
               }
             }, 1000);
           }
@@ -4420,7 +4420,7 @@
           text: state.essayText
         }).then(function () {
           if (statusEl) statusEl.textContent = '✓ 草稿已自动保存';
-          if (showToast) App.toast('💾 作文草稿已保存至本地', 'success');
+          if (showToast) App.toast('作文草稿已保存至本地', 'success');
         });
       }
 
@@ -4459,7 +4459,7 @@
             : (state.taskType === 'task1' ? DEMO_FALLBACK_ESSAYS.task1_60 : DEMO_FALLBACK_ESSAYS.task2_60);
           state.diagnosticResult = null;
           renderStudioFull();
-          App.toast('已填入 6.0 分典型考生样本，点击下方「🚀 启动四维考官智能诊断」即可查看批改效果！', 'info');
+          App.toast('已填入 6.0 分典型考生样本，点击下方「启动四维考官智能诊断」即可查看批改效果！', 'info');
         });
       }
 
@@ -4472,7 +4472,7 @@
             : (state.taskType === 'task1' ? DEMO_FALLBACK_ESSAYS.task1_85 : DEMO_FALLBACK_ESSAYS.task2_85);
           state.diagnosticResult = null;
           renderStudioFull();
-          App.toast('已填入 8.5 分考官级范文，点击「🚀 启动四维考官智能诊断」查看高分指标拆解！', 'success');
+          App.toast('已填入 8.5 分考官级范文，点击「启动四维考官智能诊断」查看高分指标拆解！', 'success');
         });
       }
 
@@ -4502,7 +4502,7 @@
                 band: res.scores.overall
               });
             }
-            App.toast('🎉 四维考官智能诊断完成！预估总分 Band ' + (res && res.scores ? Number(res.scores.overall).toFixed(1) : ''), 'success');
+            App.toast('四维考官智能诊断完成！预估总分 Band ' + (res && res.scores ? Number(res.scores.overall).toFixed(1) : ''), 'success');
           } catch (err) {
             App.toast('诊断请求失败：' + (err.message || err), 'error');
           } finally {
@@ -4550,7 +4550,7 @@
           }).then(function (newDiag) {
             state.diagnosticResult = newDiag;
             renderStudioFull();
-            App.toast('⚡ 已替换为 "' + replacementText + '" 并实时刷新评分！', 'success');
+            App.toast('已替换为 "' + replacementText + '" 并实时刷新评分！', 'success');
           }).catch(function () {
             renderStudioFull();
           });
@@ -4715,10 +4715,10 @@
               speakingTimerId = null;
               state.spTimerRunning = false;
               if (mode === 'prep') {
-                App.toast('⏰ 1分钟准备结束！现在自动进入 2:00 正式开口陈述计时！', 'info');
+                App.toast('1分钟准备结束！现在自动进入 2:00 正式开口陈述计时！', 'info');
                 startPart2Countdown('speak', 120);
               } else {
-                App.toast('⏰ 2分钟 Part 2 陈述时间到！考官将在真实考场礼貌打断并进入 Part 3。', 'success');
+                App.toast('2分钟 Part 2 陈述时间到！考官将在真实考场礼貌打断并进入 Part 3。', 'success');
               }
             }
           }, 1000);
@@ -4783,7 +4783,7 @@
                   total: 1
                 });
                 renderStudioFull();
-                App.toast('🎧 录音已生成！点击播放器即可回听自检流利度与语法时态。', 'success');
+                App.toast('录音已生成！点击播放器即可回听自检流利度与语法时态。', 'success');
               };
 
               recorder.start();

@@ -9,16 +9,16 @@
   window.Views = window.Views || {};
 
   const SKILL_META = {
-    phonetics: { icon: '🎙️', label: '语音与连读' },
-    grammar: { icon: '🧱', label: '说人话语法' },
-    vocabulary: { icon: '📚', label: '核心词伙' },
-    sentence: { icon: '✂️', label: '长难句拆解' },
-    listening: { icon: '🎧', label: '听力破局' },
-    reading: { icon: '📖', label: '学术阅读' },
-    writing: { icon: '✍️', label: '8分写作' },
-    speaking: { icon: '🗣️', label: '地道口语' },
-    strategy: { icon: '🎯', label: '考场策略' },
-    mock: { icon: '⏱️', label: '全真冲刺' }
+    phonetics: { icon: '', label: '语音与连读' },
+    grammar: { icon: '', label: '说人话语法' },
+    vocabulary: { icon: '', label: '核心词伙' },
+    sentence: { icon: '', label: '长难句拆解' },
+    listening: { icon: '', label: '听力破局' },
+    reading: { icon: '', label: '学术阅读' },
+    writing: { icon: '', label: '8分写作' },
+    speaking: { icon: '', label: '地道口语' },
+    strategy: { icon: '', label: '考场策略' },
+    mock: { icon: '', label: '全真冲刺' }
   };
 
   const BOOK_TITLES = {
@@ -47,7 +47,7 @@
     if (k.includes('gram') || k.includes('syntax')) return SKILL_META.grammar;
     if (k.includes('phon') || k.includes('pronun')) return SKILL_META.phonetics;
     if (k.includes('vocab') || k.includes('lex')) return SKILL_META.vocabulary;
-    return { icon: '📘', label: skillKey || '核心课程' };
+    return { icon: '', label: skillKey || '核心课程' };
   }
 
   function resolveQuizCorrectIndex(q, options) {
@@ -94,7 +94,7 @@
     } catch (err) {
       container.innerHTML =
         '<div class="callout callout-rose">' +
-          '<div class="callout-title">⚠️ 无法加载课程目录</div>' +
+          '<div class="callout-title">无法加载课程目录</div>' +
           '<p>' + esc(err.message) + '</p>' +
         '</div>';
       return;
@@ -203,7 +203,7 @@
       } catch (err) {
         container.innerHTML =
           '<div class="callout callout-rose">' +
-            '<div class="callout-title">⚠️ Stage ' + activeStageId + ' 课程加载失败</div>' +
+            '<div class="callout-title">Stage ' + activeStageId + ' 课程加载失败</div>' +
             '<p>' + esc(err.message) + '</p>' +
             '<button type="button" class="btn btn-primary btn-sm mt-sm" id="retry-stage-btn">重试</button>' +
           '</div>';
@@ -314,12 +314,12 @@
               '</div>' +
               (recBooks.length
                 ? '<div class="no-lookup">' +
-                    '<div class="text-xs font-bold text-muted mb-xs">📗 本阶段配套必刷开源词书（点击直达）：</div>' +
+                    '<div class="text-xs font-bold text-muted mb-xs">本阶段配套必刷开源词书（点击直达）：</div>' +
                     '<div class="flex flex-wrap gap-xs">' +
                       recBooks.map(function (bid) {
                         return (
                           '<button type="button" class="btn btn-secondary btn-sm" data-open-book="' + esc(bid) + '">' +
-                            '📚 ' + esc(BOOK_TITLES[bid] || bid) + ' →' +
+                            '' + esc(BOOK_TITLES[bid] || bid) + ' →' +
                           '</button>'
                         );
                       }).join('') +
@@ -335,7 +335,7 @@
       const treeHtml =
         '<aside class="card lesson-tree-card no-lookup">' +
           '<div class="card-header" style="padding:13px 15px;">' +
-            '<h3 class="card-title" style="font-size:14.8px;">📑 课程目录树 (' + flatLessons.length + ' 课)</h3>' +
+            '<h3 class="card-title" style="font-size:14.8px;">课程目录树 (' + flatLessons.length + ' 课)</h3>' +
           '</div>' +
           '<div>' +
             modules.map(function (mod, mIdx) {
@@ -361,7 +361,7 @@
                               '<div style="flex:1;min-width:0;">' +
                                 '<div class="text-sm" style="line-height:1.38;">' + esc(les.title || lid) + '</div>' +
                                 '<div class="text-xs text-muted mt-xs">' +
-                                  sk.icon + ' ' + esc(sk.label) + ' · ⏱️ ' + esc(les.durationMinutes || 35) + 'm' +
+                                  sk.icon + ' ' + esc(sk.label) + ' · ' + esc(les.durationMinutes || 35) + 'm' +
                                 '</div>' +
                               '</div>' +
                               '<span class="lesson-check-icon ' + (done ? 'done' : 'pending') + '" title="' + (done ? '已完成' : '未完成') + '">' +
@@ -406,9 +406,9 @@
                 '<div class="flex-between flex-wrap gap-sm mb-xs">' +
                   '<div class="example-en">' + esc(ex.en || '') + '</div>' +
                   '<div class="flex items-center gap-xs no-lookup">' +
-                    '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="1">🇬🇧 英音朗读</button>' +
-                    '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-US" data-rate="1">🇺🇸 美音朗读</button>' +
-                    '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="0.75" title="0.75倍慢速清晰跟读">🐢 慢速</button>' +
+                    '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="1">UK 英音朗读</button>' +
+                    '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-US" data-rate="1">US 美音朗读</button>' +
+                    '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="0.75" title="0.75倍慢速清晰跟读">慢速</button>' +
                   '</div>' +
                 '</div>' +
                 (ex.zh ? '<div class="example-zh">译/析：' + esc(ex.zh) + '</div>' : '') +
@@ -430,11 +430,11 @@
         // Key Formulas Block
         const formulasHtml = formulas.length
           ? '<div class="lesson-section-block">' +
-              '<h3 class="lesson-section-heading">⚡ 核心提分公式与速记口诀</h3>' +
+              '<h3 class="lesson-section-heading">核心提分公式与速记口诀</h3>' +
               '<div class="formula-grid">' +
                 formulas.map(function (f) {
                   const text = typeof f === 'string' ? f : ((f.title ? f.title + '：' : '') + (f.formula || f.text || ''));
-                  return '<div class="formula-card">✨ ' + esc(text) + '</div>';
+                  return '<div class="formula-card">' + esc(text) + '</div>';
                 }).join('') +
               '</div>' +
             '</div>'
@@ -443,22 +443,22 @@
         // Common Pitfalls Side-by-Side Comparison
         const pitfallsHtml = pitfalls.length
           ? '<div class="lesson-section-block">' +
-              '<h3 class="lesson-section-heading">🚨 中国考生高频避坑指南（6分误区 vs 8分正解）</h3>' +
+              '<h3 class="lesson-section-heading">中国考生高频避坑指南（6分误区 vs 8分正解）</h3>' +
               pitfalls.map(function (pit) {
                 return (
                   '<div class="pitfall-card">' +
                     '<div class="pitfall-compare">' +
                       '<div class="pitfall-wrong">' +
-                        '<div class="text-xs font-bold mb-xs" style="color:var(--rose);">❌ 典型误区 / 中式习惯</div>' +
+                        '<div class="text-xs font-bold mb-xs" style="color:var(--rose);">典型误区 / 中式习惯</div>' +
                         '<div class="text-sm">' + esc(pit.wrong || '') + '</div>' +
                       '</div>' +
                       '<div class="pitfall-right">' +
-                        '<div class="text-xs font-bold mb-xs" style="color:var(--emerald);">✅ 雅思 8.0 地道正解</div>' +
+                        '<div class="text-xs font-bold mb-xs" style="color:var(--emerald);">雅思 8.0 地道正解</div>' +
                         '<div class="text-sm font-bold">' + esc(pit.right || '') + '</div>' +
                       '</div>' +
                     '</div>' +
                     (pit.why || pit.reason
-                      ? '<div class="pitfall-why"><strong>💡 底层原因与考官扣分点：</strong>' + esc(pit.why || pit.reason) + '</div>'
+                      ? '<div class="pitfall-why"><strong>底层原因与考官扣分点：</strong>' + esc(pit.why || pit.reason) + '</div>'
                       : '') +
                   '</div>'
                 );
@@ -479,14 +479,14 @@
         const quizHtml = quizList.length
           ? '<div class="lesson-section-block" id="lesson-quiz-section">' +
               '<div class="flex-between flex-wrap gap-sm mb-md">' +
-                '<h3 class="lesson-section-heading" style="margin-bottom:0;">🎯 随堂互动检测（检验是否真正吃透本课）</h3>' +
+                '<h3 class="lesson-section-heading" style="margin-bottom:0;">随堂互动检测（检验是否真正吃透本课）</h3>' +
                 '<span class="badge badge-gold">共 ' + quizList.length + ' 题</span>' +
               '</div>' +
 
               (quizSubmitted
                 ? '<div class="callout ' + (quizScore === quizList.length ? 'callout-emerald' : 'callout-gold') + ' mb-md">' +
                     '<div class="callout-title">' +
-                      (quizScore === quizList.length ? '🎉 满分通关！您已彻底掌握本课核心精髓！' : '📊 随堂检测完成：答对 ' + quizScore + ' / ' + quizList.length + ' 题') +
+                      (quizScore === quizList.length ? '满分通关！您已彻底掌握本课核心精髓！' : '随堂检测完成：答对 ' + quizScore + ' / ' + quizList.length + ' 题') +
                     '</div>' +
                     '<p class="text-sm">本课学习记录已自动打卡保存。请仔细阅读下方每道题的解析，确保零疑问后进入下一课！</p>' +
                   '</div>'
@@ -519,7 +519,7 @@
                         }).join('') +
                       '</div>' +
                       (quizSubmitted && q.explanation
-                        ? '<div class="callout callout-info text-sm mt-sm"><strong>💡 名师精析：</strong>' + esc(q.explanation) + '</div>'
+                        ? '<div class="callout callout-info text-sm mt-sm"><strong>名师精析：</strong>' + esc(q.explanation) + '</div>'
                         : '') +
                     '</div>' +
                   '</div>'
@@ -529,7 +529,7 @@
               '<div class="flex flex-wrap gap-sm no-lookup">' +
                 (!quizSubmitted
                   ? '<button type="button" id="submit-lesson-quiz-btn" class="btn btn-primary">✓ 提交答案并完成本课打卡</button>'
-                  : '<button type="button" id="retry-lesson-quiz-btn" class="btn btn-secondary btn-sm">🔄 重新作答随堂检测</button>') +
+                  : '<button type="button" id="retry-lesson-quiz-btn" class="btn btn-secondary btn-sm">重新作答随堂检测</button>') +
               '</div>' +
             '</div>'
           : '';
@@ -549,8 +549,8 @@
                 (currentLesson.summary ? '<p class="text-sm text-secondary mt-xs">' + esc(currentLesson.summary) + '</p>' : '') +
                 '<div class="flex flex-wrap gap-xs mt-sm">' +
                   '<span class="badge badge-navy">' + sk.icon + ' ' + esc(sk.label) + '</span>' +
-                  '<span class="badge badge-outline">⏱️ 建议学时 ' + esc(currentLesson.durationMinutes || 35) + ' 分钟</span>' +
-                  (quizList.length ? '<span class="badge badge-gold">🎯 ' + quizList.length + ' 道随堂检测</span>' : '') +
+                  '<span class="badge badge-outline">建议学时 ' + esc(currentLesson.durationMinutes || 35) + ' 分钟</span>' +
+                  (quizList.length ? '<span class="badge badge-gold">' + quizList.length + ' 道随堂检测</span>' : '') +
                 '</div>' +
               '</div>' +
               '<button type="button" id="manual-complete-lesson-btn" class="btn no-lookup ' + (lessonCompleted ? 'btn-emerald' : 'btn-secondary') + ' btn-sm">' +
@@ -562,7 +562,7 @@
               /* Plain Chinese Explanation Callout */
               (currentLesson.plainExplanation
                 ? '<div class="callout callout-gold mb-md">' +
-                    '<div class="callout-title">🗣️ 给多年未学英语朋友的大白话导读</div>' +
+                    '<div class="callout-title">给多年未学英语朋友的大白话导读</div>' +
                     '<p>' + esc(currentLesson.plainExplanation) + '</p>' +
                   '</div>'
                 : '') +
@@ -582,8 +582,8 @@
                 ? '<button type="button" class="btn btn-primary" id="next-lesson-btn">进入下一课：' +
                     esc((nextEntry.lesson.title || '').slice(0, 22)) + (nextEntry.lesson.title?.length > 22 ? '...' : '') + ' →</button>'
                 : (activeStageId < 5
-                    ? '<button type="button" class="btn btn-gold" id="next-stage-btn">🎉 本阶学完！进阶至 Stage ' + (activeStageId + 1) + ' →</button>'
-                    : '<button type="button" class="btn btn-emerald" id="go-reading-mock-btn">🏆 六阶全通关！前往机考模考舱 →</button>')) +
+                    ? '<button type="button" class="btn btn-gold" id="next-stage-btn">本阶学完！进阶至 Stage ' + (activeStageId + 1) + ' →</button>'
+                    : '<button type="button" class="btn btn-emerald" id="go-reading-mock-btn">六阶全通关！前往机考模考舱 →</button>')) +
             '</div>' +
           '</article>';
 
@@ -594,7 +594,7 @@
       container.innerHTML =
         '<div class="page-header">' +
           '<div>' +
-            '<h1 class="page-title">📚 六阶系统重塑课程 (Stage 0 → Stage 5)</h1>' +
+            '<h1 class="page-title">六阶系统重塑课程 (Stage 0 → Stage 5)</h1>' +
             '<p class="page-subtitle">先说人话讲透底层原理，再用真题级例句、避坑对比与随堂互动检测一步步推上雅思 8.0</p>' +
           '</div>' +
         '</div>' +

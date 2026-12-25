@@ -492,12 +492,12 @@ window.Views = window.Views || {};
 
   function renderStatusBadge(entry) {
     if (entry._requeued) {
-      return '<span class="badge badge-rose">🔁 本轮重现巩固</span>';
+      return '<span class="badge badge-rose">本轮重现巩固</span>';
     }
     const st = entry.status;
     if (st === 'mastered') return '<span class="badge badge-emerald">✓ 已掌握</span>';
-    if (st === 'due') return '<span class="badge badge-rose">⏰ 待复习</span>';
-    if (st === 'learning' || st === 'review') return '<span class="badge badge-gold">🌱 学习中</span>';
+    if (st === 'due') return '<span class="badge badge-rose">待复习</span>';
+    if (st === 'learning' || st === 'review') return '<span class="badge badge-gold">学习中</span>';
     return '<span class="badge badge-outline">新词</span>';
   }
 
@@ -683,7 +683,7 @@ window.Views = window.Views || {};
       <div class="vocab-hub-root">
         <div class="page-header flex-between flex-wrap gap-md">
           <div>
-            <h1 class="page-title">📚 开源词库与 FSRS 科学记忆中心</h1>
+            <h1 class="page-title">开源词库与 FSRS 科学记忆中心</h1>
             <p class="page-subtitle">
               整合 13 本 GitHub 权威分级词书（高中 3500 唤醒 → 四六级桥梁 → 王陆听力语料库 → AWL 学术 570 → 雅思 7000 高阶库），打造“认读 · 间隔记忆 · 变速听写 · 同义升格”完整闭环。
             </p>
@@ -694,11 +694,11 @@ window.Views = window.Views || {};
         <div id="vocab-summary-bar"></div>
 
         <div class="tabs-bar no-lookup mb-md" id="vocab-main-tabs" role="tablist">
-          <button type="button" class="tab-btn" data-tab="catalog">📚 13本开源词书总览与检索</button>
-          <button type="button" class="tab-btn" data-tab="fsrs">🧠 FSRS 间隔重复记忆闪卡</button>
-          <button type="button" class="tab-btn" data-tab="dictation">🎧 王陆语料库变速听写舱</button>
-          <button type="button" class="tab-btn" data-tab="synonyms">⚔️ 同义替换竞技场 (6.0→8.5)</button>
-          <button type="button" class="tab-btn" data-tab="notebook">⭐ 我的生词与错词本</button>
+          <button type="button" class="tab-btn" data-tab="catalog">13本开源词书总览与检索</button>
+          <button type="button" class="tab-btn" data-tab="fsrs">FSRS 间隔重复记忆闪卡</button>
+          <button type="button" class="tab-btn" data-tab="dictation">王陆语料库变速听写舱</button>
+          <button type="button" class="tab-btn" data-tab="synonyms">同义替换竞技场 (6.0→8.5)</button>
+          <button type="button" class="tab-btn" data-tab="notebook">我的生词与错词本</button>
         </div>
 
         <div id="vocab-subview-body">
@@ -755,10 +755,10 @@ window.Views = window.Views || {};
 
       quickBadgesEl.innerHTML = `
         <button type="button" class="btn btn-sm btn-gold" id="vq-go-due">
-          ⏰ 今日待复习 <strong>${totalDue}</strong> 词
+          今日待复习 <strong>${totalDue}</strong> 词
         </button>
         <button type="button" class="btn btn-sm btn-secondary" id="vq-go-mistakes">
-          ⚠️ 错词攻坚 <strong>${mistakeCount}</strong>
+          错词攻坚 <strong>${mistakeCount}</strong>
         </button>
       `;
       const goDueBtn = quickBadgesEl.querySelector('#vq-go-due');
@@ -785,15 +785,15 @@ window.Views = window.Views || {};
           </div>
           <div class="stat-card">
             <div class="stat-value" style="color:var(--gold);">${totalLearning.toLocaleString()}</div>
-            <div class="stat-label">🌱 FSRS 记忆巩固中</div>
+            <div class="stat-label">FSRS 记忆巩固中</div>
           </div>
           <div class="stat-card">
             <div class="stat-value" style="color:var(--rose);">${totalDue.toLocaleString()}</div>
-            <div class="stat-label">⏰ 到期亟待复习</div>
+            <div class="stat-label">到期亟待复习</div>
           </div>
           <div class="stat-card">
             <div class="stat-value">${starredCount} / ${mistakeCount}</div>
-            <div class="stat-label">⭐ 收藏生词 / ⚠️ 听写错词</div>
+            <div class="stat-label">收藏生词 / 听写错词</div>
           </div>
         </div>
       `;
@@ -898,11 +898,11 @@ window.Views = window.Views || {};
                 <div class="card-body">
                   <div class="flex-between flex-wrap gap-xs mb-sm">
                     <span class="badge ${meta.colorClass}">${esc(meta.badge)}</span>
-                    <span class="badge badge-gold">🎯 目标 ${esc(book.targetBand || '7.0+')}</span>
+                    <span class="badge badge-gold">目标 ${esc(book.targetBand || '7.0+')}</span>
                   </div>
                   <h3 class="card-title mb-sm" style="font-size:17.5px;">${esc(book.title)}</h3>
                   <div class="mb-sm">
-                    <span class="badge badge-outline" title="开源词库数据来源">🐙 ${esc(book.sourceRepo || 'GitHub Open-Source')}</span>
+                    <span class="badge badge-outline" title="开源词库数据来源">${esc(book.sourceRepo || 'GitHub Open-Source')}</span>
                     <span class="badge badge-navy" style="margin-left:4px;">共 ${st.total.toLocaleString()} 词</span>
                   </div>
                   <p style="font-size:13.5px;color:var(--text-secondary);min-height:42px;">
@@ -929,15 +929,15 @@ window.Views = window.Views || {};
                 </div>
                 <div class="card-footer flex gap-xs flex-wrap no-lookup">
                   <button type="button" class="btn btn-sm btn-secondary" data-action="explore" data-book="${esc(book.id)}">
-                    📖 浏览与检索
+                    浏览与检索
                   </button>
                   <button type="button" class="btn btn-sm btn-primary" data-action="fsrs" data-book="${esc(book.id)}">
-                    🧠 FSRS 记忆闪卡
+                    FSRS 记忆闪卡
                   </button>
                   ${
                     isListeningHighlight
-                      ? `<button type="button" class="btn btn-sm btn-gold" data-action="dictation" data-book="${esc(book.id)}">🎧 语料库听写</button>`
-                      : `<button type="button" class="btn btn-sm btn-ghost" data-action="dictation" data-book="${esc(book.id)}" title="用本书进行听音拼写">🎧 听写</button>`
+                      ? `<button type="button" class="btn btn-sm btn-gold" data-action="dictation" data-book="${esc(book.id)}">语料库听写</button>`
+                      : `<button type="button" class="btn btn-sm btn-ghost" data-action="dictation" data-book="${esc(book.id)}" title="用本书进行听音拼写">听写</button>`
                   }
                 </div>
               </div>
@@ -963,15 +963,15 @@ window.Views = window.Views || {};
 
       subviewEl.innerHTML = `
         <div class="callout callout-info mb-md">
-          <strong>💡 零基础冲 8 背词铁律：</strong>
-          高中基础薄弱的朋友请务必从 <strong>Stage 0《高中核心唤醒词库》</strong> 起步（每天 50~80 词 FSRS 闪卡）；进入 Stage 2/3 后每天抽出 20 分钟在 <strong>🎧 王陆语料库变速听写舱</strong> 用 <code>1.25x</code> 练习“听音秒拼”，阅读与听力双 8.5 的底座就稳了！
+          <strong>零基础冲 8 背词铁律：</strong>
+          高中基础薄弱的朋友请务必从 <strong>Stage 0《高中核心唤醒词库》</strong> 起步（每天 50~80 词 FSRS 闪卡）；进入 Stage 2/3 后每天抽出 20 分钟在 <strong>王陆语料库变速听写舱</strong> 用 <code>1.25x</code> 练习“听音秒拼”，阅读与听力双 8.5 的底座就稳了！
         </div>
 
         <div class="flex-between flex-wrap gap-sm mb-md no-lookup">
           <div class="pill-group" id="vocab-stage-pills">
             ${stagePillsHtml}
           </div>
-          <button type="button" class="btn btn-sm btn-ghost" id="vocab-refresh-catalog-btn">🔄 刷新进度统计</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="vocab-refresh-catalog-btn">刷新进度统计</button>
         </div>
 
         ${stagesHtml || '<div class="empty-state">暂无匹配的词书数据</div>'}
@@ -1031,8 +1031,8 @@ window.Views = window.Views || {};
         { key: 'learning', label: '学习中' },
         { key: 'due', label: '待复习' },
         { key: 'mastered', label: '已掌握' },
-        { key: 'starred', label: '⭐ 生词本' },
-        { key: 'mistake', label: '⚠️ 错词本' }
+        { key: 'starred', label: '生词本' },
+        { key: 'mistake', label: '错词本' }
       ];
 
       subviewEl.innerHTML = `
@@ -1044,11 +1044,11 @@ window.Views = window.Views || {};
                 <select class="select" id="exp-book-select" style="max-width:340px;">
                   ${bookOptionsHtml}
                 </select>
-                <span class="badge badge-gold">🎯 ${esc(currentBook.targetBand || '')}</span>
+                <span class="badge badge-gold">${esc(currentBook.targetBand || '')}</span>
               </div>
               <div class="flex gap-xs flex-wrap">
-                <button type="button" class="btn btn-sm btn-primary" id="exp-start-fsrs">🧠 启动本书 FSRS 闪卡</button>
-                <button type="button" class="btn btn-sm btn-gold" id="exp-start-dict">🎧 启动本书变速听写</button>
+                <button type="button" class="btn btn-sm btn-primary" id="exp-start-fsrs">启动本书 FSRS 闪卡</button>
+                <button type="button" class="btn btn-sm btn-gold" id="exp-start-dict">启动本书变速听写</button>
               </div>
             </div>
 
@@ -1061,7 +1061,7 @@ window.Views = window.Views || {};
                   value="${esc(state.explorerQuery)}"
                   placeholder="搜索英文单词、词组或中文释义（回车检索）..."
                 />
-                <button type="submit" class="btn btn-primary">🔍 检索</button>
+                <button type="submit" class="btn btn-primary">检索</button>
                 ${state.explorerQuery ? '<button type="button" class="btn btn-ghost" id="exp-clear-q">清除</button>' : ''}
               </form>
 
@@ -1248,7 +1248,7 @@ window.Views = window.Views || {};
         (p) => `
           <div class="flex-between gap-xs" style="font-size:13px;padding:3px 0;">
             <span>
-              <button type="button" class="tts-btn no-lookup" data-speak="${esc(p.en)}" title="朗读短语" style="margin-right:4px;">🔊</button>
+              <button type="button" class="tts-btn no-lookup" data-speak="${esc(p.en)}" title="朗读短语" style="margin-right:4px;">朗读</button>
               <strong style="color:var(--navy);">${esc(p.en)}</strong>
             </span>
             <span style="color:var(--text-secondary);text-align:right;">${esc(p.zh)}</span>
@@ -1261,7 +1261,7 @@ window.Views = window.Views || {};
           <div style="background:var(--bg-surface-alt);border-radius:8px;padding:8px 10px;font-size:13px;border-left:3px solid var(--indigo);margin-top:4px;">
             <div class="flex-between gap-xs">
               <span style="font-family:var(--font-serif);font-weight:600;color:var(--text-primary);">${esc(s.en)}</span>
-              <button type="button" class="tts-btn no-lookup" data-speak="${esc(s.en)}" title="朗读完整例句">🔊</button>
+              <button type="button" class="tts-btn no-lookup" data-speak="${esc(s.en)}" title="朗读完整例句">朗读</button>
             </div>
             ${s.zh ? `<div style="color:var(--text-secondary);margin-top:3px;">${esc(s.zh)}</div>` : ''}
           </div>
@@ -1294,11 +1294,9 @@ window.Views = window.Views || {};
 
           <div class="flex gap-xs flex-wrap no-lookup">
             <button type="button" class="phonetic-chip" data-speak="${esc(entry.word)}" data-accent="en-GB" title="点击播放英式发音">
-              🇬🇧 英 ${esc(entry.ukphone || '/发音/')} 🔊
-            </button>
+              UK ${esc(entry.ukphone || '/发音/')} </button>
             <button type="button" class="phonetic-chip" data-speak="${esc(entry.word)}" data-accent="en-US" title="点击播放美式发音">
-              🇺🇸 美 ${esc(entry.usphone || entry.ukphone || '/发音/')} 🔊
-            </button>
+              US ${esc(entry.usphone || entry.ukphone || '/发音/')} </button>
           </div>
 
           <div style="font-size:14px;color:var(--text-primary);line-height:1.55;">
@@ -1344,8 +1342,8 @@ window.Views = window.Views || {};
       const books = await ensureCatalog(false);
 
       const bookSelectOptions = [
-        `<option value="_mistakes" ${state.fsrsBookId === '_mistakes' ? 'selected' : ''}>⚠️ 错词本攻坚专练 (_mistakes)</option>`,
-        `<option value="_notebook" ${state.fsrsBookId === '_notebook' ? 'selected' : ''}>⭐ 生词收藏本专练 (_notebook)</option>`,
+        `<option value="_mistakes" ${state.fsrsBookId === '_mistakes' ? 'selected' : ''}>错词本攻坚专练 (_mistakes)</option>`,
+        `<option value="_notebook" ${state.fsrsBookId === '_notebook' ? 'selected' : ''}>生词收藏本专练 (_notebook)</option>`,
         ...books.map(
           (b) =>
             `<option value="${esc(b.id)}" ${b.id === state.fsrsBookId ? 'selected' : ''}>[Stage ${b.stage}] ${esc(b.title)} (待复习:${normalizeBookStats(b).due})</option>`
@@ -1365,7 +1363,7 @@ window.Views = window.Views || {};
                 <option value="30" ${state.fsrsLimit === 30 ? 'selected' : ''}>每组 30 词</option>
                 <option value="50" ${state.fsrsLimit === 50 ? 'selected' : ''}>每组 50 词</option>
               </select>
-              <button type="button" class="btn btn-sm btn-primary" id="fsrs-reload-btn">🚀 加载复习队列</button>
+              <button type="button" class="btn btn-sm btn-primary" id="fsrs-reload-btn">加载复习队列</button>
             </div>
 
             <div class="flex gap-sm flex-wrap flex-center" style="font-size:13px;">
@@ -1465,7 +1463,7 @@ window.Views = window.Views || {};
           stageArea.innerHTML = `
             <div class="card">
               <div class="card-body empty-state" style="padding:44px 24px;">
-                <div style="font-size:40px;margin-bottom:8px;">🎉</div>
+                <div style="font-size:40px;margin-bottom:8px;"></div>
                 <h3 style="font-size:19px;margin-bottom:6px;">
                   ${isSpecial ? '当前专属本暂无词条' : '当前词库今日待复习与新词队列已全部清空！'}
                 </h3>
@@ -1473,12 +1471,12 @@ window.Views = window.Views || {};
                   ${
                     isSpecial
                       ? '你可以在浏览词书时点击「☆ 收藏生词」，或在语料库听写舱练习后由系统自动收录错词。'
-                      : '你可以切换上方另一本分级词书继续拓展词汇量，或者前往「🎧 王陆语料库变速听写舱」检验拼写肌肉记忆！'
+                      : '你可以切换上方另一本分级词书继续拓展词汇量，或者前往「王陆语料库变速听写舱」检验拼写肌肉记忆！'
                   }
                 </p>
                 <div class="flex-center gap-sm no-lookup">
-                  <button type="button" class="btn btn-primary" id="fsrs-empty-switch-catalog">📚 去词书目录选书</button>
-                  <button type="button" class="btn btn-gold" id="fsrs-empty-go-dict">🎧 去语料库变速听写</button>
+                  <button type="button" class="btn btn-primary" id="fsrs-empty-switch-catalog">去词书目录选书</button>
+                  <button type="button" class="btn btn-gold" id="fsrs-empty-go-dict">去语料库变速听写</button>
                 </div>
               </div>
             </div>
@@ -1494,7 +1492,7 @@ window.Views = window.Views || {};
           stageArea.innerHTML = `
             <div class="card">
               <div class="card-body" style="max-width:680px;margin:0 auto;padding:34px 24px;text-align:center;">
-                <div style="font-size:44px;margin-bottom:8px;">🏆</div>
+                <div style="font-size:44px;margin-bottom:8px;"></div>
                 <h2 style="font-size:22px;margin-bottom:6px;">本轮 FSRS 记忆闪卡闭环完成！</h2>
                 <p style="color:var(--text-secondary);margin-bottom:20px;">
                   共完成 <strong>${initialTotal}</strong> 个核心词（含错卡重现共刷 <strong>${gradedTotal}</strong> 次），本轮记忆保持率 <strong style="color:var(--emerald);">${retention}%</strong>！
@@ -1504,23 +1502,23 @@ window.Views = window.Views || {};
                   uniqueAgain.length
                     ? `
                       <div class="callout callout-rose mb-md" style="text-align:left;">
-                        <strong>🔁 本轮曾选「忘记 Again」并已重新强化过的难点词（共 ${uniqueAgain.length} 词）：</strong>
+                        <strong>本轮曾选「忘记 Again」并已重新强化过的难点词（共 ${uniqueAgain.length} 词）：</strong>
                         <div class="flex gap-xs flex-wrap mt-sm no-lookup">
                           ${uniqueAgain
                             .map(
                               (w) =>
-                                `<button type="button" class="phonetic-chip" data-replay-word="${esc(w)}">🔊 ${esc(w)}</button>`
+                                `<button type="button" class="phonetic-chip" data-replay-word="${esc(w)}">${esc(w)}</button>`
                             )
                             .join('')}
                         </div>
                       </div>
                     `
-                    : `<div class="callout callout-emerald mb-md">✨ 太棒了！本轮零遗忘一次通关，建议立刻加刷一组或用听写检验拼写！</div>`
+                    : `<div class="callout callout-emerald mb-md">太棒了！本轮零遗忘一次通关，建议立刻加刷一组或用听写检验拼写！</div>`
                 }
 
                 <div class="flex-center gap-sm flex-wrap no-lookup mt-md">
-                  <button type="button" class="btn btn-primary" id="fsrs-next-batch-btn">🚀 再刷下一组 (${state.fsrsLimit} 词)</button>
-                  <button type="button" class="btn btn-gold" id="fsrs-to-dict-btn">🎧 去变速听写检验拼写</button>
+                  <button type="button" class="btn btn-primary" id="fsrs-next-batch-btn">再刷下一组 (${state.fsrsLimit} 词)</button>
+                  <button type="button" class="btn btn-gold" id="fsrs-to-dict-btn">去变速听写检验拼写</button>
                 </div>
               </div>
             </div>
@@ -1554,7 +1552,7 @@ window.Views = window.Views || {};
             : esc(firstSentence.en);
           frontContextHtml = `
             <div class="flashcard-context-box">
-              <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;font-family:var(--font-sans);">📖 语境例句线索：</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;font-family:var(--font-sans);">语境例句线索：</div>
               <div>${displayEn}</div>
             </div>
           `;
@@ -1564,7 +1562,7 @@ window.Views = window.Views || {};
             : esc(firstPhrase.en);
           frontContextHtml = `
             <div class="flashcard-context-box">
-              <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;font-family:var(--font-sans);">🔗 高频搭配线索：</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;font-family:var(--font-sans);">高频搭配线索：</div>
               <div>${displayPhrase} ${firstPhrase.zh ? `<span style="font-size:13px;color:var(--text-muted);">(${esc(firstPhrase.zh)})</span>` : ''}</div>
             </div>
           `;
@@ -1574,7 +1572,7 @@ window.Views = window.Views || {};
           (p) => `
             <div class="flex-between gap-sm" style="font-size:13.8px;padding:3px 0;">
               <span>
-                <button type="button" class="tts-btn no-lookup" data-card-speak="${esc(p.en)}">🔊</button>
+                <button type="button" class="tts-btn no-lookup" data-card-speak="${esc(p.en)}">朗读</button>
                 <strong style="color:var(--navy);">${esc(p.en)}</strong>
               </span>
               <span style="color:var(--text-secondary);">${esc(p.zh)}</span>
@@ -1587,7 +1585,7 @@ window.Views = window.Views || {};
             <div class="example-card" style="margin-top:8px;padding:10px 13px;">
               <div class="flex-between gap-xs">
                 <span class="example-en" style="font-size:14.8px;">${esc(s.en)}</span>
-                <button type="button" class="tts-btn no-lookup" data-card-speak="${esc(s.en)}" title="朗读例句">🔊</button>
+                <button type="button" class="tts-btn no-lookup" data-card-speak="${esc(s.en)}" title="朗读例句">朗读</button>
               </div>
               ${s.zh ? `<div class="example-zh">${esc(s.zh)}</div>` : ''}
             </div>
@@ -1633,17 +1631,15 @@ window.Views = window.Views || {};
                   <div class="flashcard-word-hero">${esc(card.word)}</div>
                   <div class="flex-center gap-sm flex-wrap mt-sm no-lookup">
                     <button type="button" class="phonetic-chip" data-card-speak="${esc(card.word)}" data-accent="en-GB">
-                      🇬🇧 英 ${esc(card.ukphone || '/UK/')} 🔊
-                    </button>
+                      UK ${esc(card.ukphone || '/UK/')} </button>
                     <button type="button" class="phonetic-chip" data-card-speak="${esc(card.word)}" data-accent="en-US">
-                      🇺🇸 美 ${esc(card.usphone || card.ukphone || '/US/')} 🔊
-                    </button>
+                      US ${esc(card.usphone || card.ukphone || '/US/')} </button>
                   </div>
                   ${frontContextHtml}
                 </div>
 
                 <div style="margin-top:auto;padding-top:16px;font-size:12.5px;color:var(--text-muted);" class="no-lookup">
-                  👆 点击卡片 或 按键盘 <kbd>[Space]</kbd> 翻转查看完整释义 · 按 <kbd>[R]</kbd> 重听发音
+                  点击卡片 或 按键盘 <kbd>[Space]</kbd> 翻转查看完整释义 · 按 <kbd>[R]</kbd> 重听发音
                 </div>
               </div>
 
@@ -1654,11 +1650,9 @@ window.Views = window.Views || {};
                     <span style="font-size:24px;font-weight:800;color:var(--text-primary);">${esc(card.word)}</span>
                     ${card.pos ? `<span class="badge badge-navy">${esc(card.pos)}</span>` : ''}
                     <button type="button" class="phonetic-chip no-lookup" data-card-speak="${esc(card.word)}" data-accent="en-GB">
-                      🇬🇧 ${esc(card.ukphone || '')} 🔊
-                    </button>
+                      UK ${esc(card.ukphone || '')} </button>
                     <button type="button" class="phonetic-chip no-lookup" data-card-speak="${esc(card.word)}" data-accent="en-US">
-                      🇺🇸 ${esc(card.usphone || '')} 🔊
-                    </button>
+                      US ${esc(card.usphone || '')} </button>
                   </div>
                   <button
                     type="button"
@@ -1670,7 +1664,7 @@ window.Views = window.Views || {};
                 </div>
 
                 <div style="margin-bottom:12px;">
-                  <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">📌 核心中文释义</div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">核心中文释义</div>
                   <div style="font-size:16px;font-weight:700;color:var(--text-primary);line-height:1.55;">
                     ${card.trans.length ? card.trans.map((t) => `<div>${esc(t)}</div>`).join('') : '暂无释义'}
                   </div>
@@ -1680,7 +1674,7 @@ window.Views = window.Views || {};
                   backPhrasesHtml
                     ? `
                       <div style="margin-bottom:10px;">
-                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">🔗 高频短语与词伙</div>
+                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:3px;">高频短语与词伙</div>
                         ${backPhrasesHtml}
                       </div>
                     `
@@ -1691,7 +1685,7 @@ window.Views = window.Views || {};
                   backSentencesHtml
                     ? `
                       <div>
-                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);">📖 真题级双语例句</div>
+                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);">真题级双语例句</div>
                         ${backSentencesHtml}
                       </div>
                     `
@@ -1707,7 +1701,7 @@ window.Views = window.Views || {};
               !isFlipped
                 ? `
                   <button type="button" class="btn btn-primary btn-lg" id="fsrs-flip-cta" style="width:100%;justify-content:center;">
-                    🔄 显示答案与词伙解析 (Space 空格键)
+                    显示答案与词伙解析 (Space 空格键)
                   </button>
                 `
                 : `
@@ -1837,15 +1831,15 @@ window.Views = window.Views || {};
       const books = await ensureCatalog(false);
 
       const presetBooks = [
-        { id: 'stage3_wanglu_corpus', label: '🔥 王陆语料库核心拼写' },
-        { id: 'stage2_listening_807', label: '🎧 王陆807听力核心词' },
-        { id: 'stage2_listening_scenes', label: '🏥 听力十大高频场景词' },
-        { id: '_mistakes', label: '⚠️ 我的错词本重练' }
+        { id: 'stage3_wanglu_corpus', label: '王陆语料库核心拼写' },
+        { id: 'stage2_listening_807', label: '王陆807听力核心词' },
+        { id: 'stage2_listening_scenes', label: '听力十大高频场景词' },
+        { id: '_mistakes', label: '我的错词本重练' }
       ];
 
       const bookOptionsHtml = [
-        `<option value="_mistakes" ${state.dictBookId === '_mistakes' ? 'selected' : ''}>⚠️ 我的错词本专练 (_mistakes)</option>`,
-        `<option value="_notebook" ${state.dictBookId === '_notebook' ? 'selected' : ''}>⭐ 我的生词本专练 (_notebook)</option>`,
+        `<option value="_mistakes" ${state.dictBookId === '_mistakes' ? 'selected' : ''}>我的错词本专练 (_mistakes)</option>`,
+        `<option value="_notebook" ${state.dictBookId === '_notebook' ? 'selected' : ''}>我的生词本专练 (_notebook)</option>`,
         ...books.map(
           (b) =>
             `<option value="${esc(b.id)}" ${b.id === state.dictBookId ? 'selected' : ''}>[Stage ${b.stage}] ${esc(b.title)} (${b.wordCount}词)</option>`
@@ -1854,7 +1848,7 @@ window.Views = window.Views || {};
 
       subviewEl.innerHTML = `
         <div class="callout callout-gold mb-md">
-          <strong>🎧 王陆语料库冲 8.5 听写训练法：</strong>
+          <strong>王陆语料库冲 8.5 听写训练法：</strong>
           先用 <code>1.0x 常速</code> 将横向正确率刷至 90% 以上，再切换 <strong><code>1.25x 实战提速</code> / <code>1.5x 魔鬼冲8倍速</code></strong> 锻炼“零思考肌肉反射拼写”。所有拼错词将<strong>自动收入错词本</strong>供反复二刷！
         </div>
 
@@ -1879,13 +1873,13 @@ window.Views = window.Views || {};
                   <option value="25" ${state.dictBatchSize === 25 ? 'selected' : ''}>25 词/轮</option>
                   <option value="50" ${state.dictBatchSize === 50 ? 'selected' : ''}>50 词/轮</option>
                 </select>
-                <button type="button" class="btn btn-sm btn-primary" id="dict-start-new-btn">🎲 抽取新一轮听写</button>
+                <button type="button" class="btn btn-sm btn-primary" id="dict-start-new-btn">抽取新一轮听写</button>
               </div>
 
               <div class="flex gap-sm flex-wrap flex-center">
                 <div class="pill-group" id="dict-accent-group">
-                  <button type="button" class="pill-btn ${state.dictAccent === 'en-GB' ? 'active' : ''}" data-accent="en-GB">🇬🇧 英音</button>
-                  <button type="button" class="pill-btn ${state.dictAccent === 'en-US' ? 'active' : ''}" data-accent="en-US">🇺🇸 美音</button>
+                  <button type="button" class="pill-btn ${state.dictAccent === 'en-GB' ? 'active' : ''}" data-accent="en-GB">UK 英音</button>
+                  <button type="button" class="pill-btn ${state.dictAccent === 'en-US' ? 'active' : ''}" data-accent="en-US">US 美音</button>
                 </div>
 
                 <div class="pill-group" id="dict-speed-group">
@@ -2051,7 +2045,7 @@ window.Views = window.Views || {};
 
           workspaceEl.innerHTML = `
             <div class="dictation-panel" style="text-align:center;">
-              <div style="font-size:42px;margin-bottom:8px;">${finalAcc >= 90 ? '🏅' : '💪'}</div>
+              <div style="font-size:42px;margin-bottom:8px;">${finalAcc >= 90 ? '' : ''}</div>
               <h2 style="font-size:22px;margin-bottom:6px;">
                 本轮语料库听写完成 · 正确率 <span style="color:${finalAcc >= 90 ? 'var(--emerald)' : 'var(--gold)'};">${finalAcc}%</span> (${correctCount} / ${dictDeck.length})
               </h2>
@@ -2068,10 +2062,10 @@ window.Views = window.Views || {};
               <div class="flex-center gap-sm flex-wrap mt-lg no-lookup">
                 ${
                   sessionMistakes.length
-                    ? `<button type="button" class="btn btn-rose" id="dict-retry-mistakes-btn">🔥 仅用本轮 ${sessionMistakes.length} 个错词立即重听</button>`
+                    ? `<button type="button" class="btn btn-rose" id="dict-retry-mistakes-btn">仅用本轮 ${sessionMistakes.length} 个错词立即重听</button>`
                     : ''
                 }
-                <button type="button" class="btn btn-primary" id="dict-next-round-btn">🎲 抽取下一组新词</button>
+                <button type="button" class="btn btn-primary" id="dict-next-round-btn">抽取下一组新词</button>
               </div>
             </div>
           `;
@@ -2087,7 +2081,7 @@ window.Views = window.Views || {};
 
         const item = dictDeck[dictIdx];
         const hintHtml = state.dictShowHint
-          ? `<div class="badge badge-gold mt-sm">💡 提示：${item.pos ? `${esc(item.pos)} · ` : ''}首字母 "${esc(item.word.slice(0, 1))}" · 共 ${item.word.length} 个字符</div>`
+          ? `<div class="badge badge-gold mt-sm">提示：${item.pos ? `${esc(item.pos)} · ` : ''}首字母 "${esc(item.word.slice(0, 1))}" · 共 ${item.word.length} 个字符</div>`
           : '';
 
         workspaceEl.innerHTML = `
@@ -2096,17 +2090,17 @@ window.Views = window.Views || {};
               <div class="flex-between flex-wrap gap-xs mb-md no-lookup">
                 <span class="badge badge-navy">第 ${dictIdx + 1} / ${dictDeck.length} 词</span>
                 <div class="flex gap-xs flex-center">
-                  <span class="badge badge-gold">${state.dictAccent === 'en-GB' ? '🇬🇧 英音' : '🇺🇸 美音'} · ${state.dictSpeed}x</span>
-                  <span class="badge badge-emerald">🔥 连对 ${streak}</span>
+                  <span class="badge badge-gold">${state.dictAccent === 'en-GB' ? 'UK 英音' : 'US 美音'} · ${state.dictSpeed}x</span>
+                  <span class="badge badge-emerald">连对 ${streak}</span>
                 </div>
               </div>
 
               <div class="flex-center gap-sm flex-wrap mb-md no-lookup">
                 <button type="button" class="btn btn-primary" id="dict-play-btn">
-                  🔊 播放单词发音 (F2)
+                  播放单词发音 (F2)
                 </button>
                 <button type="button" class="btn btn-secondary btn-sm" id="dict-slow-btn" title="用 0.8x 慢速仔细听清连读吞音">
-                  🐢 0.8x 慢速细听
+                  0.8x 慢速细听
                 </button>
               </div>
 
@@ -2142,7 +2136,7 @@ window.Views = window.Views || {};
                     <div class="mt-lg" style="border-top:1px solid var(--border-color);padding-top:18px;">
                       <div class="flex-between flex-wrap gap-xs mb-sm">
                         <span style="font-size:16px;font-weight:800;color:${lastCorrect ? 'var(--emerald)' : 'var(--rose)'};">
-                          ${lastCorrect ? '✅ 拼写完全正确！零失误！' : '❌ 拼写有出入（已自动加入错词本）'}
+                          ${lastCorrect ? '拼写完全正确！零失误！' : '拼写有出入（已自动加入错词本）'}
                         </span>
                         <span class="badge badge-outline">标准拼写：<strong>${esc(item.word)}</strong></span>
                       </div>
@@ -2161,10 +2155,10 @@ window.Views = window.Views || {};
                               <strong style="font-size:20px;">${esc(item.word)}</strong>
                               ${item.pos ? `<span class="badge badge-navy">${esc(item.pos)}</span>` : ''}
                               <span style="font-size:13px;color:var(--text-secondary);">
-                                🇬🇧 ${esc(item.ukphone || '')} · 🇺🇸 ${esc(item.usphone || '')}
+                                UK ${esc(item.ukphone || '')} · US ${esc(item.usphone || '')}
                               </span>
                             </div>
-                            <button type="button" class="btn btn-sm btn-ghost no-lookup" id="dict-replay-checked">🔊 再听一遍标准音</button>
+                            <button type="button" class="btn btn-sm btn-ghost no-lookup" id="dict-replay-checked">再听一遍标准音</button>
                           </div>
                           <div style="font-size:14.5px;font-weight:600;color:var(--text-primary);">
                             ${item.trans.length ? item.trans.map((t) => esc(t)).join('；') : ''}
@@ -2180,7 +2174,7 @@ window.Views = window.Views || {};
             <!-- Live Session Scoreboard -->
             <div class="card no-lookup">
               <div class="card-header">
-                <h3 class="card-title" style="font-size:15.5px;">📊 实时听写计分板</h3>
+                <h3 class="card-title" style="font-size:15.5px;">实时听写计分板</h3>
               </div>
               <div class="card-body">
                 <div class="grid-2 mb-md" style="gap:10px;">
@@ -2190,7 +2184,7 @@ window.Views = window.Views || {};
                   </div>
                   <div class="stat-card" style="padding:12px;">
                     <div class="stat-value" style="font-size:22px;">${streak} <small style="font-size:12px;color:var(--text-muted);">最高${maxStreak}</small></div>
-                    <div class="stat-label">🔥 当前连续拼对</div>
+                    <div class="stat-label">当前连续拼对</div>
                   </div>
                 </div>
 
@@ -2270,12 +2264,12 @@ window.Views = window.Views || {};
 
       function renderMistakesBoardHtml(isFinal) {
         if (!sessionMistakes.length) {
-          return `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:14px 0;">✨ 目前本轮零错词，继续保持！</div>`;
+          return `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:14px 0;">目前本轮零错词，继续保持！</div>`;
         }
         return `
           <div style="text-align:left;">
             <div style="font-size:13px;font-weight:700;color:var(--rose);margin-bottom:8px;">
-              ⚠️ 本轮错词记录 (${sessionMistakes.length} 词 · 已自动同步至错词本)：
+              本轮错词记录 (${sessionMistakes.length} 词 · 已自动同步至错词本)：
             </div>
             <div style="display:flex;flex-direction:column;gap:7px;max-height:${isFinal ? '260px' : '300px'};overflow-y:auto;">
               ${sessionMistakes
@@ -2288,7 +2282,7 @@ window.Views = window.Views || {};
                         <div style="font-size:12px;color:var(--text-secondary);">${esc(m.item.trans[0] || '')}</div>
                       </div>
                       <button type="button" class="btn btn-sm btn-secondary no-lookup" data-replay-mistake="${esc(m.item.word)}" style="flex-shrink:0;">
-                        🔊 重听错词
+                        重听错词
                       </button>
                     </div>
                   `
@@ -2352,17 +2346,17 @@ window.Views = window.Views || {};
         <div class="card mb-md no-lookup">
           <div class="card-body flex-between flex-wrap gap-sm">
             <div>
-              <h3 style="font-size:17px;margin-bottom:2px;">⚔️ 剑桥雅思同义替换竞技场（共 ${groups.length} 组核心升格链）</h3>
+              <h3 style="font-size:17px;margin-bottom:2px;">剑桥雅思同义替换竞技场（共 ${groups.length} 组核心升格链）</h3>
               <p style="margin:0;font-size:13px;color:var(--text-secondary);">
                 雅思听力/阅读的本质是“题干与原文的同义改写识别”，写作/口语上 7.5+ 的关键是把基础词精准升格为 C1/C2 学术词伙！
               </p>
             </div>
             <div class="pill-group" id="syn-mode-switcher">
               <button type="button" class="pill-btn ${state.synMode === 'atlas' ? 'active' : ''}" data-syn-mode="atlas">
-                🗺️ 120+ 同义替换升格图谱
+                120+ 同义替换升格图谱
               </button>
               <button type="button" class="pill-btn ${state.synMode === 'quiz' ? 'active' : ''}" data-syn-mode="quiz">
-                ⚡ 极速同义替换闯关赛 (10题)
+                极速同义替换闯关赛 (10题)
               </button>
             </div>
           </div>
@@ -2420,7 +2414,7 @@ window.Views = window.Views || {};
                 <div class="flex-between flex-wrap gap-xs mb-sm">
                   <div class="flex gap-xs flex-center flex-wrap">
                     <span style="font-size:20px;font-weight:800;color:var(--text-primary);">${esc(g.basicWord)}</span>
-                    <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(g.basicWord)}" title="朗读基础词">🔊</button>
+                    <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(g.basicWord)}" title="朗读基础词">朗读</button>
                     <span style="font-size:14px;color:var(--text-secondary);font-weight:600;">${esc(g.meaning)}</span>
                   </div>
                   ${g.category ? `<span class="badge badge-outline">${esc(g.category)}</span>` : ''}
@@ -2430,19 +2424,19 @@ window.Views = window.Views || {};
                   <div class="syn-ladder-row">
                     <span class="syn-band-tag" style="background:var(--navy-soft);color:var(--navy);">Band 6.0</span>
                     <div class="flex gap-xs flex-wrap">
-                      ${b6.map((w) => `<button type="button" class="syn-chip" data-syn-speak="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}
+                      ${b6.map((w) => `<button type="button" class="syn-chip" data-syn-speak="${esc(w)}">${esc(w)}</button>`).join('')}
                     </div>
                   </div>
                   <div class="syn-ladder-row">
                     <span class="syn-band-tag" style="background:var(--emerald-soft);color:var(--emerald);">Band 7.5</span>
                     <div class="flex gap-xs flex-wrap">
-                      ${b75.map((w) => `<button type="button" class="syn-chip" data-syn-speak="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}
+                      ${b75.map((w) => `<button type="button" class="syn-chip" data-syn-speak="${esc(w)}">${esc(w)}</button>`).join('')}
                     </div>
                   </div>
                   <div class="syn-ladder-row">
                     <span class="syn-band-tag" style="background:var(--gold-soft);color:var(--gold);">Band 8.5 考官</span>
                     <div class="flex gap-xs flex-wrap">
-                      ${b85.map((w) => `<button type="button" class="syn-chip band85" data-syn-speak="${esc(w)}">👑 ${esc(w)}</button>`).join('')}
+                      ${b85.map((w) => `<button type="button" class="syn-chip band85" data-syn-speak="${esc(w)}">${esc(w)}</button>`).join('')}
                     </div>
                   </div>
                 </div>
@@ -2451,14 +2445,14 @@ window.Views = window.Views || {};
                   qText || pText
                     ? `
                       <div class="cambridge-pair-box mb-sm">
-                        <div style="font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:4px;">📖 剑桥真题同义改写实录</div>
+                        <div style="font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:4px;">剑桥真题同义改写实录</div>
                         <div class="flex-between gap-xs">
                           <span><span class="badge badge-navy">题干</span> <strong>${esc(qText)}</strong></span>
-                          <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(qText)}">🔊</button>
+                          <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(qText)}">朗读</button>
                         </div>
                         <div class="flex-between gap-xs mt-xs">
                           <span><span class="badge badge-emerald">原文</span> <strong>${esc(pText)}</strong></span>
-                          <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(pText)}">🔊</button>
+                          <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(pText)}">朗读</button>
                         </div>
                       </div>
                     `
@@ -2467,7 +2461,7 @@ window.Views = window.Views || {};
 
                 ${
                   g.usageNote
-                    ? `<div style="font-size:12.8px;color:var(--text-secondary);background:var(--gold-soft);padding:7px 10px;border-radius:7px;">💡 <strong>考官提示：</strong>${esc(g.usageNote)}</div>`
+                    ? `<div style="font-size:12.8px;color:var(--text-secondary);background:var(--gold-soft);padding:7px 10px;border-radius:7px;"><strong>考官提示：</strong>${esc(g.usageNote)}</div>`
                     : ''
                 }
               </div>
@@ -2593,7 +2587,7 @@ window.Views = window.Views || {};
           let wrongOptions = [];
 
           if (useCambridgeMode) {
-            promptLabel = '📖 剑桥真题题干 ⇄ 原文同义改写识别';
+            promptLabel = '剑桥真题题干 ⇄ 原文同义改写识别';
             stemEn = cp.questionText;
             stemSub = `核心概念：${target.basicWord}（${target.meaning}）—— 请选出原文中最匹配的同义替换表达：`;
             rightOption = cp.passageText;
@@ -2602,7 +2596,7 @@ window.Views = window.Views || {};
               .filter((txt) => txt && txt !== rightOption)
               .slice(0, 3);
           } else {
-            promptLabel = '✍️ 写作与口语 Band 6.0 → Band 8.0+ 学术升格挑战';
+            promptLabel = '写作与口语 Band 6.0 → Band 8.0+ 学术升格挑战';
             stemEn = target.basicWord;
             stemSub = `中文含义：「${target.meaning}」—— 请选出最精准的考官级高分同义升格词伙：`;
             const b85 = target.band85 || target.band8_5 || [];
@@ -2641,10 +2635,10 @@ window.Views = window.Views || {};
           const pct = Math.round((score / questions.length) * 100);
           const rank =
             pct >= 90
-              ? '👑 Band 8.5 同义替换宗师'
+              ? 'Band 8.5 同义替换宗师'
               : pct >= 70
-                ? '🦅 Band 7.5 敏锐猎手'
-                : '🌱 Band 6.5 进阶潜力股';
+                ? 'Band 7.5 敏锐猎手'
+                : 'Band 6.5 进阶潜力股';
 
           if (window.App && typeof App.saveProgress === 'function') {
             App.saveProgress('savePracticeResult', {
@@ -2658,15 +2652,15 @@ window.Views = window.Views || {};
           bodyArea.innerHTML = `
             <div class="card" style="max-width:680px;margin:0 auto;text-align:center;">
               <div class="card-body" style="padding:36px 24px;">
-                <div style="font-size:44px;margin-bottom:8px;">⚡</div>
+                <div style="font-size:44px;margin-bottom:8px;"></div>
                 <span class="badge badge-gold mb-sm">${rank}</span>
                 <h2 style="font-size:24px;margin:6px 0;">闯关得分：${score} / ${questions.length} (${pct}%)</h2>
                 <p style="color:var(--text-secondary);margin-bottom:20px;">
                   同义替换反应速度直接决定了雅思阅读能否在 55 分钟内做完、听力 Part 3/4 能否避开原词陷阱！
                 </p>
                 <div class="flex-center gap-sm no-lookup">
-                  <button type="button" class="btn btn-primary" id="syn-quiz-again">🔄 再战一局（随机新题）</button>
-                  <button type="button" class="btn btn-secondary" id="syn-quiz-back-atlas">🗺️ 返回升格图谱复习</button>
+                  <button type="button" class="btn btn-primary" id="syn-quiz-again">再战一局（随机新题）</button>
+                  <button type="button" class="btn btn-secondary" id="syn-quiz-back-atlas">返回升格图谱复习</button>
                 </div>
               </div>
             </div>
@@ -2698,7 +2692,7 @@ window.Views = window.Views || {};
               <div style="background:var(--bg-surface-alt);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:16px 18px;margin-bottom:16px;">
                 <div class="flex-between gap-xs">
                   <span style="font-size:22px;font-weight:800;color:var(--navy);">${esc(q.stemEn)}</span>
-                  <button type="button" class="tts-btn no-lookup" id="syn-q-speak">🔊</button>
+                  <button type="button" class="tts-btn no-lookup" id="syn-q-speak">朗读</button>
                 </div>
                 <div style="font-size:14px;color:var(--text-secondary);margin-top:4px;">${esc(q.stemSub)}</div>
               </div>
@@ -2726,7 +2720,7 @@ window.Views = window.Views || {};
                   ? `
                     <div class="callout ${selectedIdx === q.answerIndex ? 'callout-emerald' : 'callout-rose'} mt-md">
                       <div style="font-weight:800;margin-bottom:4px;">
-                        ${selectedIdx === q.answerIndex ? '✅ 精准命中同义替换！' : `❌ 选错啦！正确替换应为：${esc(q.options[q.answerIndex])}`}
+                        ${selectedIdx === q.answerIndex ? '精准命中同义替换！' : `选错啦！正确替换应为：${esc(q.options[q.answerIndex])}`}
                       </div>
                       <div style="font-size:13.5px;">
                         完整升格链：<strong>${esc(q.group.basicWord)}</strong> (${esc(q.group.meaning)})
@@ -2734,12 +2728,12 @@ window.Views = window.Views || {};
                         ➔ Band 7.5: <code>${esc((q.group.band75 || []).join(', '))}</code>
                         ➔ Band 8.5: <code>${esc((q.group.band85 || []).join(', '))}</code>
                       </div>
-                      ${q.group.usageNote ? `<div style="font-size:13px;margin-top:4px;">💡 ${esc(q.group.usageNote)}</div>` : ''}
+                      ${q.group.usageNote ? `<div style="font-size:13px;margin-top:4px;">${esc(q.group.usageNote)}</div>` : ''}
                     </div>
                     <div class="flex-between mt-md no-lookup">
-                      <button type="button" class="btn btn-sm btn-ghost" id="syn-ans-speak">🔊 朗读高分替换表达</button>
+                      <button type="button" class="btn btn-sm btn-ghost" id="syn-ans-speak">朗读高分替换表达</button>
                       <button type="button" class="btn btn-primary" id="syn-next-q-btn">
-                        ${qIndex + 1 >= questions.length ? '查看闯关成绩单 🏆' : '下一题 →'}
+                        ${qIndex + 1 >= questions.length ? '查看闯关成绩单 ' : '下一题 →'}
                       </button>
                     </div>
                   `
@@ -2814,25 +2808,25 @@ window.Views = window.Views || {};
               <div class="flex-between flex-wrap gap-sm mb-md">
                 <div class="pill-group" id="nb-type-pills">
                   <button type="button" class="pill-btn ${!isMistakes ? 'active' : ''}" data-nb-type="starred">
-                    ⭐ 生词收藏本 (${starredItems.length})
+                    生词收藏本 (${starredItems.length})
                   </button>
                   <button type="button" class="pill-btn ${isMistakes ? 'active' : ''}" data-nb-type="mistakes">
-                    ⚠️ 听写与记忆错词本 (${mistakeItems.length})
+                    听写与记忆错词本 (${mistakeItems.length})
                   </button>
                 </div>
 
                 <div class="flex gap-xs flex-wrap">
                   <button type="button" class="btn btn-sm btn-primary" id="nb-launch-fsrs" ${!activeArr.length ? 'disabled' : ''}>
-                    🧠 用${isMistakes ? '错词' : '生词'}启动 FSRS 闪卡
+                    用${isMistakes ? '错词' : '生词'}启动 FSRS 闪卡
                   </button>
                   <button type="button" class="btn btn-sm btn-gold" id="nb-launch-dict" ${!activeArr.length ? 'disabled' : ''}>
-                    🎧 用${isMistakes ? '错词' : '生词'}启动变速听写
+                    用${isMistakes ? '错词' : '生词'}启动变速听写
                   </button>
                   <button type="button" class="btn btn-sm btn-secondary" id="nb-export-md" ${!activeArr.length ? 'disabled' : ''}>
-                    📥 导出 Markdown 复习单
+                    导出 Markdown 复习单
                   </button>
                   <button type="button" class="btn btn-sm btn-secondary" id="nb-export-csv" ${!activeArr.length ? 'disabled' : ''}>
-                    📊 导出 CSV (Excel)
+                    导出 CSV (Excel)
                   </button>
                 </div>
               </div>
@@ -2858,7 +2852,7 @@ window.Views = window.Views || {};
               ? `
                 <div class="card">
                   <div class="card-body empty-state" style="padding:44px 20px;">
-                    <div style="font-size:38px;margin-bottom:8px;">${isMistakes ? '🎯' : '⭐'}</div>
+                    <div style="font-size:38px;margin-bottom:8px;">${isMistakes ? '' : ''}</div>
                     <h3>${isMistakes ? '目前错词本为空' : '目前生词收藏本为空'}</h3>
                     <p style="color:var(--text-secondary);max-width:460px;margin:6px auto 16px;">
                       ${
@@ -2868,8 +2862,8 @@ window.Views = window.Views || {};
                       }
                     </p>
                     <div class="flex-center gap-sm no-lookup">
-                      <button type="button" class="btn btn-primary" id="nb-go-catalog">📚 去浏览 13 本词书</button>
-                      <button type="button" class="btn btn-gold" id="nb-go-dict">🎧 去语料库听写测验</button>
+                      <button type="button" class="btn btn-primary" id="nb-go-catalog">去浏览 13 本词书</button>
+                      <button type="button" class="btn btn-gold" id="nb-go-dict">去语料库听写测验</button>
                     </div>
                   </div>
                 </div>
@@ -2894,17 +2888,15 @@ window.Views = window.Views || {};
                               data-nb-book="${esc(item.bookId || '')}"
                               title="从当前列表中移除"
                             >
-                              🗑️ 移除
+                              移除
                             </button>
                           </div>
 
                           <div class="flex gap-xs flex-wrap no-lookup">
                             <button type="button" class="phonetic-chip" data-nb-speak="${esc(item.word)}" data-accent="en-GB">
-                              🇬🇧 ${esc(item.ukphone || '/UK/')} 🔊
-                            </button>
+                              UK ${esc(item.ukphone || '/UK/')} </button>
                             <button type="button" class="phonetic-chip" data-nb-speak="${esc(item.word)}" data-accent="en-US">
-                              🇺🇸 ${esc(item.usphone || item.ukphone || '/US/')} 🔊
-                            </button>
+                              US ${esc(item.usphone || item.ukphone || '/US/')} </button>
                           </div>
 
                           <div style="font-size:14px;color:var(--text-primary);">
@@ -2914,7 +2906,7 @@ window.Views = window.Views || {};
                           ${
                             item.phrases[0]
                               ? `<div style="font-size:12.8px;color:var(--text-secondary);border-top:1px dashed var(--border-color);padding-top:6px;">
-                                  🔗 <strong>${esc(item.phrases[0].en)}</strong> ${esc(item.phrases[0].zh)}
+                                  <strong>${esc(item.phrases[0].en)}</strong> ${esc(item.phrases[0].zh)}
                                 </div>`
                               : ''
                           }
