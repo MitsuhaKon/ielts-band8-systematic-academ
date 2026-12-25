@@ -1349,7 +1349,14 @@
   }
 
   function openModal(title, bodyHtml, options) {
-    const opts = options || {};
+    let resolvedTitle = title;
+    let resolvedBody = bodyHtml;
+    let opts = options || {};
+    if (title && typeof title === 'object') {
+      opts = title;
+      resolvedTitle = opts.title || '详情';
+      resolvedBody = opts.bodyHtml || opts.html || opts.content || '';
+    }
     const overlay = document.getElementById('app-modal');
     const dialog = document.getElementById('app-modal-dialog');
     const titleEl = document.getElementById('app-modal-title');
@@ -1357,8 +1364,8 @@
     const footerEl = document.getElementById('app-modal-footer');
     if (!overlay || !titleEl || !bodyEl) return;
 
-    titleEl.textContent = title || '详情';
-    bodyEl.innerHTML = bodyHtml || '';
+    titleEl.textContent = resolvedTitle || '详情';
+    bodyEl.innerHTML = resolvedBody || '';
 
     if (dialog) {
       const maxW =
@@ -1779,10 +1786,7 @@
         '</div>' +
       '</form>';
 
-    openModal({
-      title: '👤 学习者专属档案（多用户进度隔离）',
-      bodyHtml: formHtml
-    });
+    openModal('👤 学习者专属档案（多用户进度隔离）', formHtml, { maxWidth: '520px' });
 
     const cancelBtn = document.getElementById('auth-cancel-btn');
     if (cancelBtn) cancelBtn.onclick = closeModal;
