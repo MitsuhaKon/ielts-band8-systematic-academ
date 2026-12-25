@@ -1,0 +1,6 @@
+# Enforce LF line endings for macOS / Linux shell scripts so they never break with CRLF
+*.sh text eol=lf
+*.command text eol=lf
+
+# Enforce CRLF for Windows batch scripts
+*.bat text eol=crlf
