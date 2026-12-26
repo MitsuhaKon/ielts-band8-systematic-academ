@@ -444,7 +444,183 @@ async function exerciseFlows() {
   assert.equal(calls.length, n, 'Assisted sentence counted');
   console.log('Checked ' + sentences.length + ' sentence reviews.');
 }
-exerciseFlows().catch(error => {
+
+async function audioPracticeFlows() {
+  const { window, App, root, calls, clips, messages, pick, answer, open } = harness();
+  const makeSequence = require('../public/js/listening_audio');
+  const park = units.find(unit => unit.id === 'list_08');
+  const lecture = units.find(unit => unit.id === 'list_10');
+  const site = park.questions[3], torch = park.questions[6];
+  const record = park.transcript[10];
+  const device = window.speechSynthesis;
+  const played = [];
+  let media;
+  window.Audio = function Audio() {};
+  window.recordedSequence = (segments, options) => makeSequence(segments, options, () => {
+    media = {
+      pause() {}, load() {}, removeAttribute() { this.src = ''; },
+      play() { played.push(this.src); return Promise.resolve(); }
+    };
+    return media;
+  });
+  function finish(n) {
+    for (let i = 0; i < n; i++) {
+      assert.equal(typeof media.onended, 'function', 'Unexpected end at segment ' + (i + 1));
+      media.onended();
+    }
+    assert.equal(media.onended, null, 'Playback leaked into the next segment');
+  }
+  function type(text) {
+    const input = pick('#ls-dictate-text');
+    input.value = text;
+    input.oninput();
+  }
+  function choose(value) {
+    const select = pick('#ls-source');
+    select.value = value;
+    select.onchange({ target: select });
+  }
+
+  delete window.speechSynthesis;
+  await window.Views.renderListening(root, {});
+  assert.ok(root.raw.includes('直接练内置配音'));
+  assert.equal(pick('[data-rx-current-audio]').getAttribute('data-rx-audio'), park.id);
+  assert.ok(!root.querySelector('#ls-source'));
+  pick('[data-rx-audio="list_10"]').click();
+  assert.deepEqual(App.lastNav, { route: 'listening', unitId: lecture.id });
+  await open(units[0]);
+  assert.ok(pick('#ls-play-pause-btn').disabled);
+  assert.ok(pick('#ls-submit-btn').disabled);
+  pick('[data-rx-audio="list_08"]').click();
+  assert.deepEqual(App.lastNav, { route: 'listening', unitId: park.id });
+
+  // The review exercise should work with only HTML media, even on a machine with no voices.
+  await open(park, torch.id);
+  assert.ok(!root.querySelector('#ls-practice-toggle'));
+  answer(torch, 'lamp');
+  pick('#ls-play-pause-btn').click();
+  assert.equal(media.src, record.audio);
+  media.onerror();
+  pick('#ls-submit-btn').click();
+  assert.equal(calls.length, 0, 'Failed playback must not receive credit');
+  pick('#ls-play-pause-btn').click();
+  finish(1);
+  pick('#ls-submit-btn').click();
+  assert.equal(calls.length, 1);
+  pick('#ls-practice-toggle').click();
+  assert.ok(!root.querySelector('#ls-exam-pane'));
+  assert.ok(!root.querySelector('#ls-transcript-pane'));
+  const panel = pick('#ls-practice-panel');
+  assert.ok(!panel.raw.includes('torch') && !panel.raw.includes(record.zh));
+  assert.ok(!root.querySelector('[data-ls-scope="all"]'));
+  const draft = record.en.replace('torch', 'lamp').replace('afternoon', 'afternoon <tag>');
+  type(draft);
+  assert.ok(pick('#ls-dictate-check').disabled, 'An answer without listening is insufficient');
+  pick('#ls-dictate-play').click();
+  pick('#ls-play-pause-btn').click();
+  media.onended();
+  assert.ok(pick('#ls-dictate-check').disabled, 'A paused turn did not finish');
+  pick('#ls-play-pause-btn').click();
+  finish(1);
+  assert.ok(!pick('#ls-dictate-check').disabled);
+  pick('#ls-dictate-check').click();
+  assert.ok(panel.raw.includes('<mark>torch</mark>') && panel.raw.includes('<mark>lamp</mark>'));
+  assert.ok(!panel.raw.includes('<tag>'), 'Unsafe text in the comparison');
+  assert.equal(panel.querySelectorAll('mark').length, 3, 'A single edit shifted the rest of the text');
+  pick('#ls-shadow').click();
+  assert.equal(media.src, record.audio);
+  finish(1);
+  pick('#ls-dictate-reset').click();
+  assert.equal(pick('#ls-dictate-text').value, '');
+  pick('#ls-dictate-play').click();
+  finish(1);
+  type(' ... ');
+  assert.ok(pick('#ls-dictate-check').disabled);
+  type(record.en.toUpperCase().replace(/[.,]/g, '').replace(/'/g, '’'));
+  pick('#ls-dictate-check').click();
+  assert.ok(panel.raw.includes('词序和拼写一致'));
+  pick('#ls-practice-toggle').click();
+  assert.equal(calls.length, 1, 'Practice must never change the original result');
+  assert.ok(!calls[0].items[0].correct);
+
+  // Explicit device and bundled playback share speed controls. Old callbacks have no effect.
+  window.speechSynthesis = device;
+  await open(lecture);
+  pick('[data-ls-rate="1.25"]').click();
+  pick('#ls-play-pause-btn').click();
+  assert.equal(media.src, lecture.transcript[0].audio);
+  assert.equal(media.playbackRate, 1.25);
+  const late = media.onended;
+  choose('device');
+  assert.equal(media.src, '');
+  late();
+  pick('#ls-replay-turn-btn').click();
+  assert.deepEqual(clips.at(-1), [lecture.transcript[0].en]);
+  choose('recorded');
+  pick('#ls-play-pause-btn').click();
+  media.onerror();
+  assert.equal(pick('#ls-source').value, 'device');
+  assert.ok(messages.at(-1).includes('设备朗读'));
+  App.silent = true;
+  pick('#ls-replay-turn-btn').click();
+  assert.equal(pick('#ls-source').value, 'recorded');
+  assert.ok(messages.at(-1).includes('内置配音'));
+  App.silent = false;
+  pick('#ls-play-pause-btn').click();
+  assert.equal(media.playbackRate, 1.25);
+  finish(lecture.transcript.length);
+
+  // A partial submission exposes only completed questions, including non-adjacent turns.
+  await open(park);
+  pick('#ls-play-pause-btn').click();
+  finish(park.transcript.length);
+  answer(site);
+  answer(torch, 'lamp');
+  pick('#ls-submit-btn').click();
+  assert.equal(calls.length, 2);
+  pick('#ls-stop-btn').click();
+  pick('#ls-play-pause-btn').click();
+  finish(3);
+  assert.deepEqual(played.slice(-3), [6, 7, 11].map(n => park.transcript[n - 1].audio));
+  pick('#ls-practice-toggle').click();
+  assert.ok(pick('#ls-practice-panel').raw.includes('第 11 段'));
+  assert.ok(!root.querySelector('[data-ls-scope="all"]'));
+  assert.ok(pick('#ls-prev-turn-btn').disabled && pick('#ls-next-turn-btn').disabled);
+  type('Save my draft');
+  pick('[data-ls-scope="answered"]').click();
+  pick('#ls-dictate-prev').click();
+  assert.ok(pick('#ls-practice-panel').raw.includes('第 7 段'));
+  pick('#ls-play-pause-btn').click();
+  assert.equal(media.src, park.transcript[6].audio);
+  finish(1);
+  pick('#ls-practice-toggle').click();
+  pick('[data-ls-train="list_08_q7"]').click();
+  assert.equal(pick('#ls-dictate-text').value, 'Save my draft');
+  pick('#ls-practice-toggle').click();
+  assert.equal(calls.length, 2);
+  pick('#ls-reset-exam-btn').click();
+  assert.ok(!root.querySelector('#ls-practice-toggle'));
+  assert.ok(!root.raw.includes('Save my draft'));
+
+  // A full submission also permits practising the unit's non-question introduction.
+  await open(park);
+  pick('#ls-play-pause-btn').click();
+  finish(park.transcript.length);
+  park.questions.forEach(q => answer(q));
+  pick('#ls-submit-btn').click();
+  pick('#ls-practice-toggle').click();
+  pick('[data-ls-scope="all"]').click();
+  pick('#ls-progress-track').onchange({ currentTarget: { value: '10' } });
+  assert.equal(media.src, park.transcript[9].audio);
+  finish(1);
+  choose('device');
+  pick('#ls-dictate-play').click();
+  assert.deepEqual(clips.at(-1), [park.transcript[9].en]);
+  assert.equal(calls.length, 3);
+  console.log('Checked built-in audio, voice fallback, blind dictation, marked omissions and non-adjacent replay.');
+}
+
+exerciseFlows().then(audioPracticeFlows).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });
