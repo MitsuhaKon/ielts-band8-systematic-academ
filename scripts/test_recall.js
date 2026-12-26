@@ -9,7 +9,7 @@ const { once } = require('node:events');
 const { buildReviewQueue, reviewCard, isDue } = require('../server/fsrs');
 const {
   normalizeBookStats, makeRecallPrompt, checkSpelling,
-  answerForms, enqueueRetry, buildCharDiffHtml
+  answerForms, enqueueRetry, buildCharDiffHtml, makeContrastPool, shuffleOptions
 } = require('../public/js/views_vocab');
 const root = path.resolve(__dirname, '..');
 
@@ -18,6 +18,8 @@ function testRecall() {
     ['  Analyse  ', 'analyze'], ['ORGANIZATION', 'organisation'], ['traveller', 'traveler'],
     ['Blue, green.', 'blue,green'], ['I’m ready!', "I'm ready."], ['driving license', 'driving licence/license'],
     ['host family', 'homestay/host family'], ['account  for', 'account for'], ['accuse somebody of something', 'accuse sb. of sth.'],
+    ['cafe', 'café'], ['checkbook', 'chequebook'], ['practice', 'practise'],
+    ['organisation', 'organization'], ['traveling', 'travelling'], ['driving licence', 'driving license'],
     ['4.5%', '4.5%'], ['renewal', 'renew ( al )'], ['ＦＬＡＶＯＵＲ', 'flavor'], ['side gate', 'side entrance/gate']
   ]) {
     assert.equal(checkSpelling(typed, target).grade, 'good', typed);
@@ -27,7 +29,8 @@ function testRecall() {
   for (const [typed, target] of [
     ['for', 'four'], ['its', "it's"], ['teacher', 'teachers'], ['4.5%', '45%'],
     ['3 14', '3.14'], ['book case', 'bookcase'], ['advice', 'advise'],
-    ['affect', 'effect'], ['price', 'prize'], ['...', 'context'], ['', 'analysis']
+    ['affect', 'effect'], ['price', 'prize'], ['...', 'context'], ['', 'analysis'],
+    ['cheque', 'check'], ['tyre', 'tire'], ['practice', 'practices'], ['practise', 'practice']
   ]) {
     assert.equal(checkSpelling(typed, target).grade, 'again', typed);
   }
@@ -83,6 +86,33 @@ function testContexts() {
   console.log(`Checked both prompts for ${count} entries and ${available.size} curated context pairs.`);
 }
 
+function testParaphrases() {
+  const { contrastSets, wordPairs } = require('../data/paraphrase_drills.json');
+  const { groups } = require('../data/synonyms_master.json');
+  assert.deepEqual(new Set(groups.map(row => row.id)), new Set(wordPairs.map(row => row.id)));
+  const questions = [...contrastSets, ...wordPairs];
+  assert.equal(new Set(questions.map(q => q.id)).size, questions.length);
+  for (const q of questions) {
+    assert.ok(Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.options.length);
+    assert.equal(q.options.length, 3);
+    assert.equal(new Set(q.options.map(o => String(o.text || o).toLowerCase().trim())).size, 3);
+    if (q.frame) {
+      assert.equal(q.frame.split('___').length, 2);
+      assert.ok(q.word && q.note && q.options.every(o => typeof o === 'string' && o.trim()));
+    } else {
+      assert.ok(q.stem && q.tag && q.options.every(o => o.text && o.why));
+    }
+    for (let n = 0; n < 4; n++) {
+      const shuffled = shuffleOptions(q);
+      assert.equal(shuffled.options[shuffled.answerIndex], q.options[q.answerIndex]);
+    }
+  }
+  const interleaved = makeContrastPool(contrastSets);
+  assert.deepEqual(new Set(interleaved), new Set(contrastSets));
+  assert.equal(new Set(interleaved.slice(0, 10).map(q => q.tag)).size, 10);
+  console.log(`Validated ${contrastSets.length} paraphrase items and ${wordPairs.length} lexical substitutions.`);
+}
+
 function testSchedule() {
   const nowMs = new Date(2026, 8, 14, 12).getTime();
   const minutes = 60000;
@@ -122,15 +152,18 @@ async function testApi() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ielts-recall-'));
   let server;
   try {
-    for (const rel of ['server', 'data/vocab', 'data/vocab_catalog.json', 'data/vocab_contexts.json', 'data/synonyms_master.json']) {
+    for (const rel of [
+      'server', 'data/vocab', 'data/vocab_catalog.json', 'data/vocab_contexts.json',
+      'data/synonyms_master.json', 'data/paraphrase_drills.json'
+    ]) {
       fs.cpSync(path.join(root, rel), path.join(dir, rel), { recursive: true });
     }
     ({ server } = require(path.join(dir, 'server', 'index.js')));
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
-    const base = `http://127.0.0.1:${server.address().port}/api/vocab/`;
+    const base = `http://127.0.0.1:${server.address().port}/api/`;
     async function call(route, body, expected = 200) {
-      const r = await fetch(base + route, {
+      const r = await fetch(base + (route === 'synonyms' ? route : 'vocab/' + route), {
         method: body ? 'POST' : 'GET',
         headers: { 'Content-Type': 'application/json', 'X-IELTS-Guest-ID': 'guest_99999888887777' },
         body: body && JSON.stringify(body)
@@ -139,6 +172,9 @@ async function testApi() {
       return r.json();
     }
     const bookId = 'stage0_highschool';
+    const synonyms = await call('synonyms');
+    assert.equal(synonyms.groups.length, synonyms.wordPairs.length);
+    assert.equal(synonyms.contrastSets.length, require('../data/paraphrase_drills.json').contrastSets.length);
     const request = `review-queue?bookId=${bookId}&limit=5&newLimit=1`;
     const first = await call(request);
     assert.equal(first.queue.length, 1);
@@ -184,6 +220,7 @@ async function main() {
   testSchedule();
   testRecall();
   testContexts();
+  testParaphrases();
   await testApi();
   console.log('Vocabulary scheduling and review API checks passed.');
 }

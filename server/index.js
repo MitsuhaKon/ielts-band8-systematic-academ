@@ -1831,7 +1831,8 @@ async function handleApiRequest(req, res, parsedUrl) {
   // 11. GET /api/synonyms
   if (method === 'GET' && pathname === '/api/synonyms') {
     const groups = loadSynonymsGroups();
-    sendJson(res, 200, { groups });
+    const { contrastSets = [], wordPairs = [] } = loadJsonDynamic('data/paraphrase_drills.json', () => ({}));
+    sendJson(res, 200, { groups, contrastSets, wordPairs });
     return;
   }
 

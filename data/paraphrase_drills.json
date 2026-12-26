@@ -1,0 +1,2886 @@
+{
+  "contrastSets": [
+    {
+      "id": "contrast_001",
+      "tag": "范围限定",
+      "stem": "In three of the eight districts, most households own a bicycle.",
+      "options": [
+        {
+          "text": "Most households in all eight districts own bicycles.",
+          "why": "all eight 把三个区扩大到全部八个。"
+        },
+        {
+          "text": "In each district, three out of eight households own bicycles.",
+          "why": "把三个区占八个区的比，错当成了每个区里的家庭比例。"
+        },
+        {
+          "text": "In three of the eight districts, over half the households have a bicycle.",
+          "why": "most 指各区内过半的家庭，three of the eight 指达到这个条件的地区数。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_002",
+      "tag": "范围限定",
+      "stem": "Not all the trainees completed the evening course.",
+      "options": [
+        {
+          "text": "At least one trainee did not finish the evening course.",
+          "why": "not all 只保证有例外，不能由此确定具体有多少人没上完。"
+        },
+        {
+          "text": "None of the trainees finished the evening course.",
+          "why": "none 表示一个人也没有完成，语气强于 not all。"
+        },
+        {
+          "text": "Only one trainee failed to finish the evening course.",
+          "why": "原句只说明有人没完成，没说恰好一人。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_003",
+      "tag": "范围限定",
+      "stem": "Only residents aged 65 or over were invited to the trial.",
+      "options": [
+        {
+          "text": "All residents aged 65 or over received an invitation.",
+          "why": "把“受邀者都符合条件”倒推成“所有符合条件的人都受邀”。"
+        },
+        {
+          "text": "Everyone invited to the trial was a resident aged at least 65.",
+          "why": "only 限制的是受邀者的身份。aged at least 65 包括刚满 65 岁的人。"
+        },
+        {
+          "text": "Everyone who accepted the invitation was over 65.",
+          "why": "over 65 排除了恰好 65 岁的人，accepted 还引入了是否接受邀请。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_004",
+      "tag": "范围限定",
+      "stem": "The interviews covered staff at the two largest branches only.",
+      "options": [
+        {
+          "text": "Staff interviewed for the study all worked at one of the two biggest branches.",
+          "why": "only 把样本限定在两家最大的分店，不能推出覆盖了店内所有人。"
+        },
+        {
+          "text": "Every employee at the two biggest branches was interviewed.",
+          "why": "原句限制了分店范围，没有说每名员工都参加。"
+        },
+        {
+          "text": "The interviews included the two largest branches as well as smaller ones.",
+          "why": "as well as smaller ones 增加了原句排除的小型分店。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_005",
+      "tag": "范围限定",
+      "stem": "Few of the volunteers had previously worked with children.",
+      "options": [
+        {
+          "text": "Most volunteers had worked with children on only a few occasions.",
+          "why": "原句说有经验的人少，改写却成了大多数人有少量经验。"
+        },
+        {
+          "text": "The volunteers had little experience of working together.",
+          "why": "with children 是与儿童相处，working together 换成了志愿者彼此之间。"
+        },
+        {
+          "text": "Only a small proportion of volunteers had experience working with children.",
+          "why": "few 强调人数占比很小，previously 说明说的是以往经历。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_006",
+      "tag": "语气强弱",
+      "stem": "Flexible hours may help some parents stay in work.",
+      "options": [
+        {
+          "text": "Flexible schedules ensure that some parents keep their jobs.",
+          "why": "ensure 表示确保，原句只说可能有所帮助。"
+        },
+        {
+          "text": "A flexible schedule could make it easier for certain parents to keep their jobs.",
+          "why": "may 与 could 都表达可能性。some 和 certain 都保留了人群限制。"
+        },
+        {
+          "text": "Parents must work flexible hours to keep their jobs.",
+          "why": "must 把可能的帮助改成了必要条件。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_007",
+      "tag": "语气强弱",
+      "stem": "The committee recommends that visitors book in advance.",
+      "options": [
+        {
+          "text": "Visitors are advised by the committee to reserve a place beforehand.",
+          "why": "recommend 表示建议，in advance 和 beforehand 都表示提前。"
+        },
+        {
+          "text": "Visitors are required by the committee to reserve a place beforehand.",
+          "why": "required 是强制要求，原句没有要求一定照做。"
+        },
+        {
+          "text": "The committee says advance bookings are no longer accepted.",
+          "why": "建议提前预订与不再接受预订的意思相反。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_008",
+      "tag": "语气强弱",
+      "stem": "The estimate is likely to change when more responses arrive.",
+      "options": [
+        {
+          "text": "Further replies are certain to leave the estimate unchanged.",
+          "why": "certain 表示确定，unchanged 又把变化方向反了。"
+        },
+        {
+          "text": "Further replies will probably lead to a revised estimate.",
+          "why": "likely 和 probably 都表示可能性较高，同时保留了不确定性。"
+        },
+        {
+          "text": "The estimate has already changed following additional replies.",
+          "why": "原句说预计会变，没有说已经发生。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_009",
+      "tag": "语气强弱",
+      "stem": "The author doubts that a single measure will solve the problem.",
+      "options": [
+        {
+          "text": "The author is convinced that any measure will fail.",
+          "why": "怀疑一项措施是否足够，不等于认定所有措施都会失败。"
+        },
+        {
+          "text": "The author is confident that one measure will solve the problem.",
+          "why": "confident 是有信心，原句作者持怀疑态度。"
+        },
+        {
+          "text": "The author is sceptical that one measure alone will be enough.",
+          "why": "doubts 和 is sceptical 都表达怀疑，one measure alone 保留了单一措施的限定。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_010",
+      "tag": "语气强弱",
+      "stem": "The report stops short of calling for a complete ban on cars.",
+      "options": [
+        {
+          "text": "The report asks for a total ban on cars to begin soon.",
+          "why": "把没有提出的要求说成了明确倡议，还增加了时间。"
+        },
+        {
+          "text": "The report rules out all restrictions on cars.",
+          "why": "没有要求全面禁车，并不表示反对任何形式的限制。"
+        },
+        {
+          "text": "The report does not go so far as to demand a total ban on cars.",
+          "why": "stop short of doing 表示尚未走到那一步，后面写的是没有采取的行动。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_011",
+      "tag": "因果证据",
+      "stem": "The survey found a link between shorter journeys and higher job satisfaction.",
+      "options": [
+        {
+          "text": "The survey proved that shorter journeys make people happier at work.",
+          "why": "proved 和 make 都声称有因果证据，原句只报告了相关性。"
+        },
+        {
+          "text": "Shorter commutes were associated with greater job satisfaction in the survey.",
+          "why": "a link 与 be associated with 均只说明两者有联系。"
+        },
+        {
+          "text": "Higher job satisfaction was shown to shorten people's journeys.",
+          "why": "把相关关系变成单向原因，还倒置了两者的关系。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_012",
+      "tag": "因果证据",
+      "stem": "The researchers could not establish why attendance fell.",
+      "options": [
+        {
+          "text": "The reason for the drop in attendance remained unclear to the team.",
+          "why": "could not establish 表明没能确定，remained unclear 保留未知状态。"
+        },
+        {
+          "text": "The team established that attendance had not fallen.",
+          "why": "未确定的是下降的原因，并非下降是否发生。"
+        },
+        {
+          "text": "The team found that the fall in attendance had no cause.",
+          "why": "不知道原因和没有原因是两种不同的说法。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_013",
+      "tag": "因果证据",
+      "stem": "Poor weather contributed to the delay in completing the bridge.",
+      "options": [
+        {
+          "text": "Bad weather was the sole reason the bridge was finished late.",
+          "why": "sole reason 把一个因素说成唯一原因。"
+        },
+        {
+          "text": "Bad weather was a factor in the late completion of the bridge.",
+          "why": "contributed to 说明天气是促成延误的因素之一。"
+        },
+        {
+          "text": "The delay in building the bridge led to worse weather.",
+          "why": "原句的原因是天气，结果是延期。选项把两者对调。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_014",
+      "tag": "因果证据",
+      "stem": "Library visits rose after the opening hours were extended.",
+      "options": [
+        {
+          "text": "More visits were recorded following the extension of library hours.",
+          "why": "after 和 following 都保留了先后关系，没有证明延时开放就是原因。"
+        },
+        {
+          "text": "The library extended its hours in response to an earlier rise in visits.",
+          "why": "延长开放时间在先，访问次数上升在后，这里把顺序反了。"
+        },
+        {
+          "text": "Longer hours were proved to be the reason for the increase in visits.",
+          "why": "时间先后不足以得出 proved to be the reason 这样的结论。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_015",
+      "tag": "因果证据",
+      "stem": "The authors attribute the fall in sales to a shortage of supplies.",
+      "options": [
+        {
+          "text": "The authors believe falling sales led to a shortage of supplies.",
+          "why": "选项把销量下滑当成原因，供应不足当成结果。"
+        },
+        {
+          "text": "The authors reject a lack of supplies as an explanation for lower sales.",
+          "why": "reject 表示否定这一解释，与原文作者的归因相反。"
+        },
+        {
+          "text": "In the authors' view, a lack of supplies explains the decline in sales.",
+          "why": "attribute A to B 表示认为 B 导致 A。用 in the authors' view 保留观点归属。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_016",
+      "tag": "数字比较",
+      "stem": "The share of households renting their homes rose from 20% to 30%.",
+      "options": [
+        {
+          "text": "The proportion of households renting increased by ten percentage points.",
+          "why": "百分比相减得到百分点，30% 减 20% 是 10 个百分点。"
+        },
+        {
+          "text": "The proportion of households renting increased by ten per cent.",
+          "why": "相对增幅是 10 除以 20，即 50%，不能把百分点直接改成百分比。"
+        },
+        {
+          "text": "The number of households renting rose by half.",
+          "why": "原句给的是比例。没有总户数变化的信息，不能确定租户数量增幅。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_017",
+      "tag": "数字比较",
+      "stem": "The new route takes twice as long as the old one.",
+      "options": [
+        {
+          "text": "The new route saves half the time required by the old one.",
+          "why": "新路线耗时更长，选项却说它能节省一半时间。"
+        },
+        {
+          "text": "The old route is half as long as the new one in kilometres.",
+          "why": "原句比较行程所需时间，没有给出路线距离。"
+        },
+        {
+          "text": "The old route takes half as much time as the new one.",
+          "why": "新路线耗时是旧路线的两倍，交换比较对象后应取一半。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_018",
+      "tag": "数字比较",
+      "stem": "The price fell by a quarter from its original level of £80.",
+      "options": [
+        {
+          "text": "The price fell to a quarter of its original level, reaching £20.",
+          "why": "fall to 是降到某个水平，和 fall by 的含义不同。"
+        },
+        {
+          "text": "The new price was £60 after a £20 reduction.",
+          "why": "fall by 指降幅。原价 80 英镑的四分之一是 20，减掉后还剩 60。"
+        },
+        {
+          "text": "The price was reduced by £25 to £55.",
+          "why": "a quarter 是比例，不能直接读作 25 英镑。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_019",
+      "tag": "数字比较",
+      "stem": "This year's enrolment was 50% higher than last year's figure of 200.",
+      "options": [
+        {
+          "text": "This year, 50 more students enrolled, bringing the total to 250.",
+          "why": "50% 用上一年的 200 作基数，不能读成 50 人。"
+        },
+        {
+          "text": "A total of 300 students enrolled this year.",
+          "why": "增加 200 的一半，即 100 人，今年的总数为 300 人。"
+        },
+        {
+          "text": "Last year's enrolment was half of this year's total.",
+          "why": "50% higher 对应 1.5 倍，若去年是今年的一半，今年就是去年的 2 倍。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_020",
+      "tag": "数字比较",
+      "stem": "Tuesday's visitor count was one third lower than Monday's.",
+      "options": [
+        {
+          "text": "Tuesday's total was one third of the number recorded on Monday.",
+          "why": "one third lower than 指少三分之一，和 one third of 的比例不同。"
+        },
+        {
+          "text": "Monday's visitor count was one third higher than Tuesday's.",
+          "why": "若周一 300 人，周二 200 人，周一比周二高 50%。换了基数，增幅也要换。"
+        },
+        {
+          "text": "Tuesday's total was two thirds of the number recorded on Monday.",
+          "why": "减少三分之一后剩下三分之二。原句以周一为基数。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_021",
+      "tag": "时间顺序",
+      "stem": "The gallery will remain closed until Friday morning.",
+      "options": [
+        {
+          "text": "The gallery will not reopen before Friday morning.",
+          "why": "until 表明关闭会持续到周五早上。before 之前不能重新开放。"
+        },
+        {
+          "text": "The gallery will begin its closure on Friday morning.",
+          "why": "周五早上是关门状态持续到的时间，选项把它改成开始时间。"
+        },
+        {
+          "text": "The gallery will be open throughout Thursday.",
+          "why": "原句说周五早上之前仍然关闭，因此周四不会全天开放。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_022",
+      "tag": "时间顺序",
+      "stem": "Please return the form by noon on Monday.",
+      "options": [
+        {
+          "text": "The form must be handed back no later than midday on Monday.",
+          "why": "by 加截止时间，表示最晚在这个时间，允许提前提交。"
+        },
+        {
+          "text": "The form must be returned exactly at midday on Monday.",
+          "why": "exactly 把最晚时间误作唯一允许的时刻。"
+        },
+        {
+          "text": "The form may be handed back at any time on Monday afternoon.",
+          "why": "周一下午已经超过 noon 这个截止点。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_023",
+      "tag": "时间顺序",
+      "stem": "Construction began two years after the design was approved.",
+      "options": [
+        {
+          "text": "The design was approved two years after work on the building began.",
+          "why": "两个事件的先后顺序被颠倒了。"
+        },
+        {
+          "text": "The design was approved two years before building work started.",
+          "why": "换成 before 时，调换两个事件的位置，时间差仍是两年。"
+        },
+        {
+          "text": "Building work was completed two years after design approval.",
+          "why": "began 是开工，completed 是竣工。原句没说明竣工日期。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_024",
+      "tag": "时间顺序",
+      "stem": "By the time the survey began, the factory had already closed.",
+      "options": [
+        {
+          "text": "The factory closed while the survey was under way.",
+          "why": "while 说明同时发生，原句是先停工再开始调查。"
+        },
+        {
+          "text": "The survey started before the factory shut down.",
+          "why": "before 前后的事件顺序与原句相反。"
+        },
+        {
+          "text": "The factory shut down before the survey started.",
+          "why": "had already closed 是过去完成时，表示发生在另一个过去事件之前。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_025",
+      "tag": "时间顺序",
+      "stem": "The course, originally due to start in June, was postponed until August.",
+      "options": [
+        {
+          "text": "The course ran from June until August.",
+          "why": "这两个时间点都在说明开课日期。选项把八月当成了结课月份。"
+        },
+        {
+          "text": "The course was brought forward from August to June.",
+          "why": "brought forward 表示提前，原句是推迟。"
+        },
+        {
+          "text": "The planned start of the course moved from June to August.",
+          "why": "originally due 是原计划。postponed until 引出推迟后的时间。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_026",
+      "tag": "角色关系",
+      "stem": "The museum lent two paintings to the university.",
+      "options": [
+        {
+          "text": "The museum borrowed two paintings from the university.",
+          "why": "主语没换却把借出改成了借入，方向相反。"
+        },
+        {
+          "text": "The university borrowed two paintings from the museum.",
+          "why": "lend A to B 意为把 A 借给 B。换成 borrow 后，借入方成为主语。"
+        },
+        {
+          "text": "The university bought two paintings from the museum.",
+          "why": "借用没有转移所有权，bought 增加了购买行为。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_027",
+      "tag": "角色关系",
+      "stem": "The cost of the repairs was covered by the landlord.",
+      "options": [
+        {
+          "text": "The landlord paid for the repairs.",
+          "why": "was covered by 在费用语境中表示由谁承担开支。"
+        },
+        {
+          "text": "The landlord carried out all the repair work.",
+          "why": "付钱的人未必亲自维修，原句未说明由谁施工。"
+        },
+        {
+          "text": "The landlord was reimbursed by the tenants for the repairs.",
+          "why": "reimbursed by the tenants 表示租户给房东报销，原句没有这层关系。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_028",
+      "tag": "角色关系",
+      "stem": "Students received travel grants from the city council.",
+      "options": [
+        {
+          "text": "Students provided the city council with travel funds.",
+          "why": "资助者和领取者的位置互换了。"
+        },
+        {
+          "text": "The city council provided students with money for travel.",
+          "why": "receive ... from 和 provide ... with 从不同方向描述同一笔资助。"
+        },
+        {
+          "text": "Students received travel loans from the city council.",
+          "why": "grant 是补助，loan 是借款，资金性质发生了变化。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_029",
+      "tag": "角色关系",
+      "stem": "A local firm was hired by the school to redesign the playground.",
+      "options": [
+        {
+          "text": "The school employed a local company to plan changes to its playground.",
+          "why": "被动句中 by 后是雇用方。redesign 表示重新设计。"
+        },
+        {
+          "text": "A local firm hired the school to redesign a playground.",
+          "why": "选项把承接任务的公司变成了雇用方。"
+        },
+        {
+          "text": "A local company completed the reconstruction of the school's playground.",
+          "why": "原句只说明受聘设计，未说明重建已经完成。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_030",
+      "tag": "角色关系",
+      "stem": "Residents were consulted before the council chose a site.",
+      "options": [
+        {
+          "text": "Residents made the final choice after consulting the council.",
+          "why": "选项把最终决策人从委员会换成了居民。"
+        },
+        {
+          "text": "The council sought residents' views after selecting a location.",
+          "why": "参与者相同，但 before 被改成了 after。"
+        },
+        {
+          "text": "The council sought residents' views before selecting a location.",
+          "why": "consult 意为征求意见。最终选择地点的是委员会。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_031",
+      "tag": "否定转折",
+      "stem": "The station is no longer staffed at weekends.",
+      "options": [
+        {
+          "text": "The station has never had staff at weekends.",
+          "why": "never 表示从来没有，抹去了过去的情况。"
+        },
+        {
+          "text": "The station now has no staff on any day of the week.",
+          "why": "at weekends 不包括全部工作日，原句没有说其他时间无人值守。"
+        },
+        {
+          "text": "There used to be staff at the station on weekends, but there are none now.",
+          "why": "no longer 指以前有、现在不再有。范围仅为周末。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_032",
+      "tag": "否定转折",
+      "stem": "Apart from the café, all facilities will close at six.",
+      "options": [
+        {
+          "text": "The café is the only facility that will not close at six.",
+          "why": "apart from 在这里标明例外。其余设施统一在六点关闭。"
+        },
+        {
+          "text": "The café is the only facility that will close at six.",
+          "why": "把唯一的例外当成了唯一符合条件的设施。"
+        },
+        {
+          "text": "All facilities, including the café, will close at six.",
+          "why": "including the café 取消了原句明确提到的例外。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_033",
+      "tag": "否定转折",
+      "stem": "Although the rent was low, the flat was too far from work.",
+      "options": [
+        {
+          "text": "The flat was too expensive despite being close to work.",
+          "why": "两个特征都被反转了。"
+        },
+        {
+          "text": "The flat was inexpensive to rent but was too distant from the workplace.",
+          "why": "although 与 but 的位置不同，但这里都用来表达租金低、距离远之间的反差。"
+        },
+        {
+          "text": "The flat was cheap enough to justify the long commute.",
+          "why": "原文说距离太远，没说低租金足以弥补通勤的不便。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_034",
+      "tag": "否定转折",
+      "stem": "Neither proposal was supported by the committee.",
+      "options": [
+        {
+          "text": "The committee backed neither of the two proposals.",
+          "why": "neither 表示两者都不。support 与 back 都表示支持。"
+        },
+        {
+          "text": "The committee supported one proposal but rejected the other.",
+          "why": "one ... the other ... 表示支持其中一项，和 neither 不符。"
+        },
+        {
+          "text": "The committee did not discuss either proposal.",
+          "why": "不支持某项提议不代表没有讨论过它。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_035",
+      "tag": "否定转折",
+      "stem": "The upgrade did little to reduce waiting times.",
+      "options": [
+        {
+          "text": "The upgrade cut waiting times dramatically.",
+          "why": "dramatically 表示大幅变化，与效果很小不符。"
+        },
+        {
+          "text": "The upgrade removed the need to wait altogether.",
+          "why": "altogether 表示完全消除，原句没有这样的结论。"
+        },
+        {
+          "text": "The upgrade had only a limited effect on how long people waited.",
+          "why": "did little to 指效果很有限，保留了小幅改善的可能。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_036",
+      "tag": "条件门槛",
+      "stem": "Only applicants with prior teaching experience will be considered.",
+      "options": [
+        {
+          "text": "All applicants with teaching experience will be offered a job.",
+          "why": "满足考虑条件不等于一定录用。"
+        },
+        {
+          "text": "Previous teaching experience is required for an application to be considered.",
+          "why": "only 指必要条件。没有教学经验的人不会被考虑。"
+        },
+        {
+          "text": "Teaching experience is preferred but not required.",
+          "why": "preferred but not required 意味着可以没有，弱化了必要条件。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_037",
+      "tag": "条件门槛",
+      "stem": "Unless it rains, the concert will take place outdoors.",
+      "options": [
+        {
+          "text": "If it does not rain, the concert will be held outside.",
+          "why": "unless it rains 可改成 if it does not rain。"
+        },
+        {
+          "text": "The concert will be held outside only if it rains.",
+          "why": "only if it rains 把下雨变成露天演出的必要条件，和原句条件相反。"
+        },
+        {
+          "text": "The concert will be cancelled if it rains.",
+          "why": "下雨时可能改到室内。原句没有说一定取消。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_038",
+      "tag": "条件门槛",
+      "stem": "Members can borrow a laptop provided that they leave a deposit.",
+      "options": [
+        {
+          "text": "Members can borrow a laptop without paying a deposit.",
+          "why": "without 删掉了原句的条件。"
+        },
+        {
+          "text": "Members are allowed to borrow a laptop on condition that they pay a deposit.",
+          "why": "provided that 和 on condition that 都引出条件。deposit 是押金。"
+        },
+        {
+          "text": "Members must buy a laptop after paying a deposit.",
+          "why": "can borrow 是可以借用，must buy 把许可和行为都换了。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_039",
+      "tag": "条件门槛",
+      "stem": "The library will stay open even if attendance falls.",
+      "options": [
+        {
+          "text": "The library will stay open only if attendance rises.",
+          "why": "only if 设定了新的必要条件，和原句即使人数下降也开放相反。"
+        },
+        {
+          "text": "The library expects attendance to fall once it stays open.",
+          "why": "if 表示假设，原句没有预测客流必然下降。"
+        },
+        {
+          "text": "A drop in attendance will not cause the library to close.",
+          "why": "even if 表示即便发生某情况，主句结果也不会改变。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_040",
+      "tag": "条件门槛",
+      "stem": "The discount applies only to tickets purchased online.",
+      "options": [
+        {
+          "text": "Every ticket bought online is automatically discounted.",
+          "why": "把必要条件说成充分条件。线上购票也可能还有其他限制。"
+        },
+        {
+          "text": "Tickets bought in person at the ticket office qualify for the discount.",
+          "why": "only 排除了车站现场购票的情况，这里说的是同一个折扣。"
+        },
+        {
+          "text": "To qualify for the discount, a ticket must be bought online.",
+          "why": "online 是获得折扣的必要条件。原句没有说它是唯一条件。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_041",
+      "tag": "词义搭配",
+      "stem": "The company declined the council's offer of funding.",
+      "options": [
+        {
+          "text": "The amount of funding offered by the council fell.",
+          "why": "decline 表示下降时常不带宾语。原句的主语是公司，宾语是资助提议。"
+        },
+        {
+          "text": "The company turned down the financial support offered by the council.",
+          "why": "decline 后面直接接 offer，表示拒绝。turn down 也可表示婉拒。"
+        },
+        {
+          "text": "The company accepted a smaller grant from the council.",
+          "why": "declined 是没有接受，不能改写成接受较小的补助。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_042",
+      "tag": "词义搭配",
+      "stem": "The new policy aims to address the shortage of affordable homes.",
+      "options": [
+        {
+          "text": "The policy is intended to tackle the lack of low-cost housing.",
+          "why": "address a problem 表示着手处理问题，aims to 只说明意图。"
+        },
+        {
+          "text": "The policy has already solved the shortage of low-cost housing.",
+          "why": "把计划要处理变成已经解决，夸大了完成程度。"
+        },
+        {
+          "text": "The policy aims to list the addresses of low-cost homes.",
+          "why": "这里 address 是动词“处理”，不是名词“地址”。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_043",
+      "tag": "词义搭配",
+      "stem": "The timetable is subject to change.",
+      "options": [
+        {
+          "text": "The timetable has been revised.",
+          "why": "has been revised 表示已经修改，原句只说可能会改。"
+        },
+        {
+          "text": "The schedule may be revised.",
+          "why": "be subject to change 表示有可能变动。这里没有保证一定调整。"
+        },
+        {
+          "text": "The main subject of the timetable is change.",
+          "why": "subject 在固定搭配中不表示讨论主题。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_044",
+      "tag": "词义搭配",
+      "stem": "Lower running costs partly offset the higher purchase price.",
+      "options": [
+        {
+          "text": "Savings on operating expenses compensated for some of the extra cost of buying it.",
+          "why": "offset 表示抵消，partly 限定了只抵消一部分。"
+        },
+        {
+          "text": "Savings on operating expenses fully covered the extra cost of buying it.",
+          "why": "fully 是全部抵消，和 partly 不同。"
+        },
+        {
+          "text": "The higher purchase price led to an increase in running costs.",
+          "why": "running costs 原本更低，选项却说运营成本增加，还增添了因果。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_045",
+      "tag": "词义搭配",
+      "stem": "The course caters for students with no previous experience.",
+      "options": [
+        {
+          "text": "The course provides meals for all first-year students.",
+          "why": "cater for 在此表示满足需求。初学者也未必是一年级学生。"
+        },
+        {
+          "text": "The course requires students to have previous experience.",
+          "why": "课程面向无经验者，选项却把经验列为要求。"
+        },
+        {
+          "text": "The course is designed to meet the needs of beginners.",
+          "why": "cater for someone 可表示满足某类人的需要，no previous experience 指初学者。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_046",
+      "tag": "数量边界",
+      "stem": "Participants must be at least 18 years old.",
+      "options": [
+        {
+          "text": "Anyone under 18 is too young to participate.",
+          "why": "at least 18 表示最低年龄为 18，排除所有未满 18 岁的人。"
+        },
+        {
+          "text": "Only people over 18 meet the age requirement.",
+          "why": "over 18 不包括恰好 18 岁的人。"
+        },
+        {
+          "text": "People aged 18 or below meet the age requirement.",
+          "why": "or below 把下限误作上限。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_047",
+      "tag": "数量边界",
+      "stem": "Each visitor may bring up to two guests.",
+      "options": [
+        {
+          "text": "A visitor must bring exactly two guests.",
+          "why": "up to 设定上限，exactly 则要求不多不少正好两位。"
+        },
+        {
+          "text": "A visitor may bring fewer than two guests but not two.",
+          "why": "fewer than two 会排除恰好两位，不符合上限。"
+        },
+        {
+          "text": "A visitor is allowed to bring no more than two guests.",
+          "why": "up to two 表示最多两位，包括两位。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_048",
+      "tag": "数量边界",
+      "stem": "Fewer than 50 people attended the workshop.",
+      "options": [
+        {
+          "text": "Exactly 50 people attended the workshop.",
+          "why": "fewer than 不包含 50 这个边界。"
+        },
+        {
+          "text": "At most 49 people were present at the workshop.",
+          "why": "人数按整数算。fewer than 50 严格小于 50，因此最多 49 人。"
+        },
+        {
+          "text": "At least 50 people came to the workshop.",
+          "why": "at least 50 表示大于或等于 50，方向完全相反。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_049",
+      "tag": "数量边界",
+      "stem": "The train journey takes just over an hour.",
+      "options": [
+        {
+          "text": "The journey by train lasts a little less than sixty minutes.",
+          "why": "a little less than 表示略少于，和 over 方向相反。"
+        },
+        {
+          "text": "The journey by train lasts slightly more than sixty minutes.",
+          "why": "just over 表示略多于，an hour 等于六十分钟。"
+        },
+        {
+          "text": "The train takes precisely one hour to complete the journey.",
+          "why": "precisely 指恰好，漏掉了 over 的含义。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_050",
+      "tag": "数量边界",
+      "stem": "Nearly half of those surveyed had visited the centre.",
+      "options": [
+        {
+          "text": "Just over half of the respondents had visited the centre.",
+          "why": "over 已经超过一半，和 nearly half 的方向不同。"
+        },
+        {
+          "text": "Nearly half of the centre's visitors had taken the survey.",
+          "why": "原句以受访者为基数，选项换成了所有到访者。"
+        },
+        {
+          "text": "Just under half of the respondents had been to the centre.",
+          "why": "描述比例时 nearly half 通常指接近但尚未达到一半。those surveyed 是受访者。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_051",
+      "tag": "图表趋势",
+      "stem": "Sales rose sharply in May and then levelled off in June.",
+      "options": [
+        {
+          "text": "Sales climbed rapidly in May before stabilising in June.",
+          "why": "level off 表示趋于平稳。before 前后两步仍按五月到六月排列。"
+        },
+        {
+          "text": "Sales rose at the same rapid rate in both May and June.",
+          "why": "六月趋稳，不能写成两个月都保持相同的快速增长。"
+        },
+        {
+          "text": "Sales remained stable in May before climbing in June.",
+          "why": "把增长和平稳发生的月份对调了。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_052",
+      "tag": "图表趋势",
+      "stem": "Monthly output peaked at 900 units in March.",
+      "options": [
+        {
+          "text": "Production reached its highest monthly figure of 900 units in March.",
+          "why": "peak at 加最高水平，900 是当月产量。"
+        },
+        {
+          "text": "Production increased by 900 units during March.",
+          "why": "by 加增量。原句只给出了最高水平，没有说明增加了多少。"
+        },
+        {
+          "text": "Production reached a monthly low of 900 units in March.",
+          "why": "low 是最低点，peak 指最高点。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_053",
+      "tag": "图表趋势",
+      "stem": "The number of cyclists fluctuated throughout the year.",
+      "options": [
+        {
+          "text": "The number of cyclists increased steadily throughout the year.",
+          "why": "steadily increased 表示持续上升，遗漏了起伏。"
+        },
+        {
+          "text": "The number of people cycling went up and down over the year.",
+          "why": "fluctuate 指来回波动，没有说明年末和年初谁更高。"
+        },
+        {
+          "text": "By the end of the year, the number of cyclists had definitely fallen overall.",
+          "why": "波动并不能说明最终净变化。definitely fallen 多给了一项结论。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_054",
+      "tag": "图表趋势",
+      "stem": "Between April and June, exports grew more slowly than imports.",
+      "options": [
+        {
+          "text": "The value of imports was higher than that of exports throughout the period.",
+          "why": "比较的是增长速度，无法据此判断谁的总金额更大。"
+        },
+        {
+          "text": "Exports fell between April and June while imports grew.",
+          "why": "grew more slowly 仍是增长，不等于减少。"
+        },
+        {
+          "text": "Imports increased at a faster rate than exports from April to June.",
+          "why": "交换比较对象时，把 more slowly 换成 at a faster rate。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_055",
+      "tag": "图表趋势",
+      "stem": "After falling in January, sales returned to their December level in February.",
+      "options": [
+        {
+          "text": "February sales rose above the December level after a January fall.",
+          "why": "above 表示超过，原句只说恢复到同一水平。"
+        },
+        {
+          "text": "February sales stayed at the lower level recorded in January.",
+          "why": "stayed 表示维持低位，忽略了二月的回升。"
+        },
+        {
+          "text": "February sales recovered to the same level as in December following a January drop.",
+          "why": "returned to 表示回到之前的水平，月份顺序为十二月、一月、二月。"
+        }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "contrast_056",
+      "tag": "指代与比较",
+      "stem": "The rent in the city centre is higher than that in the suburbs.",
+      "options": [
+        {
+          "text": "Rents in the suburbs are greater than those in the city centre.",
+          "why": "比较对象对调后，仍说 greater，结论恰好相反。"
+        },
+        {
+          "text": "Rent is lower in the suburbs than in the city centre.",
+          "why": "that 指代 rent。调换地点后 higher than 要改为 lower than。"
+        },
+        {
+          "text": "More people rent homes in the city centre than in the suburbs.",
+          "why": "原句比较租金高低，没有比较租房人数。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_057",
+      "tag": "指代与比较",
+      "stem": "The lamps made locally last longer than those imported from abroad.",
+      "options": [
+        {
+          "text": "Imported lamps have a shorter lifespan than locally produced ones.",
+          "why": "those 和 ones 都代指 lamps。last longer 对应另一方寿命更短。"
+        },
+        {
+          "text": "Locally made lamps take longer to produce than imported ones.",
+          "why": "last longer 描述使用寿命，选项却比较了生产耗时。"
+        },
+        {
+          "text": "Imported lamps last longer than locally manufactured ones.",
+          "why": "原句寿命更长的是本地灯具，改写把方向翻转了。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_058",
+      "tag": "指代与比较",
+      "stem": "Unlike the earlier model, the new camera can record sound.",
+      "options": [
+        {
+          "text": "Both cameras can record audio, but the new one does so more clearly.",
+          "why": "原文对比的是能否录音，选项却说两台都能录音，还增加了清晰度。"
+        },
+        {
+          "text": "The latest camera records audio, whereas the previous model could not.",
+          "why": "unlike 标出差异。record sound 与 record audio 在这里表达同一功能。"
+        },
+        {
+          "text": "The earlier camera could record sound, but the new one cannot.",
+          "why": "新旧机型的功能被颠倒了。"
+        }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "contrast_059",
+      "tag": "指代与比较",
+      "stem": "Of the two plans, the former costs less but takes longer.",
+      "options": [
+        {
+          "text": "The first plan is cheaper but takes more time than the second.",
+          "why": "两个对象中 former 指前者，latter 指后者。less 和 longer 分别比较费用与时间。"
+        },
+        {
+          "text": "The second plan is cheaper but takes more time than the first.",
+          "why": "把 former 理解成了后者。"
+        },
+        {
+          "text": "The first plan costs less and can be completed more quickly.",
+          "why": "费用比较正确，但 longer 被误写成 more quickly。"
+        }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "contrast_060",
+      "tag": "指代与比较",
+      "stem": "The bus is as fast as the train but costs less.",
+      "options": [
+        {
+          "text": "The bus is cheaper because it travels more slowly than the train.",
+          "why": "两个交通工具速度相同，也没有给出价格差异的原因。"
+        },
+        {
+          "text": "The train and the bus cost the same, but the bus is faster.",
+          "why": "把速度上的相等移到了价格上。"
+        },
+        {
+          "text": "The train is more expensive than the bus, although the two are equally fast.",
+          "why": "as fast as 表示速度相同。公交更便宜等价于火车更贵。"
+        }
+      ],
+      "answerIndex": 2
+    }
+  ],
+  "wordPairs": [
+    {
+      "id": "syn_001",
+      "word": "important",
+      "frame": "The report identifies several ___ factors in student retention.",
+      "options": [
+        "insignificant",
+        "key",
+        "unexpected"
+      ],
+      "answerIndex": 1,
+      "note": "key factors 指重要因素。unexpected 只表示出乎意料，和重要程度无关。"
+    },
+    {
+      "id": "syn_002",
+      "word": "good",
+      "frame": "Regular feedback can be ___ for new writers.",
+      "options": [
+        "beneficial",
+        "detrimental",
+        "unfamiliar"
+      ],
+      "answerIndex": 0,
+      "note": "be beneficial for 表示对某人有益。detrimental 表示有害，unfamiliar 只谈熟悉程度。"
+    },
+    {
+      "id": "syn_003",
+      "word": "bad",
+      "frame": "The change had a ___ effect on local businesses.",
+      "options": [
+        "negligible",
+        "positive",
+        "negative"
+      ],
+      "answerIndex": 2,
+      "note": "a negative effect 是负面影响。negligible 强调程度很小，不说明是好是坏。"
+    },
+    {
+      "id": "syn_004",
+      "word": "big",
+      "frame": "There was a ___ difference between the two estimates.",
+      "options": [
+        "slight",
+        "large",
+        "temporary"
+      ],
+      "answerIndex": 1,
+      "note": "形容差距大小可以用 a large difference。temporary 描述持续时间。"
+    },
+    {
+      "id": "syn_005",
+      "word": "small",
+      "frame": "There was a ___ rise in sales in June.",
+      "options": [
+        "sharp",
+        "dramatic",
+        "slight"
+      ],
+      "answerIndex": 2,
+      "note": "a slight rise 强调变化幅度小。steady 强调走势稳定，未说明幅度。"
+    },
+    {
+      "id": "syn_006",
+      "word": "many",
+      "frame": "The exhibition attracted ___ visitors.",
+      "options": [
+        "numerous",
+        "few",
+        "occasional"
+      ],
+      "answerIndex": 0,
+      "note": "numerous 和 many 都修饰复数可数名词。occasional 侧重频率低。"
+    },
+    {
+      "id": "syn_007",
+      "word": "common",
+      "frame": "Such delays are ___ during the rainy season.",
+      "options": [
+        "frequent",
+        "rare",
+        "lengthy"
+      ],
+      "answerIndex": 0,
+      "note": "这里 common 指经常发生，frequent 最贴近。lengthy 强调延误长。"
+    },
+    {
+      "id": "syn_008",
+      "word": "difficult",
+      "frame": "New students found the exercise ___.",
+      "options": [
+        "straightforward",
+        "familiar",
+        "challenging"
+      ],
+      "answerIndex": 2,
+      "note": "对学习任务而言，challenging 表示有难度，straightforward 表示容易理解或完成。"
+    },
+    {
+      "id": "syn_009",
+      "word": "easy",
+      "frame": "The application process is ___.",
+      "options": [
+        "complex",
+        "straightforward",
+        "lengthy"
+      ],
+      "answerIndex": 1,
+      "note": "流程简单可用 straightforward。lengthy 只说明耗时长。"
+    },
+    {
+      "id": "syn_010",
+      "word": "obvious",
+      "frame": "The difference was ___ from the graph.",
+      "options": [
+        "invisible",
+        "clear",
+        "irrelevant"
+      ],
+      "answerIndex": 1,
+      "note": "clear from the graph 指从图中可以清楚地看出。irrelevant 意为无关。"
+    },
+    {
+      "id": "syn_011",
+      "word": "complex",
+      "frame": "The procedure is too ___ for a brief explanation.",
+      "options": [
+        "complicated",
+        "simple",
+        "familiar"
+      ],
+      "answerIndex": 0,
+      "note": "complex 和 complicated 在这里都指步骤繁多、难以简述。"
+    },
+    {
+      "id": "syn_012",
+      "word": "new",
+      "frame": "The project needs a ___ approach.",
+      "options": [
+        "traditional",
+        "familiar",
+        "fresh"
+      ],
+      "answerIndex": 2,
+      "note": "a fresh approach 是一种新思路。traditional 指已有的传统做法。"
+    },
+    {
+      "id": "syn_013",
+      "word": "outdated",
+      "frame": "Several schools still use ___ textbooks.",
+      "options": [
+        "up-to-date",
+        "out-of-date",
+        "expensive"
+      ],
+      "answerIndex": 1,
+      "note": "out-of-date 表示过时，up-to-date 表示内容跟得上最新发展。"
+    },
+    {
+      "id": "syn_014",
+      "word": "fast",
+      "frame": "The town experienced ___ growth after the station opened.",
+      "options": [
+        "gradual",
+        "limited",
+        "rapid"
+      ],
+      "answerIndex": 2,
+      "note": "rapid growth 搭配自然，强调速度快。limited 强调程度有限。"
+    },
+    {
+      "id": "syn_015",
+      "word": "expensive",
+      "frame": "Replacing the old roof proved ___.",
+      "options": [
+        "costly",
+        "affordable",
+        "avoidable"
+      ],
+      "answerIndex": 0,
+      "note": "costly 表示花费高。affordable 强调负担得起。"
+    },
+    {
+      "id": "syn_016",
+      "word": "dangerous",
+      "frame": "Cycling on that road at night can be ___.",
+      "options": [
+        "risky",
+        "safe",
+        "inconvenient"
+      ],
+      "answerIndex": 0,
+      "note": "risky 表示有危险。inconvenient 指不方便，没有说明风险。"
+    },
+    {
+      "id": "syn_017",
+      "word": "famous",
+      "frame": "The village is ___ for its pottery.",
+      "options": [
+        "unsuitable",
+        "responsible",
+        "well known"
+      ],
+      "answerIndex": 2,
+      "note": "be well known for 相当于因某物闻名。be responsible for 指负责。"
+    },
+    {
+      "id": "syn_018",
+      "word": "boring",
+      "frame": "Most children found the lecture ___.",
+      "options": [
+        "engaging",
+        "dull",
+        "brief"
+      ],
+      "answerIndex": 1,
+      "note": "dull 在这里表示乏味。engaging 是吸引人的，brief 只说明时间短。"
+    },
+    {
+      "id": "syn_019",
+      "word": "rich",
+      "frame": "The survey focused on ___ households.",
+      "options": [
+        "low-income",
+        "wealthy",
+        "nearby"
+      ],
+      "answerIndex": 1,
+      "note": "描述家庭经济状况可用 wealthy。nearby 只表示距离近。"
+    },
+    {
+      "id": "syn_020",
+      "word": "poor",
+      "frame": "The charity provides meals for ___ families.",
+      "options": [
+        "low-income",
+        "wealthy",
+        "local"
+      ],
+      "answerIndex": 0,
+      "note": "这里 poor 指经济拮据，low-income 指收入较低。local 只说明地区。"
+    },
+    {
+      "id": "syn_021",
+      "word": "controversial",
+      "frame": "The proposal to raise fees remains ___.",
+      "options": [
+        "unanimously supported",
+        "unchanged",
+        "contentious"
+      ],
+      "answerIndex": 2,
+      "note": "contentious 表示有争议，unanimously supported 表示一致支持。"
+    },
+    {
+      "id": "syn_022",
+      "word": "feasible",
+      "frame": "The team needs a ___ solution.",
+      "options": [
+        "unrealistic",
+        "workable",
+        "popular"
+      ],
+      "answerIndex": 1,
+      "note": "feasible 和 workable 都强调可以在现实中实施。popular 指受欢迎，不保证可行。"
+    },
+    {
+      "id": "syn_023",
+      "word": "improve",
+      "frame": "Better lighting could ___ the quality of the recordings.",
+      "options": [
+        "lower",
+        "measure",
+        "enhance"
+      ],
+      "answerIndex": 2,
+      "note": "enhance the quality 表示提高质量。measure 只是衡量质量。promote 更常搭配活动或理念。"
+    },
+    {
+      "id": "syn_024",
+      "word": "solve",
+      "frame": "The engineers managed to ___ the problem.",
+      "options": [
+        "resolve",
+        "identify",
+        "describe"
+      ],
+      "answerIndex": 0,
+      "note": "resolve a problem 强调已经解决。identify 是找出问题，describe 是说明问题。"
+    },
+    {
+      "id": "syn_025",
+      "word": "think",
+      "frame": "Several teachers ___ that homework should be optional.",
+      "options": [
+        "believe",
+        "deny",
+        "doubt"
+      ],
+      "answerIndex": 0,
+      "note": "think that 在这里引出观点，believe 最接近。doubt 表示怀疑。"
+    },
+    {
+      "id": "syn_026",
+      "word": "show",
+      "frame": "The figures ___ that fewer trips were made by car.",
+      "options": [
+        "deny",
+        "conceal",
+        "indicate"
+      ],
+      "answerIndex": 2,
+      "note": "figures indicate that 表示数据指出某个现象。conceal 是掩盖。"
+    },
+    {
+      "id": "syn_027",
+      "word": "use",
+      "frame": "The researchers ___ a combination of methods.",
+      "options": [
+        "avoid",
+        "employ",
+        "criticise"
+      ],
+      "answerIndex": 1,
+      "note": "employ 可表示采用方法，除了雇用人员之外还有这一层意思。"
+    },
+    {
+      "id": "syn_028",
+      "word": "get",
+      "frame": "Students can ___ a copy of the report online.",
+      "options": [
+        "delete",
+        "obtain",
+        "revise"
+      ],
+      "answerIndex": 1,
+      "note": "这里 get 是获得，obtain 语气更正式。revise 是修改。"
+    },
+    {
+      "id": "syn_029",
+      "word": "give",
+      "frame": "At check-in, the receptionist will ___ each guest a map.",
+      "options": [
+        "hand",
+        "show",
+        "lend"
+      ],
+      "answerIndex": 0,
+      "note": "hand someone a map 指把地图交给对方。show 是展示，lend 强调借出后需要归还。"
+    },
+    {
+      "id": "syn_030",
+      "word": "keep",
+      "frame": "The city aims to ___ the current level of service.",
+      "options": [
+        "reduce",
+        "assess",
+        "maintain"
+      ],
+      "answerIndex": 2,
+      "note": "maintain a level 表示保持水平，assess 只表示评估。"
+    },
+    {
+      "id": "syn_031",
+      "word": "change",
+      "frame": "The new rule could ___ the way people travel.",
+      "options": [
+        "preserve",
+        "alter",
+        "describe"
+      ],
+      "answerIndex": 1,
+      "note": "alter 表示改变。preserve 是保持原状。"
+    },
+    {
+      "id": "syn_032",
+      "word": "stop",
+      "frame": "A single fault can ___ production.",
+      "options": [
+        "speed up",
+        "restart",
+        "halt"
+      ],
+      "answerIndex": 2,
+      "note": "stop 和 halt 都可表示使某事停止。speed up 表示加快，restart 表示重新启动。"
+    },
+    {
+      "id": "syn_033",
+      "word": "encourage",
+      "frame": "The scheme aims to ___ more commuters to cycle.",
+      "options": [
+        "motivate",
+        "force",
+        "forbid"
+      ],
+      "answerIndex": 0,
+      "note": "motivate someone to do 表示给人动力。force 更强，表示强迫。"
+    },
+    {
+      "id": "syn_034",
+      "word": "destroy",
+      "frame": "A severe storm could ___ the entire crop.",
+      "options": [
+        "wipe out",
+        "restore",
+        "inspect"
+      ],
+      "answerIndex": 0,
+      "note": "wipe out 指彻底毁掉。damage 可能只是部分受损，程度较弱。"
+    },
+    {
+      "id": "syn_035",
+      "word": "ignore",
+      "frame": "The committee chose to ___ the objections.",
+      "options": [
+        "accept",
+        "record",
+        "disregard"
+      ],
+      "answerIndex": 2,
+      "note": "disregard 表示不予理会。record 是记录，不能据此推断是否重视。"
+    },
+    {
+      "id": "syn_036",
+      "word": "support",
+      "frame": "Several councillors decided to ___ the plan.",
+      "options": [
+        "oppose",
+        "back",
+        "postpone"
+      ],
+      "answerIndex": 1,
+      "note": "back a plan 表示支持计划。oppose 恰好相反。"
+    },
+    {
+      "id": "syn_037",
+      "word": "oppose",
+      "frame": "Many residents ___ the proposed development.",
+      "options": [
+        "approve of",
+        "object to",
+        "participate in"
+      ],
+      "answerIndex": 1,
+      "note": "object to 表示反对，to 是介词，后接名词或动名词。"
+    },
+    {
+      "id": "syn_038",
+      "word": "make",
+      "frame": "The group will ___ a short film about the river.",
+      "options": [
+        "produce",
+        "screen",
+        "review"
+      ],
+      "answerIndex": 0,
+      "note": "制作影片可以说 make 或 produce a film。screen 是放映，review 是评论。"
+    },
+    {
+      "id": "syn_039",
+      "word": "reduce",
+      "frame": "The scheme aims to ___ traffic in the city centre.",
+      "options": [
+        "increase",
+        "monitor",
+        "cut"
+      ],
+      "answerIndex": 2,
+      "note": "cut traffic 表示减少交通流量。monitor 只表示监测。"
+    },
+    {
+      "id": "syn_040",
+      "word": "need",
+      "frame": "These plants ___ plenty of sunlight.",
+      "options": [
+        "avoid",
+        "require",
+        "block"
+      ],
+      "answerIndex": 1,
+      "note": "require 和 need 都可直接接所需条件，require 较正式。"
+    },
+    {
+      "id": "syn_041",
+      "word": "help",
+      "frame": "Volunteers will ___ people filling in forms.",
+      "options": [
+        "interview",
+        "count",
+        "assist"
+      ],
+      "answerIndex": 2,
+      "note": "assist 在这里表示帮助别人完成任务。interview 指访谈，count 指计数。"
+    },
+    {
+      "id": "syn_042",
+      "word": "study",
+      "frame": "The researchers will ___ changes in coastal habitats.",
+      "options": [
+        "examine",
+        "ignore",
+        "cause"
+      ],
+      "answerIndex": 0,
+      "note": "这里 study 表示仔细研究。examine 可直接接研究对象。"
+    },
+    {
+      "id": "syn_043",
+      "word": "adapt",
+      "frame": "New staff need time to ___ to the schedule.",
+      "options": [
+        "adjust",
+        "object",
+        "contribute"
+      ],
+      "answerIndex": 0,
+      "note": "adjust to 和 adapt to 在这里都是适应。object to 是反对，contribute to 是促成。"
+    },
+    {
+      "id": "syn_044",
+      "word": "emphasize",
+      "frame": "The guidelines ___ the importance of regular practice.",
+      "options": [
+        "downplay",
+        "question",
+        "stress"
+      ],
+      "answerIndex": 2,
+      "note": "stress the importance of 表示强调重要性。downplay 表示淡化。"
+    },
+    {
+      "id": "syn_045",
+      "word": "increase rapidly",
+      "frame": "Demand is expected to ___ next summer.",
+      "options": [
+        "rise slowly",
+        "rise sharply",
+        "fall sharply"
+      ],
+      "answerIndex": 1,
+      "note": "rise sharply 保留增长方向和快的程度。rise slowly 方向相同，但速度相反。"
+    },
+    {
+      "id": "syn_046",
+      "word": "increase steadily",
+      "frame": "The number of users continued to ___ throughout the year.",
+      "options": [
+        "rise in sudden bursts",
+        "rise at a consistent rate",
+        "fall at a consistent rate"
+      ],
+      "answerIndex": 1,
+      "note": "steadily 强调平稳持续，并不必然表示缓慢。in sudden bursts 指间歇性的突然上升。"
+    },
+    {
+      "id": "syn_047",
+      "word": "decrease sharply",
+      "frame": "Sales began to ___ after the price rise.",
+      "options": [
+        "fall steeply",
+        "fall slightly",
+        "rise steeply"
+      ],
+      "answerIndex": 0,
+      "note": "fall 和 decrease 都指下降。steeply 表示陡降，slightly 表示轻微下降。"
+    },
+    {
+      "id": "syn_048",
+      "word": "decrease gradually",
+      "frame": "Fuel consumption is likely to ___ over the next decade.",
+      "options": [
+        "drop all at once",
+        "grow little by little",
+        "decline little by little"
+      ],
+      "answerIndex": 2,
+      "note": "little by little 表示逐渐。all at once 表示一下子发生。"
+    },
+    {
+      "id": "syn_049",
+      "word": "fluctuate",
+      "frame": "Monthly visitor numbers tend to ___.",
+      "options": [
+        "remain constant",
+        "rise and fall",
+        "fall continuously"
+      ],
+      "answerIndex": 1,
+      "note": "fluctuate 表示上下波动。持续下降只有一个方向。"
+    },
+    {
+      "id": "syn_050",
+      "word": "remain stable",
+      "frame": "Food prices are expected to ___ next month.",
+      "options": [
+        "rise steadily",
+        "become more volatile",
+        "stay at the same level"
+      ],
+      "answerIndex": 2,
+      "note": "remain stable 指总体保持在相同水平，rise steadily 指稳定上升。"
+    },
+    {
+      "id": "syn_051",
+      "word": "reach a peak",
+      "frame": "Demand is predicted to ___ in July.",
+      "options": [
+        "hit its highest point",
+        "hit its lowest point",
+        "stay unchanged"
+      ],
+      "answerIndex": 0,
+      "note": "a peak 表示高点，题目中的 in July 说明出现峰值的时间。"
+    },
+    {
+      "id": "syn_052",
+      "word": "hit the lowest point",
+      "frame": "Sales are expected to ___ in February.",
+      "options": [
+        "reach a minimum",
+        "reach a maximum",
+        "start to fall"
+      ],
+      "answerIndex": 0,
+      "note": "reach a minimum 指达到最低点。开始下降与降至最低点是不同阶段。"
+    },
+    {
+      "id": "syn_053",
+      "word": "account for",
+      "frame": "Online purchases ___ a quarter of sales.",
+      "options": [
+        "exceed",
+        "double",
+        "make up"
+      ],
+      "answerIndex": 2,
+      "note": "这里 account for 后接比例，表示构成或占据。exceed 是超过。"
+    },
+    {
+      "id": "syn_054",
+      "word": "overtake",
+      "frame": "Online sales may ___ in-store sales next year.",
+      "options": [
+        "match",
+        "surpass",
+        "trail"
+      ],
+      "answerIndex": 1,
+      "note": "overtake 在数据比较中指赶超，surpass 强调超过。match 表示相等，trail 表示落后。"
+    },
+    {
+      "id": "syn_055",
+      "word": "double",
+      "frame": "The city's population is expected to ___ within twenty years.",
+      "options": [
+        "grow by half",
+        "grow to twice its current size",
+        "fall to half its current size"
+      ],
+      "answerIndex": 1,
+      "note": "double 指变成原来的两倍，即增加 100%。grow by half 只增加 50%。"
+    },
+    {
+      "id": "syn_056",
+      "word": "recover",
+      "frame": "After a long decline, sales began to ___.",
+      "options": [
+        "pick up again",
+        "fall more quickly",
+        "remain at zero"
+      ],
+      "answerIndex": 0,
+      "note": "recover 和 pick up again 都可表示开始回升，不保证已经恢复到原来的高点。"
+    },
+    {
+      "id": "syn_057",
+      "word": "level off",
+      "frame": "After years of growth, prices began to ___.",
+      "options": [
+        "rise even faster",
+        "fall sharply",
+        "stabilise"
+      ],
+      "answerIndex": 2,
+      "note": "level off 指变化后趋于平稳，和继续加速增长不同。"
+    },
+    {
+      "id": "syn_058",
+      "word": "are expected to",
+      "frame": "Prices ___ fall next year.",
+      "options": [
+        "are required to",
+        "are predicted to",
+        "are unlikely to"
+      ],
+      "answerIndex": 1,
+      "note": "这里 expected 表示对未来的预测。required 表示要求，含义不同。"
+    },
+    {
+      "id": "syn_059",
+      "word": "outnumber",
+      "frame": "In this town, tourists ___ local residents.",
+      "options": [
+        "are fewer than",
+        "are as numerous as",
+        "are more numerous than"
+      ],
+      "answerIndex": 2,
+      "note": "outnumber 表示人数超过，通常直接接被比较对象。"
+    },
+    {
+      "id": "syn_060",
+      "word": "lag behind",
+      "frame": "Small firms may ___ larger competitors in adopting new software.",
+      "options": [
+        "fall behind",
+        "catch up with",
+        "pull ahead of"
+      ],
+      "answerIndex": 0,
+      "note": "lag behind 表示落后，catch up with 表示赶上，pull ahead of 表示领先。"
+    },
+    {
+      "id": "syn_061",
+      "word": "make up the majority",
+      "frame": "Part-time workers ___ of the staff.",
+      "options": [
+        "account for more than half",
+        "account for exactly half",
+        "account for less than half"
+      ],
+      "answerIndex": 0,
+      "note": "the majority 明确超过一半。人数最多的单一组别未必超过一半。"
+    },
+    {
+      "id": "syn_062",
+      "word": "show a similar pattern",
+      "frame": "Both charts ___ over the decade.",
+      "options": [
+        "show opposite trends",
+        "contain identical figures",
+        "display broadly comparable trends"
+      ],
+      "answerIndex": 2,
+      "note": "similar 指大体相似。identical figures 对具体数值相同的要求更强。"
+    },
+    {
+      "id": "syn_063",
+      "word": "cause",
+      "frame": "Heavy rainfall can ___ delays.",
+      "options": [
+        "result from",
+        "lead to",
+        "prevent"
+      ],
+      "answerIndex": 1,
+      "note": "cause 和 lead to 都从原因指向结果。result from 的方向相反。"
+    },
+    {
+      "id": "syn_064",
+      "word": "result from",
+      "frame": "Long delays can ___ staffing shortages.",
+      "options": [
+        "bring about",
+        "stem from",
+        "prevent"
+      ],
+      "answerIndex": 1,
+      "note": "result from 和 stem from 都从结果追溯原因。bring about 则指促成某种结果。"
+    },
+    {
+      "id": "syn_065",
+      "word": "because of",
+      "frame": "Classes were moved online ___ the storm.",
+      "options": [
+        "due to",
+        "despite",
+        "ahead of"
+      ],
+      "answerIndex": 0,
+      "note": "due to 说明原因，despite 引出让步，ahead of 提供时间关系。"
+    },
+    {
+      "id": "syn_066",
+      "word": "therefore",
+      "frame": "The room was full. We ___ moved to a larger one.",
+      "options": [
+        "nevertheless",
+        "previously",
+        "consequently"
+      ],
+      "answerIndex": 2,
+      "note": "therefore 和 consequently 都把后半句作为前文的结果。nevertheless 表示转折。"
+    },
+    {
+      "id": "syn_067",
+      "word": "however",
+      "frame": "The location was convenient. The rent, ___, was high.",
+      "options": [
+        "therefore",
+        "nevertheless",
+        "in addition"
+      ],
+      "answerIndex": 1,
+      "note": "however 和 nevertheless 表达转折。therefore 表达因果，in addition 表达补充。"
+    },
+    {
+      "id": "syn_068",
+      "word": "although",
+      "frame": "The museum was busy ___ it was raining.",
+      "options": [
+        "because",
+        "as soon as",
+        "even though"
+      ],
+      "answerIndex": 2,
+      "note": "although 和 even though 引出让步，表示下雨并未阻止人们参观。"
+    },
+    {
+      "id": "syn_069",
+      "word": "In addition",
+      "frame": "The venue is centrally located. ___, it has step-free access.",
+      "options": [
+        "Moreover",
+        "Nevertheless",
+        "Consequently"
+      ],
+      "answerIndex": 0,
+      "note": "in addition 补充另一个特点。moreover 适合在正式语体中递进补充。"
+    },
+    {
+      "id": "syn_070",
+      "word": "On the contrary",
+      "frame": "The change did not slow the process. ___, it saved time.",
+      "options": [
+        "Quite the opposite",
+        "For the same reason",
+        "In other words"
+      ],
+      "answerIndex": 0,
+      "note": "on the contrary 直接反驳“变慢”的说法。in other words 通常用来换一种方式解释同一内容。"
+    },
+    {
+      "id": "syn_071",
+      "word": "for example",
+      "frame": "Several community services are free. The library, ___, charges no membership fee.",
+      "options": [
+        "in contrast",
+        "on the contrary",
+        "for instance"
+      ],
+      "answerIndex": 2,
+      "note": "for instance 和 for example 都引出一个例子。这里图书馆免收会员费，正好说明前一句的观点。"
+    },
+    {
+      "id": "syn_072",
+      "word": "In conclusion",
+      "frame": "___, these findings support the original proposal.",
+      "options": [
+        "To begin with",
+        "To sum up",
+        "For instance"
+      ],
+      "answerIndex": 1,
+      "note": "in conclusion 和 to sum up 用于收束论述。for instance 引出具体例子。"
+    },
+    {
+      "id": "syn_073",
+      "word": "enable",
+      "frame": "The new ramps ___ wheelchair users to enter independently.",
+      "options": [
+        "force",
+        "allow",
+        "require"
+      ],
+      "answerIndex": 1,
+      "note": "enable 或 allow someone to do 表示使某人能够做到。force 表示迫使。"
+    },
+    {
+      "id": "syn_074",
+      "word": "prevent commuters from using",
+      "frame": "The closure may ___ the footbridge.",
+      "options": [
+        "stop commuters from using",
+        "encourage commuters to use",
+        "require commuters to use"
+      ],
+      "answerIndex": 0,
+      "note": "prevent someone from doing 与 stop someone from doing 都表示阻止。注意 from 后接动名词。"
+    },
+    {
+      "id": "syn_075",
+      "word": "depend on",
+      "frame": "Many families ___ buses to reach the city.",
+      "options": [
+        "pay for",
+        "complain about",
+        "rely on"
+      ],
+      "answerIndex": 2,
+      "note": "depend on 和 rely on 都表示依靠。支付费用并不意味着离不开它。"
+    },
+    {
+      "id": "syn_076",
+      "word": "correlate with",
+      "frame": "Higher rents tend to ___ longer commutes.",
+      "options": [
+        "be the only cause of",
+        "be associated with",
+        "have no connection with"
+      ],
+      "answerIndex": 1,
+      "note": "correlate with 表示存在相关关系，没有确定唯一原因。"
+    },
+    {
+      "id": "syn_077",
+      "word": "outweigh",
+      "frame": "The benefits may ___ the costs.",
+      "options": [
+        "be equal to",
+        "be smaller than",
+        "be greater than"
+      ],
+      "answerIndex": 2,
+      "note": "outweigh 表示分量更重或利大于弊。equal to 表示相等。"
+    },
+    {
+      "id": "syn_078",
+      "word": "By contrast",
+      "frame": "The north was dry. ___, the south received heavy rain.",
+      "options": [
+        "In contrast",
+        "Similarly",
+        "As a result"
+      ],
+      "answerIndex": 0,
+      "note": "by contrast 和 in contrast 用于对比两个情况。as a result 会加入因果。"
+    },
+    {
+      "id": "syn_079",
+      "word": "Otherwise",
+      "frame": "Please confirm by Friday. ___, your place may be offered to someone else.",
+      "options": [
+        "If not",
+        "Even so",
+        "For example"
+      ],
+      "answerIndex": 0,
+      "note": "otherwise 指如果不这样做。这里指没有在周五前确认。"
+    },
+    {
+      "id": "syn_080",
+      "word": "at the same time",
+      "frame": "The two workshops start ___.",
+      "options": [
+        "one after the other",
+        "at different times",
+        "simultaneously"
+      ],
+      "answerIndex": 2,
+      "note": "simultaneously 表示同时发生。one after the other 表示依次发生。"
+    },
+    {
+      "id": "syn_081",
+      "word": "resemble",
+      "frame": "The new buildings ___ those in the old town.",
+      "options": [
+        "stand beside",
+        "look like",
+        "are taller than"
+      ],
+      "answerIndex": 1,
+      "note": "resemble 后直接接宾语，look 和 like 在这里一起表示外观相似。"
+    },
+    {
+      "id": "syn_082",
+      "word": "vanish",
+      "frame": "The footprints began to ___ as the tide came in.",
+      "options": [
+        "spread",
+        "disappear",
+        "reappear"
+      ],
+      "answerIndex": 1,
+      "note": "vanish 和 disappear 都表示消失。reappear 表示再次出现。"
+    },
+    {
+      "id": "syn_083",
+      "word": "prior to",
+      "frame": "The records were checked ___ publication.",
+      "options": [
+        "before",
+        "after",
+        "during"
+      ],
+      "answerIndex": 0,
+      "note": "prior to 是正式的时间表达，相当于 before，后接名词或动名词。"
+    },
+    {
+      "id": "syn_084",
+      "word": "simultaneous",
+      "frame": "The two halls hosted ___ events.",
+      "options": [
+        "consecutive",
+        "unrelated",
+        "concurrent"
+      ],
+      "answerIndex": 2,
+      "note": "concurrent 表示时间上同时发生。consecutive 指接连发生，不要求同时。"
+    },
+    {
+      "id": "syn_085",
+      "word": "inevitable",
+      "frame": "Some disruption was ___ during the repairs.",
+      "options": [
+        "unlikely",
+        "unavoidable",
+        "deliberate"
+      ],
+      "answerIndex": 1,
+      "note": "inevitable 指无法避免。deliberate 表示有意为之，谈的是意图。"
+    },
+    {
+      "id": "syn_086",
+      "word": "skeptical",
+      "frame": "The panel remained ___ about the estimate.",
+      "options": [
+        "optimistic",
+        "certain",
+        "doubtful"
+      ],
+      "answerIndex": 2,
+      "note": "skeptical 和 doubtful 在这里都表示对估计持怀疑态度。"
+    },
+    {
+      "id": "syn_087",
+      "word": "flourish",
+      "frame": "Small businesses can ___ in this area.",
+      "options": [
+        "thrive",
+        "struggle",
+        "relocate"
+      ],
+      "answerIndex": 0,
+      "note": "flourish 和 thrive 表示蓬勃发展，relocate 只是迁址。"
+    },
+    {
+      "id": "syn_088",
+      "word": "reluctant",
+      "frame": "Some staff were ___ to change their routine.",
+      "options": [
+        "unwilling",
+        "eager",
+        "prepared"
+      ],
+      "answerIndex": 0,
+      "note": "reluctant 和 unwilling 都表示不太愿意。eager 表示迫切想做。"
+    },
+    {
+      "id": "syn_089",
+      "word": "mimic",
+      "frame": "Young birds can ___ the calls of adults.",
+      "options": [
+        "recognise",
+        "ignore",
+        "imitate"
+      ],
+      "answerIndex": 2,
+      "note": "mimic 表示模仿。recognise 是听出或辨认，不代表会模仿。"
+    },
+    {
+      "id": "syn_090",
+      "word": "endanger",
+      "frame": "The development could ___ local wildlife.",
+      "options": [
+        "protect",
+        "threaten",
+        "attract"
+      ],
+      "answerIndex": 1,
+      "note": "endanger 表示使处于危险中，threaten 最接近。attract 没有说明利害。"
+    },
+    {
+      "id": "syn_091",
+      "word": "vulnerable",
+      "frame": "Young trees are particularly ___ to frost.",
+      "options": [
+        "resistant",
+        "susceptible",
+        "immune"
+      ],
+      "answerIndex": 1,
+      "note": "vulnerable to 表示易受损害。resistant to 表示能抵抗。"
+    },
+    {
+      "id": "syn_092",
+      "word": "erratic",
+      "frame": "The signal became ___ in the mountains.",
+      "options": [
+        "unpredictable",
+        "consistent",
+        "stronger"
+      ],
+      "answerIndex": 0,
+      "note": "erratic 强调变化不规律。stronger 只表示强度，更强的信号也可能不稳定。"
+    },
+    {
+      "id": "syn_093",
+      "word": "consensus",
+      "frame": "The group reached a ___ on the main issue.",
+      "options": [
+        "deadlock",
+        "temporary pause",
+        "general agreement"
+      ],
+      "answerIndex": 2,
+      "note": "reach a consensus 指形成共识。deadlock 表示僵局。"
+    },
+    {
+      "id": "syn_094",
+      "word": "subtle",
+      "frame": "There is a ___ difference between the two sounds.",
+      "options": [
+        "striking",
+        "slight",
+        "fundamental"
+      ],
+      "answerIndex": 1,
+      "note": "subtle 指不易察觉的细微差异。striking 表示很明显。"
+    },
+    {
+      "id": "syn_095",
+      "word": "indigenous",
+      "frame": "The plant is ___ to the region.",
+      "options": [
+        "new",
+        "harmful",
+        "native"
+      ],
+      "answerIndex": 2,
+      "note": "be indigenous to 表示原产于当地。不能据此推断是否有害。"
+    },
+    {
+      "id": "syn_096",
+      "word": "artificial",
+      "frame": "The research team worked under ___ light.",
+      "options": [
+        "man-made",
+        "natural",
+        "faint"
+      ],
+      "answerIndex": 0,
+      "note": "artificial light 指人造光源，faint 描述光线微弱，和光源无关。"
+    },
+    {
+      "id": "syn_097",
+      "word": "scarcity",
+      "frame": "A ___ of clean water affected the village.",
+      "options": [
+        "shortage",
+        "surplus",
+        "steady supply"
+      ],
+      "answerIndex": 0,
+      "note": "a scarcity of 表示缺乏，a surplus of 表示过剩。"
+    },
+    {
+      "id": "syn_098",
+      "word": "chronic",
+      "frame": "The city faces a ___ shortage of housing.",
+      "options": [
+        "temporary",
+        "sudden",
+        "long-standing"
+      ],
+      "answerIndex": 2,
+      "note": "chronic 修饰问题时强调持续很久。temporary 表示暂时。"
+    },
+    {
+      "id": "syn_099",
+      "word": "deteriorate",
+      "frame": "Road conditions may ___ during winter.",
+      "options": [
+        "improve",
+        "worsen",
+        "remain stable"
+      ],
+      "answerIndex": 1,
+      "note": "deteriorate 和 worsen 都指变差，未明确下降幅度。"
+    },
+    {
+      "id": "syn_100",
+      "word": "lucrative",
+      "frame": "The business became highly ___.",
+      "options": [
+        "unprofitable",
+        "profitable",
+        "competitive"
+      ],
+      "answerIndex": 1,
+      "note": "lucrative 强调有利可图。competitive 指有竞争力或竞争激烈，不保证利润。"
+    },
+    {
+      "id": "syn_101",
+      "word": "innate",
+      "frame": "The researchers asked whether the ability was ___.",
+      "options": [
+        "inborn",
+        "acquired",
+        "temporary"
+      ],
+      "answerIndex": 0,
+      "note": "innate 和 inborn 表示天生具备。acquired 指后天习得。"
+    },
+    {
+      "id": "syn_102",
+      "word": "unbiased",
+      "frame": "The editor requested an ___ assessment of the evidence.",
+      "options": [
+        "incomplete",
+        "unfavourable",
+        "impartial"
+      ],
+      "answerIndex": 2,
+      "note": "unbiased 和 impartial 都强调不偏袒。给出负面评价也可能是公正的。"
+    },
+    {
+      "id": "syn_103",
+      "word": "problem",
+      "frame": "The council must deal with a serious parking ___.",
+      "options": [
+        "benefit",
+        "issue",
+        "improvement"
+      ],
+      "answerIndex": 1,
+      "note": "issue 在这里指需要解决的问题。有时它也只是中性的议题。"
+    },
+    {
+      "id": "syn_104",
+      "word": "solution",
+      "frame": "The team proposed one possible ___ to the noise problem.",
+      "options": [
+        "obstacle",
+        "contribution",
+        "answer"
+      ],
+      "answerIndex": 2,
+      "note": "an answer to a problem 在这里相当于 a solution to a problem。两者都可表示解决办法。"
+    },
+    {
+      "id": "syn_105",
+      "word": "advantage",
+      "frame": "One ___ of working from home is the time saved.",
+      "options": [
+        "benefit",
+        "drawback",
+        "requirement"
+      ],
+      "answerIndex": 0,
+      "note": "advantage 和 benefit 都指好处。drawback 是缺点。"
+    },
+    {
+      "id": "syn_106",
+      "word": "disadvantage",
+      "frame": "A possible ___ of this design is its cost.",
+      "options": [
+        "drawback",
+        "strength",
+        "feature"
+      ],
+      "answerIndex": 0,
+      "note": "drawback 指不利之处。feature 只是中性的特征，不说明好坏。"
+    },
+    {
+      "id": "syn_107",
+      "word": "method",
+      "frame": "The researchers developed a new ___ of collecting data.",
+      "options": [
+        "risk",
+        "cost",
+        "way"
+      ],
+      "answerIndex": 2,
+      "note": "a method of doing 和 a way of doing 都表示做某事的方法。"
+    },
+    {
+      "id": "syn_108",
+      "word": "effect",
+      "frame": "The report examines the ___ of noise on sleep.",
+      "options": [
+        "cause",
+        "impact",
+        "source"
+      ],
+      "answerIndex": 1,
+      "note": "the effect of A on B 表示 A 对 B 的影响。cause 和 source 都指向起因。"
+    },
+    {
+      "id": "syn_109",
+      "word": "people",
+      "frame": "More ___ are using the bus service.",
+      "options": [
+        "vehicles",
+        "individuals",
+        "routes"
+      ],
+      "answerIndex": 1,
+      "note": "people 指人。individuals 是较正式的替代词，不会把范围缩成某国的公民。"
+    },
+    {
+      "id": "syn_110",
+      "word": "government",
+      "frame": "The ___ announced changes to national policy.",
+      "options": [
+        "administration",
+        "electorate",
+        "opposition"
+      ],
+      "answerIndex": 0,
+      "note": "the administration 在这里指执政当局。electorate 是选民，opposition 指反对派。"
+    },
+    {
+      "id": "syn_111",
+      "word": "environment",
+      "frame": "The project aims to protect the natural ___.",
+      "options": [
+        "resources",
+        "hazards",
+        "surroundings"
+      ],
+      "answerIndex": 2,
+      "note": "natural surroundings 指周围的自然环境。resources 是资源，只覆盖其中一部分。"
+    },
+    {
+      "id": "syn_112",
+      "word": "pollution",
+      "frame": "The team measured water ___ in the river.",
+      "options": [
+        "consumption",
+        "contamination",
+        "temperature"
+      ],
+      "answerIndex": 1,
+      "note": "water contamination 指水体受污染。consumption 指消耗量。"
+    },
+    {
+      "id": "syn_113",
+      "word": "technology",
+      "frame": "New monitoring ___ is being tested on farms.",
+      "options": [
+        "legislation",
+        "funding",
+        "equipment"
+      ],
+      "answerIndex": 2,
+      "note": "在农场里测试的监测技术很可能指具体设备。equipment 是这个场景中最接近的选项，technology 的含义更广。"
+    },
+    {
+      "id": "syn_114",
+      "word": "gap",
+      "frame": "There is a large ___ between the two estimates.",
+      "options": [
+        "difference",
+        "similarity",
+        "overlap"
+      ],
+      "answerIndex": 0,
+      "note": "gap 在数值比较中表示差距。similarity 指相似之处。"
+    },
+    {
+      "id": "syn_115",
+      "word": "rule",
+      "frame": "The club introduced a new ___ for members.",
+      "options": [
+        "regulation",
+        "reward",
+        "discount"
+      ],
+      "answerIndex": 0,
+      "note": "rule 和 regulation 都可指规定。俱乐部规定不一定具有法律效力。"
+    },
+    {
+      "id": "syn_116",
+      "word": "job",
+      "frame": "She applied for a ___ at the museum.",
+      "options": [
+        "membership",
+        "refund",
+        "position"
+      ],
+      "answerIndex": 2,
+      "note": "a job 和 a position 在这里都指一个工作岗位。申请职位用 apply for。"
+    },
+    {
+      "id": "syn_117",
+      "word": "skill",
+      "frame": "Clear communication is a valuable ___.",
+      "options": [
+        "obstacle",
+        "ability",
+        "expense"
+      ],
+      "answerIndex": 1,
+      "note": "skill 强调训练出的本领。ability 可泛指做某事的能力。"
+    },
+    {
+      "id": "syn_118",
+      "word": "money",
+      "frame": "The project needs more ___.",
+      "options": [
+        "time",
+        "funding",
+        "publicity"
+      ],
+      "answerIndex": 1,
+      "note": "项目语境中的 funding 指资金。它不能替代所有涉及现金的 money。"
+    },
+    {
+      "id": "syn_119",
+      "word": "danger",
+      "frame": "The loose tiles pose a ___ to pedestrians.",
+      "options": [
+        "risk",
+        "benefit",
+        "solution"
+      ],
+      "answerIndex": 0,
+      "note": "pose a risk to 表示对某人构成风险。留意动词 pose 和介词 to。"
+    },
+    {
+      "id": "syn_120",
+      "word": "trend",
+      "frame": "The graph reveals a clear upward ___.",
+      "options": [
+        "limit",
+        "bias",
+        "movement"
+      ],
+      "answerIndex": 2,
+      "note": "upward movement 描述上升方向。trend 强调一段时间的总体走势。"
+    },
+    {
+      "id": "syn_121",
+      "word": "awareness",
+      "frame": "The survey measured public ___ of the issue.",
+      "options": [
+        "opposition",
+        "understanding",
+        "criticism"
+      ],
+      "answerIndex": 1,
+      "note": "awareness 指意识到问题，understanding 偏向理解。二者比 opposition 和 criticism 更接近。"
+    },
+    {
+      "id": "syn_122",
+      "word": "heritage",
+      "frame": "The museum celebrates the region's cultural ___.",
+      "options": [
+        "decline",
+        "isolation",
+        "inheritance"
+      ],
+      "answerIndex": 2,
+      "note": "cultural heritage 指从过去传承下来的文化遗产。inheritance 在此强调传承。"
+    },
+    {
+      "id": "syn_123",
+      "word": "reason",
+      "frame": "Cost was the main ___ for the delay.",
+      "options": [
+        "explanation",
+        "estimate",
+        "penalty"
+      ],
+      "answerIndex": 0,
+      "note": "the explanation for 和 the reason for 都可以引出原因。estimate 是估算，penalty 是惩罚。"
+    },
+    {
+      "id": "syn_124",
+      "word": "goal",
+      "frame": "The main ___ is to cut waste.",
+      "options": [
+        "aim",
+        "obstacle",
+        "result"
+      ],
+      "answerIndex": 0,
+      "note": "goal 和 aim 都指打算达到的目标。result 强调已经产生的结果。"
+    },
+    {
+      "id": "syn_125",
+      "word": "very",
+      "frame": "The bus was ___ crowded this morning.",
+      "options": [
+        "slightly",
+        "rarely",
+        "extremely"
+      ],
+      "answerIndex": 2,
+      "note": "extremely 同样表示程度高，语气比 very 更强。rarely 表示频率。"
+    },
+    {
+      "id": "syn_126",
+      "word": "really",
+      "frame": "I ___ enjoyed the train journey.",
+      "options": [
+        "hardly",
+        "genuinely",
+        "never"
+      ],
+      "answerIndex": 1,
+      "note": "在表达真实感受时，really 可以表示确实，genuinely 强调真切体验。"
+    },
+    {
+      "id": "syn_127",
+      "word": "completely",
+      "frame": "The two methods are ___ different.",
+      "options": [
+        "slightly",
+        "entirely",
+        "rarely"
+      ],
+      "answerIndex": 1,
+      "note": "entirely 表示完全。slightly 表示只有一点差异。"
+    },
+    {
+      "id": "syn_128",
+      "word": "almost",
+      "frame": "The hall was ___ full.",
+      "options": [
+        "nearly",
+        "completely",
+        "rarely"
+      ],
+      "answerIndex": 0,
+      "note": "almost 和 nearly 表示接近满座但未完全坐满。completely 已达上限。"
+    },
+    {
+      "id": "syn_129",
+      "word": "often",
+      "frame": "I ___ travel by train.",
+      "options": [
+        "seldom",
+        "never",
+        "frequently"
+      ],
+      "answerIndex": 2,
+      "note": "often 和 frequently 都表示较高频率。seldom 表示很少。"
+    },
+    {
+      "id": "syn_130",
+      "word": "rarely",
+      "frame": "We ___ eat out during the week.",
+      "options": [
+        "usually",
+        "seldom",
+        "always"
+      ],
+      "answerIndex": 1,
+      "note": "rarely 和 seldom 都表示很少，但仍可能偶尔发生。"
+    },
+    {
+      "id": "syn_131",
+      "word": "mainly",
+      "frame": "The course is aimed ___ at beginners.",
+      "options": [
+        "exclusively",
+        "occasionally",
+        "primarily"
+      ],
+      "answerIndex": 2,
+      "note": "mainly 表示主要面向，允许有其他对象。exclusively 把其他对象全部排除。"
+    },
+    {
+      "id": "syn_132",
+      "word": "obviously",
+      "frame": "The staff were ___ pleased with the result.",
+      "options": [
+        "clearly",
+        "barely",
+        "occasionally"
+      ],
+      "answerIndex": 0,
+      "note": "clearly pleased 强调能看出他们很满意。barely 表示几乎没有，occasionally 表示偶尔。"
+    },
+    {
+      "id": "syn_133",
+      "word": "gradually",
+      "frame": "The town's population increased ___.",
+      "options": [
+        "little by little",
+        "all at once",
+        "overnight"
+      ],
+      "answerIndex": 0,
+      "note": "gradually 表示逐步变化。overnight 强调极短时间内发生。"
+    },
+    {
+      "id": "syn_134",
+      "word": "immediately",
+      "frame": "She replied to my message ___.",
+      "options": [
+        "eventually",
+        "the following day",
+        "straight away"
+      ],
+      "answerIndex": 2,
+      "note": "straight away 表示马上。eventually 强调过了一段时间终于做到。"
+    },
+    {
+      "id": "syn_135",
+      "word": "unexpectedly",
+      "frame": "The meeting ended ___ early.",
+      "options": [
+        "predictably",
+        "surprisingly",
+        "deliberately"
+      ],
+      "answerIndex": 1,
+      "note": "unexpectedly early 表示比预想更早。deliberately 说的是有意如此。"
+    },
+    {
+      "id": "syn_136",
+      "word": "Honestly",
+      "frame": "___, I found the whole experience stressful.",
+      "options": [
+        "As a result",
+        "To be honest",
+        "For instance"
+      ],
+      "answerIndex": 1,
+      "note": "honestly 放在句首可引出坦率的个人感受。不是在补充因果或例子。"
+    },
+    {
+      "id": "syn_137",
+      "word": "considerably",
+      "frame": "The journey is ___ shorter by train.",
+      "options": [
+        "significantly",
+        "slightly",
+        "occasionally"
+      ],
+      "answerIndex": 0,
+      "note": "considerably 和 significantly 在这里都强调差异明显。slightly 指幅度很小。"
+    },
+    {
+      "id": "syn_138",
+      "word": "temporarily",
+      "frame": "The café has been closed ___.",
+      "options": [
+        "permanently",
+        "without explanation",
+        "for a limited time"
+      ],
+      "answerIndex": 2,
+      "note": "temporarily 表示暂时。permanently 表示永久，without explanation 指未说明原因。"
+    },
+    {
+      "id": "syn_139",
+      "word": "especially",
+      "frame": "I enjoy outdoor activities, ___ cycling.",
+      "options": [
+        "except",
+        "particularly",
+        "excluding"
+      ],
+      "answerIndex": 1,
+      "note": "especially 引出特别喜欢的活动。except 和 excluding 则把骑车排除在外。"
+    },
+    {
+      "id": "syn_140",
+      "word": "Fortunately",
+      "frame": "___, we reached the station before the train left.",
+      "options": [
+        "Regrettably",
+        "Apparently",
+        "Luckily"
+      ],
+      "answerIndex": 2,
+      "note": "fortunately 和 luckily 都表达庆幸。apparently 侧重信息来源或观察，未表达庆幸。"
+    }
+  ]
+}
