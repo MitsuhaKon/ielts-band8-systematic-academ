@@ -1,0 +1,190 @@
+/* Scoped additions for productive vocabulary practice. */
+#vocab-quick-badges[hidden], #vocab-summary-bar[hidden] { display: none; }
+.vocab-hub-root .vocab-word-headword,
+.vocab-hub-root .phonetic-chip,
+.vocab-hub-root .dictation-panel,
+.vocab-hub-root .dictation-workspace-grid,
+.vocab-hub-root .flashcard-face { overflow-wrap: anywhere; }
+.vocab-hub-root .dictation-workspace-grid > * { min-width: 0; }
+
+.recall-shell {
+  width: min(100%, 800px);
+  margin: 0 auto;
+  min-width: 0;
+}
+.recall-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.recall-controls .select {
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+  height: 40px;
+}
+.recall-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 3px;
+}
+.recall-modes button {
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.recall-modes button[aria-pressed="true"] {
+  color: var(--text-primary);
+  font-weight: 650;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.recall-settings { position: relative; font-size: 13px; }
+.recall-settings summary {
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.recall-settings-body {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 6px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  width: min(300px, 84vw);
+}
+.recall-settings-body .select { margin-top: 6px; }
+.recall-settings-body small, .recall-settings-body button { grid-column: 1 / -1; }
+.recall-settings-body small { color: var(--text-secondary); font-size: 12px; }
+.recall-paper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: clamp(18px, 4vw, 38px);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.recall-meta, .recall-actions, .recall-word {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.recall-meta {
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-weight: 520;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+.recall-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-hover);
+  accent-color: var(--navy);
+}
+.recall-progress::-webkit-progress-bar { background: var(--bg-hover); }
+.recall-progress::-webkit-progress-value { background: var(--navy); }
+.recall-question { padding: clamp(6px, 1.3vw, 16px) 0; }
+.recall-sentence {
+  margin: 12px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 2.35vw, 27px);
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+.recall-gap {
+  color: transparent;
+  display: inline-block;
+  width: 3.15em;
+  border-bottom: 2px solid var(--navy);
+  line-height: 1;
+}
+.recall-meaning {
+  margin: 12px 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.recall-meaning:only-child { font-size: 21px; color: var(--text-primary); }
+.recall-form label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.recall-answer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+#recall-answer {
+  min-width: 0;
+  font-size: 18px;
+  height: 46px;
+  padding: 8px 14px;
+}
+.recall-actions { margin: 12px 0 0; }
+.recall-form .recall-actions { gap: 4px; }
+.recall-form #recall-skip { margin-left: auto; }
+.recall-help { font-size: 13px; color: var(--text-muted); margin: 10px 0; }
+.recall-error { color: var(--rose); font-size: 13px; }
+.recall-error:empty { display: none; }
+.recall-good { color: var(--emerald); }
+.recall-work { color: var(--gold); }
+.recall-word h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 4px 8px 4px 0;
+}
+.recall-note {
+  margin: 14px 0 22px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--navy);
+  background: var(--navy-soft);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.recall-paper .dictation-diff-box { justify-content: flex-start; }
+.recall-paper :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.recall-paper .phonetic-chip {
+  max-width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+}
+@media (max-width: 700px) {
+  .recall-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .recall-controls #fsrs-book-select { grid-row: 2; grid-column: 1 / -1; }
+  .recall-modes button { padding: 8px 2px; }
+  .recall-paper { padding: 16px; }
+  .recall-paper .btn, .recall-paper .phonetic-chip { min-height: 40px; }
+  .recall-meta { font-size: 12px; gap: 4px; }
+  .recall-actions .btn-sm { padding: 6px 7px; }
+  .recall-form #recall-skip { margin-left: 0; }
+  .recall-answer-row { gap: 6px; }
+  .recall-answer-row .btn { padding: 8px 12px; }
+  #recall-answer { padding: 6px 10px; }
+  .recall-form .recall-actions { justify-content: space-between; }
+  .recall-help { font-size: 12px; }
+}

@@ -1563,7 +1563,21 @@ async function handleApiRequest(req, res, parsedUrl) {
     const requestedBookId = String(query.get('bookId') || defaultBookId).trim();
     const limit = Math.min(200, Math.max(1, parseInt(query.get('limit') || '30', 10) || 30));
 
-    const { book, items } = resolveVirtualOrRealBook(requestedBookId, state);
+    const contexts = loadJsonDynamic('data/vocab_contexts.json', () => ({}));
+    let { book, items } = resolveVirtualOrRealBook(requestedBookId, state);
+    if (requestedBookId === '_contexts') {
+      const { wordIndex } = ensureVocabIndex();
+      book = { id: '_contexts', title: '语境迁移精选' };
+      items = Object.keys(contexts).map(key => wordIndex.get(key)).filter(Boolean);
+    }
+    if (requestedBookId === '_all') {
+      // Custom notebook terms need their reviews even if absent from the books.
+      const { wordIndex } = ensureVocabIndex();
+      const custom = Object.entries(state.vocabProgress)
+        .filter(([word, rec]) => !wordIndex.has(word) && rec?.word)
+        .map(([word, rec]) => ({ word: rec.word, id: word, primaryBookId: rec.bookId }));
+      if (custom.length) items = items.concat(custom);
+    }
     if (!book) {
       sendJson(res, 200, {
         bookId: requestedBookId,
@@ -1585,10 +1599,14 @@ async function handleApiRequest(req, res, parsedUrl) {
     const { cards, stats } = fsrs.buildReviewQueue(items, state.vocabProgress, {
       nowMs, limit, newLimit, allowExtra
     });
-    const queue = cards.map(({ item, practiceOnly = false }) => ({
-      ...enrichVocabItem(item, book.id, state, starredSet, mistakeSet),
-      practiceOnly
-    }));
+    const queue = cards.map(({ item, practiceOnly = false }) => {
+      const key = item.word.trim().toLowerCase();
+      return {
+        ...enrichVocabItem(item, book.id, state, starredSet, mistakeSet),
+        contexts: Object.hasOwn(contexts, key) ? contexts[key] : [],
+        practiceOnly
+      };
+    });
 
     sendJson(res, 200, { bookId: book.id, bookTitle: book.title, queue, stats });
     return;

@@ -4,8 +4,6 @@
    120+ Synonym Upgrade Arena · Starred & Mistake Notebook Offline Export
    ========================================================================== */
 
-window.Views = window.Views || {};
-
 (function () {
   'use strict';
 
@@ -292,7 +290,7 @@ window.Views = window.Views || {};
      Utility & Defensive Normalizers
      ------------------------------------------------------------------------ */
   function esc(val) {
-    if (window.App && typeof App.escapeHtml === 'function') {
+    if (typeof window !== 'undefined' && window.App && typeof App.escapeHtml === 'function') {
       return App.escapeHtml(val == null ? '' : String(val));
     }
     return String(val == null ? '' : val)
@@ -307,9 +305,9 @@ window.Views = window.Views || {};
     if (!raw) return '';
     return String(raw)
       .replace(/\([^)]*\)/g, ' ')
-      .replace(/\bsb\.?\b/gi, 'somebody')
-      .replace(/\bsth\.?\b/gi, 'something')
-      .replace(/[=/]/g, ' or ')
+      .replace(/\bsb\b\.?/gi, 'somebody')
+      .replace(/\bsth\b\.?/gi, 'something')
+      .replace(/([a-z])[=/](?=[a-z])/gi, '$1 or ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -407,14 +405,15 @@ window.Views = window.Views || {};
   function normalizeBookStats(book) {
     const total = Number(book.wordCount || (book.stats && book.stats.total) || 0);
     const s = book.stats || book.progress || book.mastery || book.fsrs || {};
-    const mastered = Number(s.mastered ?? book.mastered ?? book.masteredCount ?? 0);
-    const learning = Number(s.learning ?? s.review ?? book.learning ?? book.learningCount ?? 0);
+    const mastered = Number(s.mastered ?? s.masteredCount ?? book.mastered ?? book.masteredCount ?? 0);
+    const learning = Number(s.learning ?? s.learningCount ?? book.learning ?? book.learningCount ?? 0)
+      + Number(s.review ?? s.reviewCount ?? book.reviewCount ?? 0);
     const due = Number(s.due ?? s.dueCount ?? s.reviewDue ?? book.due ?? book.dueCount ?? 0);
     const rawNew = s.new ?? s.newWords ?? s.newCount ?? book.newCount;
     const newCount = rawNew != null
       ? Number(rawNew)
-      : Math.max(0, total - mastered - learning - due);
-    const pct = total > 0 ? Math.min(100, Math.round(((mastered + learning * 0.45) / total) * 100)) : 0;
+      : Math.max(0, total - mastered - learning);
+    const pct = total > 0 ? Math.round(((total - newCount) / total) * 1000) / 10 : 0;
     return { total, mastered, learning, due, newCount, pct };
   }
 
@@ -505,6 +504,8 @@ window.Views = window.Views || {};
       isStarred,
       isMistake,
       fsrs,
+      contexts: Array.isArray(core.contexts) ? core.contexts : [],
+      practiceOnly: Boolean(core.practiceOnly),
       intervalPreview: preview,
       _requeued: Boolean(core._requeued)
     };
@@ -515,7 +516,7 @@ window.Views = window.Views || {};
       return '<span class="badge badge-rose">本轮重现巩固</span>';
     }
     const st = entry.status;
-    if (st === 'mastered') return '<span class="badge badge-emerald">✓ 已掌握</span>';
+    if (st === 'mastered') return '<span class="badge badge-emerald">长间隔复习</span>';
     if (st === 'due') return '<span class="badge badge-rose">待复习</span>';
     if (st === 'learning' || st === 'review') return '<span class="badge badge-gold">学习中</span>';
     return '<span class="badge badge-outline">新词</span>';
@@ -544,13 +545,174 @@ window.Views = window.Views || {};
     }
   }
 
+  // Only collapse known spelling variants. A missing plural, space or apostrophe
+  // still changes the answer. In particular "four" and "for" are not variants.
+  const SPELLING_PAIRS = new Map([
+    'analyse analyze', 'paralyse paralyze', 'behaviour behavior', 'colour color',
+    'favour favor', 'favourite favorite', 'harbour harbor', 'honour honor', 'humour humor',
+    'labour labor', 'rumour rumor', 'flavour flavor', 'odour odor', 'neighbour neighbor',
+    'neighbourhood neighborhood', 'tumour tumor', 'vigour vigor', 'centre center',
+    'fibre fiber', 'kilometre kilometer', 'litre liter', 'metre meter', 'theatre theater',
+    'travelling traveling', 'traveller traveler', 'travelled traveled', 'programme program',
+    'defence defense', 'offence offense', 'catalogue catalog',
+    'dialogue dialog', 'archaeologist archeologist', 'encyclopaedia encyclopedia',
+    'grey gray', 'ageing aging', 'aeroplane airplane', 'aluminium aluminum',
+    'jewellery jewelry', 'enrolment enrollment', 'cancelled canceled', 'snorkelling snorkeling',
+    'favourable favorable', 'unfavourable unfavorable', 'speciality specialty', 'mould mold',
+    'aesthetic esthetic', 'woollen woolen', 'enrol enroll', 'fulfil fulfill', 'instalment installment',
+    'marvellous marvelous', 'distil distill', 'counsellor counselor', 'gramme gram',
+    'cataloguing cataloging', 'modelling modeling',
+    'modelled modeled', 'focussed focused', 'focussing focusing', 'labelling labeling',
+    'labelled labeled', 'counselling counseling', 'behavioural behavioral', 'humourless humorless',
+    'honourable honorable', 'neighbouring neighboring', 'kilogramme kilogram',
+    'analysed analyzed', 'analysing analyzing', 'catalogued cataloged'
+  ].map(pair => pair.split(' ')));
+
+  const VARIANT_STEMS = new Set((
+    'organ recogn jeopard fertil emphas scrutin special util apolog memor social maxim minim industrial ' +
+    'subsid stabil revolution victim mobil summar public civil central commercial verbal vocal appet mesmer ' +
+    'real personal sympath modern character hospital critic popular fantas general standard symbol marginal ' +
+    'priorit global agon author national denational material urban visual monopol legal normal oxid energ ' +
+    'crystall hybrid synthes plagiar bapt demagnet tranquil categor legitim synchron desalin tantal acclimat ' +
+    'polymer fratern steril international privat terror neutral'
+  ).split(' '));
+
+  function normalizeSpelling(value) {
+    return String(value || '').normalize('NFKC').toLowerCase()
+      .replace(/[’‘]/g, "'").replace(/[‐‑–]/g, '-')
+      .replace(/\bsb\b\.?/g, 'somebody').replace(/\bsth\b\.?/g, 'something')
+      .replace(/[.,!?;:"]/g, (p, at, text) => /[.,:]/.test(p) &&
+        /\d/.test(text[at - 1]) && /\d/.test(text[at + 1]) ? p : ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function variantKey(text) {
+    return normalizeSpelling(text).replace(/[a-z]+/g, token => {
+      if (SPELLING_PAIRS.has(token)) return SPELLING_PAIRS.get(token);
+      if (token.endsWith('s') && SPELLING_PAIRS.has(token.slice(0, -1))) {
+        return SPELLING_PAIRS.get(token.slice(0, -1)) + 's';
+      }
+      const split = token.match(/^([a-z]+)is(e[ds]?|ers?|ing|ations?)$/);
+      return split && VARIANT_STEMS.has(split[1]) ? split[1] + 'iz' + split[2] : token;
+    });
+  }
+
+  // Some wordbooks encode alternatives or grammatical placeholders in a
+  // single headword. Never ask learners to type the slash or a literal "...".
+  const EXPANDED_FORMS = new Map([
+    ['homestay/host family', ['homestay', 'host family']],
+    ['campus violence/school bullying', ['campus violence', 'school bullying']],
+    ['think of sb./sth. as sth.', ['think of somebody as something', 'think of something as something']],
+    ['renew ( al )', ['renew', 'renewal']],
+    ['café', ['café', 'cafe']],
+    ['café at the basement', ['café at the basement', 'cafe at the basement']],
+    ['résumé', ['résumé', 'resume']],
+    ['el niño', ['El Niño', 'El Nino']],
+    ['ra(research assistant)', ['research assistant', 'RA']]
+  ]);
+  function answerForms(word) {
+    const fixed = EXPANDED_FORMS.get(word.toLowerCase());
+    if (fixed) return fixed;
+    let forms = [word.replace(/\.{3}|…/g, ' ').replace(/\s+/g, ' ').trim()];
+    const alternatives = /([a-z]+)[=/]([a-z]+)/i;
+    for (let n = 0; n < 3 && alternatives.test(forms[0]); n++) {
+      forms = forms.flatMap(form => [form.replace(alternatives, '$1'), form.replace(alternatives, '$2')]);
+    }
+    // One-way when the US spelling has a second meaning (tire, check).
+    const alternates = forms.map(form => form
+      .replace(/\bpractise\b/gi, 'practice').replace(/\bcheque/gi, 'check')
+      .replace(/\btyre(s?)\b/gi, 'tire$1').replace(/\blicence(s?)\b/gi, 'license$1'));
+    if (/^(driving|driver's|fishing|provisional) licenses?$/i.test(word)) {
+      alternates.push(word.replace(/\blicense/i, 'licence'));
+    }
+    return [...new Set([...forms, ...alternates])];
+  }
+
+  function checkSpelling(raw, target, hinted = false) {
+    const typed = normalizeSpelling(raw);
+    const forms = answerForms(target);
+    const variant = forms.find(form => typed && variantKey(form) === variantKey(typed));
+    const correct = Boolean(variant);
+    return {
+      typed,
+      answer: variant || forms[0],
+      correct,
+      independent: correct && !hinted,
+      grade: !correct ? 'again' : hinted ? 'hard' : 'good'
+    };
+  }
+
+  function makeRecallPrompt(card) {
+    const primary = answerForms(card.word)[0];
+    const trial = Math.max(0, Number(card.fsrs?.reps || 0)) + (card._requeued ? 1 : 0);
+    if (card.contexts?.length) {
+      return { ...card.contexts[trial % card.contexts.length], target: card.word, tag: '语境填空' };
+    }
+
+    // Avoid translations that contain the headword or derived forms, e.g. AWL.
+    const cleanZh = value => String(value || '').split(/【学术词族】|同义替换/)[0]
+      .replace(/[a-z][a-z'.-]*/gi, '').replace(/\(\s*\)|（\s*）/g, '')
+      .replace(/^[,；，。、&=\s]+|[,；，。、&=\s]+$/g, '').trim();
+    const punctuate = text => text.replace(/([,;!?])(?=[a-z])/gi, '$1 ').replace(/([a-z]\.)(?=[A-Z][a-z])/, '$1 ');
+    const zh = (card.trans || []).map(cleanZh).find(s => /[\u4e00-\u9fff]/.test(s)) || '';
+    if (primary.split(/\s+/).length >= 7) {
+      // One meaningful gap tests a usable part of a spoken sentence.
+      const parts = (primary.match(/[a-z'’-]+/gi) || []).filter(word => /^[a-z]{5,}$/i.test(word));
+      const content = parts.filter(token => !/^(which|would|there|could|about|their|having|should|because|people)$/i.test(token));
+      for (let i = 0; i < content.length; i++) {
+        const target = content[(trial + i) % content.length];
+        const en = punctuate(primary.replace(new RegExp(`\\b${target}\\b`, 'gi'), '___'));
+        if (en.includes('___') && !en.toLowerCase().includes(target.toLowerCase())) {
+          return { en, zh, target, tag: '句中拼写', note: '这里只核对空格里的词。听完整句子后，换成自己的经历再说一遍。' };
+        }
+      }
+    }
+
+    // Exact matches only. An inflected verb or plural may not fit the gap.
+    if (/^[a-z]+(?:[ '-][a-z]+)*$/i.test(primary)) {
+      const pattern = new RegExp(`\\b${primary}\\b`, 'gi');
+      const samples = [...(card.sentences || []), ...(card.phrases || [])]
+        .map(s => ({
+          en: punctuate(s.en.replace(pattern, '___')),
+          zh: s.zh && !s.zh.includes('【') ? cleanZh(s.zh) || zh : zh
+        }))
+        .filter(s => s.en.includes('___') && /[a-z]/i.test(s.en) &&
+          s.en.length < 210 && !s.en.toLowerCase().includes(primary.toLowerCase()));
+      if (samples.length) return { ...samples[trial % samples.length], target: card.word, tag: '语境填空' };
+    }
+    return { en: '', zh, target: card.word, tag: zh ? '释义回忆' : '听音拼写' };
+  }
+
+  // Schedule one same-round check, separated from the answer by other cards.
+  // Short rounds leave the 15-minute due date intact, with an optional drill.
+  function enqueueRetry(deck, index, card) {
+    if (card._requeued || deck.length - index < 3) return false;
+    deck.splice(Math.min(index + 4, deck.length), 0, { ...card, _requeued: true, practiceOnly: true });
+    return true;
+  }
+
+  function reportWordRound(unitId, results) {
+    if (typeof App.recordPractice !== 'function') return;
+    // Separate scheduled answers from drills. Within each set count each
+    // prompt only once, even if a word appears in two different chapters.
+    for (const retry of [false, true]) {
+      const byId = new Map();
+      for (const r of results) {
+        if (Boolean(r.retry) !== retry) continue;
+        const id = String(r.card.id || r.card.word);
+        if (!byId.has(id)) byId.set(id, { id, tag: r.tag, correct: r.independent });
+      }
+      if (byId.size) App.recordPractice({ skill: 'vocab', unitId, items: [...byId.values()], retry });
+    }
+  }
+
   /**
    * Character-level Levenshtein / LCS alignment diff between user typed spelling and target word.
    * Highlights matching chars (.diff-ok), wrong/extra chars (.diff-err), and missing chars (.diff-miss).
    */
   function buildCharDiffHtml(typedStr, targetStr) {
-    const a = Array.from(String(typedStr || ''));
-    const b = Array.from(String(targetStr || ''));
+    const a = Array.from(String(typedStr || '').slice(0, 256));
+    const b = Array.from(String(targetStr || '').slice(0, 256));
     const m = a.length;
     const n = b.length;
 
@@ -621,6 +783,11 @@ window.Views = window.Views || {};
   /* ========================================================================
      MAIN EXPORT: window.Views.renderVocab(container, params = {})
      ======================================================================== */
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { normalizeBookStats, makeRecallPrompt, checkSpelling, answerForms, enqueueRetry, buildCharDiffHtml };
+    return;
+  }
+  window.Views = window.Views || {};
   window.Views.renderVocab = async function renderVocab(container, params = {}) {
     injectVocabExtraStyles();
 
@@ -629,6 +796,7 @@ window.Views = window.Views || {};
       books: 'catalog',
       explorer: 'catalog',
       fsrs: 'fsrs',
+      recall: 'fsrs',
       flashcards: 'fsrs',
       review: 'fsrs',
       dictation: 'dictation',
@@ -653,8 +821,10 @@ window.Views = window.Views || {};
       explorerQuery: params.q ? String(params.q) : '',
       explorerFilter: params.filter ? String(params.filter) : 'all',
       // Sub-tab 2: FSRS Flashcards
-      fsrsBookId: params.bookId || 'stage0_highschool',
-      fsrsLimit: 30,
+      fsrsBookId: params.bookId || (App.state?.overview?.stats?.dueReviewsCount ? '_all' : 'stage0_highschool'),
+      fsrsLimit: 10,
+      fsrsNewLimit: 10,
+      fsrsMode: params.mode === 'self' ? 'self' : 'recall',
       fsrsAutoSpeak: true,
       fsrsMaskTarget: true,
       // Sub-tab 3: Wang Lu Dictation
@@ -677,6 +847,7 @@ window.Views = window.Views || {};
     };
 
     // Sub-tab level cleanup registry (cleaned on sub-tab switch AND on route navigation)
+    let tabVersion = 0;
     let activeSubCleanups = [];
     function runSubCleanups() {
       while (activeSubCleanups.length > 0) {
@@ -695,6 +866,7 @@ window.Views = window.Views || {};
 
     if (window.App && typeof App.registerCleanup === 'function') {
       App.registerCleanup(() => {
+        tabVersion++;
         runSubCleanups();
       });
     }
@@ -703,9 +875,9 @@ window.Views = window.Views || {};
       <div class="vocab-hub-root">
         <div class="page-header flex-between flex-wrap gap-md">
           <div>
-            <h1 class="page-title">开源词库与 FSRS 科学记忆中心</h1>
+            <h1 class="page-title">词汇与运用</h1>
             <p class="page-subtitle">
-              整合 13 本 GitHub 权威分级词书（高中 3500 唤醒 → 四六级桥梁 → 王陆听力语料库 → AWL 学术 570 → 雅思 7000 高阶库），打造“认读 · 间隔记忆 · 变速听写 · 同义升格”完整闭环。
+              先回忆到期词，再学少量新词。试着把今天最难的一个词用在自己的句子里。
             </p>
           </div>
           <div id="vocab-quick-badges" class="flex gap-sm flex-wrap no-lookup"></div>
@@ -714,11 +886,11 @@ window.Views = window.Views || {};
         <div id="vocab-summary-bar"></div>
 
         <div class="tabs-bar no-lookup mb-md" id="vocab-main-tabs" role="tablist">
-          <button type="button" class="tab-btn" data-tab="catalog">13本开源词书总览与检索</button>
-          <button type="button" class="tab-btn" data-tab="fsrs">FSRS 间隔重复记忆闪卡</button>
-          <button type="button" class="tab-btn" data-tab="dictation">王陆语料库变速听写舱</button>
-          <button type="button" class="tab-btn" data-tab="synonyms">同义替换竞技场 (6.0→8.5)</button>
-          <button type="button" class="tab-btn" data-tab="notebook">我的生词与错词本</button>
+          <button type="button" class="tab-btn" data-tab="catalog">分级词书</button>
+          <button type="button" class="tab-btn" data-tab="fsrs">间隔复习</button>
+          <button type="button" class="tab-btn" data-tab="dictation">变速听写</button>
+          <button type="button" class="tab-btn" data-tab="synonyms">同义替换</button>
+          <button type="button" class="tab-btn" data-tab="notebook">生词与错词</button>
         </div>
 
         <div id="vocab-subview-body">
@@ -742,7 +914,7 @@ window.Views = window.Views || {};
 
         // Validate default bookIds against loaded catalog
         const validIds = new Set(books.map((b) => b.id));
-        if (state.fsrsBookId !== '_mistakes' && state.fsrsBookId !== '_notebook' && !validIds.has(state.fsrsBookId) && books[0]) {
+        if (!['_all', '_contexts', '_mistakes', '_notebook'].includes(state.fsrsBookId) && !validIds.has(state.fsrsBookId) && books[0]) {
           state.fsrsBookId = books[0].id;
         }
         if (state.dictBookId !== '_mistakes' && state.dictBookId !== '_notebook' && !validIds.has(state.dictBookId)) {
@@ -759,33 +931,36 @@ window.Views = window.Views || {};
 
     function renderTopSummary() {
       const books = state.catalogBooks || [];
-      let totalWords = 0;
-      let totalMastered = 0;
-      let totalLearning = 0;
-      let totalDue = 0;
-      books.forEach((b) => {
-        const s = normalizeBookStats(b);
-        totalWords += s.total;
-        totalMastered += s.mastered;
-        totalLearning += s.learning;
-        totalDue += s.due;
-      });
+      const totalWords = books.reduce((sum, b) => sum + normalizeBookStats(b).total, 0);
+      const progress = Object.values(App.state?.userState?.vocabProgress || {});
+      const totalMastered = progress.filter(r => r?.status === 'mastered').length;
+      const totalLearning = progress.filter(r => ['learning', 'review'].includes(r?.status)).length;
+      const totalDue = progress.filter(r => Date.parse(r?.nextReviewAt) <= Date.now()).length;
       const starredCount = getStarredSet().size;
       const mistakeCount = getMistakeSet().size;
 
       quickBadgesEl.innerHTML = `
         <button type="button" class="btn btn-sm btn-gold" id="vq-go-due">
-          今日待复习 <strong>${totalDue}</strong> 词
+          ${totalDue ? `到期复习 <strong>${totalDue}</strong> 词` : '开始主动回忆'}
         </button>
+        <button type="button" class="btn btn-sm btn-secondary" id="vq-go-contexts">语境迁移精选</button>
         <button type="button" class="btn btn-sm btn-secondary" id="vq-go-mistakes">
           错词攻坚 <strong>${mistakeCount}</strong>
         </button>
       `;
       const goDueBtn = quickBadgesEl.querySelector('#vq-go-due');
       if (goDueBtn) {
-        goDueBtn.addEventListener('click', () => switchTab('fsrs'));
+        goDueBtn.addEventListener('click', () => {
+          state.fsrsMode = 'recall';
+          const bookId = state.fsrsBookId === '_all' ? 'stage0_highschool' : state.fsrsBookId;
+          switchTab('fsrs', { bookId: totalDue ? '_all' : bookId });
+        });
       }
       const goMisBtn = quickBadgesEl.querySelector('#vq-go-mistakes');
+      quickBadgesEl.querySelector('#vq-go-contexts').onclick = () => {
+        state.fsrsMode = 'recall';
+        switchTab('fsrs', { bookId: '_contexts' });
+      };
       if (goMisBtn) {
         goMisBtn.addEventListener('click', () => {
           state.notebookListType = 'mistakes';
@@ -801,15 +976,15 @@ window.Views = window.Views || {};
           </div>
           <div class="stat-card">
             <div class="stat-value" style="color:var(--emerald);">${totalMastered.toLocaleString()}</div>
-            <div class="stat-label">✓ 已牢记掌握词条</div>
+            <div class="stat-label">长间隔复习词</div>
           </div>
           <div class="stat-card">
             <div class="stat-value" style="color:var(--gold);">${totalLearning.toLocaleString()}</div>
-            <div class="stat-label">FSRS 记忆巩固中</div>
+            <div class="stat-label">记忆巩固中</div>
           </div>
           <div class="stat-card">
             <div class="stat-value" style="color:var(--rose);">${totalDue.toLocaleString()}</div>
-            <div class="stat-label">到期亟待复习</div>
+            <div class="stat-label">其中已到期</div>
           </div>
           <div class="stat-card">
             <div class="stat-value">${starredCount} / ${mistakeCount}</div>
@@ -820,12 +995,17 @@ window.Views = window.Views || {};
     }
 
     function syncTabButtons() {
+      summaryBarEl.hidden = state.activeTab !== 'catalog';
+      quickBadgesEl.hidden = state.activeTab === 'fsrs';
       tabsBarEl.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === state.activeTab));
       });
     }
 
     async function switchTab(tabId, extra = {}) {
+      const version = ++tabVersion;
       runSubCleanups();
       state.activeTab = tabId;
       if (extra.bookId !== undefined) {
@@ -841,6 +1021,7 @@ window.Views = window.Views || {};
       syncTabButtons();
 
       await ensureCatalog(false);
+      if (version !== tabVersion) return;
 
       if (tabId === 'catalog') {
         await renderCatalogSubTab();
@@ -910,7 +1091,6 @@ window.Views = window.Views || {};
             const st = normalizeBookStats(book);
             const pMastered = st.total > 0 ? ((st.mastered / st.total) * 100).toFixed(1) : 0;
             const pLearning = st.total > 0 ? ((st.learning / st.total) * 100).toFixed(1) : 0;
-            const pDue = st.total > 0 ? ((st.due / st.total) * 100).toFixed(1) : 0;
             const isListeningHighlight = LISTENING_BOOK_IDS.has(book.id) || book.category === 'listening';
 
             return `
@@ -931,18 +1111,17 @@ window.Views = window.Views || {};
 
                   <div class="mt-md">
                     <div class="flex-between mb-sm" style="font-size:12.5px;">
-                      <span style="font-weight:700;color:var(--text-secondary);">FSRS 掌握进度</span>
+                      <span style="font-weight:700;color:var(--text-secondary);">已学词条占比</span>
                       <span style="font-weight:800;color:var(--emerald);">${st.pct}%</span>
                     </div>
-                    <div class="mastery-seg-track" title="已掌握 ${st.mastered} / 学习中 ${st.learning} / 待复习 ${st.due} / 新词 ${st.newCount}">
+                    <div class="mastery-seg-track" title="长间隔 ${st.mastered} / 学习中 ${st.learning} / 新词 ${st.newCount}">
                       <div class="mastery-seg-mastered" style="width:${pMastered}%"></div>
                       <div class="mastery-seg-learning" style="width:${pLearning}%"></div>
-                      <div class="mastery-seg-due" style="width:${pDue}%"></div>
                     </div>
                     <div class="flex-between flex-wrap gap-xs mt-sm" style="font-size:12px;color:var(--text-muted);">
-                      <span><strong style="color:var(--emerald);">${st.mastered}</strong> 已掌握</span>
+                      <span><strong style="color:var(--emerald);">${st.mastered}</strong> 长间隔</span>
                       <span><strong style="color:var(--gold);">${st.learning}</strong> 学习中</span>
-                      <span><strong style="color:var(--rose);">${st.due}</strong> 待复习</span>
+                      <span>其中 <strong style="color:var(--rose);">${st.due}</strong> 到期</span>
                       <span><strong>${st.newCount}</strong> 新词</span>
                     </div>
                   </div>
@@ -952,7 +1131,7 @@ window.Views = window.Views || {};
                     浏览与检索
                   </button>
                   <button type="button" class="btn btn-sm btn-primary" data-action="fsrs" data-book="${esc(book.id)}">
-                    FSRS 记忆闪卡
+                    主动回忆
                   </button>
                   ${
                     isListeningHighlight
@@ -983,8 +1162,8 @@ window.Views = window.Views || {};
 
       subviewEl.innerHTML = `
         <div class="callout callout-info mb-md">
-          <strong>零基础冲 8 背词铁律：</strong>
-          高中基础薄弱的朋友请务必从 <strong>Stage 0《高中核心唤醒词库》</strong> 起步（每天 50~80 词 FSRS 闪卡）；进入 Stage 2/3 后每天抽出 20 分钟在 <strong>王陆语料库变速听写舱</strong> 用 <code>1.25x</code> 练习“听音秒拼”，阅读与听力双 8.5 的底座就稳了！
+          <strong>建议从 10 个新词开始。</strong>
+          读句意，先自己写，再核对搭配。明天用新语境测一次。积压时把新词上限设为 0，先复习。
         </div>
 
         <div class="flex-between flex-wrap gap-sm mb-md no-lookup">
@@ -1021,6 +1200,7 @@ window.Views = window.Views || {};
             state.explorerFilter = 'all';
             renderBookExplorer(bookId);
           } else if (action === 'fsrs') {
+            state.fsrsMode = 'recall';
             switchTab('fsrs', { bookId });
           } else if (action === 'dictation') {
             switchTab('dictation', { bookId });
@@ -1050,7 +1230,7 @@ window.Views = window.Views || {};
         { key: 'new', label: '新词' },
         { key: 'learning', label: '学习中' },
         { key: 'due', label: '待复习' },
-        { key: 'mastered', label: '已掌握' },
+        { key: 'mastered', label: '长间隔' },
         { key: 'starred', label: '生词本' },
         { key: 'mistake', label: '错词本' }
       ];
@@ -1067,7 +1247,7 @@ window.Views = window.Views || {};
                 <span class="badge badge-gold">${esc(currentBook.targetBand || '')}</span>
               </div>
               <div class="flex gap-xs flex-wrap">
-                <button type="button" class="btn btn-sm btn-primary" id="exp-start-fsrs">启动本书 FSRS 闪卡</button>
+                <button type="button" class="btn btn-sm btn-primary" id="exp-start-fsrs">复习本书</button>
                 <button type="button" class="btn btn-sm btn-gold" id="exp-start-dict">启动本书变速听写</button>
               </div>
             </div>
@@ -1359,68 +1539,81 @@ window.Views = window.Views || {};
        SUB-TAB 2: FSRS 间隔重复记忆闪卡 (Spaced Repetition 3D Flashcards)
        ====================================================================== */
     async function renderFsrsSubTab() {
-      const books = await ensureCatalog(false);
-
-      const bookSelectOptions = [
-        `<option value="_mistakes" ${state.fsrsBookId === '_mistakes' ? 'selected' : ''}>错词本攻坚专练 (_mistakes)</option>`,
-        `<option value="_notebook" ${state.fsrsBookId === '_notebook' ? 'selected' : ''}>生词收藏本专练 (_notebook)</option>`,
-        ...books.map(
-          (b) =>
-            `<option value="${esc(b.id)}" ${b.id === state.fsrsBookId ? 'selected' : ''}>[Stage ${b.stage}] ${esc(b.title)} (待复习:${normalizeBookStats(b).due})</option>`
-        )
-      ].join('');
-
+      const books = state.catalogBooks;
+      const isRecall = state.fsrsMode === 'recall';
+      const bookOptions = [
+        ['_all', '全词库 · 只练到期词'],
+        ['_contexts', '语境迁移精选 · 同一词，两种场景'],
+        ['_mistakes', '错词本 · 加练'],
+        ['_notebook', '生词本 · 加练'],
+        ...books.map(book => [book.id, `Stage ${book.stage} · ${book.title}`])
+      ];
+      const optionsFor = (pairs, selected) => pairs.map(([value, label]) =>
+        `<option value="${esc(value)}" ${selected === value ? 'selected' : ''}>${esc(label)}</option>`
+      ).join('');
       subviewEl.innerHTML = `
-        <div class="card mb-md no-lookup">
-          <div class="card-body flex-between flex-wrap gap-sm">
-            <div class="flex gap-sm flex-wrap flex-center">
-              <label style="font-size:13.5px;font-weight:700;">选择词库：</label>
-              <select id="fsrs-book-select" class="select" style="max-width:330px;">
-                ${bookSelectOptions}
-              </select>
-              <select id="fsrs-limit-select" class="select" style="width:125px;">
-                <option value="20" ${state.fsrsLimit === 20 ? 'selected' : ''}>每组 20 词</option>
-                <option value="30" ${state.fsrsLimit === 30 ? 'selected' : ''}>每组 30 词</option>
-                <option value="50" ${state.fsrsLimit === 50 ? 'selected' : ''}>每组 50 词</option>
-              </select>
-              <button type="button" class="btn btn-sm btn-primary" id="fsrs-reload-btn">加载复习队列</button>
+        <div class="recall-shell">
+          <div id="recall-controls" class="recall-controls no-lookup">
+            <div class="recall-modes" aria-label="练习方式" role="group">
+              <button type="button" data-fsrs-mode="recall" aria-pressed="${isRecall}">主动拼写</button>
+              <button type="button" data-fsrs-mode="self" aria-pressed="${!isRecall}">翻卡自评</button>
             </div>
-
-            <div class="flex gap-sm flex-wrap flex-center" style="font-size:13px;">
-              <label class="flex gap-xs flex-center" style="cursor:pointer;">
-                <input type="checkbox" id="fsrs-autospeak-chk" ${state.fsrsAutoSpeak ? 'checked' : ''} />
-                <span>切卡自动发音</span>
-              </label>
-              <label class="flex gap-xs flex-center" style="cursor:pointer;">
-                <input type="checkbox" id="fsrs-mask-chk" ${state.fsrsMaskTarget ? 'checked' : ''} />
-                <span>正面遮盖例句目标词</span>
-              </label>
-            </div>
+            <select id="fsrs-book-select" class="select" aria-label="选择词库">
+              ${optionsFor(bookOptions, state.fsrsBookId)}
+            </select>
+            <details class="recall-settings">
+              <summary>练习设置</summary>
+              <div class="recall-settings-body">
+                <label>每组词数
+                  <select id="fsrs-limit-select" class="select">
+                    ${optionsFor([5, 10, 20, 30, 50].map(n => [n, `${n} 词`]), state.fsrsLimit)}
+                  </select>
+                </label>
+                <label>每天新词上限
+                  <select id="fsrs-new-limit" class="select" ${state.fsrsBookId === '_all' ? 'disabled' : ''}>
+                    ${optionsFor([0, 5, 10, 20, 30, 50].map(n => [n, n ? `${n} 词` : '只复习']), state.fsrsNewLimit)}
+                  </select>
+                </label>
+                ${!isRecall ? `
+                  <label><input type="checkbox" id="fsrs-autospeak-chk" ${state.fsrsAutoSpeak ? 'checked' : ''}> 切卡自动发音</label>
+                  <label><input type="checkbox" id="fsrs-mask-chk" ${state.fsrsMaskTarget ? 'checked' : ''}> 遮盖例句目标词</label>` : ''}
+                <small>到期词优先，新词按所有词书合计。调整词数会重新取题。</small>
+                <button type="button" class="btn btn-secondary btn-sm" id="fsrs-reload-btn">重新取题</button>
+              </div>
+            </details>
           </div>
-        </div>
-
-        <div id="fsrs-stage-area">
-          <div class="card"><div class="card-body flex-center" style="padding:48px;"><div class="loading-spinner"></div></div></div>
-        </div>
-      `;
+          <div id="fsrs-stage-area"></div>
+        </div>`;
 
       const stageArea = subviewEl.querySelector('#fsrs-stage-area');
-
-      subviewEl.querySelector('#fsrs-book-select')?.addEventListener('change', (e) => {
+      const controls = subviewEl.querySelector('#recall-controls');
+      controls.querySelectorAll('[data-fsrs-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (state.fsrsMode === button.dataset.fsrsMode) return;
+          state.fsrsMode = button.dataset.fsrsMode;
+          switchTab('fsrs');
+        });
+      });
+      controls.querySelector('#fsrs-book-select').addEventListener('change', e => {
         state.fsrsBookId = e.target.value;
+        controls.querySelector('#fsrs-new-limit').disabled = state.fsrsBookId === '_all';
         loadFsrsQueue();
       });
-      subviewEl.querySelector('#fsrs-limit-select')?.addEventListener('change', (e) => {
-        state.fsrsLimit = Number(e.target.value) || 30;
+      controls.querySelector('#fsrs-limit-select').addEventListener('change', e => {
+        state.fsrsLimit = Number(e.target.value);
         loadFsrsQueue();
       });
-      subviewEl.querySelector('#fsrs-reload-btn')?.addEventListener('click', () => loadFsrsQueue());
-      subviewEl.querySelector('#fsrs-autospeak-chk')?.addEventListener('change', (e) => {
+      controls.querySelector('#fsrs-new-limit').addEventListener('change', e => {
+        state.fsrsNewLimit = Number(e.target.value);
+        loadFsrsQueue();
+      });
+      controls.querySelector('#fsrs-reload-btn').addEventListener('click', () => loadFsrsQueue());
+      controls.querySelector('#fsrs-autospeak-chk')?.addEventListener('change', e => {
         state.fsrsAutoSpeak = e.target.checked;
       });
-      subviewEl.querySelector('#fsrs-mask-chk')?.addEventListener('change', (e) => {
+      controls.querySelector('#fsrs-mask-chk')?.addEventListener('change', e => {
         state.fsrsMaskTarget = e.target.checked;
-        renderCurrentCard();
+        if (deck.length) renderCurrentCard();
       });
 
       let deck = [];
@@ -1432,97 +1625,331 @@ window.Views = window.Views || {};
       let newInSession = 0;
       let gradedTotal = 0;
       let gradedRemembered = 0;
+      let stats = {};
+      let version = 0;
       const againWordsLog = [];
+      addSubCleanup(() => { version++; });
 
       async function loadFsrsQueue() {
-        stageArea.innerHTML = `<div class="card"><div class="card-body flex-center" style="padding:48px;"><div class="loading-spinner"></div></div></div>`;
+        const request = ++version;
+        deck = [];
+        App.stopSpeaking?.();
+        controls.querySelector('details').open = false;
+        stageArea.innerHTML = '<div class="flex-center"><div class="loading-spinner" aria-label="取题中"></div></div>';
         try {
-          let rawQueue = [];
-          try {
-            const res = await App.apiGet(
-              `/api/vocab/review-queue?bookId=${encodeURIComponent(state.fsrsBookId)}&limit=${state.fsrsLimit}`
-            );
-            rawQueue = Array.isArray(res)
-              ? res
-              : res.queue || res.cards || res.items || res.words || [];
-          } catch (_) {
-            rawQueue = [];
+          const query = new URLSearchParams({
+            bookId: state.fsrsBookId,
+            limit: state.fsrsLimit,
+            newLimit: state.fsrsBookId === '_all' ? 0 : state.fsrsNewLimit,
+            drill: 1
+          });
+          const res = await App.apiGet(`/api/vocab/review-queue?${query}`);
+          if (request !== version) return;
+          stats = res.stats || {};
+          deck = res.queue.map(card => normalizeWordEntry(card, state.fsrsBookId)).filter(c => c.word);
+          if (!deck.length) {
+            renderEmptyQueue();
+            return;
           }
-
-          if (!rawQueue.length && (state.fsrsBookId === '_mistakes' || state.fsrsBookId === '_notebook')) {
-            const fallbackRes = await App.apiGet(
-              `/api/vocab/book/${encodeURIComponent(state.fsrsBookId)}?page=1&pageSize=${state.fsrsLimit}`
-            );
-            rawQueue = Array.isArray(fallbackRes)
-              ? fallbackRes
-              : fallbackRes.items || fallbackRes.words || [];
-          }
-
-          deck = rawQueue.map((c) => normalizeWordEntry(c, state.fsrsBookId)).filter((c) => c.word);
           currentIdx = 0;
           isFlipped = false;
           isSubmitting = false;
           initialTotal = deck.length;
-          dueInSession = deck.filter((c) => c.status !== 'new').length;
-          newInSession = deck.filter((c) => c.status === 'new').length;
+          dueInSession = stats.learningIncluded + stats.reviewIncluded;
+          newInSession = stats.newIncluded;
           gradedTotal = 0;
           gradedRemembered = 0;
           againWordsLog.length = 0;
-
-          renderCurrentCard(true);
+          if (isRecall) startRecallRound(deck, request);
+          else renderCurrentCard(true);
         } catch (err) {
-          stageArea.innerHTML = `<div class="callout callout-rose">加载 FSRS 复习队列失败：${esc(err.message || err)}</div>`;
+          if (request !== version) return;
+          stageArea.innerHTML = `<div class="callout callout-rose" role="alert">取题失败，${esc(err.message || err)}
+            <button class="btn btn-sm btn-secondary" id="recall-retry">重试</button></div>`;
+          stageArea.querySelector('#recall-retry').onclick = () => loadFsrsQueue();
         }
       }
 
-      function renderCurrentCard(triggerSpeak = false) {
-        if (!stageArea) return;
+      function displayDueTime(iso) {
+        return new Date(iso).toLocaleString('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
 
-        if (!deck.length) {
-          const isSpecial = state.fsrsBookId === '_mistakes' || state.fsrsBookId === '_notebook';
-          stageArea.innerHTML = `
-            <div class="card">
-              <div class="card-body empty-state" style="padding:44px 24px;">
-                <div style="font-size:40px;margin-bottom:8px;"></div>
-                <h3 style="font-size:19px;margin-bottom:6px;">
-                  ${isSpecial ? '当前专属本暂无词条' : '当前词库今日待复习与新词队列已全部清空！'}
-                </h3>
-                <p style="color:var(--text-secondary);max-width:480px;margin:0 auto 16px;">
-                  ${
-                    isSpecial
-                      ? '你可以在浏览词书时点击「☆ 收藏生词」，或在语料库听写舱练习后由系统自动收录错词。'
-                      : '你可以切换上方另一本分级词书继续拓展词汇量，或者前往「王陆语料库变速听写舱」检验拼写肌肉记忆！'
-                  }
-                </p>
-                <div class="flex-center gap-sm no-lookup">
-                  <button type="button" class="btn btn-primary" id="fsrs-empty-switch-catalog">去词书目录选书</button>
-                  <button type="button" class="btn btn-gold" id="fsrs-empty-go-dict">去语料库变速听写</button>
-                </div>
-              </div>
+      function renderEmptyQueue() {
+        const dueOnly = state.fsrsBookId === '_all';
+        const capReached = !dueOnly && stats.unseenTotal > 0 && stats.introducedToday >= state.fsrsNewLimit;
+        stageArea.innerHTML = `
+          <div class="recall-paper empty-state">
+            <h2>${capReached && state.fsrsNewLimit ? '今天的新词目标已完成' : '暂无到期词'}</h2>
+            <p>${stats.nextReviewAt ? `下次复习在 ${esc(displayDueTime(stats.nextReviewAt))}。` : ''}
+              ${capReached ? '可以在练习设置中调整每日新词上限。' :
+                dueOnly ? '选择一本分级词书，继续学新词。' : '可以换一本词书，或先收藏想练的词。'}</p>
+            <div class="recall-actions">
+              <button type="button" class="btn btn-primary" id="fsrs-empty-switch-catalog">选择词书</button>
+              <button type="button" class="btn btn-secondary" id="fsrs-empty-go-dict">去听写</button>
             </div>
-          `;
-          stageArea.querySelector('#fsrs-empty-switch-catalog')?.addEventListener('click', () => switchTab('catalog'));
-          stageArea.querySelector('#fsrs-empty-go-dict')?.addEventListener('click', () => switchTab('dictation'));
-          return;
+          </div>`;
+        stageArea.querySelector('#fsrs-empty-switch-catalog').onclick = () => switchTab('catalog', { bookId: '' });
+        stageArea.querySelector('#fsrs-empty-go-dict').onclick = () => switchTab('dictation');
+      }
+
+      async function saveGrade(card, grade) {
+        if (card.practiceOnly) return null;
+        const result = await App.apiPost('/api/vocab/review', {
+          word: card.word,
+          bookId: card.bookId || state.fsrsBookId,
+          lastReviewedAt: card.fsrs?.lastReviewedAt || null,
+          grade
+        });
+        if (!result?.ok) throw new Error('未收到保存确认');
+        state.catalogLoaded = false;
+        return result;
+      }
+
+      function startRecallRound(round, request, drill = false) {
+        const results = [];
+        const total = round.length;
+        let index = 0;
+        let nextDue = Date.parse(stats.nextReviewAt) || Infinity;
+        const active = () => version === request;
+
+        function renderQuestion(focus) {
+          if (!active()) return;
+          if (index === round.length) return renderReport();
+          const card = round[index];
+          const cue = makeRecallPrompt(card);
+          const target = answerForms(cue.target)[0];
+          const words = target.split(/\s+/);
+          const length = words.length === 1 ? `${target.length} 个字符` : `${words.length} 个词`;
+          const audioOnly = !cue.en && !cue.zh;
+          const count = results.filter(r => !r.repeat && r.independent).length;
+          const answered = results.filter(r => !r.repeat).length;
+          const kind = drill || card._requeued ? '重练' : card.practiceOnly ? '加练' : card.status === 'new' ? '新词' : '到期';
+          let hinted = false;
+          let busy = false;
+          let waiting = null;
+          stageArea.innerHTML = `
+            <section class="recall-paper">
+              <div class="recall-meta">
+                <span>${kind} · ${cue.tag} <strong>${index + 1} / ${round.length}</strong></span>
+                <span>${answered ? `首答独立写对 ${count} / ${answered}` : drill ? '加练不改复习时间' :
+                  `到期 ${dueInSession} · 新学 ${newInSession}${stats.practiceIncluded ? ` · 加练 ${stats.practiceIncluded}` : ''}`}</span>
+              </div>
+              <progress class="recall-progress" value="${answered}" max="${total}" aria-label="本组词条进度"></progress>
+              <div id="recall-question" class="recall-question no-lookup">
+                ${cue.en ? `<p class="recall-sentence" lang="en">${esc(cue.en).replace(/___/g, '<span class="recall-gap">___</span>')}</p>` : ''}
+                ${cue.zh ? `<p class="recall-meaning">${esc(cue.zh)}</p>` : ''}
+                ${audioOnly ? '<p>这个词还没有释义，请听发音后再拼写。没有声音时可切换至翻卡自评。</p>' : ''}
+              </div>
+              <form class="recall-form no-lookup" autocomplete="off">
+                <label for="recall-answer">${cue.en ? '补全空格' : '写出词书原词'} · ${length}${card.word.includes('...') ? '，省略号留空' : ''}</label>
+                <div class="recall-answer-row">
+                  <input class="input" type="text" id="recall-answer" lang="en" maxlength="256"
+                    placeholder="输入英文" autocomplete="off" autocapitalize="off"
+                    autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="recall-question">
+                  <button type="submit" class="btn btn-primary" id="recall-submit">核对答案</button>
+                </div>
+                <div class="recall-actions">
+                  ${!audioOnly && target.length > 1 ? '<button type="button" class="btn btn-ghost btn-sm" id="recall-initial">首字母提示</button>' : ''}
+                  <button type="button" class="btn btn-ghost btn-sm" id="recall-listen">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
+                    </svg>${audioOnly ? '播放读音' : '读音提示'}
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="recall-skip">还不会，学一下</button>
+                </div>
+                <div class="recall-help" role="status" id="recall-hint">${audioOnly ? '可以重复播放。' : '使用提示后，本题单独记为辅助练习。'}</div>
+                <p id="recall-error" class="recall-error" role="alert"></p>
+              </form>
+            </section>`;
+          const field = stageArea.querySelector('#recall-answer');
+          const hint = stageArea.querySelector('#recall-hint');
+          const form = stageArea.querySelector('form');
+          const error = stageArea.querySelector('#recall-error');
+          const submit = stageArea.querySelector('#recall-submit');
+          if (focus) field.focus();
+          if (audioOnly) speakText(target);
+          stageArea.querySelector('#recall-initial')?.addEventListener('click', () => {
+            hinted = true;
+            hint.textContent = `首字母 ${words.map(w => w.slice(0, 1)).join(' · ')}。答对后会安排较早复习。`;
+            field.focus();
+          });
+          stageArea.querySelector('#recall-listen').onclick = () => {
+            if (!audioOnly) {
+              if (!hinted) hint.textContent = '已用读音提示。答对后会安排较早复习。';
+              hinted = true;
+            }
+            speakText(target);
+            field.focus();
+          };
+          stageArea.querySelector('#recall-skip').onclick = () => evaluate('');
+          form.onsubmit = e => {
+            e.preventDefault();
+            if (!waiting && !field.value.trim()) {
+              error.textContent = '写下你的答案，或选择「还不会，学一下」。';
+              field.focus();
+              return;
+            }
+            evaluate(field.value);
+          };
+
+          async function evaluate(raw) {
+            if (busy || !active()) return;
+            busy = true;
+            waiting ||= checkSpelling(raw, cue.target, hinted);
+            const check = waiting;
+            field.readOnly = true;
+            form.querySelectorAll('button').forEach(b => { b.disabled = true; });
+            controls.inert = true;
+            submit.textContent = '核对中…';
+            try {
+              const saved = await saveGrade(card, check.grade);
+              if (!active()) return;
+              const retry = Boolean(card.practiceOnly || saved?.applied === false);
+              const repeat = !drill && Boolean(card._requeued);
+              results.push({ ...check, card, tag: cue.tag, retry, repeat, hinted });
+              if (saved?.record?.nextReviewAt) nextDue = Math.min(nextDue, Date.parse(saved.record.nextReviewAt));
+              const later = !drill && !check.independent && enqueueRetry(round, index, card);
+              if (index === round.length - 1) {
+                reportWordRound(state.fsrsBookId, results);
+                App.refreshOverview?.();
+              }
+              renderFeedback(card, cue, check, saved, later);
+            } catch (err) {
+              if (!active()) return;
+              error.textContent = `进度未确认。${err.message || '请稍后再试'}`;
+              submit.disabled = false;
+              submit.textContent = '重新保存';
+              busy = false;
+            } finally {
+              controls.inert = false;
+            }
+          }
         }
 
+        function renderFeedback(card, cue, check, saved, later) {
+          const nextReviewAt = saved?.record?.nextReviewAt;
+          const applied = Boolean(saved && saved.applied !== false);
+          const example = cue.en ? cue.en.replace(/___/g, (_, offset) => offset === 0
+            ? check.answer[0].toUpperCase() + check.answer.slice(1) : check.answer) : card.phrases[0]?.en;
+          const status = check.independent ? '独立拼对' : check.correct ? '提示后拼对' :
+            check.typed ? '和原词不同' : '先学一遍';
+          const note = cue.note || (cue.en ? '读一遍完整句子，再把主语或场景换成自己的经历。' : '把它和一个常用搭配一起读，再用这个搭配造句。');
+          stageArea.innerHTML = `
+            <section class="recall-paper">
+              <div class="recall-meta" role="status">
+                <strong class="${check.independent ? 'recall-good' : 'recall-work'}">${status}</strong>
+                <span>${applied ? `下次复习 · ${esc(displayDueTime(nextReviewAt))}` : '本次不改变复习时间'}</span>
+              </div>
+              <div class="recall-word">
+                <h2 lang="en">${esc(check.answer)}</h2>
+                <button type="button" class="btn btn-sm btn-secondary" id="recall-voice-uk">英音</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="recall-voice-us">美音</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="recall-star">${card.isStarred ? '取消收藏' : '收藏'}</button>
+              </div>
+              ${check.correct && check.typed !== normalizeSpelling(check.answer) ?
+                `<p>你写的 <strong>${esc(check.typed)}</strong> 也是可接受的拼法。</p>` : ''}
+              ${check.typed && !check.correct ? `
+                <p class="recall-help">你写的是 <strong lang="en">${esc(check.typed)}</strong>。按本卡目标词核对，其他表达可能也通顺。</p>
+                <div class="dictation-diff-box" aria-label="核对字母">
+                  ${buildCharDiffHtml(check.typed, normalizeSpelling(check.answer))}
+                </div>` : ''}
+              ${example ? `
+                <p class="recall-sentence" lang="en">${esc(example)}</p>
+                <button type="button" class="btn btn-sm btn-secondary" id="recall-example-audio">听完整表达</button>` : ''}
+              <p class="recall-meaning">${esc(cue.zh || card.trans[0])}</p>
+              <p class="recall-note">${esc(note)}</p>
+              <div class="recall-actions">
+                <button type="button" class="btn btn-primary" id="recall-next">${index + 1 === round.length ? '查看本组回顾' : '下一题'}</button>
+                <span class="recall-help">${later ? '稍后会遮住答案再练一次。' :
+                  applied && saved.isMistake && !check.independent ? '已加入错词本。' : ''}</span>
+              </div>
+            </section>`;
+          stageArea.querySelector('#recall-voice-uk').onclick = () => speakText(check.answer, { accent: 'en-GB' });
+          stageArea.querySelector('#recall-voice-us').onclick = () => speakText(check.answer, { accent: 'en-US' });
+          if (example) stageArea.querySelector('#recall-example-audio').onclick = () => speakText(example);
+          const star = stageArea.querySelector('#recall-star');
+          star.onclick = async () => {
+            star.disabled = true;
+            try {
+              const result = await App.toggleNotebookWord(card.word, 'starred', card.isStarred ? 'remove' : 'add', card.bookId);
+              card.isStarred = result.isStarred;
+              star.textContent = card.isStarred ? '取消收藏' : '收藏';
+            } catch (err) {
+              App.toast(err.message, 'warning');
+            } finally {
+              star.disabled = false;
+            }
+          };
+          const next = stageArea.querySelector('#recall-next');
+          next.onclick = () => {
+            App.stopSpeaking?.();
+            index++;
+            renderQuestion(true);
+          };
+          next.focus({ preventScroll: true });
+        }
+
+        function renderReport() {
+          const first = results.filter(r => !r.repeat);
+          const correct = first.filter(r => r.independent).length;
+          const helped = first.filter(r => r.correct && r.hinted).length;
+          const retries = results.filter(r => r.repeat);
+          const misses = first.filter(r => !r.independent);
+          const onward = misses.length ? misses : first.filter(r => r.card.contexts.length > 1);
+          const allDue = state.fsrsBookId === '_all';
+          const more = stats.dueTotal > dueInSession ||
+            (!allDue && stats.unseenTotal > newInSession && stats.newLimit > stats.introducedToday + newInSession);
+          stageArea.innerHTML = `
+            <section class="recall-paper">
+              <div class="recall-meta">
+                <span>${drill ? '加练回顾' : '本组回顾'}</span>
+                <span>${drill ? '复习计划保持不变' : '重练单独统计'}</span>
+              </div>
+              <h2>${drill ? '本次' : '首答'}独立写对 ${correct} / ${first.length}</h2>
+              <p>提示后写对 ${helped} 个，还有 ${first.length - correct - helped} 个没写出目标词。${retries.length ?
+                `间隔几题后，独立写对 ${retries.filter(r => r.independent).length} / ${retries.length} 个。` : ''}</p>
+              ${misses.length ? `<div class="recall-actions">${misses.map(r => `
+                <button class="phonetic-chip" data-recall-word="${esc(r.answer)}" title="听发音">${esc(r.answer)}</button>`).join('')}</div>` : ''}
+              <p class="recall-note">${!drill && nextDue < Infinity && !more ?
+                `下次复习在 ${esc(displayDueTime(nextDue))}。` : ''}选一个搭配说两句话，分别讲自己的经历和一个社会现象。</p>
+              <div class="recall-actions">
+                ${onward.length && !drill ? `<button type="button" class="btn btn-primary" id="recall-transfer">${misses.length ? '重练难点' : '换语境再练'} · ${onward.length} 题</button>` : ''}
+                <button type="button" class="btn btn-secondary" id="recall-more">${more ? '继续下一组' : '返回词书'}</button>
+              </div>
+            </section>`;
+          stageArea.querySelectorAll('[data-recall-word]').forEach(b => {
+            b.onclick = () => speakText(b.dataset.recallWord);
+          });
+          stageArea.querySelector('#recall-transfer')?.addEventListener('click', () => {
+            App.stopSpeaking?.();
+            startRecallRound(onward.map(r => ({ ...r.card, _requeued: true, practiceOnly: true })), request, true);
+          });
+          stageArea.querySelector('#recall-more').onclick = () => more ? loadFsrsQueue() : switchTab('catalog', { bookId: '' });
+          stageArea.querySelector('h2').setAttribute('tabindex', '-1');
+          stageArea.querySelector('h2').focus();
+        }
+
+        renderQuestion(drill);
+      }
+
+      function renderCurrentCard(triggerSpeak = false) {
+        if (!deck.length || isRecall) return;
+
         if (currentIdx >= deck.length) {
-          const retention = gradedTotal > 0 ? Math.round((gradedRemembered / gradedTotal) * 100) : 100;
           const uniqueAgain = Array.from(new Set(againWordsLog));
           stageArea.innerHTML = `
             <div class="card">
               <div class="card-body" style="max-width:680px;margin:0 auto;padding:34px 24px;text-align:center;">
-                <div style="font-size:44px;margin-bottom:8px;"></div>
-                <h2 style="font-size:22px;margin-bottom:6px;">本轮 FSRS 记忆闪卡闭环完成！</h2>
+                <h2 style="font-size:22px;margin-bottom:6px;">翻卡自评完成</h2>
                 <p style="color:var(--text-secondary);margin-bottom:20px;">
-                  共完成 <strong>${initialTotal}</strong> 个核心词（含错卡重现共刷 <strong>${gradedTotal}</strong> 次），本轮记忆保持率 <strong style="color:var(--emerald);">${retention}%</strong>！
+                  ${initialTotal} 个词中，首次自评「记得」或「秒懂」的有 ${gradedRemembered} 个。自评只安排复习，不计入独立答题成绩。
                 </p>
 
                 ${
                   uniqueAgain.length
                     ? `
                       <div class="callout callout-rose mb-md" style="text-align:left;">
-                        <strong>本轮曾选「忘记 Again」并已重新强化过的难点词（共 ${uniqueAgain.length} 词）：</strong>
+                        <strong>本轮曾选「忘记」的难点词（共 ${uniqueAgain.length} 词）</strong>
                         <div class="flex gap-xs flex-wrap mt-sm no-lookup">
                           ${uniqueAgain
                             .map(
@@ -1533,11 +1960,11 @@ window.Views = window.Views || {};
                         </div>
                       </div>
                     `
-                    : `<div class="callout callout-emerald mb-md">太棒了！本轮零遗忘一次通关，建议立刻加刷一组或用听写检验拼写！</div>`
+                    : `<div class="callout callout-info mb-md">合上释义，试着用今天的词说一句话。</div>`
                 }
 
                 <div class="flex-center gap-sm flex-wrap no-lookup mt-md">
-                  <button type="button" class="btn btn-primary" id="fsrs-next-batch-btn">再刷下一组 (${state.fsrsLimit} 词)</button>
+                  <button type="button" class="btn btn-primary" id="fsrs-next-batch-btn">查看下一组</button>
                   <button type="button" class="btn btn-gold" id="fsrs-to-dict-btn">去变速听写检验拼写</button>
                 </div>
               </div>
@@ -1548,7 +1975,7 @@ window.Views = window.Views || {};
           });
           stageArea.querySelector('#fsrs-next-batch-btn')?.addEventListener('click', () => loadFsrsQueue());
           stageArea.querySelector('#fsrs-to-dict-btn')?.addEventListener('click', () => {
-            switchTab('dictation', { bookId: state.fsrsBookId });
+            switchTab('dictation', { bookId: ['_all', '_contexts'].includes(state.fsrsBookId) ? '_mistakes' : state.fsrsBookId });
           });
           ensureCatalog(true);
           if (window.App && typeof App.refreshOverview === 'function') {
@@ -1561,7 +1988,6 @@ window.Views = window.Views || {};
         const doneCount = currentIdx;
         const totalInDeck = deck.length;
         const progressPct = totalInDeck > 0 ? Math.round((doneCount / totalInDeck) * 100) : 0;
-        const accPct = gradedTotal > 0 ? Math.round((gradedRemembered / gradedTotal) * 100) : 100;
 
         const firstSentence = card.sentences[0] || null;
         const firstPhrase = card.phrases[0] || null;
@@ -1621,7 +2047,7 @@ window.Views = window.Views || {};
               <div class="flex gap-sm flex-wrap">
                 <span class="badge badge-rose">待复习 ${dueInSession}</span>
                 <span class="badge badge-gold">新学词 ${newInSession}</span>
-                <span class="badge badge-emerald">本轮正确率 ${accPct}%</span>
+                <span class="badge badge-outline">自评记得 ${gradedRemembered} / ${gradedTotal}</span>
               </div>
             </div>
             <div class="progress-track">
@@ -1705,7 +2131,7 @@ window.Views = window.Views || {};
                   backSentencesHtml
                     ? `
                       <div>
-                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);">真题级双语例句</div>
+                    <div style="font-size:12px;font-weight:700;color:var(--text-muted);">词书例句</div>
                         ${backSentencesHtml}
                       </div>
                     `
@@ -1728,19 +2154,19 @@ window.Views = window.Views || {};
                   <div class="fsrs-btn-grid">
                     <button type="button" class="fsrs-btn again" data-grade="again">
                       <span>[1] 忘记 Again</span>
-                      <small style="font-weight:500;opacity:0.9;">${esc(pv.again)} · 本轮重现</small>
+                      <small style="font-weight:500;opacity:0.9;">${card.practiceOnly ? '仅加练' : esc(pv.again) + '后复习'}</small>
                     </button>
                     <button type="button" class="fsrs-btn hard" data-grade="hard">
                       <span>[2] 模糊 Hard</span>
-                      <small style="font-weight:500;opacity:0.9;">${esc(pv.hard)}后复习</small>
+                      <small style="font-weight:500;opacity:0.9;">${card.practiceOnly ? '仅加练' : esc(pv.hard) + '后复习'}</small>
                     </button>
                     <button type="button" class="fsrs-btn good-emerald" data-grade="good">
                       <span>[3] 记得 Good</span>
-                      <small style="font-weight:500;opacity:0.9;">${esc(pv.good)}后复习</small>
+                      <small style="font-weight:500;opacity:0.9;">${card.practiceOnly ? '仅加练' : esc(pv.good) + '后复习'}</small>
                     </button>
                     <button type="button" class="fsrs-btn easy-indigo" data-grade="easy">
                       <span>[4] 秒懂 Easy</span>
-                      <small style="font-weight:500;opacity:0.9;">${esc(pv.easy)}后复习</small>
+                      <small style="font-weight:500;opacity:0.9;">${card.practiceOnly ? '仅加练' : esc(pv.easy) + '后复习'}</small>
                     </button>
                   </div>
                 `
@@ -1789,39 +2215,38 @@ window.Views = window.Views || {};
       }
 
       async function submitGrade(grade) {
-        if (isSubmitting || !deck.length || currentIdx >= deck.length) return;
-        isSubmitting = true;
+        if (isSubmitting || !isFlipped || !deck.length || currentIdx >= deck.length) return;
+        const request = version;
         const card = deck[currentIdx];
-
-        gradedTotal++;
-        if (grade !== 'again') {
-          gradedRemembered++;
-        } else {
-          againWordsLog.push(card.word);
-          // Re-queue card at end of current deck so learner reinforces it today
-          deck.push({ ...card, _requeued: true });
-        }
-
+        isSubmitting = true;
+        controls.inert = true;
         try {
-          await App.apiPost('/api/vocab/review', {
-            word: card.word,
-            bookId: card.bookId && !card.bookId.startsWith('_') ? card.bookId : (state.fsrsBookId.startsWith('_') ? 'stage0_highschool' : state.fsrsBookId),
-            grade
-          });
+          await saveGrade(card, grade);
+          if (request !== version) return;
+          if (!card._requeued) {
+            gradedTotal++;
+            if (grade === 'good' || grade === 'easy') gradedRemembered++;
+            if (grade === 'again') {
+              againWordsLog.push(card.word);
+              enqueueRetry(deck, currentIdx, card);
+            }
+          }
+          currentIdx++;
+          isFlipped = false;
+          renderCurrentCard(true);
         } catch (err) {
-          if (window.App && App.toast) App.toast(`保存记忆进度提示: ${err.message || err}`, 'warning');
+          if (request === version) App.toast(`进度未确认，请重试。${err.message || err}`, 'warning');
+        } finally {
+          isSubmitting = false;
+          controls.inert = false;
         }
-
-        currentIdx++;
-        isFlipped = false;
-        isSubmitting = false;
-        renderCurrentCard(true);
       }
 
       // Clean keyboard shortcut handler
       function handleFsrsKeydown(e) {
+        if (isRecall || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey || isSubmitting) return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (['input', 'textarea', 'select', 'button', 'summary'].includes(tag)) return;
         if (!deck.length || currentIdx >= deck.length) return;
 
         if (e.code === 'Space') {
