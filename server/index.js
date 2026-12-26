@@ -573,19 +573,30 @@ const userStateCache = new Map();
 let accountsRegistryMemory = null;
 const pendingLogins = new Set();
 
-function rememberState(file, state) {
+// Bound the cache by size as well as profile count. Large histories remain on disk.
+const cacheLimit = 12 * 1024 * 1024;
+let cacheWeight = 0;
+function evictState(file) {
+  const previous = userStateCache.get(file);
+  if (previous) cacheWeight -= previous.bytes;
   userStateCache.delete(file);
-  userStateCache.set(file, state);
-  if (userStateCache.size > 48) userStateCache.delete(userStateCache.keys().next().value);
+}
+function rememberState(file, state, bytes) {
+  evictState(file);
+  if (bytes > cacheLimit) return;
+  userStateCache.set(file, { state, bytes });
+  cacheWeight += bytes;
+  while (userStateCache.size > 48 || cacheWeight > cacheLimit) evictState(userStateCache.keys().next().value);
 }
 
 function atomicWriteJson(targetPath, dataObj) {
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-  const serialized = JSON.stringify(dataObj, null, 2);
+  const serialized = JSON.stringify(dataObj);
   const tmpPath = `${targetPath}.tmp.${process.pid}.${Math.random().toString(36).slice(2, 7)}`;
   try {
     fs.writeFileSync(tmpPath, serialized, { encoding: 'utf8', mode: 0o600 });
     fs.renameSync(tmpPath, targetPath);
+    return Buffer.byteLength(serialized);
   } finally {
     fs.rmSync(tmpPath, { force: true });
   }
@@ -742,10 +753,10 @@ function saveUserState(state, explicitPath) {
   state.updatedAt = new Date().toISOString();
   attachStoragePath(state, targetPath);
   try {
-    atomicWriteJson(targetPath, state);
-    rememberState(targetPath, state);
+    const bytes = atomicWriteJson(targetPath, state);
+    rememberState(targetPath, state, bytes);
   } catch (err) {
-    userStateCache.delete(targetPath);
+    evictState(targetPath);
     throw err;
   }
 }
@@ -753,13 +764,13 @@ function saveUserState(state, explicitPath) {
 function getUserState(storagePath) {
   // No device/account header means a public, transient view with no private history.
   if (!storagePath) return createDefaultUserState();
-  let state = userStateCache.get(storagePath);
+  let state = userStateCache.get(storagePath)?.state;
   if (!state) {
     const raw = fs.existsSync(storagePath)
       ? JSON.parse(fs.readFileSync(storagePath, 'utf8').replace(/^\uFEFF/, ''))
       : null;
     state = attachStoragePath(normalizeUserState(raw), storagePath);
-    rememberState(storagePath, state);
+    rememberState(storagePath, state, Buffer.byteLength(JSON.stringify(state)));
   }
   const today = formatLocalDate();
   if (!Array.isArray(state.dailyTasksByDate[today]) || !state.dailyTasksByDate[today].length) {
@@ -1965,6 +1976,11 @@ async function handleApiRequest(req, res, parsedUrl) {
   if (method === 'GET' && pathname === '/api/user/state') {
     const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
     const streakDays = computeStreakDays(state.studyDays);
+    if (query.get('view') === 'app') {
+      const { vocabProgress, wordBookHints, ...client } = state;
+      sendJson(res, 200, { ok: true, userState: client, today, todayTasks, streakDays });
+      return;
+    }
     const snapshot = { ...state };
     sendJson(res, 200, {
       ok: true,
@@ -2114,9 +2130,10 @@ async function handleApiRequest(req, res, parsedUrl) {
     const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
     const streakDays = computeStreakDays(state.studyDays);
 
+    const { vocabProgress, wordBookHints, ...client } = state;
     sendJson(res, 200, {
       ok: true,
-      userState: state,
+      userState: query.get('view') === 'app' ? client : state,
       todayTasks,
       streakDays
     });

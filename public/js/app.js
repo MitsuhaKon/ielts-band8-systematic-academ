@@ -917,7 +917,7 @@
     try {
       const [ovRes, stateRes] = await Promise.all([
         apiGet('/api/overview'),
-        apiGet('/api/user/state').catch(function () { return null; })
+        apiGet('/api/user/state?view=app')
       ]);
       if (seq !== syncSequence || owner !== App.state.profileVersion) return App.state.overview;
       if (ovRes) App.state.overview = ovRes;
@@ -937,7 +937,7 @@
   async function saveProgress(action, payload) {
     const body = Object.assign({ action: action }, payload || {});
     const owner = App.state.profileVersion;
-    const res = await apiPost('/api/user/progress', body);
+    const res = await apiPost('/api/user/progress?view=app', body);
     if (owner !== App.state.profileVersion) return res;
     const extracted = extractUserState(res);
     if (extracted && (res.userState || res.state || extracted.completedLessons || extracted.dailyTasks)) {
@@ -1961,8 +1961,8 @@
     initShellBindings();
     updateAuthHeaderBadge();
     await syncAuthSessionOnBoot();
-    await refreshOverview();
     const initial = parseHash(window.location.hash);
+    if (!['dashboard','practice'].includes(initial.viewId)) await refreshOverview();
     await navigate(initial.viewId, initial.params, true);
   });
 })();

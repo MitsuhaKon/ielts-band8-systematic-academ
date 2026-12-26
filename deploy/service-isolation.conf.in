@@ -1,0 +1,17 @@
+# Service-specific systemd drop-in. Replace the placeholder with the absolute
+# path to the existing learner profiles directory before installing.
+[Service]
+Environment=NODE_ENV=production
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ReadWritePaths=@PROFILE_DIRECTORY@
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes

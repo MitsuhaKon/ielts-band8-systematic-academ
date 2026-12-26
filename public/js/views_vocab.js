@@ -1067,9 +1067,9 @@
       const books = state.catalogBooks || [];
       const totalWords = books.reduce((sum, b) => sum + normalizeBookStats(b).total, 0);
       const progress = Object.values(App.state?.userState?.vocabProgress || {});
-      const totalMastered = progress.filter(r => r?.status === 'mastered').length;
-      const totalLearning = progress.filter(r => ['learning', 'review'].includes(r?.status)).length;
-      const totalDue = progress.filter(r => Date.parse(r?.nextReviewAt) <= Date.now()).length;
+      const totalMastered = App.state?.overview?.stats?.masteredWordsCount ?? progress.filter(r => r?.status === 'mastered').length;
+      const totalLearning = App.state?.overview?.stats?.learningWordsCount ?? progress.filter(r => ['learning', 'review'].includes(r?.status)).length;
+      const totalDue = App.state?.overview?.stats?.dueReviewsCount ?? progress.filter(r => Date.parse(r?.nextReviewAt) <= Date.now()).length;
       const starredCount = getStarredSet().size;
       const mistakeCount = getMistakeSet().size;
 
