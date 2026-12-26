@@ -28,7 +28,7 @@ function prepareFixture() {
       filter: src => !fs.lstatSync(src).isSymbolicLink()
     });
   }
-  for (const file of ['github_sources.json', 'vocab_catalog.json', 'synonyms_master.json', 'vocab_contexts.json', 'practice_sets.json']) {
+  for (const file of ['github_sources.json', 'vocab_catalog.json', 'synonyms_master.json', 'vocab_contexts.json', 'practice_sets.json', 'paraphrase_drills.json']) {
     if (!fs.existsSync(path.join(SOURCE, 'data', file))) continue;
     fs.copyFileSync(path.join(SOURCE, 'data', file), path.join(ROOT, 'data', file));
   }
@@ -118,6 +118,8 @@ async function main() {
   assert(Array.isArray(roadmap.stages) && roadmap.stages.length === 6, 'roadmap.json must have 6 stages');
   assert(Array.isArray(roadmap.studyPlans) && roadmap.studyPlans.length >= 3, 'roadmap.json must have >= 3 studyPlans');
 
+  const choices = [0,0,0,0];
+  const questionIds = new Set();
   let totalLessons = 0;
   let totalQuizzes = 0;
   for (const st of roadmap.stages) {
@@ -129,11 +131,22 @@ async function main() {
         totalLessons++;
         assert(les.lessonId && les.title && Array.isArray(les.sections) && les.sections.length >= 1, `Invalid lesson in ${st.file}`);
         assert(Array.isArray(les.quiz) && les.quiz.length >= 1, `Missing quiz in ${les.lessonId}`);
+        const drill = les.application;
+        assert(drill && drill.goal && drill.model && drill.checks.length === 2, 'Missing practical task in ' + les.lessonId);
+        for (const q of les.quiz) {
+          assert(q.qId && !questionIds.has(q.qId) && new Set(q.options).size === 4 && q.options[q.answerIndex] && q.explanation,
+            'Invalid or duplicate quiz question in ' + les.lessonId);
+          choices[q.answerIndex]++;
+          questionIds.add(q.qId);
+        }
         totalQuizzes += les.quiz.length;
       }
     }
   }
   console.log(`  OK: 6 Curriculum Stages (${totalLessons} deep lessons, ${totalQuizzes} checkpoint quiz items) verified.`);
+
+  assert(choices.every(n => n / totalQuizzes >= 0.17 && n / totalQuizzes <= 0.33), 'Quiz answer position bias');
+  console.log('  OK: Practical tasks and quiz references. Answer position counts ' + choices.join(' / '));
 
   console.log('=== [3/5] Verifying Interactive Labs & Exam Simulators ===');
   const diag = loadJson('data/labs/diagnostic_test.json');

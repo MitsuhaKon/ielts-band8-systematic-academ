@@ -9,7 +9,7 @@
       "lessons": [
         {
           "lessonId": "s0_m1_l1",
-          "title": "第1课：为什么看得懂却听不懂？48个国际音标全景与十大中国考生发音重灾区急救",
+          "title": "第1课：听辨相近元音与辅音",
           "durationMinutes": 45,
           "skill": "phonetics",
           "summary": "重塑口腔发音肌肉记忆，用“肌肉松紧度”破解长短元音迷思，一次性攻克咬舌音、暗L音、唇齿音等中国考生十大发音与辨音重灾区。",
@@ -116,45 +116,53 @@
           "quiz": [
             {
               "qId": "s0_m1_l1_q1",
-              "question": "在真实自然的英语语流中，母语者区分 sheep /ʃiːp/（绵羊）和 ship /ʃɪp/（轮船）最核心的生理依据是什么？",
+              "question": "区分 sheep /ʃiːp/ 和 ship /ʃɪp/，最值得同时注意的是哪些特征？",
               "options": [
-                "纯粹看声音拖得够不够长，只要把“衣”音拉长两秒就是 sheep",
-                "口腔肌肉的紧绷度与舌位高低：/iː/ 嘴角紧绷向两侧微笑拉伸，/ɪ/ 面部与下巴彻底松弛短促",
                 "sheep 的词尾 /p/ 要读成“普”，ship 的词尾 /p/ 不发音",
-                "两者发音其实完全一样，只能靠上下文去猜"
+                "元音的舌位和音质。/iː/ 的舌位通常较高、较靠前，/ɪ/ 稍低、较放松。",
+                "两者发音其实完全一样，只能靠上下文去猜",
+                "纯粹看声音拖得够不够长，只要把“衣”音拉长两秒就是 sheep"
               ],
               "answerIndex": 1,
-              "explanation": "选 B！这是重塑英语耳朵的第一把钥匙。在快速对话中，sheep 未必有时间拖长两秒，但它的元音 /iː/ 是紧元音（Tense vowel），嘴角向两侧紧绷发力；而 ship 中的 /ɪ/ 是松元音（Lax vowel），口型松弛、音色介于“衣”和“耶”之间。靠肌肉松紧度产生的音色差异，即使语速飞快也能一秒听清！"
+              "explanation": "sheep 的元音舌位通常较高、较靠前。ship 的元音稍低、较放松。语速会改变时长，不能只听长短。"
             },
             {
               "qId": "s0_m1_l1_q2",
               "question": "想要发准雅思口语与听力高频词 health /helθ/ 和 very /ˈveri/，下面哪组口腔肌肉动作是完全正确的？",
               "options": [
+                "health 的 th 声带要剧烈震动；very 的 v 不震动声带",
                 "health 词尾用舌尖抵住下门牙发“斯”；very 双唇噘圆发“歪瑞”",
-                "health 词尾暗 /l/ 省略不读，直接咬舌；very 上下嘴唇紧闭爆破",
                 "health 先将舌尖抵上牙龈发暗 /l/，随后舌尖轻伸出上下齿间吐气发 /θ/；very 用上门牙轻触下嘴唇内侧震动声带发 /v/",
-                "health 的 th 声带要剧烈震动；very 的 v 不震动声带"
+                "health 词尾暗 /l/ 省略不读，直接咬舌；very 上下嘴唇紧闭爆破"
               ],
               "answerIndex": 2,
-              "explanation": "选 C！health /helθ/ 兼具两大难点：先发暗 /l/（舌尖顶上牙龈），紧接着舌尖向前滑出上下齿间吐气发清辅音 /θ/（声带不震动）；而 very /ˈveri/ 的 /v/ 是唇齿浊摩擦音，必须用上门牙轻咬下唇内侧并震动声带，绝不能噘嘴读成 /w/（“歪瑞”）。"
+              "explanation": "health 结尾的 /θ/ 有气流但声带不振动。very 开头的 /v/ 靠上齿和下唇形成摩擦，声带振动。"
             },
             {
               "qId": "s0_m1_l1_q3",
-              "question": "被称为“英语第一高频音”、几乎统治了所有非重读音节的“躺平懒人音”是哪一个？",
+              "question": "about 的首音节在通常的弱读中包含哪个元音？",
               "options": [
-                "梅花音 /æ/（如 cat）",
-                "央元音 Schwa /ə/（如 about 词首音、teacher 词尾音）",
                 "紧绷长音 /iː/（如 see）",
-                "双元音 /aʊ/（如 now）"
+                "央元音 /ə/，也叫 schwa",
+                "双元音 /aʊ/（如 now）",
+                "梅花音 /æ/（如 cat）"
               ],
               "answerIndex": 1,
-              "explanation": "选 B！央元音 /ə/（Schwa）是整个英语语音系统的节奏润滑剂。英语是“重音计时语言”，重读音节清晰饱满，而非重读音节里的 a、e、i、o、u 往往都会弱化为全嘴彻底放松的 /ə/。掌握了它，下一课学“弱读与连读”就会瞬间豁然开朗！"
+              "explanation": "about 首音节常用弱读元音 /ə/。teacher 末音节在非卷舌口音里也常含这个音。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "写两句话分别用到 ship 和 sheep，先自己读，再对照示范，注意元音和语境。",
+            "model": "The ship left the port at noon. The sheep stayed in the field.",
+            "checks": [
+              "两个词放回句中都符合语义",
+              "回读时能让听者听出区别"
+            ]
+          }
         },
         {
           "lessonId": "s0_m1_l2",
-          "title": "第2课：揭秘母语者“吞音”真相——连读、弱读、失爆与音变实战密码",
+          "title": "第2课：连读、弱读和句子重音",
           "durationMinutes": 40,
           "skill": "phonetics",
           "summary": "破译真实雅思听力语流的四大底层密码（辅元连读、虚词弱读、爆破音失爆、击穿与同化音变），彻底打通“看稿全认识、一听全抓瞎”的任督二脉。",
@@ -253,39 +261,47 @@
               "qId": "s0_m1_l2_q1",
               "question": "在剑桥雅思听力录音中，当说话人自然说出 'Tell him to pick it up' 时，听起来最接近下面哪种语音效果？",
               "options": [
-                "每个单词断开且重重砸出：Tell / him / to / pick / it / up",
-                "him 的 /h/ 被击穿连成 tellim，to 弱读成 /tə/，pick it up 辅元连读成 pi-ki-tup",
                 "Tell 的 l 不发音，up 的 p 变成 f",
-                "him 变成 her，pick 失去所有辅音"
+                "每个单词断开且重重砸出：Tell / him / to / pick / it / up",
+                "him 变成 her，pick 失去所有辅音",
+                "him 的 /h/ 可能省略，to 弱读，pick it up 可以连读。"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！这句话浓缩了三大真实语流现象：① tell him 中的虚词 him 首音 /h/ 被击穿，前词尾 /l/ 直接连成 tellim；② 介词/不定式符号 to 弱化为轻巧的 /tə/；③ pick it up 连续两次辅元连读（/k/+/ɪ/、/t/+/ʌ/），串成了顺滑的 pi-ki-tup。"
+              "answerIndex": 3,
+              "explanation": "日常语流里，him 的 /h/ 有时会省略，to 可能弱读，pick it up 可以相连。放慢或强调时发音也会变化。"
             },
             {
               "qId": "s0_m1_l2_q2",
               "question": "在听力对话中听到句子 'I ___ join the trip tomorrow'，已知说话人在 join 前面的助动词上完全没有重读，而是轻快地滑过了一个 /kən/ 音，重音落在了 join 上。请问说话人到底能不能去？",
               "options": [
+                "过去能去（could）",
                 "不能去（can't），因为没听到 /t/ 肯定是吞音了",
                 "能去（can），因为肯定的情态动词 can 在句中默认弱读为 /kən/，重音让给实义动词 join",
-                "不确定，必须等他拼写出来",
-                "过去能去（could）"
+                "不确定，必须等他拼写出来"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！记住这条听力救命铁律：肯定句中的 can 是虚词/助动词，默认缩进浪谷弱读成 /kən/，把浪尖重音让给核心动词 join；相反，否定词 can't 承载关键否定含义，一定会站在浪尖重读出饱满的 /kɑːn(t)/ 或 /kæn(t)/！"
+              "answerIndex": 2,
+              "explanation": "这里弱读的 /kən/ 表示肯定。听到重读时还要结合元音、后续语境和说话人是否在强调能力判断。"
             },
             {
               "qId": "s0_m1_l2_q3",
               "question": "当你在听力填空题录音里听到 'a ___ car'，其中形容词听起来像 /juːz/，但和 car 之间有一个极微小的蓄力半拍停顿。空格里最规范的正确填法是什么？",
               "options": [
-                "use（既然没听到 d 就写原形）",
-                "used（即“二手车 used car”，词尾 /d/ 遇到 car 的 /k/ 发生了失去爆破）",
                 "user（猜一个名词）",
-                "using（随便加个 ing）"
+                "using（随便加个 ing）",
+                "used（即“二手车 used car”，词尾 /d/ 遇到 car 的 /k/ 发生了失去爆破）",
+                "use（既然没听到 d 就写原形）"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！used car（二手车）是剑桥听力租车/购车场景的经典高频考点。used 结尾的爆破音 /d/ 撞上 car 开头的爆破音 /k/，必然发生失爆——只摆舌尖位置停顿半拍而不炸出声音。结合语法（修饰名词 car 需用过去分词形容词 used），一秒锁定满分答案 used！"
+              "answerIndex": 2,
+              "explanation": "used car 指二手车。/d/ 在 /k/ 之前可能没有明显的爆破声，拼写仍然保留 d。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "给朋友留一句英语语音留言，请他下班后把包捎过来。先写下要说的话，再读两遍，第二遍把实义词读清楚。",
+            "model": "Could you pick it up after work and bring it over?",
+            "checks": [
+              "自然连读 pick it up，不逐词停顿",
+              "把重音放在关键动作或时间上"
+            ]
+          }
         }
       ]
     },
@@ -295,7 +311,7 @@
       "lessons": [
         {
           "lessonId": "s0_m2_l1",
-          "title": "第3课：英语句子的五块乐高积木——五大基本句型与词性各司其职",
+          "title": "第3课：五种基本句型与动词搭配",
           "durationMinutes": 40,
           "skill": "grammar",
           "summary": "抛弃晦涩语法黑话，用五块乐高积木拼出所有英语句子的底层骨架（SV / SVO / SVP / SVOO / SVOC），彻底分清及物动词、系动词与句子修饰泡沫。",
@@ -394,43 +410,51 @@
               "qId": "s0_m2_l1_q1",
               "question": "请用“加 is 检验法”判断下面这句话属于五大基本句型中的哪一种：'Regular exercise keeps elderly citizens energetic.'",
               "options": [
-                "SVO（主 + 谓 + 宾）",
                 "SVOO（主 + 谓 + 间接宾语 + 直接宾语）",
                 "SVOC（主 + 谓 + 宾语 + 宾语补足语）",
-                "SVP（主 + 系 + 表）"
+                "SVP（主 + 系 + 表）",
+                "SVO（主 + 谓 + 宾）"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！来套用我们的黄金检验法：在宾语 elderly citizens 和后面的形容词 energetic 中间塞一个 are —— 'Elderly citizens are energetic'（老年人是精力充沛的），逻辑 100% 成立！说明 energetic 是用来补充说明宾语处于什么状态的“宾语补足语”，因此全句是标准的 SVOC 句型。"
+              "answerIndex": 1,
+              "explanation": "keeps 后面是 elderly citizens，energetic 说明这些人的状态，作宾语补足语。"
             },
             {
               "qId": "s0_m2_l1_q2",
               "question": "在雅思大作文中想表达“严厉的惩罚在长期来看往往事与愿违（无效）”，下列哪一句语法与词性完全地道无误？",
               "options": [
-                "Harsh punishments often prove counterproductively in the long run.",
-                "Harsh punishments often prove counterproductive in the long run.",
                 "Use harsh punishments often proves counterproductive in the long run.",
-                "Harsh punishments very prove counterproductive in the long run."
+                "Harsh punishments very prove counterproductive in the long run.",
+                "Harsh punishments often prove counterproductively in the long run.",
+                "Harsh punishments often prove counterproductive in the long run."
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！解析四个选项：A 项错在把结果系动词 prove 后面接了副词 counterproductively（系动词后必须接形容词作表语！）；C 项错在直接用动词原形 Use 作主语（应改为 Using）；D 项错在用 very 直接修饰动词 prove。只有 B 项 `prove + 形容词 counterproductive` 是地道的雅思 8 分黄金句式！"
+              "answerIndex": 3,
+              "explanation": "prove 在这里表示“结果是”，后接形容词 counterproductive。主语是复数，动词用 prove。"
             },
             {
               "qId": "s0_m2_l1_q3",
-              "question": "下面四个句子中，哪一句在“及物动词与不及物动词”的介词搭配上是 100% 正确的？",
+              "question": "下面四个句子中，哪一句在“及物动词与不及物动词”的介词搭配上是 正确的？",
               "options": [
-                "The committee discussed about the budget for three hours.",
-                "Citizens in remote villages can now access to clean drinking water.",
                 "Graduates from vocational colleges contribute significantly to local industries.",
+                "Citizens in remote villages can now access to clean drinking water.",
+                "The committee discussed about the budget for three hours.",
                 "Please contact with our customer service desk before Friday."
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！A 项 discuss 是及物动词，必须删掉 about；B 项 access 作动词时是及物动词，必须删掉 to（只有名词短语 have access to 才带 to）；D 项 contact 作动词也是及物动词，必须删掉 with。C 项中 contribute（做贡献）是不及物动词，中间隔了修饰副词 significantly 后准确搭配了介词 to，完全地道！"
+              "answerIndex": 0,
+              "explanation": "contribute to 表示“有助于”。discuss 和 access 作及物动词时可直接接宾语。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用 keep 写一句话，说明一个习惯怎样让某人保持某种状态。",
+            "model": "A short walk after lunch keeps me alert during afternoon meetings.",
+            "checks": [
+              "keep 后有人或物作宾语",
+              "形容词能说明宾语所处的状态"
+            ]
+          }
         },
         {
           "lessonId": "s0_m2_l2",
-          "title": "第4课：时间轴上的精准刻度——雅思必考8大核心时态与被动语态本质",
+          "title": "第4课：给变化选对时态和语态",
           "durationMinutes": 45,
           "skill": "grammar",
           "summary": "砍掉生僻语法负担，一张矩阵图吃透覆盖雅思 98% 场景的 8 大核心时态，彻底打通“一般过去 vs 现在完成”边界与学术被动语态（be + done）高分密码。",
@@ -529,43 +553,51 @@
               "qId": "s0_m2_l2_q1",
               "question": "在雅思大作文引言段表达“在过去二十年里，人工智能已经彻底改变了许多传统行业”，下列哪一句时态完全精准？",
               "options": [
-                "Over the past two decades, artificial intelligence transformed many traditional industries.",
-                "Over the past two decades, artificial intelligence has transformed many traditional industries.",
                 "In 2005, artificial intelligence has transformed many traditional industries.",
-                "Over the past two decades, artificial intelligence is transform many traditional industries."
+                "Over the past two decades, artificial intelligence has transformed many traditional industries.",
+                "Over the past two decades, artificial intelligence is transform many traditional industries.",
+                "Over the past two decades, artificial intelligence transformed many traditional industries."
               ],
               "answerIndex": 1,
-              "explanation": "选 B！标志词 'Over the past two decades'（在过去二十年里）是从二十年前一直延续到今天此时此刻的时间桥梁，必须搭配现在完成时 has transformed！A 项误用了与现在断绝的一般过去时；C 项把过去具体年份 In 2005 与现在完成时混搭；D 项 is 后直接跟动词原形属于语法错误。"
+              "explanation": "over the past two decades 在这里包含现在，人工智能作单数主语，用 has transformed。"
             },
             {
               "qId": "s0_m2_l2_q2",
-              "question": "下列四个涉及“发生、消失、组成、替代”的学术英语句子中，哪一句的【主动/被动语态】使用是 100% 正确的？",
+              "question": "下列四个涉及“发生、消失、组成、替代”的学术英语句子中，哪一句的【主动/被动语态】使用是 正确的？",
               "options": [
-                "Profound social changes have been occurred in rural communities.",
                 "Several endangered bird species were disappeared from the island in the 1990s.",
-                "The entire recycling process is consisted of four distinct stages.",
-                "Manual assembly lines are gradually being replaced by automated robots."
+                "Manual assembly lines are gradually being replaced by automated robots.",
+                "Profound social changes have been occurred in rural communities.",
+                "The entire recycling process is consisted of four distinct stages."
               ],
-              "answerIndex": 3,
-              "explanation": "选 D！前三项全踩中了“不及物动词禁被动”黑名单：occur（发生）、disappear（消失）、consist of（由……组成）绝对没有被动语态，分别应改为 have occurred、disappeared、consists of（或 is composed of）。只有 D 项 replace 是及物动词，用现在进行时的被动 are being replaced 精准表达“正在逐渐被自动化机器人所取代”！"
+              "answerIndex": 1,
+              "explanation": "生产线是被替换的对象。are being replaced 同时表达过程正在进行和被动关系。"
             },
             {
               "qId": "s0_m2_l2_q3",
               "question": "在雅思小作文（Task 1）描述一幅 1990 年至 2010 年的能源消耗图时，看到“到 2005 年为止，太阳能占比已经翻了一番”，最地道的高分时态写法是？",
               "options": [
+                "By 2005, the proportion of solar energy doubles.",
                 "By 2005, the proportion of solar energy has doubled.",
                 "By 2005, the proportion of solar energy had doubled.",
-                "By 2005, the proportion of solar energy will have doubled.",
-                "By 2005, the proportion of solar energy doubles."
+                "By 2005, the proportion of solar energy will have doubled."
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！2005 年是过去的时间点，“by + 过去年份”意味着站在 2005 年那个过去节点回头统计“过去的过去”已经累积完成的结果，正是过去完成时 `had doubled` 的教科书级应用场景，能立刻帮你在小作文 GRA 评分项拿到亮眼加分！"
+              "answerIndex": 2,
+              "explanation": "站在 2005 年这个过去的时间点往前看，翻倍已经发生，用 had doubled。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用两个句子描述一个图书馆。它在 2019 年开馆，从那以后已经增设了两间阅览室。",
+            "model": "The library opened in 2019. It has added two reading rooms since then.",
+            "checks": [
+              "过去的具体年份配一般过去时",
+              "延续到现在的变化配现在完成时"
+            ]
+          }
         },
         {
           "lessonId": "s0_m2_l3",
-          "title": "第5课：把短句拼成高级长句的胶水（上）——名词性从句与定语从句完全图解",
+          "title": "第5课：名词性从句和定语从句",
           "durationMinutes": 45,
           "skill": "grammar",
           "summary": "掌握把一整句话打包塞进名词坑位的“名词性从句”，以及给名词贴后置说明书的“定语从句”，实现关系代词与关系副词零失误选择。",
@@ -664,43 +696,51 @@
               "qId": "s0_m2_l3_q1",
               "question": "请选出填在下面雅思大作文句子空格处最精准的引导词：'___ governments should subsidize electric vehicles remains a subject of heated debate, because ___ consumers truly care about is charging convenience.'",
               "options": [
-                "That ... that",
                 "If ... which",
+                "What ... whether",
                 "Whether ... what",
-                "What ... whether"
+                "That ... that"
               ],
               "answerIndex": 2,
-              "explanation": "选 C！前半句位于句首作主语从句，结合谓语 'remains a subject of heated debate'（仍是激烈争论的话题）可知“政府是否应该补贴电动车”尚无定论，且句首主语从句表“是否”只能用 Whether（禁用 If）！后半句在 because 从句里作主语从句，'consumers truly care about ___' 介词 about 后面缺宾语（消费者真正关心的“东西”），缺宾语必用 what！"
+              "explanation": "whether 提出是否的问题。what 引导的整体表示“消费者真正在意的东西”。"
             },
             {
               "qId": "s0_m2_l3_q2",
               "question": "对比以下两处下划线部分：① 'a dynamic workplace ___ employees feel respected'；② 'a dynamic workplace ___ attracts top global talent'。两个空格应分别填入什么？",
               "options": [
                 "where ... which",
-                "which ... where",
                 "where ... where",
-                "that ... what"
+                "that ... what",
+                "which ... where"
               ],
               "answerIndex": 0,
-              "explanation": "选 A！用“缺啥补啥法”一秒破题：① 从句 'employees feel respected' 是完整的主系表结构，什么主干成分都不缺，只缺“在这个职场环境中（in the workplace）”的抽象地点状语，故填 where；② 从句 '___ attracts top global talent' 明显缺发出 attracts 动作的主语，缺主语且先行词指物，故填关系代词 which（或 that）！"
+              "explanation": "第一处缺一个地点状语，用 where。第二处需要关系代词作主语，which 可以承担这个作用。"
             },
             {
               "qId": "s0_m2_l3_q3",
               "question": "下列哪一句正确使用了雅思写作 8 分句式“非限定性定语从句指代前面整件事”？",
               "options": [
+                "Teenagers rely excessively on short videos, what shortens their attention span.",
                 "Teenagers rely excessively on short videos, that shortens their attention span.",
-                "Teenagers rely excessively on short videos, which shortens their attention span.",
                 "Teenagers rely excessively on short videos, which shorten their attention span.",
-                "Teenagers rely excessively on short videos, what shortens their attention span."
+                "Teenagers rely excessively on short videos, which shortens their attention span."
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！A 项错在逗号后用了 that；D 项错在 what 永远不能引导定语从句（what 前面绝不能有先行词）；C 项错在主谓不一致——这里的 which 不是指复数名词 short videos，而是指代前面“青少年过度依赖短视频”这整件事（单数概念），因此谓语动词必须用单数 shortens！"
+              "answerIndex": 3,
+              "explanation": "逗号后的 which 可以指代前面整件事情，因此后面的谓语用单数 shortens。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "合并两句，保留原来意思。The city opened a night bus route. The route serves three hospitals.",
+            "model": "The city opened a night bus route that serves three hospitals.",
+            "checks": [
+              "关系词指向 bus route",
+              "从句动词和单数主语一致"
+            ]
+          }
         },
         {
           "lessonId": "s0_m2_l4",
-          "title": "第6课：把短句拼成高级长句的胶水（下）——九大状语从句逻辑关系网",
+          "title": "第6课：用从句表达让步、条件与对比",
           "durationMinutes": 40,
           "skill": "grammar",
           "summary": "构建时间、原因、条件、让步、对比、目的、结果等九大状语从句高阶逻辑网，彻底斩断中式双连词病句与逗号拼接句（Comma Splice）。",
@@ -797,45 +837,53 @@
           "quiz": [
             {
               "qId": "s0_m2_l4_q1",
-              "question": "下列四个表达“尽管在线办公节省了通勤时间，但它模糊了工作与生活的界限”的英文句子中，哪一句语法与标点 100% 正确？",
+              "question": "下列四个表达“尽管在线办公节省了通勤时间，但它模糊了工作与生活的界限”的英文句子中，哪一句语法与标点 正确？",
               "options": [
-                "Although remote work saves commuting time, but it blurs the boundary between work and life.",
-                "Despite remote work saves commuting time, it blurs the boundary between work and life.",
                 "Remote work saves commuting time, however, it blurs the boundary between work and life.",
-                "While remote work saves commuting time, it blurs the boundary between work and life."
+                "Although remote work saves commuting time, but it blurs the boundary between work and life.",
+                "While remote work saves commuting time, it blurs the boundary between work and life.",
+                "Despite remote work saves commuting time, it blurs the boundary between work and life."
               ],
-              "answerIndex": 3,
-              "explanation": "选 D！逐一排雷：A 项犯了中式双连词 `Although...but...` 禁忌；B 项错在介词 `Despite` 后面直接跟了主谓句（应改为 `Despite saving commuting time`）；C 项犯了逗号拼接句（Comma Splice）错误，`however` 前面必须用句号或分号 `;`。只有 D 项用句首从属连词 `While`（表尽管）连接主从句，地道且优雅！"
+              "answerIndex": 2,
+              "explanation": "while 在句首表示让步。主句可以直接接在逗号后，不必另加转折连词。"
             },
             {
               "qId": "s0_m2_l4_q2",
               "question": "根据“主将从现”原则与高阶条件连词用法，下面哪一句完全无误？",
               "options": [
-                "Public health will improve significantly provided that authorities will ban smoking in indoor spaces.",
                 "Public health will improve significantly provided that authorities ban smoking in indoor spaces.",
                 "Unless authorities will not ban smoking, public health will decline.",
+                "Public health will improve significantly provided that authorities will ban smoking in indoor spaces.",
                 "Due to authorities ban smoking, public health will improve."
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！`provided that`（前提是/倘若）引导条件状语从句，主句是将来时 `will improve`，从句必须遵循“主将从现”使用一般现在时 `ban`（排除 A）；C 项 `Unless` 本身就是 `If...not`，既多加了 `will` 又多加了否定 `not`；D 项介词短语 `Due to` 后不能接主谓句。"
+              "answerIndex": 0,
+              "explanation": "provided that 表示“只要”。谈将来可能满足的条件时，条件从句常用一般现在时。"
             },
             {
               "qId": "s0_m2_l4_q3",
               "question": "在雅思小作文（Task 1）中想要在同一个长句里对比“核能发电量稳步上升，而反观煤炭消耗量则大幅下跌”，最精准地道的连接词是哪一个？",
               "options": [
-                "whereas",
+                "unless",
                 "despite of",
                 "so that",
-                "unless"
+                "whereas"
               ],
-              "answerIndex": 0,
-              "explanation": "选 A！`whereas`（然而/反观）是雅思 Task 1 数据横向对比与 Task 2 正反群体对比的头号学术从属连词：'Nuclear power generation rose steadily, whereas coal consumption declined sharply.' 注意 B 项 `despite of` 根本不存在这个词组（`despite` 后绝不加 `of`）！"
+              "answerIndex": 3,
+              "explanation": "whereas 可以平行对照两个完整分句，让读者同时看到上升与下降。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用 although 合并两句话。The tickets were expensive. Every seat was taken.",
+            "model": "Although the tickets were expensive, every seat was taken.",
+            "checks": [
+              "让步从句有主语和谓语",
+              "主句前没有再加 but"
+            ]
+          }
         },
         {
           "lessonId": "s0_m2_l5",
-          "title": "第7课：高级句式的终极瘦身术——非谓语动词（doing / done / to do）三剑客",
+          "title": "第7课：分词短语的逻辑主语",
           "durationMinutes": 45,
           "skill": "grammar",
           "summary": "吃透“一山不容二虎”的英语句法铁律，掌握 doing（主动进行）、done（被动完成）、to do（目的未来）三大非谓语瘦身神技，让句式紧凑挺拔直冲 8.0 分。",
@@ -934,39 +982,47 @@
               "qId": "s0_m2_l5_q1",
               "question": "请根据“一山不容二虎”与非谓语主动/被动规则，选出填入空格完全正确的一项：'Products ___ in local workshops often carry a smaller carbon footprint, ___ eco-conscious consumers.'",
               "options": [
-                "manufacture ... attract",
-                "manufactured ... attracting",
                 "manufacturing ... attracted",
-                "are manufactured ... attracting"
+                "manufacture ... attract",
+                "are manufactured ... attracting",
+                "manufactured ... attracting"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！先找全句唯一的真谓语国王：`often carry`！既然已经有了真谓语 `carry` 且全句没有连词，前后两个空格都必须用非谓语（排除含真谓语的 A 和 D）。第一个空：产品（Products）是“被制造”的，表被动完成用过去分词 `manufactured`（由 which are manufactured 瘦身而来）；第二个空：碳足迹更小这件事“主动吸引”环保消费者，作伴随结果状语用现在分词 `attracting`！"
+              "answerIndex": 3,
+              "explanation": "产品是被制造的，所以用 manufactured。后面的 attracting 表示前面的情况带来的结果。"
             },
             {
               "qId": "s0_m2_l5_q2",
               "question": "下列四个带有句首分词状语的句子中，哪一句【没有】犯“悬垂分词（逻辑主语不一致）”错误？",
               "options": [
                 "Equipped with advanced sensors, autonomous vehicles can detect pedestrians in dense fog.",
+                "To reduce childhood obesity, junk food advertisements should be restricted.",
                 "Equipped with advanced sensors, pedestrians can be easily detected in dense fog.",
-                "Studying abroad for four years, my spoken English improved dramatically.",
-                "To reduce childhood obesity, junk food advertisements should be restricted."
+                "Studying abroad for four years, my spoken English improved dramatically."
               ],
               "answerIndex": 0,
-              "explanation": "选 A！逐一核对逗号后的主句主语：A 项中是谁“被配备了先进传感器（Equipped with...）”？正是逗号后的 `autonomous vehicles`（自动驾驶汽车），严丝合缝！B 项变成了“行人被配备传感器”；C 项变成了“我的口语出国留学四年”（主语应为 I）；D 项需注意虽然不定式表目的有时较宽容，但严谨学术英语中 B 和 C 属于绝对致命的悬垂分词！"
+              "explanation": "被装上传感器的是车辆。把分词短语接到 vehicles 前，动作关系就清楚了。"
             },
             {
               "qId": "s0_m2_l5_q3",
               "question": "观察句子：'Investing heavily in preventive healthcare ___ national medical expenditure in the long run.' 空格处应填入哪个谓语动词形式？",
               "options": [
-                "reduce",
                 "reducing",
-                "reduces",
-                "to reduce"
+                "to reduce",
+                "reduce",
+                "reduces"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！句首 `Investing heavily in preventive healthcare`（在预防性医疗上大力投资）是一个完整的动名词短语充当主语，整句话还没有真谓语动词（排除非谓语 B 和 D）。单个动名词短语作主语一律视为第三人称单数，因此谓语必须加 -s 选 `reduces`！"
+              "answerIndex": 3,
+              "explanation": "句首整个动名词短语表示一项做法，作单数主语，因此用 reduces。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用分词开头改写这两句。The team compared the reports. It found two errors.",
+            "model": "After comparing the reports, the team found two errors.",
+            "checks": [
+              "两个动作由同一主体执行",
+              "主句仍有完整谓语"
+            ]
+          }
         }
       ]
     },
@@ -976,7 +1032,7 @@
       "lessons": [
         {
           "lessonId": "s0_m3_l1",
-          "title": "第8课：拒绝从 abandon 背到绝望——高中3500词词根词缀裂变与 FSRS 科学唤醒法",
+          "title": "第8课：词根线索与主动回忆",
           "durationMinutes": 35,
           "skill": "vocabulary",
           "summary": "利用“休眠记忆唤醒原理 + 20组最高频词根词缀裂变 + FSRS 间隔重复算法”，每天 45 分钟无痛激活高中 3500 核心词并顺藤摸瓜解锁学术词汇。",
@@ -1075,39 +1131,47 @@
               "qId": "s0_m3_l1_q1",
               "question": "已知词根 `tract` 表示“拉、拽”，前缀 `ex-` 表示“向外”，前缀 `dis-` 表示“分开、偏离”。据此推断，在雅思学术阅读中遇到 `extract nutrients` 和 `distract drivers` 分别是什么意思？",
               "options": [
-                "破坏营养 / 惩罚司机",
                 "提取营养（往外拉出来） / 使司机分心（把注意力拉开）",
-                "储存营养 / 培训司机",
-                "混合营养 / 吸引司机"
+                "混合营养 / 吸引司机",
+                "破坏营养 / 惩罚司机",
+                "储存营养 / 培训司机"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！这就是词根词缀裂变法的威力：`ex-`（向外）+ `tract`（拉）= `extract`（提取、提炼、摘录）；`dis-`（分散开）+ `tract`（拉）= `distract`（把注意力从正事上拉开 → 使分心、干扰）。以后哪怕遇到陌生派生词也能一秒拆解出准确方向！"
+              "answerIndex": 0,
+              "explanation": "extract 指拿出或提取。distract 指把注意力引开。共同词根可以辅助记忆，具体含义还要看搭配。"
             },
             {
               "qId": "s0_m3_l1_q2",
               "question": "针对冲刺雅思总分 8.0 的成年学习者，下列关于“输入型词汇”与“输出型词汇”的备考策略哪一项最科学高效？",
               "options": [
-                "所有 7000 个雅思单词都必须一视同仁，每个词都要默写 10 遍并背下所有生僻释义",
                 "完全不用管单词发音，只要眼睛认识字母拼写就能听懂雅思听力",
-                "执行双轨制：6500+ 阅读输入词做到“1秒见形/听音知义”即可放行；2500 核心听说写输出词则必须掌握精准发音拼写与地道词伙搭配",
-                "先把整本牛津词典从 A 背到 Z，背完之前绝不开始学语法和做阅读"
+                "阅读时注意识别词义，在听说写练习中进一步掌握常用词的发音、拼写与搭配。",
+                "先把整本牛津词典从 A 背到 Z，背完之前绝不开始学语法和做阅读",
+                "所有 7000 个雅思单词都必须一视同仁，每个词都要默写 10 遍并背下所有生僻释义"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！成年人时间宝贵，好钢必须用在刀刃上。阅读高阶大词（如 photosynthesis 光合作用、archaeology 考古学）在阅读中秒认即可；而听力高频场景词（王陆807/语料库）和写作口语通用学术词伙，则需要做到拼写零失误与搭配地道化。"
+              "answerIndex": 1,
+              "explanation": "认出一个词和主动用出一个词需要不同练习。优先把常用的搭配用于自己的口头和书面表达。"
             },
             {
               "qId": "s0_m3_l1_q3",
               "question": "在本平台使用 FSRS 间隔重复刷《高中核心唤醒词库》时，遇到一个多年没见但盯着想了 5 秒钟才勉强回忆起意思的单词，最合理的按键选择是？",
               "options": [
-                "点 Easy（秒杀），因为反正最后想起来了，以后不用再见了",
                 "点 Hard（吃力），告诉算法该词记忆连接尚脆弱，缩短下次复习间隔再巩固一轮",
-                "直接关掉网页从头重背第一页",
-                "只用眼睛看一眼，不发音直接点 Good"
+                "只用眼睛看一眼，不发音直接点 Good",
+                "点 Easy（秒杀），因为反正最后想起来了，以后不用再见了",
+                "直接关掉网页从头重背第一页"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！犹豫 5 秒说明该词在你的大脑里确实存在休眠痕迹，但神经连接还不够自动化，不足以应对雅思阅读与听力的快速反应要求。点击 Hard（吃力）并点击发音按钮大声跟读两遍，算法会在最佳巩固窗口再次推送给你，两轮之后它就会变成 0.5 秒秒杀的铁杆熟词！"
+              "answerIndex": 0,
+              "explanation": "独立想起来但很费力，可以选 Hard。如果先看了答案才认出，应把它留给下一轮主动回忆。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "把 distract 和 extract 分别用在一句与自己有关的话里，不照抄词典。",
+            "model": "Notifications distract me when I study. I use a spreadsheet to extract the figures I need.",
+            "checks": [
+              "distract 表示使人分心",
+              "extract 表示从材料中提取"
+            ]
+          }
         }
       ]
     }

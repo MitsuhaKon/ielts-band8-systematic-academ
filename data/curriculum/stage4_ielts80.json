@@ -9,7 +9,7 @@
       "lessons": [
         {
           "lessonId": "s4_m1_l1",
-          "title": "第1课：听力 8.5–9.0 零失误工程——十大隐蔽干扰项终极解剖与 1.5x 高压脱敏训练",
+          "title": "第1课：听懂修正、排除与最终决定",
           "durationMinutes": 45,
           "skill": "listening",
           "summary": "精准排爆卡住8.0考生进军8.5/9.0的最后2~3道高阶暗雷，用1.4x–1.5x脱稿抗噪复述法把考场原速降维成慢动作",
@@ -97,43 +97,51 @@
               "qId": "s4_m1_l1_q1",
               "question": "在剑桥听力 Part 3 讨论中，男学生说：'Distributing printed leaflets at the station sounds straightforward on paper, Mia, though I doubt commuters rushing for trains would even glance at them—a QR code poster inside the carriages makes more sense.' 若题干问“两人最终决定采用哪种宣传方式”，正确答案与干扰机制分别是什么？",
               "options": [
+                "车厢内的二维码海报。前面提到的办法只是初步设想，要以最后的共同决定为准。",
+                "尚未做出决定，因为后面用了 makes more sense",
                 "选分发印刷传单，因为最先提到且评价了 straightforward",
-                "选车厢内的二维码海报；sounds straightforward on paper 是典型的英式“假赞真贬”礼貌铺垫陷阱",
-                "两种方式同时采用，因为都没出现明确否定词 no",
-                "尚未做出决定，因为后面用了 makes more sense"
+                "两种方式同时采用，因为都没出现明确否定词 no"
               ],
-              "answerIndex": 1,
-              "explanation": "on paper / in theory 搭配 though I doubt... 是雅思听力 Part 3 最经典的假赞真贬（先礼貌肯定表面合理性，随即以现实痛点彻底否决），最终拍板落地方案是后半句的 QR code poster。"
+              "answerIndex": 0,
+              "explanation": "判断共同决定要看谁接受了哪一项提案。前面说纸面上可行，不代表这是最后的选择。"
             },
             {
               "qId": "s4_m1_l1_q2",
               "question": "Part 4 填空题要求 'ONE WORD ONLY'，题干为：'Recent excavations indicate that ancient settlers abandoned the valley primarily due to prolonged ______.' 录音原文为：'While sporadic border skirmishes were once blamed for the exodus, sediment cores now confirm that a decade-long drought was the overriding catalyst.' 应填入哪个词？",
               "options": [
-                "skirmishes",
                 "exodus",
                 "drought",
+                "skirmishes",
                 "catalyst"
               ],
-              "answerIndex": 2,
-              "explanation": "首先 were once blamed（曾被归咎于）排除了旧假说陷阱 skirmishes；题干 abandoned the valley 替换 exodus，primarily due to 替换 overriding catalyst（核心诱因），prolonged 精准同义替换 decade-long，因此核心名词答案是 drought。"
+              "answerIndex": 1,
+              "explanation": "overriding catalyst 指最重要的诱因。把它和题干中的主要原因对应起来，再保留录音里的名词 drought。"
             },
             {
               "qId": "s4_m1_l1_q3",
-              "question": "关于 Stage 4 听力冲击 8.5–9.0 的“1.4x–1.5x 高压脱敏训练”，下列哪项操作最符合高效提分原理？",
+              "question": "如果在原速下已经能听懂大意，怎样利用可选的加速练习？",
               "options": [
-                "边看中文翻译边开 1.5 倍速听音频当背景音乐",
-                "脱稿不看原文，以 1.4x–1.5x 听完一个完整长句后暂停，复述其核心逻辑主干与转折结论，再对照原文解剖陷阱",
                 "把所有剑桥真题都用 0.75 倍慢速逐字默写一遍",
-                "只用 1.5 倍速练 Part 1 电话号码拼写，Part 3 和 Part 4 不用练"
+                "边看中文翻译边开 1.5 倍速听音频当背景音乐",
+                "只用 1.5 倍速练 Part 1 电话号码拼写，Part 3 和 Part 4 不用练",
+                "小幅提高语速，暂停后复述中心意思，再回到原速核对转折与结论。"
               ],
-              "answerIndex": 1,
-              "explanation": "脱稿 + 1.4x–1.5x 整句意群复述能强迫大脑跳出“逐词翻译”的瓶颈，扩充高速语流下的瞬时工作记忆带宽，让考场 1.0x 原速产生明显的降维慢动作效应。"
+              "answerIndex": 3,
+              "explanation": "加速只能作为可选练习。原速能听清后，再试小幅加速和复述，并回到原速检查变化。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "把会议笔记改写成两句英文，区分提案和最终决定。最初周五见面，因教室被占，最终定在周一。",
+            "model": "We originally planned to meet on Friday. As the room was already booked, we settled on Monday instead.",
+            "checks": [
+              "明确区分起初与最后的日期",
+              "解释了改变决定的原因"
+            ]
+          }
         },
         {
           "lessonId": "s4_m1_l2",
-          "title": "第2课：阅读 8.5–9.0 封神之路——刀锋级 FALSE vs NOT GIVEN 边界、作者隐含态度与 54 分钟极限配速",
+          "title": "第2课：比较范围、作者态度和阅读配速",
           "durationMinutes": 50,
           "skill": "reading",
           "summary": "斩断 Passage 3 哲学/认知科学长文里最纠结的最后2道判断与态度单选，跑通 15+18+21=54 分钟冠军配速模型",
@@ -216,39 +224,47 @@
               "qId": "s4_m1_l2_q1",
               "question": "Passage 3 原文：'Although early carbon-capture prototypes consumed prohibitive amounts of electricity, second-generation membranes have cut energy demand by forty percent, sparking renewed interest among European steelmakers.' 题干（YES / NO / NOT GIVEN）：'Second-generation carbon-capture membranes are now more cost-effective than traditional emission filters.' 应判定为？",
               "options": [
+                "NO（欧洲钢铁商只是感兴趣，还没说更划算）",
                 "YES（能耗降低了40%且引发钢铁商兴趣，说明更划算了）",
                 "NO（原文说早期原型机耗电量高得惊人）",
-                "NOT GIVEN（原文仅对比了二代膜与一代原型机的能耗降幅，完全未提及“传统排放过滤器”及两者的性价比对比）",
-                "NO（欧洲钢铁商只是感兴趣，还没说更划算）"
+                "NOT GIVEN（原文仅对比了二代膜与一代原型机的能耗降幅，完全未提及“传统排放过滤器”及两者的性价比对比）"
               ],
-              "answerIndex": 2,
-              "explanation": "刀锋级比较级陷阱！原文只纵向对比了二代膜相较于一代原型机省电 40%，压根没有出现比较对象 traditional emission filters，更未建立两者成本效益对比，用常识脑补“省电=比传统过滤器划算”必错，铁判 NOT GIVEN！"
+              "answerIndex": 3,
+              "explanation": "原文比较的是两代薄膜的能耗，题目却换成了别的设备和性价比。缺少这组比较的依据。"
             },
             {
               "qId": "s4_m1_l2_q2",
               "question": "文章末段写道：'To dismiss urban rewilding as a mere aesthetic indulgence for affluent neighbourhoods is to overlook its measurable contribution to stormwater absorption; nonetheless, heralding it as a panacea for biodiversity collapse borders on wishful thinking.' 作者对“城市再野化（urban rewilding）”的态度最接近下列哪项？",
               "options": [
+                "Utterly indifferent（完全漠不关心）",
                 "Unreservedly enthusiastic（毫无保留的热情支持）",
-                "Completely dismissive（彻底轻蔑否定）",
                 "Measured and balanced（冷静客观、兼顾其实际价值与局限性）",
-                "Utterly indifferent（完全漠不关心）"
+                "Completely dismissive（彻底轻蔑否定）"
               ],
               "answerIndex": 2,
-              "explanation": "作者前半句批驳了将其贬低为富人审美消遣的偏见（肯定其雨水吸纳的实际贡献），nonetheless 后半句又警示将其吹捧为生物多样性崩溃的灵丹妙药（panacea）近乎一厢情愿（wishful thinking）。不吹不黑、有分寸地权衡价值与边界，正是典型的 measured and balanced！"
+              "explanation": "作者既承认实际价值，又指出局限，语气有保留。不能只靠单个褒义或贬义词归类。"
             },
             {
               "qId": "s4_m1_l2_q3",
-              "question": "按照 Stage 4 阅读 8.5–9.0 冠军配速模型，当考场计时器走到第 33 分钟时，你理想中应该处于什么进度节点？",
+              "question": "练习时按 15、18、21 分钟依次安排三篇阅读，另留 6 分钟检查。第 33 分钟结束时，计划上应到哪里？",
               "options": [
-                "刚刚做完 Passage 1，准备开始做 Passage 2",
+                "正在 Passage 2 的一道 NOT GIVEN 题上第 4 遍重读全文",
                 "已完成 Passage 1（15分钟）和 Passage 2（18分钟），正准备用充足的 21 分钟攻坚 Passage 3，并预留最后 6 分钟全局审计",
-                "已经把三篇全部盲猜做完，剩下 27 分钟发呆",
-                "正在 Passage 2 的一道 NOT GIVEN 题上第 4 遍重读全文"
+                "刚刚做完 Passage 1，准备开始做 Passage 2",
+                "已经把三篇全部盲猜做完，剩下 27 分钟发呆"
               ],
               "answerIndex": 1,
-              "explanation": "15分钟（P1）+ 18分钟（P2）= 第33分钟准时切入最难的 Passage 3，给予 P3 足足 21 分钟拆解深层学术逻辑，同时在第 54 分钟收官留出 6 分钟黄金审计窗口，这就是零慌乱冲刺 8.5–9.0 的冠军节奏。"
+              "explanation": "按题设的练习方案，15 加 18 共 33 分钟。剩下 27 分钟可分给第三篇和检查。这是练习示例。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "材料写道 Both plans cut waste, but neither has been tested outside the city. 用一句英文概括结论及其局限。",
+            "model": "Both plans reduced waste, but their effectiveness elsewhere remains unknown.",
+            "checks": [
+              "保留当地已经观察到的效果",
+              "没有断言其他城市也有效或必定无效"
+            ]
+          }
         }
       ]
     },
@@ -258,7 +274,7 @@
       "lessons": [
         {
           "lessonId": "s4_m2_l1",
-          "title": "第3课：写作 8.0 学术质感密码——名物化（Nominalization）高密度表达与学术谨慎降调（Hedging）",
+          "title": "第3课：用限定语避免过度推论",
           "durationMinutes": 50,
           "skill": "writing",
           "summary": "告别口语化‘人+动词’碎句与绝对化武断断言，掌握西方学术期刊最核心的两大C1/C2文体基因",
@@ -351,43 +367,51 @@
               "qId": "s4_m2_l1_q1",
               "question": "请将口语化 6.0 分句子 'Because people build too many hotels on the beach, wild animals lose their homes.' 升级为最地道、信息密度最高的 8.0 分名物化学术句：",
               "options": [
-                "People building too many hotels on the beach will definitely make all wild animals have no homes at all.",
+                "You can see that hotels on beaches destroy every animal's house obviously.",
                 "Unchecked hospitality development along coastlines has precipitated severe habitat loss for indigenous wildlife.",
-                "The building of the hotels of the people on the beach is bad for the homes of the wild animals.",
-                "You can see that hotels on beaches destroy every animal's house obviously."
+                "People building too many hotels on the beach will definitely make all wild animals have no homes at all.",
+                "The building of the hotels of the people on the beach is bad for the homes of the wild animals."
               ],
               "answerIndex": 1,
-              "explanation": "选项 B 将人们在海滩乱建酒店浓缩为名物化主语 Unchecked hospitality development along coastlines，搭配高阶学术因果谓语 has precipitated（引发/加速导致）与名物化宾语 severe habitat loss for indigenous wildlife，零口语词、高密度且语域纯正。"
+              "explanation": "把海岸开发作为主语可凸显原因。但名词化后仍要保留原有的主体、过程与结果，不能随意增强因果。"
             },
             {
               "qId": "s4_m2_l1_q2",
               "question": "在剑桥考官眼中，下列哪一句的学术分寸感（Hedging）最符合 TR 8.0 与 LR 8.0 标准（既无过度泛化漏洞，又表达精准有力）？",
               "options": [
-                "Playing video games will undoubtedly turn all teenagers into violent criminals.",
                 "Everybody knows that online courses completely prove traditional universities are useless.",
+                "Playing video games will undoubtedly turn all teenagers into violent criminals.",
                 "Habitual exposure to violent digital media may desensitise impressionable adolescents, particularly in the absence of parental guidance.",
                 "Maybe video games are possibly a little bit bad or maybe good sometimes."
               ],
               "answerIndex": 2,
-              "explanation": "A 和 B 犯了致命的 Over-generalisation（will undoubtedly / all / everybody knows / completely prove），考官一眼即可举反例推翻；D 琐碎空洞不知所云；C 使用 Habitual exposure 名物化主语 + may desensitise 谨慎情态动词 + particularly in the absence of... 限定边界条件，逻辑严丝合缝。"
+              "explanation": "用 may 和具体人群收窄论断，比把可能的影响说成人人都会出现的结果更准确。"
             },
             {
               "qId": "s4_m2_l1_q3",
               "question": "上一句写完 'More multinational corporations are relocating their back-office operations to smaller regional cities.' 下一句若想用“名物化隐性指代衔接”冲击 CC 8.0，最佳句首写法是？",
               "options": [
-                "Secondly, and what is more, they also bring jobs there.",
+                "For another thing, moving offices is very good.",
                 "This geographical decentralisation not only eases housing pressure in megacities but also revitalises local economies.",
-                "So people in small cities get rich definitely!",
-                "For another thing, moving offices is very good."
+                "Secondly, and what is more, they also bring jobs there.",
+                "So people in small cities get rich definitely!"
               ],
               "answerIndex": 1,
-              "explanation": "This geographical decentralisation（这一地理去中心化趋势）用一个高度概括的抽象名词词组将上一整句“跨国公司将后台业务迁往中小城市”完美打包承接，浑然天成，这正是 CC 8.0 'manages all aspects of cohesion well' 的教科书示范。"
+              "explanation": "This geographical decentralisation 把前面描述的地域分散现象概括成名词，方便继续展开影响。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "把 Online courses always improve grades. 改为有边界的观点，指出适用人群和条件。",
+            "model": "Online courses may help students who need extra practice, particularly when tutors provide regular feedback.",
+            "checks": [
+              "删去绝对化的 always",
+              "交代人群或条件，并保留可能性"
+            ]
+          }
         },
         {
           "lessonId": "s4_m2_l2",
-          "title": "第4课：外科手术级范文升格工坊——同一论点从 Band 6.0 → 7.0 → 8.0 的逐句蜕变解剖",
+          "title": "第4课：让论据经得起反例检验",
           "durationMinutes": 55,
           "skill": "writing",
           "summary": "三大高频母题同题三档对比手术，显微镜级看清 TR/CC/LR/GRA 每一项是如何从6分一步步净提至8分的",
@@ -470,39 +494,47 @@
               "qId": "s4_m2_l2_q1",
               "question": "对比下列两句：句① 'Workers work at home and feel good.' 句② 'Knowledge workers granted flexible telecommuting options tend to report higher job satisfaction.' 句②在 TR（任务回应）维度上最大的加分突破是什么？",
               "options": [
-                "单纯因为句②字母更多，凑够了字数",
                 "句②将泛化的 workers 精准界定为可远程办公的 knowledge workers（知识型工作者），并加入 tend to 客观分寸感，彻底消除了过度泛化的逻辑漏洞",
                 "句②没有用连词 and",
-                "句②使用了被动语态"
+                "句②使用了被动语态",
+                "单纯因为句②字母更多，凑够了字数"
               ],
-              "answerIndex": 1,
-              "explanation": "建筑工人、外科医生等岗位无法居家办公，句①笼统说 workers 属于典型 6 分泛化；句②精准聚焦 knowledge workers 并配合 tend to report，既贴合社会现实又严密无懈可击，直击 TR 8.0。"
+              "answerIndex": 0,
+              "explanation": "不是所有工作都能远程完成。限定岗位类别并用 tend to 表达倾向，避免扩大结论范围。"
             },
             {
               "qId": "s4_m2_l2_q2",
-              "question": "在撰写大作文“让步-反驳段（Concession-Rebuttal）”时，下列哪种结构配比最符合 Band 8.0 考官的期待？",
+              "question": "写让步反驳段时，怎样让自己的立场有说服力？",
               "options": [
-                "用 4 句话并举两个例子详细论证对手观点，最后 1 句写 However, my view is better",
                 "绝不提及任何反方观点，假装反方完全不存在，只重复自己的话三遍",
-                "先用 1 句精炼承认对方在特定层面的合理性（Granted, ...），随即用 Yet 调转方向，从长期趋势或深层结构维度展开 2~3 句强有力反驳",
-                "第一句同意，第二句反对，第三句又同意，最后说很难判断谁对谁错"
+                "承认另一方理由成立的条件，再用证据说明局限，并解释自己的结论。",
+                "第一句同意，第二句反对，第三句又同意，最后说很难判断谁对谁错",
+                "用 4 句话并举两个例子详细论证对手观点，最后 1 句写 However, my view is better"
               ],
-              "answerIndex": 2,
-              "explanation": "1句精炼退步让步 + 2~3句深层维度（如短期实用 vs 长期技术迭代淘汰）降维反驳，既展现了全面辩证视野，又强化了核心立场的不可撼动性。"
+              "answerIndex": 1,
+              "explanation": "让步要回应有力的反方理由，再解释为什么主张仍然成立。篇幅取决于论证需要。"
             },
             {
               "qId": "s4_m2_l2_q3",
               "question": "针对政府环保政策类大作文（如“单靠提高油价能否解决污染”），下列哪一论证切入角度最能拿到 TR 8.0+ 的深度思辨高分？",
               "options": [
-                "只写一句话：油价贵了所有人就都不开车了，地球明天就变干净了",
-                "跳出非黑即白：指出“孤立涨税（in isolation）”对高收入车主缺乏弹性且会加重无公交郊区通勤者负担，唯有将税收专款补贴公共交通（配套组合拳）才能真正见效",
                 "大篇幅背诵一段与油价无关的海洋塑料垃圾万能模板",
-                "痛骂开车的人都没有道德良心"
+                "痛骂开车的人都没有道德良心",
+                "只写一句话：油价贵了所有人就都不开车了，地球明天就变干净了",
+                "跳出非黑即白：指出“孤立涨税（in isolation）”对高收入车主缺乏弹性且会加重无公交郊区通勤者负担，唯有将税收专款补贴公共交通（配套组合拳）才能真正见效"
               ],
-              "answerIndex": 1,
-              "explanation": "区分不同收入群体弹性差异 + 指出“单一政策孤立实施的局限（in isolation）”并提出“财政税收反哺公共交通”的闭环条件，是政策类议论文冲击 TR 8.0–8.5 的王牌思辨模型。"
+              "answerIndex": 3,
+              "explanation": "涨价的效果取决于是否有替代方案。比较不同通勤者的选择，并说明公共交通如何配合价格政策。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "有人认为只要涨油价就能消除拥堵。用英语给出一个反例和一项配套措施。",
+            "model": "Higher prices may have little effect on commuters who have no alternative to driving. Expanding bus routes could give them a practical choice.",
+            "checks": [
+              "说明哪一群人不容易改变行为",
+              "措施与这个反例直接相关"
+            ]
+          }
         }
       ]
     },
@@ -512,7 +544,7 @@
       "lessons": [
         {
           "lessonId": "s4_m3_l1",
-          "title": "第5课：口语 8.0 母语级韵律感——意群切分（Chunking）、对比重音、语调起伏与自然习语点缀",
+          "title": "第5课：意群、重音与自然表达",
           "durationMinutes": 45,
           "skill": "speaking",
           "summary": "揭秘 Pronunciation 8.0 绝不是模仿播音腔，而是靠重音节奏、呼吸停顿、语调潜台词与不油腻的地道习语征服考官",
@@ -603,45 +635,53 @@
           "quiz": [
             {
               "qId": "s4_m3_l1_q1",
-              "question": "一位中国成年考生咬字清晰，但略带一点自然母语口音；他在回答时能熟练运用意群微停顿（Chunking）、实词重读与虚词弱读连滑，并用对比重音突显逻辑转折。根据雅思官方口语评分标准，他的 Pronunciation（发音项）完全有资格获得多少分？",
+              "question": "一位考生带有家乡口音，但能用意群和重音表达清楚。根据这些信息，能得出什么结论？",
               "options": [
-                "最高只能拿 6.0 分，因为只要听得出不是英美本土口音就不能上 7 分",
-                "完全可以冲击 8.0 分！官方 Pronunciation 8.0 明确允许偶现母语口音（只要毫不影响理解），核心加分点正是意群节奏、重音与语调等超音段韵律特征",
                 "只能拿 5.0 分",
-                "必须先背熟英国皇室 RP 腔才能上 7 分"
+                "必须先背熟英国皇室 RP 腔才能上 7 分",
+                "最高只能拿 6.0 分，因为只要听得出不是英美本土口音就不能上 7 分",
+                "可以肯定清晰表达的价值，无法仅凭有无口音判断具体分数。"
               ],
-              "answerIndex": 1,
-              "explanation": "唯有 Pronunciation 9.0 才近乎完全无母语痕迹，而 Band 8.0 官方描述明确指出 'can sustain appropriate rhythm, with flexible use of stress and intonation across long utterances; occasional mother-tongue accent has minimal effect on intelligibility'！"
+              "answerIndex": 3,
+              "explanation": "评价发音要看能否轻松理解、音段和韵律的控制等多方面表现。仅凭是否有口音不能定分。"
             },
             {
               "qId": "s4_m3_l1_q2",
               "question": "朗读句子 'Although working remotely saves commuting time, it can blur the boundary between office and home.' 时，最地道自然的意群切分（Chunking）位置在哪里？",
               "options": [
-                "Although working / remotely saves / commuting time it / can blur the / boundary between office / and home.",
-                "Although / working / remotely / saves / commuting / time...",
                 "Although working remotely / saves commuting time, / it can blur the boundary / between office and home.",
-                "全程憋一口气绝不停顿读到底"
+                "全程憋一口气绝不停顿读到底",
+                "Although working / remotely saves / commuting time it / can blur the / boundary between office / and home.",
+                "Although / working / remotely / saves / commuting / time..."
               ],
-              "answerIndex": 2,
-              "explanation": "意群切分必须顺应语法语义单元：动名词主语块（Although working remotely）/ 谓宾块（saves commuting time,）/ 主句动宾块（it can blur the boundary）/ 介词修饰块（between office and home），既方便说话者换气构思，又让考官听得毫不费力。"
+              "answerIndex": 0,
+              "explanation": "停顿要跟随意义边界。让步分句与主句的交界处通常适合停顿，别拆散固定搭配。"
             },
             {
               "qId": "s4_m3_l1_q3",
               "question": "在口语 Part 3 探讨“人工智能自动化对就业的利弊”时，下列哪一句的习语运用最地道自然、最受 8.0 考官青睐？",
               "options": [
+                "As the old Chinese saying goes, water can carry a boat and overturn a boat.",
                 "Every coin has two sides, AI is a piece of cake and rains cats and dogs on workers!",
                 "AI automation really cuts both ways: while it relieves workers from repetitive drudgery, rapid displacement could take a heavy toll on communities reliant on manufacturing.",
-                "AI is super duper cool and awesome, chill out bro!",
-                "As the old Chinese saying goes, water can carry a boat and overturn a boat."
+                "AI is super duper cool and awesome, chill out bro!"
               ],
-              "answerIndex": 1,
-              "explanation": "cuts both ways（是一把双刃剑）与 take a heavy toll on（对…造成沉重冲击/损耗）属于极度自然地道的母语高阶习语，与 Part 3 半正式思辨语境严丝合缝；A 堆砌陈旧死板俗语且搭配荒谬，C 过于轻佻俚俗。"
+              "answerIndex": 2,
+              "explanation": "cuts both ways 表示一件事有利也有弊。后面把两个方向都说清，习语才服务于内容。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "写一句对比居家与办公室的句子，用斜线标出自然停顿处，再读一遍，突出两个对比词。",
+            "model": "At home I can concentrate, / but in the office I can get feedback straight away.",
+            "checks": [
+              "停顿落在意思完整的位置",
+              "朗读时突出两个环境的区别"
+            ]
+          }
         },
         {
           "lessonId": "s4_m3_l2",
-          "title": "第6课：冲击 8.0 的最后一道防线——听说读写四科“语法零硬伤”终极审计清单",
+          "title": "第6课：校对主谓一致和修饰对象",
           "durationMinutes": 45,
           "skill": "grammar",
           "summary": "对标官方 GRA 8.0‘绝大多数句子完全无误’铁律，一次性清零中国高分考生最隐蔽的六大顽固语法硬伤",
@@ -724,39 +764,47 @@
               "qId": "s4_m3_l2_q1",
               "question": "请对下面四个句子进行 GRA 8.0“语法零硬伤审计”，选出唯一完全没有冠词、不可数名词、主谓一致或标点粘连错误的一句：",
               "options": [
+                "Faced with rising tuition fees, student debt levels have reached a record high.",
                 "The technology has changed the society, however, many old people feel lonely.",
-                "Many recent researches provide strong evidences that regular exercise improves mental health.",
                 "The rapid expansion of high-speed rail networks across inland provinces has stimulated regional tourism; however, ticket affordability remains a concern.",
-                "Faced with rising tuition fees, student debt levels have reached a record high."
+                "Many recent researches provide strong evidences that regular exercise improves mental health."
               ],
               "answerIndex": 2,
-              "explanation": "A 犯了泛指误加 the（technology / society）以及 `, however,` 逗号粘连双重错误；B 犯了不可数名词误加复数（researches / evidences）；D 犯了悬垂分词错误（student debt levels 债务水平不会亲自“面对学费上涨”，应为 students face...）；唯有 C 特指加 the（expansion of...）、长主语锁核单数（expansion... has stimulated）以及分号衔接 `; however,` 100% 严谨无瑕！"
+              "explanation": "主语中心词是 expansion。判断谓语单复数时，要跳过后面修饰它的介词短语。"
             },
             {
               "qId": "s4_m3_l2_q2",
               "question": "在检查下面这句话时：'Equipped with state-of-the-art laboratories, breakthroughs in gene therapy occurred frequently at the institute.' 你发现了什么隐蔽硬伤，应如何修正？",
               "options": [
-                "没有任何错误，句首过去分词非常高级，直接可得 8.5 分",
                 "存在“悬垂分词”主语错位硬伤——配备先进实验室的是“研究所/科学家”，而不是“突破（breakthroughs）”！应改为：Equipped with state-of-the-art laboratories, the institute achieved frequent breakthroughs in gene therapy.",
-                "把 laboratories 改成单数裸奔 laboratory",
-                "把逗号删掉"
+                "把逗号删掉",
+                "没有任何错误，句首过去分词非常高级，直接可得 8.5 分",
+                "把 laboratories 改成单数裸奔 laboratory"
               ],
-              "answerIndex": 1,
-              "explanation": "Equipped with... 的逻辑主语必须与逗号后的主句主语完全一致。突破（breakthroughs）本身不可能配备实验室，将主句主语调整为 the institute 立即实现句法逻辑满分闭合。"
+              "answerIndex": 0,
+              "explanation": "句首 Equipped with ... 的逻辑主语应当是拥有设备的研究人员或机构。不能把研究突破当作设备的使用者。"
             },
             {
               "qId": "s4_m3_l2_q3",
-              "question": "为什么冲击写作和口语 GRA 8.0 时，强烈建议在举泛指人群的例子时优先用“复数名词起步”（如 'When children enter primary school, they...' 而非 'When a child enters primary school...'）？",
+              "question": "描述一般现象时，使用复数主语 children 有什么好处？",
               "options": [
-                "因为英文不允许使用单数单词",
-                "复数泛指既无需纠结冠词 a/the 漏写，又免除了第三人称单数动词漏加 -s 的风险，还能自然用 they 指代，彻底避开单数泛指时 he or she 啰嗦或跨句跳变成 they 的代词漂移硬伤",
+                "可以自然地用 they 回指，谓语也不用加第三人称单数词尾。",
                 "因为复数单词字母多能凑字数",
-                "因为考官不喜欢 a 这个字母"
+                "因为考官不喜欢 a 这个字母",
+                "因为英文不允许使用单数单词"
               ],
-              "answerIndex": 1,
-              "explanation": "GRA 8.0 的核心决胜点是高无错率（error-free sentences）。采用复数泛指从源头上一次性规避了单数裸奔、三单动词漏 s 和跨句性别/单复数代词漂移三大高频失误源，是实战性价比最高的零硬伤技巧！"
+              "answerIndex": 0,
+              "explanation": "泛指多个个体时可以用复数。单数也成立，但要同时检查冠词、代词和第三人称单数动词。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "修正句子并保持原意。Equipped with a new sensor, accurate measurements were taken by the team.",
+            "model": "Equipped with a new sensor, the team took accurate measurements.",
+            "checks": [
+              "配有传感器的是团队或设备",
+              "主句明确交代动作和执行者"
+            ]
+          }
         }
       ]
     }

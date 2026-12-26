@@ -9,7 +9,7 @@
       "lessons": [
         {
           "lessonId": "s1_m1_l1",
-          "title": "第1课：40词长难句不再眼晕——长难句外科手术“括号剥离三步法”（上）",
+          "title": "第1课：把修饰语和句子主干分开",
           "durationMinutes": 45,
           "skill": "sentence",
           "summary": "看穿英文“主干极瘦、修饰极胖”的圣诞树构造，用“一圈连词、二打括号、三提主干”三步外科手术法，5秒拆穿任何40词以上的剑桥阅读长难句。",
@@ -108,43 +108,51 @@
               "qId": "s1_m1_l1_q1",
               "question": "请用“括号剥离三步法”找出下面这句 29 词学术长句的【真正主句主语 + 真谓语动词】：'The strict regulations imposed on chemical factories located near major rivers by the central government last year have dramatically improved local water quality.'",
               "options": [
-                "regulations + imposed",
-                "chemical factories + located",
+                "the central government + improved",
                 "The strict regulations + have improved",
-                "the central government + improved"
+                "chemical factories + located",
+                "regulations + imposed"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！来现场打括号：`The strict regulations (imposed on chemical factories) (located near major rivers) (by the central government) (last year) have (dramatically) improved local water quality.` 看到了吗？imposed 和 located 后面都紧跟介词短语且没有助动词，全是层层嵌套的过去分词后置定语挂件！刮掉所有括号后，裸露的核心主谓宾是：`The strict regulations have improved local water quality`（严格法规改善了当地水质）！"
+              "answerIndex": 1,
+              "explanation": "regulations 是主语，have improved 是谓语。imposed 和 located 引出的信息用于限定名词。"
             },
             {
               "qId": "s1_m1_l1_q2",
               "question": "分析长句：'While digital textbooks significantly reduce printing costs for universities, physical books annotated by hand still foster deeper long-term memory retention among students.' 作者在这句话里真正想强调的核心重点是什么？",
               "options": [
-                "电子教材能为大学大幅降低印刷成本",
+                "学生在课堂上不喜欢记笔记",
                 "大学应该全面取消纸质书改用电子教材",
                 "手写批注的纸质书依然能帮助学生形成更深层的长期记忆留存",
-                "学生在课堂上不喜欢记笔记"
+                "电子教材能为大学大幅降低印刷成本"
               ],
               "answerIndex": 2,
-              "explanation": "选 C！第一步圈出句首让步连词 `While`（尽管）并在逗号处切开：前半句“电子教材省成本”只是让步从句的次要铺垫（干扰项 A 就藏在这里！）；逗号后面的主句剥离括号 `(annotated by hand)` 和 `(among students)` 后，主干是 `physical books still foster deeper long-term memory retention`，这才是作者真正力挺的核心论点！"
+              "explanation": "while 从句先承认成本优势，主句再指出纸质书对长期记忆的帮助。"
             },
             {
               "qId": "s1_m1_l1_q3",
               "question": "在雅思阅读考场上做【段落标题匹配题（List of Headings）】时，遇到长达 45 词的总起长难句，最高效的阅读策略是？",
               "options": [
                 "把括号里的每一个生僻地名、年份和专有名词都在草稿纸上逐字翻译出来",
-                "快速给介词短语、分词和定语从句打上隐形括号跳读，第一时间锁定主句的“主 + 谓 + 宾/表”大方向",
                 "只看句末最后一个括号里的最后一个单词来猜整段意思",
-                "直接跳过所有超过 20 个词的长句不看"
+                "直接跳过所有超过 20 个词的长句不看",
+                "快速给介词短语、分词和定语从句打上隐形括号跳读，第一时间锁定主句的“主 + 谓 + 宾/表”大方向"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！段落大意题考的是宏观主旨（森林），而不是细枝末节（树叶）。用括号剥离法直接抓取主句主干，不仅能 5 秒锁定正选 Heading，还能完美免疫考官用括号里的局部例子捏造的“以偏概全”干扰项！"
+              "answerIndex": 3,
+              "explanation": "先确认主干用于缩小标题范围，再读限定和转折信息，检查标题是否能概括整段。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "去掉修饰成分，只写主干。The measures proposed by the council after the flood have reduced repair costs.",
+            "model": "The measures have reduced repair costs.",
+            "checks": [
+              "保留主语、谓语和宾语",
+              "没有把 proposed 当成谓语"
+            ]
+          }
         },
         {
           "lessonId": "s1_m1_l2",
-          "title": "第2课：硬骨头长难句拆解——倒装、强调、插入语与并列省略结构（下）",
+          "title": "第2课：倒装、强调与插入语",
           "durationMinutes": 45,
           "skill": "sentence",
           "summary": "攻克令无数考生卡壳的四大变异特殊句式（否定/Only部分倒装、It is...that强调句、双逗号/双破折号插入语、并列对称省略），既能秒懂C2阅读又能反哺8分写作。",
@@ -241,7 +249,7 @@
           "quiz": [
             {
               "qId": "s1_m1_l2_q1",
-              "question": "想在雅思大作文结尾段用【Only + 状语部分倒装】写出 8 分亮眼总结句：“只有通过投资农村教育，我们才能弥合城乡收入差距。”下列哪一句语法 100% 正确？",
+              "question": "想在雅思大作文结尾段用【Only + 状语部分倒装】写出 8 分亮眼总结句：“只有通过投资农村教育，我们才能弥合城乡收入差距。”下列哪一句语法 正确？",
               "options": [
                 "Only by investing in rural education we can narrow the urban-rural income gap.",
                 "Only by investing in rural education can we narrow the urban-rural income gap.",
@@ -249,7 +257,7 @@
                 "Only when can we invest in rural education we narrow the urban-rural income gap."
               ],
               "answerIndex": 1,
-              "explanation": "选 B！`Only + 介词短语状语（by investing in rural education）` 置于句首时，后面的主句必须发生部分倒装——把情态动词 `can` 提到主语 `we` 前面，变成 `can we narrow...`！A 项漏了倒装；C 项介词 by 后面误用了动词原形 invest；D 项错把从句倒装而主句没倒装。"
+              "explanation": "Only by 引出的方式状语放在句首，主句中情态动词 can 移到主语 we 前。"
             },
             {
               "qId": "s1_m1_l2_q2",
@@ -257,29 +265,37 @@
               "options": [
                 "20世纪中期以后，细菌感染的死亡率依然居高不下",
                 "在20世纪中期抗生素广泛普及之前，细菌感染的死亡率就已经大幅暴跌了",
-                "直到20世纪中期抗生素广泛普及之时，细菌感染的死亡率才急剧下降",
-                "抗生素导致了细菌感染死亡率的上升"
+                "抗生素导致了细菌感染死亡率的上升",
+                "直到20世纪中期抗生素广泛普及之时，细菌感染的死亡率才急剧下降"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！用两招瞬间破题：① 先跳过双逗号插入语 `, when antibiotics became widely available,`；② 识别出 `It was not until [20世纪中期] that [细菌感染死亡率暴跌 plummeted]` 强调句型——意思是20世纪中期之前死亡率很高，直到20世纪中期抗生素普及后才急剧下降！"
+              "answerIndex": 3,
+              "explanation": "It was not until ... that ... 强调变化开始的时间。句中说死亡率下降开始于抗生素得到广泛使用的时候。"
             },
             {
               "qId": "s1_m1_l2_q3",
               "question": "请跨过插入语并检查主谓一致，选出填入空格最准确的一项：'A balanced diet — together with seven hours of uninterrupted sleep and regular outdoor workouts — ___ essential for long-term cardiovascular health.'",
               "options": [
-                "are",
-                "is",
+                "were",
                 "being",
-                "were"
+                "are",
+                "is"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！看到双破折号 `— together with ... workouts —` 立刻施展“跨栏跳读法”直接跳过！双破折号前面真正的主句主语是单数名词短语 `A balanced diet`，陈述普遍科学事实用一般现在时单数谓语 `is`！"
+              "answerIndex": 3,
+              "explanation": "together with 引出的补充成分不改变主语的单复数。diet 是单数，故用 is。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "把句子改成以 Only after 开头。We noticed the mistake after we reread the report.",
+            "model": "Only after we reread the report did we notice the mistake.",
+            "checks": [
+              "倒装用在主句",
+              "did 后接动词原形"
+            ]
+          }
         },
         {
           "lessonId": "s1_m1_l3",
-          "title": "第3课：戒掉“中式流水句”——中英底层思维转换与无灵主语（Inanimate Subject）造句术",
+          "title": "第3课：灵活选择英语句子的主语",
           "durationMinutes": 45,
           "skill": "writing",
           "summary": "深度剖析中英文“意合人称流水句 vs 形合物称树状句”的底层基因差异，掌握无灵主语四大家族与静态名词化升格术，让写作一步跨越 6.0 分天花板。",
@@ -379,38 +395,46 @@
               "question": "想把中式大白话 'In the last thirty years, there were many tall buildings appearing in Shenzhen' 改造成最地道的雅思 8 分【时间作无灵主语】句式，应该选哪一项？",
               "options": [
                 "In the last thirty years, people built many tall buildings in Shenzhen, it changed a lot.",
-                "The past three decades have witnessed a dramatic mushrooming of skyscrapers in Shenzhen.",
                 "Last thirty years saw people can build many tall buildings in Shenzhen.",
+                "The past three decades have witnessed a dramatic mushrooming of skyscrapers in Shenzhen.",
                 "With thirty years develop, Shenzhen had many tall buildings."
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！完美套用无灵主语第一家族公式：`[延续到现在的时间段 The past three decades] + have witnessed（现在完成时！）+ [名词化巨变 a dramatic mushrooming of skyscrapers in Shenzhen]`。A 项是逗号拼接流水句；C 项 saw 后面直接跟了语法混乱的从句且缺冠词；D 项介词 With 后跟动词原形 develop 属于严重语法错误。"
+              "answerIndex": 2,
+              "explanation": "时间段可以作 witness 的主语。注意 decades 是复数，谓语用 have witnessed。"
             },
             {
               "qId": "s1_m1_l3_q2",
               "question": "运用“静态名词化 + 无灵主语赋能/剥夺公式”，哪一句最地道地升级了 'Because housing is too expensive, young couples cannot have a second child'？",
               "options": [
-                "Because expensive housing, so young couples do not born second child.",
-                "Prohibitive housing costs deter young couples from having a second child.",
+                "Expensive housing makes young couples are afraid of having a second child.",
                 "Housing is too expensive, young couples cannot have a second child.",
-                "Expensive housing makes young couples are afraid of having a second child."
+                "Because expensive housing, so young couples do not born second child.",
+                "Prohibitive housing costs deter young couples from having a second child."
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！把原因从句浓缩为挺拔的无灵主语 `Prohibitive housing costs`（令人望而却步的高昂住房成本），搭配精准学术词伙 `deter sb. from doing sth.`（阻止/打消某人做某事的念头），短短 11 个词却达到了考官范文级水准！A 项犯了 Because of 漏 of、双连词 so、born 词性误用三重错误；C 项是逗号拼接病句；D 项 makes 后多了真谓语 are。"
+              "answerIndex": 3,
+              "explanation": "deter someone from doing something 表示阻碍某人做某事。注意在 from 后使用动名词。"
             },
             {
               "qId": "s1_m1_l3_q3",
-              "question": "关于雅思学术大作文（Task 2）中的主语选择策略，下列说法最符合 8.0 分考官标准的是？",
+              "question": "写议论文时，哪种主语选择有助于读者理解动作和原因？",
               "options": [
                 "为了亲切感人，每一段都应该用 'We all know that...' 和 'You can imagine...' 来和考官拉家常",
-                "全篇 100% 绝对禁止出现任何表示人的词，连 children、commuters、employers 都不许写",
-                "摒弃空洞泛滥的 people / we / you，将约 70% 的无灵主语/动名词主语与 30% 的精准具体人群主语（如 low-income households、adolescents）有机结合",
-                "每句话越长越好，最好一句话写满 90 个词不打句号"
+                "每句话越长越好，最好一句话写满 90 个词不打句号",
+                "根据句意安排主语。描述责任时说清具体的人或机构，突出原因时也可以用事物作主语。",
+                "全篇 100% 绝对禁止出现任何表示人的词，连 children、commuters、employers 都不许写"
               ],
               "answerIndex": 2,
-              "explanation": "选 C！高分学术写作追求的是精准度（Precision）与句式多样性（Variety）。用客观的无灵主语和动名词主语挑起因果论证大梁，同时在涉及具体利益相关方时使用精准人群名词（而非笼统的 people），才是自然流畅的 8.0 分学术文风！"
+              "explanation": "需要点明行动者时就写人，需要突出原因或现象时可用事物作主语。没有固定比例。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "改写 People find it hard to commute because fares are high. 让票价作主语。",
+            "model": "High fares make it difficult for people to commute.",
+            "checks": [
+              "主语准确说出造成困难的因素",
+              "没有把“困难”说成完全不可能"
+            ]
+          }
         }
       ]
     },
@@ -420,7 +444,7 @@
       "lessons": [
         {
           "lessonId": "s1_m2_l1",
-          "title": "第4课：Part 1 送分题绝不丢分——数字、日期、电话、邮编、钱数与字母拼写零失误",
+          "title": "第4课：听清日期、金额和改口",
           "durationMinutes": 40,
           "skill": "listening",
           "summary": "攻克雅思听力 Part 1 信息填空六大基本功（十几与几十重音辨析、电话与英式邮编规律、五大易混字母肌肉反射、金额日期规范格式与修正陷阱），守住冲 8.5 分的零失误底线。",
@@ -517,15 +541,15 @@
           "quiz": [
             {
               "qId": "s1_m2_l1_q1",
-              "question": "在雅思听力 Part 1 题干要求 `Write ONE WORD AND/OR A NUMBER` 的情况下，录音最后确认入住日期为“十月二十二日”，预约时间为 `quarter to nine`，最稳妥零风险的填写方式是？",
+              "question": "日期和时间各填一格，均限 ONE WORD AND/OR A NUMBER。最终日期为十月二十二日，时间为 quarter to nine。以下哪一组正确？",
               "options": [
                 "22 Oct. / 9:15",
-                "the 22nd of October / 9:45",
                 "22 October / 8:45",
+                "the 22nd of October / 9:45",
                 "22th October / 8:15"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！一举避开三大死穴：① 月份绝不能缩写成 Oct.（排除 A）；② 字数限制最多“一个单词和/或一个数字”，写 the 22nd of October 变成了3个词+1个数字直接超字数零分（排除 B），且 22 的序数词是 22nd 不是 22th（排除 D），直接写 `22 October` 既合规又免除序数词后缀风险；③ `quarter to nine` 是差一刻九点 = `8:45`！"
+              "answerIndex": 1,
+              "explanation": "quarter to nine 指差一刻到九点。22 October 把日期写成一个数字和一个月份，符合本题限制。"
             },
             {
               "qId": "s1_m2_l1_q2",
@@ -533,25 +557,33 @@
               "options": [
                 "SUU1A 2GG / £fourty",
                 "SW1A 2JG / £40 (或 40 pounds，若写英文需拼为 forty)",
-                "SV1R 2GJ / £14",
-                "SW18 2JG / £fourteen"
+                "SW18 2JG / £fourteen",
+                "SV1R 2GJ / £14"
               ],
               "answerIndex": 1,
-              "explanation": "选 B！① `double-u` 是单个字母 `W`（不是两个 U 也不是 V）；`A` 读 `/eɪ/`；`J` 读 `/dʒeɪ/` 在前，`G` 读 `/dʒiː/` 在后，且 `SW1A 2JG` 严丝合缝匹配英式邮编结构！② “四十”写成阿拉伯数字 `£40` 最快最安全，若拼写单词千万记住是 `forty`（没有字母 u）！"
+              "explanation": "double-u 是字母 W 的名称。听写字母时要区分 J 和 G，四十拼作 forty。"
             },
             {
               "qId": "s1_m2_l1_q3",
               "question": "听到对话 —— 男：'So I'll book the hall for 50 guests on Wednesday.' 女：'Actually, three people cancelled this morning, and Wednesday is fully booked, so let's move it to Thursday.' 请问最终确认的人数和星期分别是？",
               "options": [
-                "50 / Wednesday",
-                "15 / Wednesday",
                 "47 / Thursday",
-                "53 / Thursday"
+                "53 / Thursday",
+                "15 / Wednesday",
+                "50 / Wednesday"
               ],
-              "answerIndex": 2,
-              "explanation": "选 C！抓准修正雷达词 `Actually`：原本说 50 位客人，但今天早上有 3 人取消了（50 - 3 = 47，雅思 Part 1 偶尔还会考这种极简加减换算！），且周三已满改到了周四 `Thursday`（注意拼写不要漏掉 u 和 r）！"
+              "answerIndex": 0,
+              "explanation": "原人数减去取消的三人，再根据最后一次确认把日期改为星期四。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用一句话确认预约，最终信息是 13 June、下午 2:45、费用 £40。把时间写成 quarter 的表达再读出来。",
+            "model": "Your appointment is at a quarter to three on the afternoon of 13 June, and the fee is forty pounds.",
+            "checks": [
+              "日期和费用没有遗漏",
+              "quarter to three 对应 2:45"
+            ]
+          }
         }
       ]
     },
@@ -561,7 +593,7 @@
       "lessons": [
         {
           "lessonId": "s1_m3_l1",
-          "title": "第5课：看透老外写文章的“套路”——西方学术英语段落基因（Topic → Support → Example → Wrap-up）",
+          "title": "第5课：抓住段落主旨并补足解释",
           "durationMinutes": 40,
           "skill": "reading",
           "summary": "破译英美学术英语“开门见山直线演绎”的段落构造基因，识破“假总起句+段中转折”考官套路，并掌握四大逻辑路标词雷达，实现阅读提速与写作谋篇双丰收。",
@@ -660,43 +692,51 @@
               "qId": "s1_m3_l1_q1",
               "question": "阅读某段开头两句：'At first glance, building wider motorways appears to be the most straightforward cure for urban traffic jams. Nevertheless, transport economists have repeatedly observed a phenomenon known as induced demand, whereby extra lanes quickly attract more drivers until congestion returns to previous levels.' 请问该段的真正核心主旨（Heading）是什么？",
               "options": [
-                "拓宽高速公路是解决城市交通拥堵最直接有效的良方",
+                "城市居民越来越讨厌开车出行",
                 "为什么单纯拓宽道路在长期来看无法真正消除交通拥堵（诱发需求效应）",
                 "交通经济学家如何设计新型高速公路收费站",
-                "城市居民越来越讨厌开车出行"
+                "拓宽高速公路是解决城市交通拥堵最直接有效的良方"
               ],
               "answerIndex": 1,
-              "explanation": "选 B！第一句以典型表象靶子词 `At first glance ... appears to be...` 开头，千万别上当选 A！第二句强转折词 `Nevertheless`（然而）一锤定音亮出真主旨：额外车道会诱发更多司机上路，使拥堵迅速回到原状——即单纯拓宽马路治标不治本！"
+              "explanation": "段落先描述短期改善，随后指出车流量回升。合适的标题应解释长期效果为何有限。"
             },
             {
               "qId": "s1_m3_l1_q2",
               "question": "在雅思听力 Part 4 讲座或学术阅读中，当作者刚说完一个高难概念，紧接着说出路标词 `'namely'` 或 `'in other words'` 时，意味着接下来会出现什么内容？",
               "options": [
-                "作者准备彻底推翻刚才说的观点，转而批评反对派",
                 "作者要用更具体直白的大白话对刚才的难词进行同义解释或点明具体对象（高频出题答案区！）",
-                "作者已经讲完了整篇文章，正在向听众道别",
-                "只是一句无关紧要的寒暄废话，可以直接跳过不听"
+                "作者准备彻底推翻刚才说的观点，转而批评反对派",
+                "只是一句无关紧要的寒暄废话，可以直接跳过不听",
+                "作者已经讲完了整篇文章，正在向听众道别"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！`namely`（即、也就是）和 `in other words / that is to say`（换言之）是听说两科含金量极高的“同义重述路标词”。考官最喜欢把题目设成对难词的提问，而把标准答案直接放在 namely 或 in other words 后面！"
+              "answerIndex": 0,
+              "explanation": "namely 常引出具体对象，in other words 常引出换一种说法。听到后可核对它与前文的关系。"
             },
             {
               "qId": "s1_m3_l1_q3",
               "question": "按照西方学术段落 T-S-E-W 四步黄金基因写大作文主体段时，写完首句 Topic Sentence（如 'Remote work significantly enhances employee retention.'）之后，紧接着第二句最应该写什么？",
               "options": [
-                "突然换一个完全无关的话题，改谈“人工智能会导致工厂工人失业”",
                 "Supporting Explanation（原理解释）：推导“为什么/如何”提升留存率（如省去漫长通勤并赋予员工自主安排家庭照顾的灵活性，从而大幅降低职业倦怠）",
-                "把第一句话一字不差再抄写一遍凑字数",
-                "用第一人称大喊口号 'So let us all work from home starting tomorrow!'"
+                "突然换一个完全无关的话题，改谈“人工智能会导致工厂工人失业”",
+                "用第一人称大喊口号 'So let us all work from home starting tomorrow!'",
+                "把第一句话一字不差再抄写一遍凑字数"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！亮出 Topic Sentence 只是签下了契约，紧接着的 Supporting Explanation 必须回答读者心中的 'Why / How?'，把“远程办公 → 免除通勤与兼顾家庭 → 降低倦怠提升满意度 → 留住人才”的因果链条严密扣上，随后再接具体企业实例（Example），就能成就无懈可击的 8 分段落！"
+              "answerIndex": 0,
+              "explanation": "主题句给出主张，接下来要说明原因。例如节省通勤时间如何让员工更容易兼顾家庭。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "为这句主题句补两句支持细节。Flexible hours can help firms retain staff.",
+            "model": "Parents can start work after the school run. This makes it easier for them to stay in the same job when their childcare needs change.",
+            "checks": [
+              "给出一个具体情境",
+              "解释这个情境为什么能减少离职"
+            ]
+          }
         },
         {
           "lessonId": "s1_m3_l2",
-          "title": "第6课：为什么每个词都认识却读不懂？——熟词僻义排雷与高频词伙（Collocations）思维建立",
+          "title": "第6课：熟词在学术语境中的含义",
           "durationMinutes": 40,
           "skill": "vocabulary",
           "summary": "一次性扫清雅思听读最高频 24 个致命“熟词僻义”雷区，完成从“背散装单字”到“按四大黄金词伙结构整块输入输出”的认知跃迁。",
@@ -795,25 +835,25 @@
               "qId": "s1_m3_l2_q1",
               "question": "请准确翻译下面这句密集包含 4 个雅思高频熟词僻义的剑桥阅读句：'The study conducted across sixty healthy subjects revealed that exposure to fine dust emitted by nearby manufacturing plants can severely compromise respiratory health.'",
               "options": [
-                "跨越六十门健康科目的研究表明，暴露在附近制造植物发出的好灰尘中能够促进呼吸健康妥协",
                 "针对60名健康实验受试者开展的研究表明，暴露在附近制造工厂排放的微小粉尘中会严重损害呼吸系统健康",
-                "60位健康主题专家在工厂屏幕前对呼吸健康做出了罚款妥协",
-                "六十个健康项目预测，种植绿色植物能彻底消除工业粉尘"
+                "跨越六十门健康科目的研究表明，暴露在附近制造植物发出的好灰尘中能够促进呼吸健康妥协",
+                "六十个健康项目预测，种植绿色植物能彻底消除工业粉尘",
+                "60位健康主题专家在工厂屏幕前对呼吸健康做出了罚款妥协"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！四颗熟词地雷一次性精准拆除：① `healthy subjects` = 健康实验受试者/研究对象（绝不是科目！）；② `fine dust` = 微小粉尘颗粒（绝不是好灰尘！）；③ `manufacturing plants` = 制造工厂（绝不是植物！）；④ `compromise respiratory health` = 损害/危及呼吸系统健康（绝不是妥协！）！"
+              "answerIndex": 0,
+              "explanation": "subjects 在研究中指受试者，fine 在 dust 前表示颗粒细小，plants 在这里指工厂。"
             },
             {
               "qId": "s1_m3_l2_q2",
               "question": "在雅思小作文（Task 1）和学术阅读中极高频出现的句子：'Solar power currently accounts for 18% of total electricity, and this figure is projected to double by 2035.' 句中 `accounts for` 和 `is projected to` 的准确意思分别是？",
               "options": [
                 "开设银行账户 / 正在立项做工程",
+                "解释……的错误 / 被迫屈服于……",
                 "占（……比例） / 预计将……",
-                "为……报销账单 / 被投影到屏幕上",
-                "解释……的错误 / 被迫屈服于……"
+                "为……报销账单 / 被投影到屏幕上"
               ],
-              "answerIndex": 1,
-              "explanation": "选 B！这两个词伙是雅思图表作文（Task 1）出场率最高的一对黄金搭档：`account for + 百分比` 表示“占……份额/比例”；`be projected to do`（project 作动词的被动）表示“预计/预测在未来将……”，比单调的 will 高级地道得多！"
+              "answerIndex": 2,
+              "explanation": "account for 接比例。be projected to 用于预测，应与已发生的变化区别开。"
             },
             {
               "qId": "s1_m3_l2_q3",
@@ -825,9 +865,17 @@
                 "do a crime / give heavy pressure / make the wealth gap small"
               ],
               "answerIndex": 2,
-              "explanation": "选 C！`acquire specialized knowledge`（获取专业知识）、`commit an offence / crime`（违法/犯罪）、`alleviate poverty`（缓解贫困）全是无懈可击的母语原配词伙！其他三项均含有典型的中式逐字直译搭配硬伤。"
+              "explanation": "acquire knowledge、commit an offence、alleviate poverty 是常见动宾搭配。先用自然的组合表达清楚。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用两句英文概括数据。2020 年火车出行占 20%，预计 2030 年占 35%。",
+            "model": "Rail accounted for 20% of journeys in 2020. Its share is projected to reach 35% in 2030.",
+            "checks": [
+              "区分实际记录与预测",
+              "写清占比的分母和年份"
+            ]
+          }
         }
       ]
     }

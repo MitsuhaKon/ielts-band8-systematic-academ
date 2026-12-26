@@ -9,7 +9,7 @@
       "lessons": [
         {
           "lessonId": "s3_m1_l1",
-          "title": "第1课：看穿剑桥出题人底牌——雅思六大类同义替换（Paraphrasing）全景解剖",
+          "title": "第1课：同义改写中保留因果和程度",
           "durationMinutes": 45,
           "skill": "vocabulary",
           "summary": "系统拆解剑桥雅思真题六大类同义替换底层手法，打通听力阅读 8.5 分识别雷达与写作口语 7.5 分高阶改写能力。",
@@ -108,37 +108,45 @@
                 "The researchers refused to disclose how the budget was allocated."
               ],
               "answerIndex": 1,
-              "explanation": "完美体现了三重同义替换：project ↔ initiative（项目/倡议），inadequate funding ↔ chronic underfunding（资金不足），failed due to ↔ ultimately led to the collapse of（因果语序倒置：A 因 B 失败 ↔ B 最终导致 A 夭折）。"
+              "explanation": "underfunding 指资金不足。把原因放在主语位置并用 led to 连接结果，因果方向保持一致。"
             },
             {
               "qId": "s3_m1_l1_q2",
               "question": "当你在听力题干上看到抽象总称词 'citrus fruits'（柑橘类水果）或 'print media'（纸媒）时，审题预判最科学的动作是什么？",
               "options": [
                 "死死等待录音里原封不动念出 citrus fruits 这两个单词",
-                "只关注句子里的介词和冠词",
                 "立刻激活“上下义词雷达”，准备捕捉录音中出现的 oranges, lemons 或 newspapers, magazines 等具体实例",
-                "直接跳过不看，等录音放完了再凭印象猜"
+                "直接跳过不看，等录音放完了再凭印象猜",
+                "只关注句子里的介词和冠词"
               ],
-              "answerIndex": 2,
-              "explanation": "上下义词（抽象总称 ↔ 具体下属实例）是剑桥听力和阅读最高频的隐蔽替换之一，提前预判具体成员词能让你在录音一闪而过时瞬间锁定答案。"
+              "answerIndex": 1,
+              "explanation": "上位词代表一类事物。oranges 和 lemons 可对应 citrus fruits，但要继续听清题目要求的具体对象。"
             },
             {
               "qId": "s3_m1_l1_q3",
               "question": "阅读原文写道：'Critics argue that the new regulation is anything but effective in curbing emissions.' 请问评论家对该新规的真实态度是什么？",
               "options": [
-                "认为新规在减排方面非常有效",
+                "原文未提及评论家对新规效果的看法",
                 "认为新规除了减排之外其他方面都有效",
-                "认为新规在控制排放方面根本无效（完全不奏效）",
-                "原文未提及评论家对新规效果的看法"
+                "认为新规在减排方面非常有效",
+                "认为新规在控制排放方面根本无效（完全不奏效）"
               ],
-              "answerIndex": 2,
-              "explanation": "高频习语 'anything but + 形容词' 意为“根本不、绝非（far from / not at all）”，千万不能字面误译成“除了……什么都行”！anything but effective = completely ineffective（完全无效）。"
+              "answerIndex": 3,
+              "explanation": "注意否定和程度词修饰的是哪一部分。不能因为出现 effective 就断定说话人支持新规。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "把 The scheme failed because it lacked funding. 改写为以 A lack of 开头的句子。",
+            "model": "A lack of funding led to the failure of the scheme.",
+            "checks": [
+              "保留资金不足这一原因",
+              "没有把失败弱化为推迟"
+            ]
+          }
         },
         {
           "lessonId": "s3_m1_l2",
-          "title": "第2课：听力最难啃的骨头——Part 3 学术研讨多人态度交锋与长选项“划主干”秒杀法",
+          "title": "第2课：识别研讨中的保留和反对",
           "durationMinutes": 45,
           "skill": "listening",
           "summary": "攻克听力 Part 3 三人学术对话的角色混淆、英式委婉反驳暗语与超长单选题读不完题三大痛点。",
@@ -227,42 +235,50 @@
               "question": "在听力 Part 3 中，男生提议采用某种统计模型，女生回答：'Well, I see where you're coming from, though wouldn't that require data we don't actually have?' 请问女生的真实态度是？",
               "options": [
                 "完全赞同男生的模型，并主动提出去收集数据",
-                "礼貌但明确地否决该模型，认为缺乏所需数据支撑不具可行性",
                 "表示自己没听懂男生的意思，请求导师解释",
+                "礼貌但明确地否决该模型，认为缺乏所需数据支撑不具可行性",
                 "认为目前数据太多，需要删减一部分"
               ],
-              "answerIndex": 1,
-              "explanation": "'I see where you're coming from, though...' 是最典型的英式学术委婉否定结构，紧接着用反问句 'wouldn't that require data we don't actually have?' 一针见血指出缺乏数据无法实施。"
+              "answerIndex": 2,
+              "explanation": "女生问模型是否需要他们并不具备的数据，质疑的是方案可行性。礼貌开头不等于同意。"
             },
             {
               "qId": "s3_m1_l2_q2",
               "question": "面对一道超长单选题的三个选项，以下哪种“30秒划主干”操作最符合 8.0 分高手的审题习惯？",
               "options": [
-                "把三个选项里的所有冠词 the、介词 of 和重复出现的题干主语全部画上横线",
+                "只在旁边把三个选项完整翻译成工整的中文长句",
                 "不划任何词，试图凭瞬时记忆把三个完整长句背下来",
-                "快速跳过共同背景修饰语，只圈出每项独一无二的『核心极性词 + 差异宾语』（如 too costly / lacked control group / outdated equipment）",
-                "只在旁边把三个选项完整翻译成工整的中文长句"
+                "把三个选项里的所有冠词 the、介词 of 和重复出现的题干主语全部画上横线",
+                "快速跳过共同背景修饰语，只圈出每项独一无二的『核心极性词 + 差异宾语』（如 too costly / lacked control group / outdated equipment）"
               ],
-              "answerIndex": 2,
-              "explanation": "砍掉冗余共同背景、仅保留能区分 A/B/C 的核心差异谓宾/极性词，能把视觉负担压缩 80%，让你在听音时拥有充足脑力识别同义替换。"
+              "answerIndex": 3,
+              "explanation": "快速划出选项的不同点可以减轻听辨负担，同时保留否定词和比较对象。"
             },
             {
               "qId": "s3_m1_l2_q3",
               "question": "在 Part 3 的“论文各部分（25-30题）与修改行动（A-G框）配对题”中，最科学的审题时间分配策略是什么？",
               "options": [
                 "把 30 秒全用来背诵 25-30 题的章节标题顺序，完全不看 A-G 框",
-                "快速扫一眼 25-30 的定位名词后，把 80% 审题精力用来吃透 A-G 选项框并标注两字核心动作，因为 25-30 按顺序读出原词而 A-G 会被深度同义替换",
-                "先从第 30 题倒着往第 25 题听",
-                "凡是听到 A-G 框里的原词就立刻选上"
+                "浏览题号对应的定位词，再比较备选行动的差异，听清每项最后达成的一致意见。",
+                "凡是听到 A-G 框里的原词就立刻选上",
+                "先从第 30 题倒着往第 25 题听"
               ],
               "answerIndex": 1,
-              "explanation": "配对题中题号 25-30 严格遵循录音出场顺序且多为原词定位锚点，真正的难点在于选项框 A-G 乱序且高度同义改写，因此提前简化标记 A-G 框是破局关键。"
+              "explanation": "先熟悉待匹配的行动，再听每个部分被建议如何修改。留意后面是否有人推翻原建议。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "同伴提议采访一百人，但你们只剩三天。用两句话委婉表达保留并提出替代方案。",
+            "model": "I like the idea of interviewing residents, but can we really reach a hundred people in three days? Perhaps we could start with a small pilot.",
+            "checks": [
+              "肯定提案中的具体可取之处",
+              "明确指出限制并给替代方案"
+            ]
+          }
         },
         {
           "lessonId": "s3_m1_l3",
-          "title": "第3课：一气呵成拿下学术讲座——Part 4 路标词追踪术与语料库 1.25x 倍速精听法",
+          "title": "第3课：跟上讲座信号词与填空",
           "durationMinutes": 45,
           "skill": "listening",
           "summary": "掌握听力 Part 4 无间断 10 题的学术路标词导航系统、答案声学预兆以及王陆语料库 1.25 倍速听写训练闭环。",
@@ -345,13 +361,13 @@
               "qId": "s3_m1_l3_q1",
               "question": "做听力 Part 4 笔记填空题时，你正在等待第 34 题的答案，突然听到教授念出了第 35 题前面的定位词和小标题。此时最正确的考场反应是什么？",
               "options": [
+                "先跟上第 35 题并标记漏听的题。有时间时再回看空题。",
                 "努力回忆刚才教授前两句说了什么，不填出第 34 题绝不往下看",
-                "立刻在 0.1 秒内放弃第 34 题（留待最后凭常识猜一个名词），视线瞬间锁定第 35 题紧跟教授节奏",
                 "直接跳到第 40 题从后往前看",
                 "把第 35 题听到的词填进第 34 题的空里"
               ],
-              "answerIndex": 1,
-              "explanation": "这就是“双题并看、断尾止损”铁律！哪怕单科目标是 8.5 分也有 2-3 题容错，果断放弃已滑过的第 34 题才能稳稳拿满后面的 35-40 六道题。"
+              "answerIndex": 0,
+              "explanation": "已经听到下一题线索时，先跟上当前内容。等有检查时间再处理空题。"
             },
             {
               "qId": "s3_m1_l3_q2",
@@ -359,25 +375,33 @@
               "options": [
                 "barrier（单数可数名词）",
                 "obstacle（元音音素开头的单数名词）",
-                "shield（单数可数名词）",
-                "barriers（复数名词）或 protect（动词原形）"
+                "barriers（复数名词）或 protect（动词原形）",
+                "shield（单数可数名词）"
               ],
-              "answerIndex": 3,
-              "explanation": "空格前有不定冠词加形容词 'an effective ____'（注意 an 是因为紧挨着的 effective 以元音音素开头，但冠词 an 依然决定了中心名词必须是**单数可数名词**！），因此复数 barriers 和动词 protect 语法上 100% 排除。"
+              "answerIndex": 2,
+              "explanation": "冠词和后面的介词能帮助限定中心词的词性和单复数。预判之后还要根据录音核实拼写。"
             },
             {
               "qId": "s3_m1_l3_q3",
               "question": "在学术讲座中，教授说：'Early solar cells were prohibitively expensive. By contrast, perovskite panels stand out for their ____.' 这里的 'By contrast' 给了我们什么关键破题提示？",
               "options": [
                 "教授准备结束整场讲座了",
-                "空格处应该照抄前面的 expensive",
-                "强对比路标信号！前句说旧电池“贵得离谱”，转折后新面板突出的优点必然指向“低成本/廉价/经济实惠（如 affordability / low cost）”方向",
-                "后面的内容只是无关紧要的举例，不会出答案"
+                "前面在讲成本，接下来可能是价格优势。继续听，确认具体名词和拼写。",
+                "后面的内容只是无关紧要的举例，不会出答案",
+                "空格处应该照抄前面的 expensive"
               ],
-              "answerIndex": 2,
-              "explanation": "'By contrast / Conversely' 是核心反差路标词，不仅提示答案即将出现，还能帮你通过前句的 prohibitively expensive 反向预判出空格必为“便宜、可负担性”语义场词汇。"
+              "answerIndex": 1,
+              "explanation": "对比词说明两者的属性有差异。听到它可以留意成本相关表达，但仍要按录音作答。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "把笔记改写成两句讲座摘要。旧方案价格高，新方案便宜但需要定期维护。",
+            "model": "The original system was expensive to install. By contrast, the newer model is affordable, although it needs regular maintenance.",
+            "checks": [
+              "比较的是同一种成本",
+              "保留新方案的缺点"
+            ]
+          }
         }
       ]
     },
@@ -387,7 +411,7 @@
       "lessons": [
         {
           "lessonId": "s3_m2_l1",
-          "title": "第4课：攻克阅读两大“时间黑洞”——List of Headings 去伪存真法与段落信息匹配题破局",
+          "title": "第4课：区分主旨和局部细节",
           "durationMinutes": 50,
           "skill": "reading",
           "summary": "彻底驯服雅思阅读最耗时、最易连环错的 List of Headings 段落主旨题与 Which paragraph contains 断子绝孙匹配题。",
@@ -470,39 +494,47 @@
               "qId": "s3_m2_l1_q1",
               "question": "某段文章第一句写：'At first glance, automated warehouses appear to eliminate human labour altogether.' 第二句写：'In practice, however, they have generated an entirely new tier of high-skilled maintenance and logistics roles.' 以下哪个最可能是该段的正确 Heading？",
               "options": [
-                "The complete disappearance of warehouse workers（仓库工人的彻底消失）",
-                "How automation reshapes rather than destroys employment（自动化如何重塑而非摧毁就业）",
+                "Why companies refuse to invest in warehouse robots（企业为何拒绝投资仓库机器人）",
                 "A history of early industrial machinery（早期工业机械史）",
-                "Why companies refuse to invest in warehouse robots（企业为何拒绝投资仓库机器人）"
+                "The complete disappearance of warehouse workers（仓库工人的彻底消失）",
+                "How automation reshapes rather than destroys employment（自动化如何重塑而非摧毁就业）"
               ],
-              "answerIndex": 1,
-              "explanation": "第一句 'At first glance... appear to...' 是典型的“欲扬先抑假靶子句”（选A就中了首句陷阱！），第二句 'In practice, however...' 才是统领全段的真主旨：自动化并未消灭就业，而是催生了高技能新岗位（重塑就业）。"
+              "answerIndex": 3,
+              "explanation": "转折之后的内容强调工作类型发生变化。标题应覆盖段落的整体结论，不能只抓住最初的担忧。"
             },
             {
               "qId": "s3_m2_l1_q2",
               "question": "当一篇阅读文章由【14-18题：Which paragraph contains 段落信息匹配】+【19-22题：人名观点配对】+【23-26题：Summary 填空】组成时，效率最高的做题顺序是？",
               "options": [
-                "严格按题号 14 → 26 一题接一题往下做，找不着第 14 题绝不做第 15 题",
-                "先花 15 秒扫读 14-18 抽象题干留印象并圈出全文大写人名 → 优先攻克定位极快的 19-26 人名与填空题（途中顺带勾出已遇见的段落匹配） → 最后定点收尾剩余的 1-2 道段落匹配题",
+                "全部盲猜完直接跳去第三篇",
                 "先把整篇 950 词文章逐字翻译成中文，再开始看题目",
-                "全部盲猜完直接跳去第三篇"
+                "严格按题号 14 → 26 一题接一题往下做，找不着第 14 题绝不做第 15 题",
+                "先花 15 秒扫读 14-18 抽象题干留印象并圈出全文大写人名 → 优先攻克定位极快的 19-26 人名与填空题（途中顺带勾出已遇见的段落匹配） → 最后定点收尾剩余的 1-2 道段落匹配题"
               ],
-              "answerIndex": 1,
-              "explanation": "“置后顺带破案法”能把原本要反复通读 4 遍文章的乱序段落匹配题，转化为做细节题途中的顺手收获，单篇至少节省 7~8 分钟。"
+              "answerIndex": 3,
+              "explanation": "先定位明显的人名和细节有助于熟悉篇章。再回到匹配题，注意有的题允许重复选段。"
             },
             {
               "qId": "s3_m2_l1_q3",
               "question": "段落信息匹配题题干为：'a mention of a widespread public misconception regarding shark behaviour'。你去原文快速定位时，最应该捕捉哪类具象信号词？",
               "options": [
-                "百分比和年份数字（如 1998, 45%）",
-                "未来的预测词（如 in the coming decades, will likely）",
                 "表示大众旧观念或错误迷思的词伙（如 Contrary to popular belief / Many people falsely assume / the Hollywood myth that...）",
-                "研究经费与赞助商名称"
+                "研究经费与赞助商名称",
+                "未来的预测词（如 in the coming decades, will likely）",
+                "百分比和年份数字（如 1998, 45%）"
               ],
-              "answerIndex": 2,
-              "explanation": "反向具象脑补：抽象题干 'a widespread public misconception'（普遍的大众误解）在原文中最经典的落脚词伙就是 'Contrary to popular belief / myth / falsely assume / once thought'。"
+              "answerIndex": 0,
+              "explanation": "misconception 往往对应大众看法与研究结论的反差。找到 belief 一类线索后要继续读作者如何纠正它。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "给这段文字拟一个不超过八词的英文标题。A tool now sorts parcels automatically. Staff spend less time sorting and more time resolving delivery problems.",
+            "model": "How automation changes the work of staff",
+            "checks": [
+              "概括了岗位任务变化",
+              "没有把变化写成岗位消失"
+            ]
+          }
         }
       ]
     },
@@ -512,7 +544,7 @@
       "lessons": [
         {
           "lessonId": "s3_m3_l1",
-          "title": "第5课：写作 7.5 分水岭（上）：TR 让步反驳段（Concession & Rebuttal）与 CC 隐性衔接术",
+          "title": "第5课：让步、反驳与指代衔接",
           "durationMinutes": 50,
           "skill": "writing",
           "summary": "掌握考官最青睐的“先退一步再一剑封喉”让步反驳论证段，并用指代衔接链彻底戒掉机械生硬的模板连接词。",
@@ -595,13 +627,13 @@
               "qId": "s3_m3_l1_q1",
               "question": "在一篇主张“博物馆应当免费开放”的大作文中，以下哪一组“让步-反驳”逻辑最严密、最符合 TR 7.5+ 标准？",
               "options": [
-                "博物馆免费没有任何缺点，收费的博物馆全都是为了赚钱的黑心机构。",
                 "诚然，收取门票能为场馆日常修缮和安保提供直接资金，缓解财政压力（让步）；然而，这一做法忽视了门票门槛会将低收入家庭拒之门外，违背公共文化教育的初衷，且运营缺口完全可通过政府拨款与文创周边弥补（反驳）。",
+                "博物馆免费没有任何缺点，收费的博物馆全都是为了赚钱的黑心机构。",
                 "首先，收费能带来几百万收入，还能限制人流保护文物，还能提升展览质量；不过我还是觉得免费好。",
                 "有人喜欢免费，有人喜欢收费，公说公有理婆说婆有理，很难说哪个好。"
               ],
-              "answerIndex": 1,
-              "explanation": "选项 B 先客观承认“门票补贴维护经费”这一反方合理点（35%篇幅），随后精准指出其“剥夺低收入群体受教育机会”的社会代价并给出“财政拨款+文创收入”的替代解，借力打力无懈可击。选项A绝对化武断，选项C让步过猛自毁立场，选项D和稀泥无明确立场。"
+              "answerIndex": 0,
+              "explanation": "先承认门票带来的经费，再说明低收入者可能被排除，最后给出替代资金来源，论证更完整。"
             },
             {
               "qId": "s3_m3_l1_q2",
@@ -613,25 +645,33 @@
                 "In a nutshell, it is a double-edged sword."
               ],
               "answerIndex": 2,
-              "explanation": "'This flexible arrangement'（这种灵活的工作安排）将前句整个“允许员工每周居家办公三天”的事实优雅打包浓缩为新主语，零机械连接词却衔接得天衣无缝。"
+              "explanation": "This flexible arrangement 概括了前一句的工作安排，让下一句可以直接讲这种安排的效果。"
             },
             {
               "qId": "s3_m3_l1_q3",
-              "question": "关于雅思大作文中的连接词使用，以下哪项符合官方 CC 7.5~8.0 的审美标准？",
+              "question": "怎样使相邻句子衔接自然？",
               "options": [
                 "全文 13 句话，每句话句首都必须放一个长长的过渡副词短语，越多分越高",
-                "彻底戒除 Besides / What's more 等口语词与 1-2-3 机械报数，以『This/Such+概括名词 / Doing so』指代链为主，仅在真正转折或大层次切换时克制点缀逻辑词",
+                "结尾段必须用 Last but not least 或 In a word 开头",
                 "完全不分段，把 280 个词写成一整块大段落",
-                "结尾段必须用 Last but not least 或 In a word 开头"
+                "让指代关系清楚，使用符合语义的连接词，并借助关键词和句子结构衔接。"
               ],
-              "answerIndex": 1,
-              "explanation": "高分 CC 追求的是“隐性指代链为主、显性连接词克制精准为辅”的自然流动感，过度堆砌句首连接副词或使用口语过渡词都会被判为 Mechanical / Informal。"
+              "answerIndex": 3,
+              "explanation": "选连接词要看实际逻辑。可以通过指代、重复关键词和句间关系衔接，没有必须使用的连接词清单。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "针对“公共博物馆应收门票”写三句。先承认好处，再指出局限并给替代方案。",
+            "model": "Ticket sales help pay for repairs. Yet even a modest charge can deter families on low incomes. A voluntary donation scheme could raise funds without excluding these visitors.",
+            "checks": [
+              "让步和反驳针对同一项政策",
+              "these 等指代可以找到明确对象"
+            ]
+          }
         },
         {
           "lessonId": "s3_m3_l2",
-          "title": "第6课：写作 7.5 分水岭（下）：LR AWL 学术词伙替换矩阵与 GRA 高分句式四剑客",
+          "title": "第6课：准确搭配与句式变化",
           "durationMinutes": 50,
           "skill": "writing",
           "summary": "用精准地道的 AWL 学术词伙替换口水词，并在全文科学排布四大高分复合句式，稳稳锁定 LR 与 GRA 7.5+。",
@@ -719,39 +759,47 @@
               "qId": "s3_m3_l2_q1",
               "question": "想把口水句 'High housing prices are very bad for young people's mental health' 升格为 LR 7.5+ 学术表达，以下哪句最地道准确？",
               "options": [
-                "Soaring housing prices exert a detrimental impact on young adults' psychological well-being.",
                 "Tall house money extinguishes young kids' brain health.",
                 "What's more, expensive houses do big badness to youth.",
-                "High housing prices are a double-edged sword for good and bad."
+                "High housing prices are a double-edged sword for good and bad.",
+                "Soaring housing prices exert a detrimental impact on young adults' psychological well-being."
               ],
-              "answerIndex": 0,
-              "explanation": "选项 A 采用了三组极度纯正的学术词伙：soaring housing prices（飙升的房价）、exert a detrimental impact on（产生不利影响）、psychological well-being（心理健康）。选项 B 属于生搬硬套词典词导致搭配错乱。"
+              "answerIndex": 3,
+              "explanation": "住房价格上涨对应 rising housing prices，描述影响还要说清楚受影响的人群。优先选准确而自然的搭配。"
             },
             {
               "qId": "s3_m3_l2_q2",
               "question": "请找出以下四个句子中，语法**完全正确**且符合 GRA 8.0 规范的一句：",
               "options": [
                 "Public libraries provide free digital access, thereby bridged the information gap.",
-                "Many employees check work emails late at night, which severely disrupt their sleep quality.",
+                "Only governments can they solve this global crisis.",
                 "Only by enforcing stricter emission standards can authorities curb urban smog effectively.",
-                "Only governments can they solve this global crisis."
+                "Many employees check work emails late at night, which severely disrupt their sleep quality."
               ],
               "answerIndex": 2,
-              "explanation": "选项 C 中 'Only + 方式状语 by enforcing...' 置于句首，主句精准采用部分倒装 'can authorities curb...'，满分无瑕！选项 A 应为 thereby bridging（主动现在分词）；选项 B 中 which 指代前句整件事，谓语必须用单数 disrupts；选项 D 中 Only 修饰主语 governments，不倒装且多出了赘余代词 they。"
+              "explanation": "Only by ... 在句首强调方式，主句用 can authorities curb 的语序。"
             },
             {
               "qId": "s3_m3_l2_q3",
-              "question": "关于大作文 GRA（语法广度与准确度）冲 7.5~8.0 的策略，以下哪种认知是正确的？",
+              "question": "哪种做法更有利于同时发展语法的多样性和准确性？",
               "options": [
-                "句子越长越好，最好每句话都写满 50 个单词、套四层从句",
+                "多用感叹号！和反问句？来增强气势",
+                "按内容需要组合简单句和复杂句，检查每个从句的主谓关系和标点。",
                 "绝不能出现任何简单句，一旦写简单句就会被扣分",
-                "追求“长短句有致 + 四剑客各精准亮剑一次 + 全文绝大多数句子零语法硬伤”，简短有力的 14 词主题句配合 26 词的复合推演句最具母语质感",
-                "多用感叹号！和反问句？来增强气势"
+                "句子越长越好，最好每句话都写满 50 个单词、套四层从句"
               ],
-              "answerIndex": 2,
-              "explanation": "学术议论文严禁滥用感叹号与情绪化反问；考官评价 GRA 7.5-8.0 的核心指标是『a wide range of structures + the majority of sentences are error-free』，长短句自然交替既保证清晰度又能稳控零失误率。"
+              "answerIndex": 1,
+              "explanation": "根据逻辑需要选择句式，能准确使用多种结构比凑固定句长或结构次数更重要。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "用 Only by 开头提出一项减少通勤排放的措施。",
+            "model": "Only by providing reliable alternatives can cities persuade more commuters to leave their cars at home.",
+            "checks": [
+              "only 后面是方式状语",
+              "主句情态动词移到主语前"
+            ]
+          }
         }
       ]
     },
@@ -761,7 +809,7 @@
       "lessons": [
         {
           "lessonId": "s3_m4_l1",
-          "title": "第7课：告别大脑空白——口语 Part 3 抽象社会议题“三维辩证拆解框架”",
+          "title": "第7课：从个人经验走向社会讨论",
           "durationMinutes": 45,
           "skill": "speaking",
           "summary": "掌握口语 Part 3 从个人故事切换到宏观社会思辨的三大万能切角，轻松应对考官连环追问拿稳 7.5+。",
@@ -849,43 +897,51 @@
               "qId": "s3_m4_l1_q1",
               "question": "在口语 Part 3 中，考官问：'Do you think physical books will completely disappear in the future?' 以下哪个起手展开最符合 7.5~8.0 分的辩证思辨标准？",
               "options": [
-                "No, because yesterday I bought a Harry Potter book in the shop and I like smelling paper.",
-                "Nowadays, with the rapid development of Internet, Firstly, e-books are cheap; Secondly, paper books are heavy; In conclusion, yes.",
                 "Honestly, I doubt they'll vanish altogether—it really comes down to different reading scenarios. For commuters skimming news on a crowded metro, e-readers are unbeatable; yet when it comes to children's picture books or collector editions, tangible paper still holds irreplaceable appeal.",
-                "Yes. Definitely yes."
+                "No, because yesterday I bought a Harry Potter book in the shop and I like smelling paper.",
+                "Yes. Definitely yes.",
+                "Nowadays, with the rapid development of Internet, Firstly, e-books are cheap; Secondly, paper books are heavy; In conclusion, yes."
               ],
-              "answerIndex": 2,
-              "explanation": "选项 C 用自然地道的口语定调后，瞬间启动“场景与人群细分法”（地铁通勤族刷电子书 vs 儿童绘本与收藏版纸质书不可替代），词汇鲜活、逻辑饱满。选项 A 退化成了 Part 1 个人流水账；选项 B 满嘴书面八股连接词；选项 D 拒绝展开。"
+              "answerIndex": 0,
+              "explanation": "先回应未来是否消失，再按人群和场景作区分，可以避免无依据的绝对判断。"
             },
             {
               "qId": "s3_m4_l1_q2",
               "question": "如果在 Part 3 你正在回答到第 5 句话时，考官突然微笑着说 'Thank you—now let's look at this from another angle...' 打断了你，这意味着什么？",
               "options": [
                 "我刚才语法错得太离谱，考官听不下去了，这次口语肯定只有 5.0 分了",
-                "完全正常的控时与探顶动作！说明你这一题已经展示了足够的语言量，考官在严格的时间表内推进下一道更深的问题以测试你的分数上限",
                 "我应该立刻大声抗议，要求把刚才准备好的最后两句背完",
+                "考官正在改变讨论角度，请听清下一问并继续作答。",
                 "我下一题应该只答三个单词防止再被打断"
               ],
-              "answerIndex": 1,
-              "explanation": "雅思口语全程严格限控在 11-14 分钟内，考官在 Part 2 满 2 分钟或 Part 3 已听清你的能力档位后主动打断切题是标准考务流程，保持微笑顺畅切入下一题即可！"
+              "answerIndex": 2,
+              "explanation": "考官改变角度可能出于时间或追问需要。直接回应新问题，不从这个信号推测分数。"
             },
             {
               "qId": "s3_m4_l1_q3",
               "question": "当考官在 Part 3 抛出一个你从未思考过的政策难题：'How can cities reduce food waste effectively?'，最能帮你在 1 秒内打开话匣子的切角是？",
               "options": [
                 "沉默低头盯桌子 12 秒，在脑海里先把整段中文草稿拟好再逐字翻译",
-                "直接跟考官说 'I am not the mayor, I don't know.'",
                 "立刻调用『责任铁三角切角』：先说餐饮超市层面（如临期食品打折捐赠），再说消费者个人层面（如按需点餐小份菜），瞬间构建清晰双层逻辑",
+                "直接跟考官说 'I am not the mayor, I don't know.'",
                 "把刚才 Part 2 背过的旅游故事强行再背一遍"
               ],
-              "answerIndex": 2,
-              "explanation": "面对治理对策类抽象题，“责任主体拆解法（商家/企业 + 消费者个人 + 政府法规）”能在 1 秒内给你搭好两层扎实货架，彻底告别冷场。"
+              "answerIndex": 1,
+              "explanation": "分清商家和消费者的责任，再分别举例，比只喊节约粮食更有解释力。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "回答 Should shops be responsible for reducing food waste? 分别提到商家和顾客能做的一件事。",
+            "model": "I think shops should take the lead because they control prices. They can discount food near its expiry date, but customers also need to avoid buying more than they can use.",
+            "checks": [
+              "先作出判断再给理由",
+              "两类人各有具体行动"
+            ]
+          }
         },
         {
           "lessonId": "s3_m4_l2",
-          "title": "第8课：不卡壳的秘密——7.5+ 地道话语标记（Discourse Markers）与忘词迂回自救术（Paraphrase Repair）",
+          "title": "第8课：忘词时用解释保持交流",
           "durationMinutes": 45,
           "skill": "speaking",
           "summary": "用母语级买时间话语标记消灭死寂停顿，并掌握忘词时反拿 LR 8.0 的迂回解释（Paraphrase）救命绝技。",
@@ -968,39 +1024,47 @@
               "qId": "s3_m4_l2_q1",
               "question": "在口语考试中，你想表达人们夏天喜欢用“遮阳伞/防晒伞（parasol / UV umbrella）”，但突然忘了具体单词。以下哪种临场处理最能拿高分？",
               "options": [
+                "流畅启动 Paraphrase 迂回自救：'The exact word slips my mind right now, but it's basically a special dark-coated umbrella that people carry on sunny days to block harsh ultraviolet rays.'",
                 "停下来沉默 8 秒努力翻白眼回忆单词表",
                 "直接跟考官说中文：'People use 遮阳伞 in summer.'",
-                "流畅启动 Paraphrase 迂回自救：'The exact word slips my mind right now, but it's basically a special dark-coated umbrella that people carry on sunny days to block harsh ultraviolet rays.'",
                 "直接放弃整句话不说了，尴尬地笑笑等下一题"
               ],
-              "answerIndex": 2,
-              "explanation": "完美践行官方 LR 8.0 'uses paraphrase effectively' 准则！先用 'slips my mind' 自然过渡，再用 'a special dark-coated umbrella that... to block...' 精准画出物品外观与功能，化危机为满分秀场。"
+              "answerIndex": 0,
+              "explanation": "暂时想不起某个词时，用用途、外形和使用情境描述它，能让对话继续。"
             },
             {
               "qId": "s3_m4_l2_q2",
               "question": "面对 Part 3 考官突然抛出的高难抽象问题，以下哪个开场话语标记最像地道的 8.0 母语交流者？",
               "options": [
-                "Er... um... how to say... let me translate...",
-                "First of all, Second of all, Third of all, In a nutshell...",
                 "That's an interesting angle—I haven't really thought about it that way before, though off the top of my head, I suppose...",
-                "把考官的英文问题一字不差慢速重复念两遍"
+                "Er... um... how to say... let me translate...",
+                "把考官的英文问题一字不差慢速重复念两遍",
+                "First of all, Second of all, Third of all, In a nutshell..."
               ],
-              "answerIndex": 2,
-              "explanation": "选项 C 是极具真实沟通质感的母语缓冲句（Content-related hesitation marker），既回应了考官提问的巧妙角度，又在自然语流中为大脑赢出了 3 秒组织论点的黄金时间。"
+              "answerIndex": 0,
+              "explanation": "自然的短暂停顿可以帮助组织想法。过渡之后要尽快给出与问题直接相关的内容。"
             },
             {
               "qId": "s3_m4_l2_q3",
               "question": "当你脱口说出 'My company moved to Shenzhen next year' 后立刻意识到时间是“去年”而非“明年”，最优雅不伤流利度的修补方式是？",
               "options": [
-                "大喊一声 'Oh no! Sorry examiner! Let me restart from sentence one!'",
+                "懊恼地拍一下桌子叹气",
                 "假装没说错，后面硬着头皮继续按明年瞎编导致逻辑彻底混乱",
                 "不慌不忙顺向微调：'...moved to Shenzhen next year—or rather, last year—when our new headquarters opened.'",
-                "懊恼地拍一下桌子叹气"
+                "大喊一声 'Oh no! Sorry examiner! Let me restart from sentence one!'"
               ],
               "answerIndex": 2,
-              "explanation": "用 'or rather' 或 'I mean' 进行 0.5 秒顺向微调是母语者在日常谈话中最自然的 Self-repair 方式，既精准纠正了事实信息，又保持了语流节奏的完整性。"
+              "explanation": "用 or rather 简短地纠正时间，然后接着说完原来的意思。"
             }
-          ]
+          ],
+          "application": {
+            "goal": "不能使用 umbrella 这个词。用两句英文描述这件物品的形状和用途，让别人能猜出来。",
+            "model": "It folds up small enough to go in my bag. When it rains, I open it over my head to stay dry.",
+            "checks": [
+              "描述一个可以辨认的特征",
+              "说明使用场景和目的"
+            ]
+          }
         }
       ]
     }
