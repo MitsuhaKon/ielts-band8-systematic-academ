@@ -200,3 +200,17 @@
 
 .rx-plan-grid > span { color: var(--text-secondary); }
 .rx-workspace .rx-plan-grid .option-card { font-weight: 650; }
+
+.rx-series {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  margin: -4px 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-series > * { min-width: 0; }
+.rx-series [aria-current="step"] { cursor: default; }

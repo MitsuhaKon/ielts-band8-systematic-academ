@@ -26,6 +26,7 @@ function auditQuestions() {
           if (/ONE WORD ONLY/.test(q.prompt)) assert.match(answer, /^\S+$/, q.id);
           if (/NO MORE THAN TWO WORDS/.test(q.prompt)) assert.ok(answer.split(/\s+/).length <= 2, q.id);
           if (/ONE NUMBER ONLY/.test(q.prompt)) assert.match(answer, /^\d+$/, q.id);
+          if (/\(TWO WORDS/.test(q.prompt)) assert.equal(answer.split(/\s+/).length, 2, q.id);
         }
       } else {
         assert.equal(q.options.filter(o => o === q.answer).length, 1, q.id);
@@ -60,6 +61,45 @@ function auditQuestions() {
 }
 
 auditQuestions();
+
+function auditNorthbank(list, sizes) {
+  const set = list.filter(unit => unit.setId === 'northbank-a');
+  assert.deepEqual(set.map(unit => unit.questions.length), sizes);
+  const questions = set.flatMap(unit => unit.questions);
+  assert.equal(questions.length, 40);
+  for (const [i, unit] of set.entries()) {
+    assert.match(unit.sourceAttribution, /原创模拟/);
+    assert.equal(unit.setPart, i + 1);
+    assert.equal(unit.setSize, sizes.length);
+    const blocks = unit.paragraphs || unit.transcript;
+    assert.ok(blocks.every(block => block.en && block.zh));
+    if (unit.paragraphs) {
+      assert.ok(unit.paraphraseTable.length);
+      for (const pair of unit.paraphraseTable) {
+        assert.ok(blocks.some(p => p.en.includes(pair.inPassage)), pair.inPassage);
+      }
+    } else {
+      assert.equal(unit.part, i + 1);
+      assert.ok(blocks.every(turn => turn.speaker && turn.accent && turn.keySignal));
+    }
+    const headings = unit.questions.filter(q => q.type === 'HEADING');
+    for (const q of headings) {
+      assert.deepEqual(q.options, headings[0].options);
+      assert.ok(headings.length < q.options.length);
+    }
+    assert.equal(new Set(headings.map(q => q.answer)).size, headings.length);
+    for (const q of unit.questions.filter(q => q.usesPlan)) {
+      const sites = unit.plan.rows.flat().filter(label => /^[A-D]$/.test(label));
+      assert.deepEqual(q.options, sites.map(site => 'Site ' + site));
+    }
+  }
+  const frequencies = [0, 0, 0, 0];
+  for (const q of questions.filter(q => q.type === 'MCQ')) frequencies[q.options.indexOf(q.answer)]++;
+  assert.ok(frequencies[0] > 0 && frequencies.every(n => n === frequencies[0]), 'Biased choice positions');
+}
+
+auditNorthbank(passages, [13, 13, 14]);
+auditNorthbank(units, [10, 10, 10, 10]);
 
 // Tiny event fixture for the project's HTML strings. It deliberately does not model layout or audio quality.
 function harness() {
@@ -127,6 +167,7 @@ function harness() {
     state: {},
     registerCleanup: fn => cleanups.push(fn),
     hasAttempt: () => false,
+    navigate(route, params) { this.lastNav = { route, ...params }; },
     apiGet: async url => ({
       '/api/labs/reading': { passages },
       '/api/labs/listening': { units },
@@ -153,10 +194,10 @@ function harness() {
   window.App = App;
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../public/js/views_simulators.js'), 'utf8'),
     { window, document, App, console, setInterval, clearInterval });
-  async function open(unit, reviewId) {
+  async function open(unit, reviewId, remaining) {
     while (cleanups.length) cleanups.pop()();
     const render = unit.paragraphs ? 'renderReading' : unit.transcript ? 'renderListening' : 'renderSentenceSurgery';
-    await window.Views[render](root, { unitId: unit.id, reviewId });
+    await window.Views[render](root, { unitId: unit.id, reviewId, remaining });
   }
   function pick(selector) {
     const el = root.querySelector(selector);
@@ -337,6 +378,40 @@ async function exerciseFlows() {
   await open(units[0], 'missing-item');
   assert.ok(!root.querySelector('[data-rx-submit]'));
   console.log('Checked strict gaps, partial attempts, missing items and assisted study.');
+
+  for (const list of [passages, units]) {
+    const route = list === passages ? 'reading' : 'listening';
+    const series = list.filter(u => u.setId === 'northbank-a');
+    await open(list[0]);
+    pick('[data-rx-start]').click();
+    assert.deepEqual(App.lastNav, { route, unitId: series[0].id });
+    for (const [index, unit] of series.entries()) {
+      await open(unit);
+      assert.ok(root.raw.includes(unit.setTitle));
+      assert.equal(root.querySelectorAll('.rx-plan').length, unit.questions.filter(q => q.usesPlan).length);
+      if (unit.transcript) pick('#ls-play-pause-btn').click();
+      for (const q of unit.questions) answer(q);
+      pick('[data-rx-submit]').click();
+      if (index + 1 === series.length) assert.ok(!root.querySelector('[data-rx-next]'));
+      else {
+        pick('[data-rx-next]').click();
+        assert.deepEqual(App.lastNav, { route, unitId: series[index + 1].id });
+      }
+    }
+    const next = series[1];
+    App.hasAttempt = (s, id, q) => s === route && (id === series[0].id || q === next.questions[0].id);
+    await open(list[0]);
+    pick('[data-rx-resume]').click();
+    assert.deepEqual(App.lastNav, { route, unitId: next.id, remaining: 1 });
+    await open(next, null, 1);
+    assert.equal(root.querySelectorAll('.cd-question-card').length, next.questions.length - 1);
+    assert.ok(!root.querySelector('#' + (next.transcript ? 'ls' : 'cd') + '-qcard-' + next.questions[0].id));
+    await open(next, next.questions[0].id);
+    assert.ok(!root.querySelector('[data-rx-next]'));
+    assert.ok(!root.querySelector('.rx-series'));
+    App.hasAttempt = () => false;
+  }
+  console.log('Checked series entry, progression, plan options, resume and isolated reviews.');
 
   for (const sentence of sentences) {
     const old = calls.length;
