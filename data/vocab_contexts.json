@@ -3,7 +3,12 @@
     {
       "en": "Rent and transport ___ half of my monthly spending.",
       "zh": "房租和交通费占我每月开销的一半。",
-      "note": "account for 加比例表示“占”。复数主语用 account。"
+      "note": "account for 加比例表示“占”。复数主语用 account。",
+      "use": {
+        "task": "设想你的月度预算，用两个开销项目作主语，说明它们合计占多少。",
+        "example": "Rent and groceries account for half of my monthly budget.",
+        "focus": "两项作主语，动词不加 s。检查比例后有没有说清总体。"
+      }
     },
     {
       "en": "Several factors could ___ the sudden drop in sales.",
@@ -15,7 +20,12 @@
     {
       "en": "Rising rents can ___ the choice of where to live.",
       "zh": "上涨的房租可能影响居住地点的选择。",
-      "note": "affect 是动词，可直接接受影响的对象。effect 常是名词。"
+      "note": "affect 是动词，可直接接受影响的对象。effect 常是名词。",
+      "use": {
+        "task": "写一个可能影响学生睡眠的校园因素，语气留有余地。",
+        "example": "Late classes may affect the quality of students' sleep.",
+        "focus": "情态动词后用原形。受影响的对象紧跟在 affect 后。"
+      }
     },
     {
       "en": "How does light ___ the growth of plants?",
@@ -27,7 +37,12 @@
     {
       "en": "Small firms may ___ from lower transport costs.",
       "zh": "小企业可能受益于更低的运输成本。",
-      "note": "受益者作主语时用 benefit from。"
+      "note": "受益者作主语时用 benefit from。",
+      "use": {
+        "task": "站在乘客的角度，写出一项交通服务的好处。",
+        "example": "Passengers would benefit from more frequent trains.",
+        "focus": "受益者作主语时用 benefit from，后面写有利的条件。"
+      }
     },
     {
       "en": "A shorter commute could ___ both parents and children.",
@@ -39,7 +54,12 @@
     {
       "en": "We collected ___ from three independent sources.",
       "zh": "我们从三个独立来源收集了数据。",
-      "note": "collect data 是常见搭配。一条数据可说 a data point。"
+      "note": "collect data 是常见搭配。一条数据可说 a data point。",
+      "use": {
+        "task": "描述一张有关家庭开支的图表，交代数据来自哪里。",
+        "example": "The chart uses data from a survey of household spending.",
+        "focus": "用 from 说明数据来源，用 on 或 of 交代调查主题。"
+      }
     },
     {
       "en": "The graph presents ___ on weekly travel costs.",
@@ -51,7 +71,12 @@
     {
       "en": "The school adopted a different ___ to teaching grammar.",
       "zh": "学校采用了另一种语法教学方法。",
-      "note": "an approach to doing something 中的 to 是介词。"
+      "note": "an approach to doing something 中的 to 是介词。",
+      "use": {
+        "task": "介绍你学习新词的方法，尝试在 to 后面接动名词。",
+        "example": "My approach to learning vocabulary involves writing short stories.",
+        "focus": "an approach to doing 中，to 是介词。"
+      }
     },
     {
       "en": "The researchers tested a new ___ to waste management.",
@@ -63,7 +88,12 @@
     {
       "en": "Older residents are more ___ to use local clinics.",
       "zh": "年长居民更有可能使用社区诊所。",
-      "note": "be likely to 后用动词原形。more likely 表示相对可能性更高。"
+      "note": "be likely to 后用动词原形。more likely 表示相对可能性更高。",
+      "use": {
+        "task": "比较两类人参与线上课程的可能性，用比较级。",
+        "example": "Part-time workers are more likely to take online courses than full-time students.",
+        "focus": "明确两组比较对象。be more likely to 后面接动词原形。"
+      }
     },
     {
       "en": "It is ___ that demand will rise in winter.",
@@ -75,7 +105,12 @@
     {
       "en": "There is little ___ to support this conclusion.",
       "zh": "几乎没有证据支持这个结论。",
-      "note": "evidence 多用作不可数名词。一条证据可说 a piece of evidence。"
+      "note": "evidence 多用作不可数名词。一条证据可说 a piece of evidence。",
+      "use": {
+        "task": "指出某个建议还需要什么证据，避免下绝对结论。",
+        "example": "We need more evidence that shorter lessons improve concentration.",
+        "focus": "evidence 一般不加 s。that 后接完整的判断。"
+      }
     },
     {
       "en": "The researchers found no clear ___ of a link.",
@@ -87,7 +122,12 @@
     {
       "en": "The aim is to ___ food waste in schools.",
       "zh": "目标是减少学校的食物浪费。",
-      "note": "reduce 后面直接接要减少的事物。试着用 by 加一个降幅。"
+      "note": "reduce 后面直接接要减少的事物。试着用 by 加一个降幅。",
+      "use": {
+        "task": "描述学校可以采取的一项减废措施，写清减少什么。",
+        "example": "Schools could reduce paper waste by accepting digital assignments.",
+        "focus": "reduce 后接减少的对象。by doing 补充手段。"
+      }
     },
     {
       "en": "The project helped ___ waiting times at busy stations.",
@@ -99,7 +139,12 @@
     {
       "en": "Some animals can ___ to changes in temperature.",
       "zh": "有些动物能适应气温的变化。",
-      "note": "adapt to 表示适应。adopt 指采纳或收养，只有一个字母不同。"
+      "note": "adapt to 表示适应。adopt 指采纳或收养，只有一个字母不同。",
+      "use": {
+        "task": "回想刚进入新班级或新团队的经历，说明你怎样适应。",
+        "example": "Asking questions helped me adapt to the new team.",
+        "focus": "适应某个环境用 adapt to。留意不要写成 adopt。"
+      }
     },
     {
       "en": "Teachers often ___ lessons to suit different learners.",
@@ -111,7 +156,12 @@
     {
       "en": "The council plans to ___ a new recycling policy.",
       "zh": "市政会计划采纳一项新的回收政策。",
-      "note": "adopt a policy 指采纳政策。注意 adapt a policy 表示调整政策。"
+      "note": "adopt a policy 指采纳政策。注意 adapt a policy 表示调整政策。",
+      "use": {
+        "task": "建议学校采用一种做法，补充采用的目的。",
+        "example": "The school could adopt a flexible timetable to support working students.",
+        "focus": "adopt 后直接写措施，句末用 to do 表明目的。"
+      }
     },
     {
       "en": "More schools may ___ this method next year.",
@@ -123,7 +173,12 @@
     {
       "en": "The change had little ___ on spending.",
       "zh": "这次变化对支出影响不大。",
-      "note": "have an effect on 是名词搭配。动词“影响”通常用 affect。"
+      "note": "have an effect on 是名词搭配。动词“影响”通常用 affect。",
+      "use": {
+        "task": "说说手机使用时间对学习可能有怎样的影响。",
+        "example": "Phone use can have a negative effect on concentration.",
+        "focus": "have an effect on 是名词结构。前面有形容词时留意冠词。"
+      }
     },
     {
       "en": "One unexpected ___ was a rise in demand for bicycles.",
@@ -135,7 +190,12 @@
     {
       "en": "The team assessed the ___ of flooding on local businesses.",
       "zh": "团队评估了洪水对当地企业的影响。",
-      "note": "the impact of A on B，A 是原因，B 是受影响的一方。"
+      "note": "the impact of A on B，A 是原因，B 是受影响的一方。",
+      "use": {
+        "task": "为一份报告写引言，说明要研究旅游对小镇的影响。",
+        "example": "This report examines the impact of tourism on small towns.",
+        "focus": "of 后放影响来源，on 后放受影响的对象。"
+      }
     },
     {
       "en": "The policy may have a lasting ___ on urban planning.",
@@ -147,7 +207,12 @@
     {
       "en": "Cycling offers an affordable ___ to driving.",
       "zh": "如果想以较低的成本出行，骑车是开车之外的一个选择。",
-      "note": "an alternative to 后可接名词或动名词。"
+      "note": "an alternative to 后可接名词或动名词。",
+      "use": {
+        "task": "为日常通勤提出一个开车以外的选择，并说明一个优点。",
+        "example": "Cycling can be an affordable alternative to driving.",
+        "focus": "an alternative to 里的 to 是介词，后面可接动名词。"
+      }
     },
     {
       "en": "The council is considering an ___ route.",
@@ -159,7 +224,12 @@
     {
       "en": "The study depends on ___ data.",
       "zh": "这项研究依赖可靠的数据。",
-      "note": "reliable data 强调数据值得信赖。relevant data 则强调数据与问题相关。"
+      "note": "reliable data 强调数据值得信赖。relevant data 则强调数据与问题相关。",
+      "use": {
+        "task": "写一句建议，说明研究为什么要使用可信来源。",
+        "example": "Researchers need reliable sources to check their conclusions.",
+        "focus": "reliable 修饰名词。把“为什么需要”放在句尾作为目的。"
+      }
     },
     {
       "en": "The service is cheap but not always ___.",
@@ -171,7 +241,12 @@
     {
       "en": "Students have free ___ to the digital library.",
       "zh": "学生可以免费使用数字图书馆。",
-      "note": "have access to 后接可获得或使用的事物，通常不说 have an access。"
+      "note": "have access to 后接可获得或使用的事物，通常不说 have an access。",
+      "use": {
+        "task": "写出当地居民希望能使用的一项公共服务。",
+        "example": "Local residents want better access to sports facilities.",
+        "focus": "名词 access to 表示使用机会，通常不加 an。"
+      }
     },
     {
       "en": "People can ___ the archive from home.",
@@ -183,7 +258,12 @@
     {
       "en": "The next section will ___ on household spending.",
       "zh": "下一节将重点讨论家庭支出。",
-      "note": "focus on 后接讨论重点。"
+      "note": "focus on 后接讨论重点。",
+      "use": {
+        "task": "说明你的下次口语练习准备重点改进什么。",
+        "example": "In my next practice session, I will focus on speaking more clearly.",
+        "focus": "focus on 后面可接动名词。不要漏掉 on。"
+      }
     },
     {
       "en": "The main ___ of the study was water use.",
@@ -195,7 +275,12 @@
     {
       "en": "A lack of space is a major ___ for schools.",
       "zh": "缺少空间是学校面临的一大挑战。",
-      "note": "a challenge for 后接面临挑战的对象。"
+      "note": "a challenge for 后接面临挑战的对象。",
+      "use": {
+        "task": "谈一谈你在自学中面对的一项具体困难。",
+        "example": "My biggest challenge is finding time to practise every day.",
+        "focus": "可用 My biggest challenge is ... 引出问题。注意主语是单数。"
+      }
     },
     {
       "en": "These findings ___ the common belief that bigger is always better.",
@@ -207,7 +292,12 @@
     {
       "en": "We need to ___ the impact of the new policy.",
       "zh": "我们需要评估新政策的影响。",
-      "note": "assess the impact of ... 可用于引出评估对象。注意两个双写的 s。"
+      "note": "assess the impact of ... 可用于引出评估对象。注意两个双写的 s。",
+      "use": {
+        "task": "建议一种评估口语进步的方法，避免只数背过的单词。",
+        "example": "Learners can assess their progress by comparing two recordings.",
+        "focus": "assess 后面写评估对象，by 后面写方法。"
+      }
     },
     {
       "en": "Tutors ___ students through a series of short tasks.",
@@ -219,7 +309,12 @@
     {
       "en": "Demand is expected to ___ over the next decade.",
       "zh": "未来十年需求预计会增加。",
-      "note": "be expected to increase 表示预测。图表中要区分已发生的变化与预测。"
+      "note": "be expected to increase 表示预测。图表中要区分已发生的变化与预测。",
+      "use": {
+        "task": "描述一项从 40% 上升到 55% 的数据，用名词结构写出净变化。",
+        "example": "There was an increase of 15 percentage points in the recycling rate.",
+        "focus": "百分比相减得到百分点。名词后用 of 接变化量，in 接指标。"
+      }
     },
     {
       "en": "There was a steady ___ in the number of cyclists.",
@@ -231,7 +326,12 @@
     {
       "en": "The district saw a sharp ___ in bus use.",
       "zh": "这个地区公交使用率大幅下降。",
-      "note": "a sharp decline in 后接下降的指标。避免在小幅变化时使用 sharp。"
+      "note": "a sharp decline in 后接下降的指标。避免在小幅变化时使用 sharp。",
+      "use": {
+        "task": "描述某项开支在过去一年持续下降的趋势。",
+        "example": "The city saw a steady decline in fuel spending last year.",
+        "focus": "a steady decline in 后接下降指标。留意过去时。"
+      }
     },
     {
       "en": "Sales continued to ___ throughout the winter.",
@@ -243,7 +343,12 @@
     {
       "en": "The ___ of households with internet access rose steadily.",
       "zh": "能够上网的家庭比例稳步提高。",
-      "note": "the proportion of 加整体中的一部分，描述比例时需明确分母。"
+      "note": "the proportion of 加整体中的一部分，描述比例时需明确分母。",
+      "use": {
+        "task": "描述一个由四分之一上升到三分之一的受访者比例。",
+        "example": "The proportion of respondents working remotely rose from a quarter to a third.",
+        "focus": "先界定是哪一类受访者，再给出起点与终点。"
+      }
     },
     {
       "en": "A large ___ of the budget goes to transport.",
@@ -255,7 +360,12 @@
     {
       "en": "The trip takes ___ two hours.",
       "zh": "这趟行程大约需要两小时。",
-      "note": "approximately 放在数字前表示约数。不要和 about 重复使用。"
+      "note": "approximately 放在数字前表示约数。不要和 about 重复使用。",
+      "use": {
+        "task": "用约数描述一次课外活动的参与人数。",
+        "example": "Approximately sixty students joined the workshop.",
+        "focus": "approximately 放在数字前，避免同时再加 about。"
+      }
     },
     {
       "en": "___ one third of respondents worked from home.",
@@ -267,7 +377,12 @@
     {
       "en": "The team used sensors to ___ noise levels.",
       "zh": "研究团队用传感器测量噪声水平。",
-      "note": "measure 作动词，后面直接接测量对象。"
+      "note": "measure 作动词，后面直接接测量对象。",
+      "use": {
+        "task": "说明问卷能衡量什么，或什么很难用问卷衡量。",
+        "example": "A short survey may not measure long-term progress accurately.",
+        "focus": "把被测对象放在 measure 之后。用 may 表示谨慎。"
+      }
     },
     {
       "en": "Average income is only one ___ of economic progress.",
@@ -279,7 +394,12 @@
     {
       "en": "The new model uses ___ energy than the old one.",
       "zh": "新型号比旧型号耗能更少。",
-      "note": "energy 不可数，用 less。可数的 batteries 则搭配 fewer。"
+      "note": "energy 不可数，用 less。可数的 batteries 则搭配 fewer。",
+      "use": {
+        "task": "比较两种交通方式的耗时，使用不可数名词。",
+        "example": "The train takes less time than the bus.",
+        "focus": "time 在这里表示时长，用 less。若按分钟数量比较则可用 fewer minutes。"
+      }
     },
     {
       "en": "This route is ___ crowded in the afternoon.",
@@ -291,7 +411,12 @@
     {
       "en": "The renovation required a ___ amount of money.",
       "zh": "这次翻修需要相当大的一笔钱。",
-      "note": "a considerable amount of 后接不可数名词；修饰可数名词可用 a considerable number of。"
+      "note": "a considerable amount of 后接不可数名词；修饰可数名词可用 a considerable number of。",
+      "use": {
+        "task": "形容某项改造需要投入大量时间或资金。",
+        "example": "The renovation will require a considerable amount of time.",
+        "focus": "a considerable amount of 后接不可数名词。"
+      }
     },
     {
       "en": "The two regions differ to a ___ extent.",
@@ -303,7 +428,12 @@
     {
       "en": "There was a ___ gap between the two groups.",
       "zh": "两个群体之间存在明显差距。",
-      "note": "日常用语中 significant 可表示明显或重要。未作统计检验时避免声称具有统计显著性。"
+      "note": "日常用语中 significant 可表示明显或重要。未作统计检验时避免声称具有统计显著性。",
+      "use": {
+        "task": "比较两组数据并指出一项明显的差异。",
+        "example": "There was a significant difference in the average rents of the two districts.",
+        "focus": "先说差异，再交代比较指标和对象。没有统计检验时不要擅加 statistically。"
+      }
     },
     {
       "en": "The policy had a ___ impact on the local economy.",
@@ -315,7 +445,12 @@
     {
       "en": "The number of vacant shops began to ___.",
       "zh": "空置店铺的数量开始减少。",
-      "note": "decrease 在这里是不及物动词。使用 began to 后接原形。"
+      "note": "decrease 在这里是不及物动词。使用 began to 后接原形。",
+      "use": {
+        "task": "描述人口从一万降到九千，写出下降百分比。",
+        "example": "The town recorded a 10% decrease in population.",
+        "focus": "降幅用起始值作分母。decrease in 后接指标。"
+      }
     },
     {
       "en": "The table shows a slight ___ in fuel consumption.",
@@ -327,7 +462,12 @@
     {
       "en": "The share of recycled waste rose ___ 50 per cent in May.",
       "zh": "五月份，回收垃圾的比例升至百分之五十以上。",
-      "note": "above 表示超过一个水平。rose by 50 per cent 则表示增幅。"
+      "note": "above 表示超过一个水平。rose by 50 per cent 则表示增幅。",
+      "use": {
+        "task": "设想某地降雨量高于长期均值，写一句比较。",
+        "example": "Rainfall in May was well above the long-term average for May.",
+        "focus": "明确比较基准。well 可以加强高于基准的程度。"
+      }
     },
     {
       "en": "Both towns recorded temperatures well ___ the regional average.",
@@ -339,7 +479,12 @@
     {
       "en": "The survey results are now ___ online.",
       "zh": "调查结果现已可以在线查阅。",
-      "note": "available 表示可获得或可使用。可以搭配 online 或 to the public。"
+      "note": "available 表示可获得或可使用。可以搭配 online 或 to the public。",
+      "use": {
+        "task": "询问某个周末是否还有双人房。",
+        "example": "Are any double rooms available this weekend?",
+        "focus": "rooms 为复数，倒装提问用 Are。available 在这里是形容词。"
+      }
     },
     {
       "en": "Are there any seats ___ on the morning train?",
@@ -351,7 +496,12 @@
     {
       "en": "Researchers will ___ the survey responses by age group.",
       "zh": "研究人员将按年龄组分析问卷回答。",
-      "note": "analyse 是动词，analysis 是名词。美式拼写 analyze 也可。"
+      "note": "analyse 是动词，analysis 是名词。美式拼写 analyze 也可。",
+      "use": {
+        "task": "说明小组打算如何按照受访者年龄分析结果。",
+        "example": "We plan to analyse the results by age group.",
+        "focus": "plan to 后接动词原形。by age group 表示分组依据。"
+      }
     },
     {
       "en": "To ___ the decline, we first compared prices across regions.",
@@ -363,7 +513,12 @@
     {
       "en": "International students ___ a third of the class.",
       "zh": "国际学生占全班的三分之一。",
-      "note": "constitute 加比例表示占多少，主语为表示部分的群体。"
+      "note": "constitute 加比例表示占多少，主语为表示部分的群体。",
+      "use": {
+        "task": "给出两个交通项目，说明它们合计占某个预算的比例。",
+        "example": "Roads and railways constitute a third of the transport budget.",
+        "focus": "主语是构成部分，constitute 后直接接占比。"
+      }
     },
     {
       "en": "These documents ___ the main evidence for the claim.",
@@ -375,7 +530,12 @@
     {
       "en": "It is easier to learn vocabulary in ___.",
       "zh": "把词汇放在语境中学更容易。",
-      "note": "in context 指放在上下文中。和 in isolation 单独地对照记忆。"
+      "note": "in context 指放在上下文中。和 in isolation 单独地对照记忆。",
+      "use": {
+        "task": "解释你怎样根据上下文理解陌生词。",
+        "example": "I use the context to guess the meaning of unfamiliar words.",
+        "focus": "注意这里的 context 指周围的内容，to guess 说明使用目的。"
+      }
     },
     {
       "en": "The quotation was taken out of ___.",
@@ -387,7 +547,12 @@
     {
       "en": "The survey examined access to higher ___.",
       "zh": "该调查考察了人们接受高等教育的机会。",
-      "note": "higher education 指高等教育，通常不加冠词。"
+      "note": "higher education 指高等教育，通常不加冠词。",
+      "use": {
+        "task": "提出一种扩大成年人学习机会的方法。",
+        "example": "Evening classes can improve access to adult education.",
+        "focus": "adult education 指教育领域，通常不用不定冠词。"
+      }
     },
     {
       "en": "Investment in adult ___ has increased.",
@@ -399,7 +564,12 @@
     {
       "en": "The course develops students' ___ to interpret graphs.",
       "zh": "这门课培养学生解读图表的能力。",
-      "note": "说“做某事的能力”可用 the ability to do，后面接动词原形。"
+      "note": "说“做某事的能力”可用 the ability to do，后面接动词原形。",
+      "use": {
+        "task": "说明学一门语言能提升你的哪项能力。",
+        "example": "Learning another language improves my ability to communicate with visitors.",
+        "focus": "ability 后可用 to do 说明具体是什么能力。"
+      }
     },
     {
       "en": "An interpreter needs the ___ to listen and speak at the same time.",
@@ -411,7 +581,12 @@
     {
       "en": "Parks provide a safe ___ for children to play in.",
       "zh": "公园为孩子提供安全的玩耍环境。",
-      "note": "指一种具体环境时，可用 a safe environment。"
+      "note": "指一种具体环境时，可用 a safe environment。",
+      "use": {
+        "task": "说明什么样的环境让你更容易专心学习。",
+        "example": "I concentrate better in a quiet environment.",
+        "focus": "environment 在这里指一种具体环境，注意前面的 a。"
+      }
     },
     {
       "en": "The report examines tourism's impact on the ___.",
@@ -423,7 +598,12 @@
     {
       "en": "Cutting traffic can reduce air ___ in city centres.",
       "zh": "减少车流有助于降低市中心的空气污染。",
-      "note": "pollution 通常不可数，污染物可用 pollutants。"
+      "note": "pollution 通常不可数，污染物可用 pollutants。",
+      "use": {
+        "task": "写一句说明噪声或空气污染影响哪些居民。",
+        "example": "Noise pollution especially affects people who live near busy roads.",
+        "focus": "pollution 通常不可数，单数谓语动词不要漏掉 s。"
+      }
     },
     {
       "en": "Noise ___ is a common complaint near airports.",
@@ -435,7 +615,12 @@
     {
       "en": "___ studies have examined the effects of light on sleep.",
       "zh": "许多研究考察了光照对睡眠的影响。",
-      "note": "numerous 后接复数可数名词。补空时首字母大小写均可。"
+      "note": "numerous 后接复数可数名词。补空时首字母大小写均可。",
+      "use": {
+        "task": "描述一次活动吸引了许多参与者。",
+        "example": "The public lecture attracted numerous local residents.",
+        "focus": "numerous 修饰复数可数名词。"
+      }
     },
     {
       "en": "The proposal attracted ___ complaints from residents.",
@@ -447,7 +632,12 @@
     {
       "en": "Many factors ___ to the rising cost of housing.",
       "zh": "许多因素导致住房成本上升。",
-      "note": "contribute to 表示是原因之一。不要擅自改写成唯一原因。"
+      "note": "contribute to 表示是原因之一。不要擅自改写成唯一原因。",
+      "use": {
+        "task": "解释一个因素如何加剧交通拥堵，不要把它说成唯一原因。",
+        "example": "Frequent road closures can contribute to traffic congestion.",
+        "focus": "contribute to 表示起一定作用。to 后接名词或动名词。"
+      }
     },
     {
       "en": "Volunteers can ___ their time to local projects.",
@@ -459,7 +649,12 @@
     {
       "en": "The city needs more funds to ___ its roads.",
       "zh": "这座城市需要更多经费来养护道路。",
-      "note": "maintain roads 表示保养道路。名词形式是 maintenance。"
+      "note": "maintain roads 表示保养道路。名词形式是 maintenance。",
+      "use": {
+        "task": "谈谈你如何在忙碌时坚持一项习惯。",
+        "example": "Short practice sessions help me maintain a daily routine.",
+        "focus": "maintain 后接想要保持的事物。用具体做法作主语。"
+      }
     },
     {
       "en": "How can a business ___ a high standard of service?",
@@ -471,7 +666,12 @@
     {
       "en": "The first step is to ___ the problem clearly.",
       "zh": "第一步是清楚地界定问题。",
-      "note": "define 是动词，definition 是名词。注意清楚地用副词 clearly。"
+      "note": "define 是动词，definition 是名词。注意清楚地用副词 clearly。",
+      "use": {
+        "task": "提出一个有关如何界定学习成效的问题。",
+        "example": "How should we define success in language learning?",
+        "focus": "should 后接动词原形。问句末尾使用问号。"
+      }
     },
     {
       "en": "How do the authors ___ success in this study?",
@@ -483,7 +683,12 @@
     {
       "en": "Heavy rain forced the team to ___ the survey.",
       "zh": "大雨迫使团队放弃这次调查。",
-      "note": "abandon a plan 表示彻底放弃计划，postpone 只表示推迟。"
+      "note": "abandon a plan 表示彻底放弃计划，postpone 只表示推迟。",
+      "use": {
+        "task": "描述一项你不得不放弃的计划，并给出原因。",
+        "example": "I had to abandon my travel plans because the flight was cancelled.",
+        "focus": "had to 后接原形。让读者知道放弃的原因。"
+      }
     },
     {
       "en": "Few commuters would ___ their cars without a reliable bus service.",
@@ -495,7 +700,12 @@
     {
       "en": "With a better map, visitors will be ___ to find the entrance.",
       "zh": "有了更好的地图，游客就能找到入口。",
-      "note": "will 后不能再接 can。表示将来能做到，用 will be able to。"
+      "note": "will 后不能再接 can。表示将来能做到，用 will be able to。",
+      "use": {
+        "task": "写一件过去做不到、现在能做到的事。",
+        "example": "After a month of practice, I am now able to follow short news reports.",
+        "focus": "be able to 后接动词原形，用时间状语交代变化。"
+      }
     },
     {
       "en": "After six weeks of practice, I was ___ to follow the whole lecture.",
@@ -507,7 +717,12 @@
     {
       "en": "The lab checked the sensor after it produced an ___ reading.",
       "zh": "传感器读数异常后，实验室检查了它。",
-      "note": "an abnormal reading 指偏离正常范围的一个读数。不要漏掉冠词。"
+      "note": "an abnormal reading 指偏离正常范围的一个读数。不要漏掉冠词。",
+      "use": {
+        "task": "用图表说明某个月发生了异常变化，并给出比较依据。",
+        "example": "The graph shows an abnormal drop in June compared with previous months.",
+        "focus": "an abnormal drop 前面用 an。用比较说明为什么算异常。"
+      }
     },
     {
       "en": "A sudden rise in energy use was ___ for this time of year.",
@@ -519,7 +734,12 @@
     {
       "en": "Passengers may bring one small bag ___ the train.",
       "zh": "旅客可以携带一个小包上火车。",
-      "note": "登上交通工具用 aboard。abroad 多指在国外或去国外。"
+      "note": "登上交通工具用 aboard。abroad 多指在国外或去国外。",
+      "use": {
+        "task": "描述一次上车后发生的小事。",
+        "example": "Once I was aboard the train, I realised I had left my book at home.",
+        "focus": "aboard 后可直接接交通工具。回忆更早发生的事时可用过去完成时。"
+      }
     },
     {
       "en": "Once everyone was ___, the ferry left the harbour.",
@@ -531,7 +751,12 @@
     {
       "en": "The university voted to ___ its application fee.",
       "zh": "大学投票决定取消申请费。",
-      "note": "abolish 常用于废止制度或取消收费。谈取消一场会议通常用 cancel。"
+      "note": "abolish 常用于废止制度或取消收费。谈取消一场会议通常用 cancel。",
+      "use": {
+        "task": "建议取消一项学校收费，说明预期好处。",
+        "example": "The school could abolish the entry fee to encourage participation.",
+        "focus": "abolish 后接决定取消的费用或制度。could 保留建议语气。"
+      }
     },
     {
       "en": "Should the city ___ parking charges near the library?",
@@ -543,7 +768,12 @@
     {
       "en": "The seminar examined how newspapers report on ___.",
       "zh": "研讨课探讨报纸如何报道人工流产这一话题。",
-      "note": "讨论某个议题时，这个名词常作不可数名词。"
+      "note": "讨论某个议题时，这个名词常作不可数名词。",
+      "use": {
+        "task": "以客观的语气说明两篇新闻报道涉及的同一议题。",
+        "example": "Both articles discuss the way newspapers cover abortion.",
+        "focus": "本句只说明报道主题。discuss 后直接接讨论内容。"
+      }
     },
     {
       "en": "The debate on ___ was analysed in a media studies class.",
@@ -555,7 +785,12 @@
     {
       "en": "The speaker was concerned ___ the loss of public spaces.",
       "zh": "发言者对公共空间的流失感到担忧。",
-      "note": "be concerned about 后接名词或动名词。试着换成一件你关心的事。"
+      "note": "be concerned about 后接名词或动名词。试着换成一件你关心的事。",
+      "use": {
+        "task": "写下你准备口语考试时担心的一件事。",
+        "example": "I am worried about running out of ideas during the interview.",
+        "focus": "worried about 后面接动名词，表达担心发生的事。"
+      }
     },
     {
       "en": "The journey takes ___ forty minutes by bus.",
@@ -567,7 +802,12 @@
     {
       "en": "Some graduates choose to work ___ for a year.",
       "zh": "一些毕业生选择在国外工作一年。",
-      "note": "work abroad 直接用副词，前面不加 in。"
+      "note": "work abroad 直接用副词，前面不加 in。",
+      "use": {
+        "task": "谈谈你希望在国外参与的一项活动。",
+        "example": "I would like to study abroad for a semester.",
+        "focus": "study abroad 前面不用额外介词。for 后接一段时间。"
+      }
     },
     {
       "en": "When I went ___, I found it hard to follow local jokes.",
@@ -579,7 +819,12 @@
     {
       "en": "An ___ change in the timetable left many passengers confused.",
       "zh": "时刻表突然变动，让许多乘客困惑。",
-      "note": "an abrupt change 强调变化突然。图表有明显突变时才使用。"
+      "note": "an abrupt change 强调变化突然。图表有明显突变时才使用。",
+      "use": {
+        "task": "描述图表中的一次突然变化，指出发生时间。",
+        "example": "The figures show an abrupt rise in demand in July.",
+        "focus": "abrupt 强调变化突然，不能由此断定具体增幅。"
+      }
     },
     {
       "en": "The meeting came to an ___ end when the lights went out.",
@@ -591,7 +836,12 @@
     {
       "en": "In the ___ of reliable figures, no conclusion can be drawn.",
       "zh": "缺少可靠数据时，无法得出结论。",
-      "note": "in the absence of 引出所缺少的条件。"
+      "note": "in the absence of 引出所缺少的条件。",
+      "use": {
+        "task": "解释缺少某种条件时为什么难以行动。",
+        "example": "In the absence of public transport, many residents depend on cars.",
+        "focus": "in the absence of 引出缺少的条件，主句交代影响。"
+      }
     },
     {
       "en": "His long ___ from school affected his confidence.",
@@ -603,7 +853,12 @@
     {
       "en": "Three students were ___ from the workshop.",
       "zh": "三名学生没有参加研讨活动。",
-      "note": "be absent from 表示缺席，与名词 absence 区分。"
+      "note": "be absent from 表示缺席，与名词 absence 区分。",
+      "use": {
+        "task": "说明一次有人未能出席的活动和原因。",
+        "example": "Two members were absent from the meeting because of a train delay.",
+        "focus": "复数主语用 were。be absent from 后面接活动名称。"
+      }
     },
     {
       "en": "This issue is almost entirely ___ from the report.",
@@ -615,7 +870,12 @@
     {
       "en": "The graph shows the ___ number of visitors rather than a percentage.",
       "zh": "图中显示访客的绝对人数，而非百分比。",
-      "note": "absolute number 指实际数量，percentage 需要分母。"
+      "note": "absolute number 指实际数量，percentage 需要分母。",
+      "use": {
+        "task": "比较人数和百分比，指出图表采用哪一种。",
+        "example": "The graph gives percentages rather than absolute numbers.",
+        "focus": "absolute numbers 是绝对数量。rather than 对照两个单位。"
+      }
     },
     {
       "en": "There was ___ silence as the final results appeared.",
@@ -627,7 +887,12 @@
     {
       "en": "The new panels ___ sound from the busy road.",
       "zh": "新装的板材可以吸收繁忙道路传来的噪声。",
-      "note": "absorb sound 是吸收声音。换成 heat 或 water 再读一遍。"
+      "note": "absorb sound 是吸收声音。换成 heat 或 water 再读一遍。",
+      "use": {
+        "task": "以海绵或植物为主语，描述它能吸收什么。",
+        "example": "Sponges can absorb a large amount of water.",
+        "focus": "absorb 后直接接宾语。water 不可数，使用 amount。"
+      }
     },
     {
       "en": "Students need time to ___ unfamiliar ideas.",
@@ -639,7 +904,12 @@
     {
       "en": "The journal requires a short ___ before the main text.",
       "zh": "期刊要求在正文前附一篇简短的摘要。",
-      "note": "论文里的 abstract 是名词，通常概述研究目的、方法和结果。"
+      "note": "论文里的 abstract 是名词，通常概述研究目的、方法和结果。",
+      "use": {
+        "task": "解释为什么会先浏览论文摘要。",
+        "example": "I read the abstract first to see whether the study is relevant.",
+        "focus": "摘要指特定论文的一部分时用 the。whether 引出判断。"
+      }
     },
     {
       "en": "An ___ should summarise the most important findings.",
@@ -651,7 +921,12 @@
     {
       "en": "It would be ___ to expect one policy to solve every problem.",
       "zh": "指望一项政策解决所有问题，是荒谬的。",
-      "note": "absurd 语气很强。若只是说不现实，可考虑 unrealistic。"
+      "note": "absurd 语气很强。若只是说不现实，可考虑 unrealistic。",
+      "use": {
+        "task": "委婉质疑一条明显不现实的建议。",
+        "example": "It would be absurd to expect every family to own a car.",
+        "focus": "would 说明假设，但 absurd 仍是很强的评价，正式讨论时要谨慎。"
+      }
     },
     {
       "en": "The speaker used an ___ example to make the audience laugh.",
@@ -663,7 +938,12 @@
     {
       "en": "The region has ___ supplies of fresh water.",
       "zh": "这个地区淡水储量丰富。",
-      "note": "abundant supplies of ... 可描述资源充足。"
+      "note": "abundant supplies of ... 可描述资源充足。",
+      "use": {
+        "task": "描述你熟悉的一个地方拥有丰富的某种资源。",
+        "example": "My hometown has abundant sunshine throughout the year.",
+        "focus": "abundant 修饰资源。不要再加 very much 一类数量词。"
+      }
     },
     {
       "en": "Evidence of early trade is ___ in the area.",
@@ -675,7 +955,12 @@
     {
       "en": "The organiser had to ___ the outdoor concert.",
       "zh": "组织者不得不取消户外音乐会。",
-      "note": "取消活动常用 cancel。改期可用 reschedule。"
+      "note": "取消活动常用 cancel。改期可用 reschedule。",
+      "use": {
+        "task": "向酒店礼貌申请取消预订。",
+        "example": "Could you please cancel my reservation for Friday night?",
+        "focus": "Could you please 后面接动词原形，补充预订日期。"
+      }
     },
     {
       "en": "Please ___ my booking if the room has no windows.",
@@ -687,7 +972,12 @@
     {
       "en": "The town experienced ___ growth after the railway opened.",
       "zh": "铁路开通后，小镇经历了爆发式增长。",
-      "note": "explosive growth 强调增长很快，不宜形容轻微的涨幅。"
+      "note": "explosive growth 强调增长很快，不宜形容轻微的涨幅。",
+      "use": {
+        "task": "用一个具体例子说明某行业增长迅猛。",
+        "example": "The city saw explosive growth in online retail during that period.",
+        "focus": "explosive growth 适用于很快的增长，请避免夸大普通上升。"
+      }
     },
     {
       "en": "The warning sign indicated that the material was ___.",
@@ -699,7 +989,12 @@
     {
       "en": "Several rules ___ the use of shared equipment.",
       "zh": "有几项规定管理着共用设备的使用。",
-      "note": "rules govern ... 是以规则作主语的表达，可用于制度类话题。"
+      "note": "rules govern ... 是以规则作主语的表达，可用于制度类话题。",
+      "use": {
+        "task": "写出一项规定所约束的活动。",
+        "example": "These rules govern the use of mobile phones in class.",
+        "focus": "以 rules 作主语，直接接 govern 和受约束的活动。"
+      }
     },
     {
       "en": "Local councils ___ these islands independently.",
@@ -711,7 +1006,12 @@
     {
       "en": "High rents may ___ young people from moving to the city.",
       "zh": "高房租可能使年轻人打消搬到城里的念头。",
-      "note": "discourage someone from doing something，from 后接动名词。"
+      "note": "discourage someone from doing something，from 后接动名词。",
+      "use": {
+        "task": "说明较高的费用可能让谁不愿参与活动。",
+        "example": "High fees may discourage students from joining sports clubs.",
+        "focus": "discourage 后接人，然后加 from 和动名词。"
+      }
     },
     {
       "en": "The fee is meant to ___ unnecessary car journeys.",
@@ -723,7 +1023,12 @@
     {
       "en": "The two samples closely ___ each other.",
       "zh": "这两个样本非常相似。",
-      "note": "resemble 直接接宾语，不要在后面再加 to。"
+      "note": "resemble 直接接宾语，不要在后面再加 to。",
+      "use": {
+        "task": "比较两个你熟悉的地方在外观上的相似之处。",
+        "example": "The houses near my school resemble those in my hometown.",
+        "focus": "resemble 后直接接比较对象。those 可以替代前面的复数名词。"
+      }
     },
     {
       "en": "These results ___ those of an earlier trial.",
@@ -735,7 +1040,12 @@
     {
       "en": "The scheme connects ___ villages to the nearest town.",
       "zh": "这项计划将偏远的村庄与最近的城镇连接起来。",
-      "note": "remote villages 描述位置偏远。在口语中可以举例说明距离。"
+      "note": "remote villages 描述位置偏远。在口语中可以举例说明距离。",
+      "use": {
+        "task": "说明偏远地区的一类居民需要何种服务。",
+        "example": "Families in remote villages need reliable internet access.",
+        "focus": "remote 放在 areas 前修饰地区。说明具体群体和需求。"
+      }
     },
     {
       "en": "For some employees, ___ work reduces travel time.",
@@ -747,7 +1057,12 @@
     {
       "en": "The starting ___ is listed in the job advert.",
       "zh": "招聘广告里列出了起薪。",
-      "note": "starting salary 指起薪。询问金额可以说 What is the starting salary?"
+      "note": "starting salary 指起薪。询问金额可以说 What is the starting salary?",
+      "use": {
+        "task": "比较两份工作的工资和工作时间。",
+        "example": "The second job offers a higher salary but longer hours.",
+        "focus": "工资用 higher，工作时长用 longer。用 but 突出取舍。"
+      }
     },
     {
       "en": "She negotiated a higher ___ after taking on more responsibility.",
@@ -759,7 +1074,12 @@
     {
       "en": "If buses ran more often, more people ___ use them.",
       "zh": "如果公交车班次更密，更多人就会乘坐。",
-      "note": "假设与现在的情况不同，if 从句可用过去式，主句用 would 加动词原形。"
+      "note": "假设与现在的情况不同，if 从句可用过去式，主句用 would 加动词原形。",
+      "use": {
+        "task": "假设你每天多出一小时，你打算做什么？",
+        "example": "If I had an extra hour each day, I would spend it reading.",
+        "focus": "if 从句用过去式，主句用 would 加原形。"
+      }
     },
     {
       "en": "As a child, I ___ spend hours drawing maps.",
@@ -771,7 +1091,12 @@
     {
       "en": "The lead ___ interviewed thirty volunteers.",
       "zh": "首席研究人员访谈了三十名志愿者。",
-      "note": "researcher 是可数的人，research 通常是不可数的工作。"
+      "note": "researcher 是可数的人，research 通常是不可数的工作。",
+      "use": {
+        "task": "描述一名研究人员如何收集资料。",
+        "example": "A researcher interviewed local shop owners about their customers.",
+        "focus": "一名研究者用 a researcher。interview 后接访谈对象。"
+      }
     },
     {
       "en": "A second ___ checked the interview transcripts.",
@@ -783,7 +1108,12 @@
     {
       "en": "The company tested its new ___ with local families.",
       "zh": "这家公司邀请当地家庭试用了新产品。",
-      "note": "test a product 指测试产品。生产过程用 production。"
+      "note": "test a product 指测试产品。生产过程用 production。",
+      "use": {
+        "task": "说明一件新产品面向哪类使用者。",
+        "example": "The company designed this product for people who travel frequently.",
+        "focus": "design something for someone 说明设计对象。"
+      }
     },
     {
       "en": "Public trust is often the ___ of years of consistent work.",
@@ -795,7 +1125,12 @@
     {
       "en": "The ___ of the report questions the reliability of these figures.",
       "zh": "报告的作者对这些数字的可靠性提出了质疑。",
-      "note": "主语是单数 author，后面的 of the report 是修饰语。"
+      "note": "主语是单数 author，后面的 of the report 是修饰语。",
+      "use": {
+        "task": "概括一位作者的主张，并保留观点归属。",
+        "example": "The author argues that schools should offer more practical courses.",
+        "focus": "The author 是单数，argues 后用 that 引出观点。"
+      }
     },
     {
       "en": "The book lists no ___ on its cover.",
@@ -807,7 +1142,12 @@
     {
       "en": "The town needs ___ access to public transport.",
       "zh": "这个城镇需要更便利的公共交通。",
-      "note": "better access to 后说明希望更容易获得的服务。"
+      "note": "better access to 后说明希望更容易获得的服务。",
+      "use": {
+        "task": "比较自己现在和过去在一门技能上的表现。",
+        "example": "I understand spoken English better than I did last year.",
+        "focus": "better 修饰动词 understand。than 后交代比较基准。"
+      }
     },
     {
       "en": "Students performed ___ on the second test.",
@@ -819,7 +1159,12 @@
     {
       "en": "Every ___ receives a copy of the agreement.",
       "zh": "每位雇员都会收到一份协议。",
-      "note": "employee 是雇员，employer 是雇主。换位思考谁签发协议，谁接收。"
+      "note": "employee 是雇员，employer 是雇主。换位思考谁签发协议，谁接收。",
+      "use": {
+        "task": "说明公司为每名员工提供的培训。",
+        "example": "Each employee receives two days of training.",
+        "focus": "each employee 是单数，谓语动词为 receives。"
+      }
     },
     {
       "en": "The survey asked each ___ about working hours.",
@@ -831,7 +1176,12 @@
     {
       "en": "Children ___ to imitate the adults around them.",
       "zh": "孩子们往往会模仿身边的成年人。",
-      "note": "tend to do 表示倾向，避免把一个趋势说成没有例外。"
+      "note": "tend to do 表示倾向，避免把一个趋势说成没有例外。",
+      "use": {
+        "task": "描述周末的一项常见习惯，避免说得过于绝对。",
+        "example": "I tend to read for longer at weekends.",
+        "focus": "tend to 表示通常有这样的倾向，后面接动词原形。"
+      }
     },
     {
       "en": "Prices ___ to fall towards the end of the season.",
@@ -843,7 +1193,12 @@
     {
       "en": "To ___ despair is to give up hope entirely.",
       "zh": "任由自己陷入绝望，就是完全放弃希望。",
-      "note": "短语用 oneself 表示泛指。主语换成 he 时，反身代词变成 himself。"
+      "note": "短语用 oneself 表示泛指。主语换成 he 时，反身代词变成 himself。",
+      "use": {
+        "task": "泛指沉溺于回忆，用不定式短语作主语。",
+        "example": "To abandon oneself to memories is to forget the present for a while.",
+        "focus": "泛指时使用 oneself，具体主语则相应改成 myself 或 himself 等。"
+      }
     },
     {
       "en": "To ___ grief is to let it take over one’s life.",
@@ -855,7 +1210,12 @@
     {
       "en": "Visitors must ___ the rules of the reserve.",
       "zh": "游客必须遵守保护区的规定。",
-      "note": "abide by 和 follow 都可表达遵守。这里练两个词的短语。"
+      "note": "abide by 和 follow 都可表达遵守。这里练两个词的短语。",
+      "use": {
+        "task": "给访客写一句提醒，说明需要遵守的规定。",
+        "example": "All visitors must abide by the museum's rules.",
+        "focus": "abide by 是固定短语，不能省略 by。"
+      }
     },
     {
       "en": "Both parties agreed to ___ the final decision.",
@@ -867,7 +1227,12 @@
     {
       "en": "The council decided to ___ residents' suggestions.",
       "zh": "市议会决定采纳居民的建议并付诸行动。",
-      "note": "act on advice 比 receive advice 多了一层采取行动的意思。"
+      "note": "act on advice 比 receive advice 多了一层采取行动的意思。",
+      "use": {
+        "task": "说明你将怎样根据老师的建议调整练习。",
+        "example": "I will act on my teacher's advice by recording my presentations.",
+        "focus": "act on 后接建议。用 by doing 写出具体行动。"
+      }
     },
     {
       "en": "We need to ___ the feedback before the next lesson.",
@@ -879,7 +1244,12 @@
     {
       "en": "Students ___ a short scene in pairs.",
       "zh": "学生两人一组表演一个短场景。",
-      "note": "act out a scene 强调把情景演出来。"
+      "note": "act out a scene 强调把情景演出来。",
+      "use": {
+        "task": "描述学习者如何通过表演练习英语。",
+        "example": "Learners can act out a short conversation at a café.",
+        "focus": "act out 后直接接要表演的对话或情景。"
+      }
     },
     {
       "en": "The children were asked to ___ the ending of the story.",
@@ -891,7 +1261,12 @@
     {
       "en": "The figures in the final column do not ___.",
       "zh": "最后一列的数字对不上。",
-      "note": "数字合计不符可说 the figures do not add up。"
+      "note": "数字合计不符可说 the figures do not add up。",
+      "use": {
+        "task": "说明账单中的数字为什么需要再次核对。",
+        "example": "I checked the bill again because the figures did not add up.",
+        "focus": "the figures do not add up 表示数字合计不符。"
+      }
     },
     {
       "en": "His reasons for leaving early just don't ___.",
@@ -903,7 +1278,12 @@
     {
       "en": "The three fees ___ fifty pounds.",
       "zh": "三项费用合计五十英镑。",
-      "note": "三词短语后接总数。比较 add up the fees 表示把费用加起来。"
+      "note": "三词短语后接总数。比较 add up the fees 表示把费用加起来。",
+      "use": {
+        "task": "写一句话说明三段练习时间的总和。",
+        "example": "The three practice sessions add up to forty minutes.",
+        "focus": "add up to 后接总数。使用复数主语时动词保持原形。"
+      }
     },
     {
       "en": "Together, these short breaks ___ an hour a day.",
@@ -915,7 +1295,12 @@
     {
       "en": "The schedule must ___ delays caused by bad weather.",
       "zh": "日程必须考虑到恶劣天气造成的延误。",
-      "note": "allow for 是把某种可能情况考虑进去。"
+      "note": "allow for 是把某种可能情况考虑进去。",
+      "use": {
+        "task": "安排一次出行时，说明要为哪件事留出时间。",
+        "example": "We should allow for extra travel time during rush hour.",
+        "focus": "allow for 表示把某种情况考虑在内，后接名词短语。"
+      }
     },
     {
       "en": "You should ___ travel time when booking the meeting room.",
@@ -927,7 +1312,12 @@
     {
       "en": "Students can ___ a travel grant online.",
       "zh": "学生可以在线申请差旅补助。",
-      "note": "apply for 加申请的内容，apply to 加申请的机构。"
+      "note": "apply for 加申请的内容，apply to 加申请的机构。",
+      "use": {
+        "task": "谈谈你打算申请的一份工作或奖学金。",
+        "example": "I plan to apply for a scholarship at a local university.",
+        "focus": "apply for 后面写所申请的事物。向某机构申请可用 apply to。"
+      }
     },
     {
       "en": "I plan to ___ a job at the museum.",
@@ -939,7 +1329,12 @@
     {
       "en": "Most of the gas escaped into the ___.",
       "zh": "大部分气体逸入了大气层。",
-      "note": "描述地球周围的大气层常用 the atmosphere。"
+      "note": "描述地球周围的大气层常用 the atmosphere。",
+      "use": {
+        "task": "描述你喜欢的一家餐厅给人的感觉。",
+        "example": "I like this restaurant because it has a friendly atmosphere.",
+        "focus": "描写一个具体场所的氛围，可用 a 加形容词和 atmosphere。"
+      }
     },
     {
       "en": "The café has a relaxed ___.",
@@ -951,7 +1346,12 @@
     {
       "en": "The oceans form the largest part of Earth's ___.",
       "zh": "海洋是地球水圈中最大的组成部分。",
-      "note": "hydro- 与水有关，词尾 -sphere 在这里表示圈层。"
+      "note": "hydro- 与水有关，词尾 -sphere 在这里表示圈层。",
+      "use": {
+        "task": "说明图中哪两个水体属于水圈。",
+        "example": "The diagram shows lakes and oceans as parts of the hydrosphere.",
+        "focus": "用 parts of 把具体例子归入更大的整体。"
+      }
     },
     {
       "en": "The diagram shows how water moves through the ___.",
@@ -963,7 +1363,12 @@
     {
       "en": "The crust forms part of the ___.",
       "zh": "地壳是岩石圈的一部分。",
-      "note": "litho- 与岩石有关。crust 指地壳，两词指代的范围不同。"
+      "note": "litho- 与岩石有关。crust 指地壳，两词指代的范围不同。",
+      "use": {
+        "task": "写一句介绍课堂上展示的岩石圈示意图。",
+        "example": "Our teacher used a diagram to explain the structure of the lithosphere.",
+        "focus": "structure of 后面交代讲解的是哪一部分的结构。"
+      }
     },
     {
       "en": "The class made a model of the oceanic ___.",
@@ -975,7 +1380,12 @@
     {
       "en": "The researchers measured the amount of ___ in the lake water.",
       "zh": "研究人员测量了湖水中的氧气含量。",
-      "note": "氧气不可数，用 the amount of。"
+      "note": "氧气不可数，用 the amount of。",
+      "use": {
+        "task": "说明图表比较了两处水体的氧气水平。",
+        "example": "The chart compares oxygen levels in two rivers.",
+        "focus": "oxygen 用作定语，levels 变复数。"
+      }
     },
     {
       "en": "The chart shows how ___ levels changed over time.",
@@ -987,7 +1397,12 @@
     {
       "en": "The coating contains a thin layer of aluminium ___.",
       "zh": "涂层包含一层薄薄的氧化铝。",
-      "note": "英语常把元素名放在前面，例如 aluminium oxide。"
+      "note": "英语常把元素名放在前面，例如 aluminium oxide。",
+      "use": {
+        "task": "给材料展览写一句介绍氧化物样本的说明。",
+        "example": "The display includes a sample of copper oxide.",
+        "focus": "英语里先说元素名称，再说 oxide。"
+      }
     },
     {
       "en": "The red colour comes from iron ___.",
@@ -999,7 +1414,12 @@
     {
       "en": "The report compares ___ emissions from different types of transport.",
       "zh": "报告比较了不同交通方式的二氧化碳排放量。",
-      "note": "carbon dioxide 是两个词，整个短语修饰 emissions。"
+      "note": "carbon dioxide 是两个词，整个短语修饰 emissions。",
+      "use": {
+        "task": "解释一张比较两种交通方式排放量的图表。",
+        "example": "The graph compares carbon dioxide emissions from buses and trains.",
+        "focus": "emissions from 交代来源，carbon dioxide 是两个词。"
+      }
     },
     {
       "en": "Plants take in ___ from the air.",
@@ -1011,7 +1431,12 @@
     {
       "en": "The museum offers free ___ activities for families.",
       "zh": "该博物馆为家庭提供免费的教育活动。",
-      "note": "educational activities 是形容词加名词。"
+      "note": "educational activities 是形容词加名词。",
+      "use": {
+        "task": "介绍一次你认为有教育意义的参观活动。",
+        "example": "I found the visit to the science museum highly educational.",
+        "focus": "find something 加形容词表示认为某物如何。"
+      }
     },
     {
       "en": "I found the tour both enjoyable and ___.",
@@ -1023,7 +1448,12 @@
     {
       "en": "The course is designed for ___ school teachers.",
       "zh": "这门课是为中学教师设计的。",
-      "note": "英式英语里 secondary school 指中学，与 primary school 对照。"
+      "note": "英式英语里 secondary school 指中学，与 primary school 对照。",
+      "use": {
+        "task": "描述你中学时期参加过的一项活动。",
+        "example": "I joined a drama club when I was at secondary school.",
+        "focus": "at secondary school 描述就读中学的阶段。用过去时讲经历。"
+      }
     },
     {
       "en": "Cost was a ___ concern compared with reliability.",
@@ -1035,7 +1465,12 @@
     {
       "en": "The shortage of staff is a ___ problem.",
       "zh": "人手短缺是个重大问题。",
-      "note": "major 修饰名词，指重要或重大的。"
+      "note": "major 修饰名词，指重要或重大的。",
+      "use": {
+        "task": "指出你所在城市面临的一个主要问题。",
+        "example": "Traffic congestion is a major concern in my city.",
+        "focus": "a major concern 指一项主要顾虑。不要遗漏冠词。"
+      }
     },
     {
       "en": "My ___ at university was economics.",
@@ -1047,7 +1482,12 @@
     {
       "en": "Learning an instrument takes patience and ___.",
       "zh": "学习乐器需要耐心和自律。",
-      "note": "discipline 在这里是自律，通常不可数。"
+      "note": "discipline 在这里是自律，通常不可数。",
+      "use": {
+        "task": "说明每天坚持练习所需的一种个人品质。",
+        "example": "Keeping a daily journal requires discipline.",
+        "focus": "动名词短语作主语时用单数谓语。表示自律时 discipline 通常不可数。"
+      }
     },
     {
       "en": "Linguistics is a relatively young academic ___.",
@@ -1059,7 +1499,12 @@
     {
       "en": "The storm caused a ___ across the district.",
       "zh": "暴风雨导致整个地区停电。",
-      "note": "a blackout 指一次停电。口语也可说 a power cut。"
+      "note": "a blackout 指一次停电。口语也可说 a power cut。",
+      "use": {
+        "task": "讲述停电时你正在做什么。",
+        "example": "I was preparing dinner when the blackout began.",
+        "focus": "用过去进行时交代背景，when 引出突然发生的事件。"
+      }
     },
     {
       "en": "The library closed early because of a ___.",
@@ -1071,7 +1516,12 @@
     {
       "en": "Staff can contact the duty manager in an ___.",
       "zh": "遇到紧急情况时，员工可以联系值班经理。",
-      "note": "说“在紧急情况下”用 in an emergency，注意不定冠词 an。"
+      "note": "说“在紧急情况下”用 in an emergency，注意不定冠词 an。",
+      "use": {
+        "task": "询问报名表上应填写谁作为紧急联系人。",
+        "example": "Who should I list as my emergency contact?",
+        "focus": "emergency contact 是紧急联系人。问句由 Who 开头。"
+      }
     },
     {
       "en": "The form asks for an ___ contact.",
@@ -1083,7 +1533,12 @@
     {
       "en": "The flat is on the sixth floor and there is no ___.",
       "zh": "公寓在六楼，而且没有电梯。",
-      "note": "英式英语常用 lift。美式表达 elevator 意思相近，这里练四个字母的词。"
+      "note": "英式英语常用 lift。美式表达 elevator 意思相近，这里练四个字母的词。",
+      "use": {
+        "task": "用英式英语说明怎样乘电梯到指定楼层。",
+        "example": "Take the lift to the fourth floor and turn right.",
+        "focus": "楼层前用 the。用 and 串联两个方向指令。"
+      }
     },
     {
       "en": "Take the ___ to the third floor and turn left.",
@@ -1095,7 +1550,12 @@
     {
       "en": "The hotel has a glass ___ overlooking the bay.",
       "zh": "这家酒店有一部可以俯瞰海湾的玻璃电梯。",
-      "note": "美式英语常用 elevator，英式常用 lift。"
+      "note": "美式英语常用 elevator，英式常用 lift。",
+      "use": {
+        "task": "用美式英语描述大堂里的电梯在哪里。",
+        "example": "The elevator is opposite the front desk.",
+        "focus": "opposite 后面直接接参照物，说明两者相对的位置。"
+      }
     },
     {
       "en": "The ___ is next to the reception desk.",
@@ -1107,7 +1567,12 @@
     {
       "en": "There is a small window in the ___ under the roof.",
       "zh": "屋顶下的阁楼里有一扇小窗。",
-      "note": "attic 指屋顶下方的空间。注意中间是双写 t。"
+      "note": "attic 指屋顶下方的空间。注意中间是双写 t。",
+      "use": {
+        "task": "描述你想如何利用家里的阁楼。",
+        "example": "I would turn the attic into a quiet reading room.",
+        "focus": "turn A into B 说明把原有空间改作何用。"
+      }
     },
     {
       "en": "We turned the ___ into a study.",
@@ -1119,7 +1584,12 @@
     {
       "en": "Could we book a ___ with two separate beds?",
       "zh": "我们能预订一间有两张独立床的双床房吗？",
-      "note": "twin room 是双床房，double room 常指带一张双人床的房间。"
+      "note": "twin room 是双床房，double room 常指带一张双人床的房间。",
+      "use": {
+        "task": "向酒店询问一间双床房每晚的价格。",
+        "example": "How much is a twin room per night?",
+        "focus": "床型是两张单人床。per night 强调每晚价格。"
+      }
     },
     {
       "en": "The price for a ___ includes breakfast for two.",
@@ -1131,7 +1601,12 @@
     {
       "en": "The landlord replaced the old ___.",
       "zh": "房东更换了旧热水器。",
-      "note": "water heater 是两个词。heater 是加热的装置。"
+      "note": "water heater 是两个词。heater 是加热的装置。",
+      "use": {
+        "task": "给房东留言说明热水器什么时候停止工作。",
+        "example": "The water heater stopped working this morning.",
+        "focus": "设备停止工作用 stop working。把时间放在句末。"
+      }
     },
     {
       "en": "The ___ in our flat stopped working yesterday.",
@@ -1143,7 +1618,12 @@
     {
       "en": "There is a ___ in the cupboard for cleaning the carpet.",
       "zh": "橱柜里有一台清洁地毯用的吸尘器。",
-      "note": "vacuum 里有两个连续的 u。注意这是两个词。"
+      "note": "vacuum 里有两个连续的 u。注意这是两个词。",
+      "use": {
+        "task": "礼貌请求借用一台吸尘器。",
+        "example": "Could I borrow your vacuum cleaner for an hour?",
+        "focus": "借入用 borrow，for 后接使用时长。"
+      }
     },
     {
       "en": "I borrowed a ___ from my neighbour.",
@@ -1155,7 +1635,12 @@
     {
       "en": "The kitchen comes with a large ___.",
       "zh": "厨房配有一台大冰箱。",
-      "note": "完整写法 refrigerator，口语里常缩写为 fridge。注意完整单词没有 d。"
+      "note": "完整写法 refrigerator，口语里常缩写为 fridge。注意完整单词没有 d。",
+      "use": {
+        "task": "用完整的英语单词，描述厨房冰箱的一项特点。",
+        "example": "Our refrigerator is large enough for a family of four.",
+        "focus": "形容词加 enough for 表示足以满足某个需要。"
+      }
     },
     {
       "en": "The old ___ made a loud noise at night.",
@@ -1167,7 +1652,12 @@
     {
       "en": "There is a small ___ in the shared kitchen.",
       "zh": "公共厨房里有一个小冰箱。",
-      "note": "fridge 是 refrigerator 的口语说法，拼写里有 d。"
+      "note": "fridge 是 refrigerator 的口语说法，拼写里有 d。",
+      "use": {
+        "task": "用口语化的单词，说明冰箱里还剩什么。",
+        "example": "There is some milk left in the fridge.",
+        "focus": "milk 不可数，使用 There is。left 表示剩余。"
+      }
     },
     {
       "en": "The rent includes the use of a ___ and a washing machine.",
@@ -1179,7 +1669,12 @@
     {
       "en": "Most visitors could ___ the building from its shape.",
       "zh": "大多数游客能凭外形认出这栋建筑。",
-      "note": "recognize 与英式拼法 recognise 都可以。后接认出的对象。"
+      "note": "recognize 与英式拼法 recognise 都可以。后接认出的对象。",
+      "use": {
+        "task": "描述自己如何从声音认出一个朋友。",
+        "example": "I can recognize my friend by her voice.",
+        "focus": "recognize someone by 后面说明辨认依据。英式 recognise 同样可用。"
+      }
     },
     {
       "en": "It is important to ___ the limits of the study.",
@@ -1191,7 +1686,12 @@
     {
       "en": "Passengers can ___ the height of the seat.",
       "zh": "乘客可以调节座椅高度。",
-      "note": "adjust 加物品表示调整。注意与表示适应的 adjust to 区分。"
+      "note": "adjust 加物品表示调整。注意与表示适应的 adjust to 区分。",
+      "use": {
+        "task": "写一句说明怎样调节屏幕以方便阅读。",
+        "example": "I adjust the brightness of my screen before reading.",
+        "focus": "adjust 直接接要改变的设置。时间介词 before 后面可接动名词。"
+      }
     },
     {
       "en": "It took me a month to ___ to the new routine.",
@@ -1203,7 +1703,12 @@
     {
       "en": "Access to clean water is ___ to public health.",
       "zh": "获得清洁用水对公共卫生至关重要。",
-      "note": "be fundamental to 表示是某事的基础。"
+      "note": "be fundamental to 表示是某事的基础。",
+      "use": {
+        "task": "指出一项你认为对学习至关重要的习惯。",
+        "example": "Regular practice is fundamental to language learning.",
+        "focus": "be fundamental to 表示是某事的基础，后接名词或动名词。"
+      }
     },
     {
       "en": "There is a ___ difference between the two methods.",
@@ -1215,7 +1720,12 @@
     {
       "en": "Many students ___ public transport to reach campus.",
       "zh": "许多学生依靠公共交通到校。",
-      "note": "rely on 和 depend on 都表示依靠。这里练以 r 开头的搭配。"
+      "note": "rely on 和 depend on 都表示依靠。这里练以 r 开头的搭配。",
+      "use": {
+        "task": "介绍你出门时依赖的交通工具。",
+        "example": "I rely on the bus to get to work.",
+        "focus": "rely on 之后写依靠的事物，to do 补充用途。"
+      }
     },
     {
       "en": "We cannot ___ a single survey to explain the trend.",
@@ -1227,7 +1737,12 @@
     {
       "en": "The airline added three new ___ routes within the country.",
       "zh": "这家航空公司新增了三条国内航线。",
-      "note": "domestic flights 指国内航班，与 international flights 对照。"
+      "note": "domestic flights 指国内航班，与 international flights 对照。",
+      "use": {
+        "task": "描述一张比较国内和国际航班数量的表。",
+        "example": "The table compares the numbers of domestic and international flights.",
+        "focus": "把 domestic 和 international 并列，说明两个航班类别。"
+      }
     },
     {
       "en": "The chart compares industrial and ___ water use.",
@@ -1239,7 +1754,12 @@
     {
       "en": "Curiosity is a useful ___ in a scientist.",
       "zh": "好奇心是科学家身上一种有用的特质。",
-      "note": "a personality trait 指一项性格特征。"
+      "note": "a personality trait 指一项性格特征。",
+      "use": {
+        "task": "介绍你欣赏的一种性格特质。",
+        "example": "Patience is a trait I value in a teacher.",
+        "focus": "a trait I value 省略了关系代词 that，后半句解释特质。"
+      }
     },
     {
       "en": "The ability to cooperate is a ___ the two groups share.",
@@ -1251,7 +1771,12 @@
     {
       "en": "Most of the light in the room comes from ___ sources.",
       "zh": "房间里的光大多来自人造光源。",
-      "note": "artificial light 可与 natural light 对比。"
+      "note": "artificial light 可与 natural light 对比。",
+      "use": {
+        "task": "描述一处使用人造光源的室内空间。",
+        "example": "The gallery uses artificial light to illuminate the paintings.",
+        "focus": "artificial 修饰光源，to do 说明用途。"
+      }
     },
     {
       "en": "The park was built around an ___ lake.",
@@ -1263,7 +1788,12 @@
     {
       "en": "The company hired an ___ to prepare its financial statements.",
       "zh": "公司聘请了一位会计师编制财务报表。",
-      "note": "accountant 指从业人员。accounting 指会计工作或学科。"
+      "note": "accountant 指从业人员。accounting 指会计工作或学科。",
+      "use": {
+        "task": "写一句介绍某人的职业及工作地点。",
+        "example": "My cousin works as an accountant in a small shop.",
+        "focus": "work as 后接职业。accountant 前用 an。"
+      }
     },
     {
       "en": "My sister works as an ___ at a small firm.",
@@ -1275,7 +1805,12 @@
     {
       "en": "The team checked the ___ of the measurements.",
       "zh": "团队核查了测量结果的准确性。",
-      "note": "accuracy 作名词，accurate 是形容词。"
+      "note": "accuracy 作名词，accurate 是形容词。",
+      "use": {
+        "task": "提出一种提高听写准确度的方法。",
+        "example": "I check word endings carefully to improve my spelling accuracy.",
+        "focus": "可用 improve accuracy 描述目的，用具体动作交代做法。"
+      }
     },
     {
       "en": "The new system improved the ___ of weather forecasts.",
@@ -1287,7 +1822,12 @@
     {
       "en": "The council promised to take ___ on noise complaints.",
       "zh": "市政会承诺就噪声投诉采取行动。",
-      "note": "take action 通常不用冠词。说明针对什么事时可加 on。"
+      "note": "take action 通常不用冠词。说明针对什么事时可加 on。",
+      "use": {
+        "task": "建议当地部门针对某个问题采取行动。",
+        "example": "The council should take action to reduce traffic noise.",
+        "focus": "take action 后可接 to do 说明希望达到的目的。"
+      }
     },
     {
       "en": "The report calls for immediate ___ to reduce waste.",
@@ -1299,7 +1839,12 @@
     {
       "en": "Walking is a popular leisure ___ in our town.",
       "zh": "散步是我们镇上很受欢迎的休闲活动。",
-      "note": "指一项具体活动时可以说 a leisure activity。"
+      "note": "指一项具体活动时可以说 a leisure activity。",
+      "use": {
+        "task": "介绍你周末常做的一项活动。",
+        "example": "My favourite weekend activity is walking by the river.",
+        "focus": "具体的一项活动可用单数 activity，is 后用动名词描述内容。"
+      }
     },
     {
       "en": "Economic ___ slowed during the winter.",
@@ -1311,7 +1856,12 @@
     {
       "en": "The lead ___ answered questions after the performance.",
       "zh": "演出后，主演回答了观众的问题。",
-      "note": "lead 作定语在这里意为主要的。"
+      "note": "lead 作定语在这里意为主要的。",
+      "use": {
+        "task": "描述一位演员让你印象特别深的一点。",
+        "example": "The actor impressed me with his natural delivery.",
+        "focus": "impress someone with something 指凭某种表现给人留下深刻印象。"
+      }
     },
     {
       "en": "An ___ described how he prepared for the role.",
@@ -1323,7 +1873,12 @@
     {
       "en": "Each child must be accompanied by an ___.",
       "zh": "每个孩子都必须有一位成年人陪同。",
-      "note": "an adult 指一位成年人。be accompanied by 表示由谁陪同。"
+      "note": "an adult 指一位成年人。be accompanied by 表示由谁陪同。",
+      "use": {
+        "task": "写一条关于儿童参加活动时需要陪同的规定。",
+        "example": "Each child must attend with an adult.",
+        "focus": "adult 为可数名词，单数形式前用 an。"
+      }
     },
     {
       "en": "An ___ ticket costs twice as much as a child ticket.",
@@ -1335,7 +1890,12 @@
     {
       "en": "Moving to a new country felt like an ___ to me.",
       "zh": "移居新的国家对我来说像是一次冒险。",
-      "note": "an adventure 指一次不寻常、令人兴奋的经历。"
+      "note": "an adventure 指一次不寻常、令人兴奋的经历。",
+      "use": {
+        "task": "谈一件让你觉得像冒险的童年往事。",
+        "example": "Exploring the woods felt like an adventure when I was a child.",
+        "focus": "feel like 后面可以接名词。过去的体验用 felt。"
+      }
     },
     {
       "en": "The book tells the story of a childhood ___.",
@@ -1347,7 +1907,12 @@
     {
       "en": "The careers centre offers ___ on writing a CV.",
       "zh": "就业中心提供撰写简历的建议。",
-      "note": "advice 是不可数名词。一条建议可说 a piece of advice。"
+      "note": "advice 是不可数名词。一条建议可说 a piece of advice。",
+      "use": {
+        "task": "谈谈你听过的一条有用的建议。",
+        "example": "One useful piece of advice was to read aloud every day.",
+        "focus": "单独一条建议可以说 a piece of advice，不用 an advice。"
+      }
     },
     {
       "en": "I followed my teacher's ___ and recorded my answers.",
@@ -1359,7 +1924,12 @@
     {
       "en": "The shaded ___ represents the old town.",
       "zh": "阴影区域代表老城区。",
-      "note": "the shaded area 常用于说明地图或示意图中的一片区域。"
+      "note": "the shaded area 常用于说明地图或示意图中的一片区域。",
+      "use": {
+        "task": "说明你想优先改进英语的哪个方面。",
+        "example": "Pronunciation is one area I want to improve.",
+        "focus": "area 表示领域。I want to improve 补充说明是哪一个方面。"
+      }
     },
     {
       "en": "Transport is one ___ where the city has made progress.",
@@ -1371,7 +1941,12 @@
     {
       "en": "We should not ___ that all students have internet access.",
       "zh": "我们不应想当然地认为所有学生都有网络。",
-      "note": "assume that ... 指在没有充分证据时作出假设。"
+      "note": "assume that ... 指在没有充分证据时作出假设。",
+      "use": {
+        "task": "提醒读者不能想当然地认为所有人需求相同。",
+        "example": "We cannot assume that everyone needs the same type of support.",
+        "focus": "assume that 后接完整句。everyone 对应单数谓语。"
+      }
     },
     {
       "en": "The model will ___ a constant rate of growth.",
@@ -1383,7 +1958,12 @@
     {
       "en": "The local ___ is responsible for maintaining the park.",
       "zh": "地方主管部门负责维护公园。",
-      "note": "the local authority 可以指当地政府机构。"
+      "note": "the local authority 可以指当地政府机构。",
+      "use": {
+        "task": "说明学校里谁有权批准某项申请。",
+        "example": "The principal has the authority to approve the request.",
+        "focus": "have the authority to do 表示有权做某事。"
+      }
     },
     {
       "en": "Only the director has the ___ to approve this request.",
@@ -1395,7 +1975,12 @@
     {
       "en": "The lesson introduces the ___ of opportunity cost.",
       "zh": "这节课介绍机会成本的概念。",
-      "note": "the concept of 后面接明确的概念名称。"
+      "note": "the concept of 后面接明确的概念名称。",
+      "use": {
+        "task": "用一句话说明老师怎样讲解一个新概念。",
+        "example": "Our teacher used a simple example to explain the concept.",
+        "focus": "use something to do 表示借助某物达到目的。"
+      }
     },
     {
       "en": "A diagram can make an unfamiliar ___ easier to understand.",
@@ -1407,7 +1992,12 @@
     {
       "en": "The workshops ___ of a talk and a practical exercise.",
       "zh": "每场工作坊都由一场讲解和一个实践练习组成。",
-      "note": "consist of 表示由什么组成。主语是整体，后面列出部分。"
+      "note": "consist of 表示由什么组成。主语是整体，后面列出部分。",
+      "use": {
+        "task": "说明两门课程各自包含哪两类活动，用复数主语。",
+        "example": "Both courses consist of lectures and workshops.",
+        "focus": "consist of 后面列组成部分，通常不用被动语态。"
+      }
     },
     {
       "en": "The final test will ___ of three sections.",
@@ -1419,7 +2009,12 @@
     {
       "en": "Students must ___ their library cards before borrowing books.",
       "zh": "学生借书前必须激活借书证。",
-      "note": "activate 表示使功能生效。名词是 activation。"
+      "note": "activate 表示使功能生效。名词是 activation。",
+      "use": {
+        "task": "请新学员在上课前激活电子借阅卡。",
+        "example": "Please activate your digital library card before class.",
+        "focus": "祈使句可用 Please 加动词原形，后接激活的对象。"
+      }
     },
     {
       "en": "Press the green button to ___ the display.",
@@ -1431,7 +2026,12 @@
     {
       "en": "The school needs ___ space for group work.",
       "zh": "学校需要足够的空间供小组活动使用。",
-      "note": "adequate 表示足以满足需要，通常没有“非常充裕”的意思。"
+      "note": "adequate 表示足以满足需要，通常没有“非常充裕”的意思。",
+      "use": {
+        "task": "说明一间教室是否足以容纳一小组学生。",
+        "example": "The room provides adequate space for a group of ten students.",
+        "focus": "adequate space 表示空间能满足需要。for 后接所服务的群体。"
+      }
     },
     {
       "en": "The current budget is ___ for routine repairs.",
@@ -1443,7 +2043,12 @@
     {
       "en": "The university's ___ approved the new timetable.",
       "zh": "大学行政部门批准了新的课表。",
-      "note": "administration 在这里指负责管理的部门。"
+      "note": "administration 在这里指负责管理的部门。",
+      "use": {
+        "task": "说明学校行政部门宣布了什么改变。",
+        "example": "The school administration announced a change to the timetable.",
+        "focus": "administration 在这里指行政机构。a change to 后接调整对象。"
+      }
     },
     {
       "en": "The grant covers the cost of project ___.",
@@ -1455,7 +2060,12 @@
     {
       "en": "The ___ of online banking changed how people paid their bills.",
       "zh": "网上银行的出现改变了人们缴费的方式。",
-      "note": "the advent of 常用于重要事物的出现，语气较正式。"
+      "note": "the advent of 常用于重要事物的出现，语气较正式。",
+      "use": {
+        "task": "指出某项新技术出现后生活发生的一项变化。",
+        "example": "With the advent of video calls, I started to speak to my family more often.",
+        "focus": "with the advent of 后接新事物，主句说明产生的变化。"
+      }
     },
     {
       "en": "With the ___ of rail travel, coastal towns attracted more visitors.",
@@ -1467,7 +2077,12 @@
     {
       "en": "Some economists ___ reducing fares during quiet periods.",
       "zh": "一些经济学家主张在客流较少时降价。",
-      "note": "作动词时，advocate 后可接动名词。这里主张的事是 reducing fares。"
+      "note": "作动词时，advocate 后可接动名词。这里主张的事是 reducing fares。",
+      "use": {
+        "task": "说明一群人主张采用什么节能措施。",
+        "example": "Many residents advocate switching to more efficient lighting.",
+        "focus": "advocate 后面可直接接动名词，写清倡议的行动。"
+      }
     },
     {
       "en": "The mayor is a strong ___ of public libraries.",
@@ -1479,7 +2094,12 @@
     {
       "en": "The travel ___ recommended an earlier train.",
       "zh": "旅行代理人推荐了更早的一班火车。",
-      "note": "travel agent 指个人，travel agency 指机构。"
+      "note": "travel agent 指个人，travel agency 指机构。",
+      "use": {
+        "task": "描述一次向旅行社工作人员询问行程的经历。",
+        "example": "I asked a travel agent about trains to Edinburgh.",
+        "focus": "ask someone about something 表示向某人打听某事。"
+      }
     },
     {
       "en": "An estate ___ showed us three flats.",
@@ -1491,7 +2111,12 @@
     {
       "en": "The city plans to ___ the route of the bus.",
       "zh": "这座城市打算调整公交线路。",
-      "note": "alter 表示改变某物，常指保留整体而作局部调整。"
+      "note": "alter 表示改变某物，常指保留整体而作局部调整。",
+      "use": {
+        "task": "说明一项时间调整会怎样改变日常安排。",
+        "example": "An earlier start could alter my daily routine.",
+        "focus": "could 表示可能，后面使用动词原形。"
+      }
     },
     {
       "en": "A change in wording may ___ the meaning of a question.",
@@ -1503,7 +2128,12 @@
     {
       "en": "How did residents ___ to the new bus route?",
       "zh": "居民对新公交线路作何反应？",
-      "note": "react to 后接引起反应的事物。did 已表明过去时，填动词原形。"
+      "note": "react to 后接引起反应的事物。did 已表明过去时，填动词原形。",
+      "use": {
+        "task": "询问同学对新校规的反应。",
+        "example": "How did your classmates react to the new rules?",
+        "focus": "react to 后面接引起反应的事物。did 后动词不加过去式词尾。"
+      }
     },
     {
       "en": "Consumers may ___ differently to price changes.",
@@ -1515,7 +2145,12 @@
     {
       "en": "The sensors can ___ small changes in temperature.",
       "zh": "这些传感器能检测到微小的温度变化。",
-      "note": "detect 表示察觉或检测到。主语可以是人，也可以是仪器。"
+      "note": "detect 表示察觉或检测到。主语可以是人，也可以是仪器。",
+      "use": {
+        "task": "描述一种能察觉细微变化的设备。",
+        "example": "The device can detect small changes in light levels.",
+        "focus": "can detect 后直接接能检测到的变化。"
+      }
     },
     {
       "en": "It was difficult to ___ any difference between the samples.",
@@ -1527,7 +2162,12 @@
     {
       "en": "A fall in demand may ___ a wider economic slowdown.",
       "zh": "需求下降可能预示着更广泛的经济放缓。",
-      "note": "signal 在这里是动词，表示迹象或预示。may 保留了不确定性。"
+      "note": "signal 在这里是动词，表示迹象或预示。may 保留了不确定性。",
+      "use": {
+        "task": "描述一次手机失去信号的经历。",
+        "example": "My phone lost its signal as we crossed the valley.",
+        "focus": "lose its signal 的过去时是 lost its signal，as 交代当时的场景。"
+      }
     },
     {
       "en": "The phone lost its ___ inside the tunnel.",
@@ -1539,7 +2179,12 @@
     {
       "en": "The idea of working from home was once ___ to me.",
       "zh": "我曾经觉得在家工作的想法很陌生。",
-      "note": "be alien to someone 表示对某人来说很陌生。"
+      "note": "be alien to someone 表示对某人来说很陌生。",
+      "use": {
+        "task": "描述一个过去让你觉得陌生的生活习惯。",
+        "example": "The idea of eating dinner so early was alien to me.",
+        "focus": "be alien to someone 表示对某人很陌生。"
+      }
     },
     {
       "en": "The story is set on an ___ planet.",
@@ -1551,7 +2196,12 @@
     {
       "en": "The exhibition explores daily life in an ancient ___.",
       "zh": "展览探讨某个古代文明中的日常生活。",
-      "note": "表示一种文明时这个名词可数。美式常拼作 civilization。"
+      "note": "表示一种文明时这个名词可数。美式常拼作 civilization。",
+      "use": {
+        "task": "介绍一次参观古代文明展览的经历。",
+        "example": "I visited an exhibition about an ancient civilisation.",
+        "focus": "指某一种文明时可以用 an ancient civilisation。美式拼法是 civilization。"
+      }
     },
     {
       "en": "The river played a central role in the development of ___.",
@@ -1563,7 +2213,12 @@
     {
       "en": "Parking remains a ___ issue in the neighbourhood.",
       "zh": "停车在这个社区仍是个有争议的问题。",
-      "note": "a contentious issue 指容易引起争论的议题。"
+      "note": "a contentious issue 指容易引起争论的议题。",
+      "use": {
+        "task": "写出社区里一件容易引发争议的事。",
+        "example": "The location of the new car park remains a contentious issue.",
+        "focus": "a contentious issue 指有争议的议题。用 remains 说明争议仍然存在。"
+      }
     },
     {
       "en": "The most ___ part of the plan concerns its cost.",
@@ -1575,7 +2230,12 @@
     {
       "en": "The proposal to close the station proved ___.",
       "zh": "关闭车站的提案引起了争议。",
-      "note": "prove 后可接形容词，表示后来显示出的性质。"
+      "note": "prove 后可接形容词，表示后来显示出的性质。",
+      "use": {
+        "task": "表达你对某项建议为何引起争议的猜测。",
+        "example": "The proposal may be controversial because it would raise fares.",
+        "focus": "用 may 控制语气，because 后面写明可能的原因。"
+      }
     },
     {
       "en": "The committee rejected a ___ recommendation.",
@@ -1587,7 +2247,12 @@
     {
       "en": "The decision sparked ___ among local residents.",
       "zh": "这项决定在当地居民中引发争议。",
-      "note": "spark controversy 表示引起争议。语气比 prompt discussion 更强。"
+      "note": "spark controversy 表示引起争议。语气比 prompt discussion 更强。",
+      "use": {
+        "task": "描述一个引起公众争论的决定。",
+        "example": "The decision to close the pool caused considerable controversy.",
+        "focus": "cause controversy 表示引发争议。用 to do 说明决定内容。"
+      }
     },
     {
       "en": "There is still considerable ___ over the proposed route.",
@@ -1599,7 +2264,12 @@
     {
       "en": "Flexible hours can be ___ to working parents.",
       "zh": "弹性工作时间可能对有工作的父母有益。",
-      "note": "be beneficial to 后接受益对象。也可用 benefit 作动词改写。"
+      "note": "be beneficial to 后接受益对象。也可用 benefit 作动词改写。",
+      "use": {
+        "task": "解释为什么经常练口语可能有助于初学者。",
+        "example": "Short conversations can be beneficial to beginners because they build confidence.",
+        "focus": "be beneficial to 后接受益对象，再用 because 解释理由。"
+      }
     },
     {
       "en": "The results suggest that the change was ___.",

@@ -9,7 +9,7 @@ const { once } = require('node:events');
 const { buildReviewQueue, reviewCard, isDue } = require('../server/fsrs');
 const {
   normalizeBookStats, makeRecallPrompt, checkSpelling,
-  answerForms, enqueueRetry, buildCharDiffHtml, makeContrastPool, shuffleOptions
+  answerForms, enqueueRetry, buildCharDiffHtml, makeContrastPool, shuffleOptions, checkSentenceUse
 } = require('../public/js/views_vocab');
 const root = path.resolve(__dirname, '..');
 
@@ -47,6 +47,11 @@ function testRecall() {
   } });
   assert.equal(stats.learning, 5);
   assert.equal(stats.pct, 9);
+  assert.equal(checkSentenceUse('We analyse the data.', 'analyze').used, true);
+  assert.equal(checkSentenceUse('I disagree with him.', 'agree').used, false);
+  assert.equal(checkSentenceUse('It was a blackout.', 'blackout', ['It was a blackout.']).notes.length, 1);
+  assert.ok(checkSentenceUse('We will go to abroad.', 'abroad').notes.length);
+  assert.ok(checkSentenceUse('Schools can access to books.', 'access').notes.length);
 }
 
 function testContexts() {
@@ -82,6 +87,9 @@ function testContexts() {
     const first = makeRecallPrompt({ word, contexts: pair });
     const later = makeRecallPrompt({ word, contexts: pair, fsrs: { reps: 1 } });
     assert.notEqual(first.en, later.en);
+    const { task, example, focus } = pair[0].use;
+    assert.ok(task && example && focus);
+    assert.deepEqual(checkSentenceUse(example, word), { used: true, notes: [] }, word);
   }
   console.log(`Checked both prompts for ${count} entries and ${available.size} curated context pairs.`);
 }
