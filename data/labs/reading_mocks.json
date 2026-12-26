@@ -4,7 +4,7 @@
       "id": "read_01",
       "title": "The Mechanics of Ancient Astronomy: The Antikythera Mechanism",
       "topic": "历史与海洋考古 (Archaeology)",
-      "targetBand": 6.0,
+      "targetBand": 6,
       "recommendedMinutes": 20,
       "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
       "paragraphs": [
@@ -30,8 +30,8 @@
         },
         {
           "label": "E",
-          "en": "Although the exact identity of its maker remains unproven, epigraphic clues point toward workshops on the island of Rhodes or in Syracuse, regions celebrated for mechanical innovation. Many historians link the instrument's mathematical design to the renowned second-century BCE astronomer Hipparchus of Rhodes. Crucially, the mechanism incorporates a clever epicyclic pin-and-slot gear arrangement—a differential concept previously assumed to have been invented in sixteenth-century Europe—to reproduce Hipparchus's theory of the Moon's elliptical orbit, faithfully accelerating and decelerating the lunar pointer across the sky. Sadly, this scientific tradition was cut short as the expanding Roman conquest of the Mediterranean redirected regional resources from theoretical inquiry toward military engineering and imperial administration. The ship that sank off Antikythera was almost certainly a Roman cargo vessel transporting looted Greek treasures back to wealthy patrons in Rome.",
-          "zh": "尽管制造者的确切身份仍未得到证实，但铭文线索指向罗得岛或叙拉古的工坊——这两处地区在古代均以机械创新闻名。许多历史学家将该仪器的数学设计与公元前2世纪著名的罗得岛天文学家喜帕恰斯联系起来。尤为关键的是，该机械内部采用了一套精巧的周转销槽齿轮结构（这一差速齿轮概念此前一直被认为是16世纪欧洲才发明的），用机械方式重现了喜帕恰斯关于月球椭圆轨道的理论，逼真地模拟了月球指针划过天空时的加速与减速。遗憾的是，随着罗马征服地中海的扩张步伐将区域资源从理论探索转向军事工程与帝国行政管理，这一科学传统戛然而止。在安提基特拉海域沉没的那艘船，几乎可以肯定是一艘满载掠夺来的希腊珍宝、正驶往罗马显贵家中的罗马货船。"
+          "en": "Although the exact identity of its maker remains unproven, epigraphic clues point toward workshops on the island of Rhodes or in Syracuse, regions celebrated for mechanical innovation. Many historians link the instrument's mathematical design to the renowned second-century BCE astronomer Hipparchus of Rhodes. Crucially, the mechanism incorporates a clever epicyclic pin-and-slot gear arrangement—a differential concept previously assumed to have been invented in sixteenth-century Europe—to reproduce the variable lunar motion described by Hipparchus, faithfully accelerating and decelerating the lunar pointer across the sky. Sadly, this scientific tradition was cut short as the expanding Roman conquest of the Mediterranean redirected regional resources from theoretical inquiry toward military engineering and imperial administration. The ship that sank off Antikythera was almost certainly a Roman cargo vessel transporting looted Greek treasures back to wealthy patrons in Rome.",
+          "zh": "尽管制造者的确切身份仍未得到证实，但铭文线索指向罗得岛或叙拉古的工坊——这两处地区在古代均以机械创新闻名。许多历史学家将该仪器的数学设计与公元前2世纪著名的罗得岛天文学家喜帕恰斯联系起来。尤为关键的是，该机械内部采用了一套精巧的周转销槽齿轮结构（这一差速齿轮概念此前一直被认为是16世纪欧洲才发明的），用机械方式重现了喜帕恰斯所描述的月球视运动速度变化，逼真地模拟了月球指针划过天空时的加速与减速。遗憾的是，随着罗马征服地中海的扩张步伐将区域资源从理论探索转向军事工程与帝国行政管理，这一科学传统戛然而止。在安提基特拉海域沉没的那艘船，几乎可以肯定是一艘满载掠夺来的希腊珍宝、正驶往罗马显贵家中的罗马货船。"
         },
         {
           "label": "F",
@@ -127,7 +127,7 @@
         {
           "id": "read_01_q4",
           "type": "TFNG",
-          "prompt": "An internal gear system in the device mechanically modelled Hipparchus's theory explaining why the Moon appears to move at varying speeds.",
+          "prompt": "A gear arrangement in the mechanism reproduced the changing speed of the Moon described by Hipparchus.",
           "options": [
             "TRUE",
             "FALSE",
@@ -135,8 +135,8 @@
           ],
           "answer": "TRUE",
           "locateParagraph": "E",
-          "evidenceQuote": "Crucially, the mechanism incorporates a clever epicyclic pin-and-slot gear arrangement—a differential concept previously assumed to have been invented in sixteenth-century Europe—to reproduce Hipparchus's theory of the Moon's elliptical orbit, faithfully accelerating and decelerating the lunar pointer across the sky.",
-          "explanationZh": "【人话破题】用人名 `Hipparchus` 和名词 `Moon` 快速定位到 E 段第三句。\n【同义替换】题干 `mechanically modelled` = 原文 `incorporates a clever epicyclic pin-and-slot gear arrangement ... to reproduce`；题干 `move at varying speeds`（以变化的速度运行）= 原文 `accelerating and decelerating the lunar pointer across the sky`（使月球指针加速与减速）。\n【结论】同义替换严丝合缝，判 `TRUE`。"
+          "evidenceQuote": "Crucially, the mechanism incorporates a clever epicyclic pin-and-slot gear arrangement—a differential concept previously assumed to have been invented in sixteenth-century Europe—to reproduce the variable lunar motion described by Hipparchus, faithfully accelerating and decelerating the lunar pointer across the sky.",
+          "explanationZh": "E 段把齿轮组的作用解释为使月球指针加速和减速。accelerating and decelerating 对应 changing speed，reproduce 表示用机械装置重现这种运动，故选 TRUE。"
         },
         {
           "id": "read_01_q5",
@@ -425,7 +425,7 @@
           ],
           "answer": "C. By pairing clean energy and waste-heat systems with public spaces that foster community interaction.",
           "locateParagraph": "F",
-          "evidenceQuote": "Researchers are breeding compact crop varieties tailored for stacked shelving while pairing higher-efficiency LED photonics with building-integrated solar panels, wind micro-turbines, and waste-heat recovery from adjacent data centres or subway vents.",
+          "evidenceQuote": "Researchers are breeding compact crop varieties tailored for stacked shelving while pairing higher-efficiency LED photonics with building-integrated solar panels, wind micro-turbines, and waste-heat recovery from adjacent data centres or subway vents. Meanwhile, progressive municipalities are using biometric feedback and spatial analytics to position community-accessible vertical farms alongside pedestrian plazas and public markets. When cities prioritize walkable civic infrastructure over purely automotive traffic, these neighbourhood food hubs act as democratic outdoor living rooms that invite serendipitous social encounters among diverse age groups.",
           "explanationZh": "【人话破题】题干同时问了两个维度：`more sustainable`（更可持续）和 `socially valuable`（更具社会价值），回 F 段整合全段两大举措。\n【同义替换与排雷】F 段前半段讲工程师将高效 LED 与太阳能、微型风电及数据中心/地铁余热回收结合（`clean energy and waste-heat systems`），后半段讲市政规划将社区垂直农场设在步行广场与市集旁，打造促进偶遇社交、对抗都市孤独的“户外客厅”（`public spaces that foster community interaction`）——完美对应 `C`！`A` 背离城市农业初衷；`B` 中 `completely` 绝对化且无中生有；`D` 与原文 `community-accessible` 相反。"
         },
         {
@@ -460,7 +460,7 @@
       "id": "read_03",
       "title": "Acoustic Enrichment and Symbiotic Microbiomes in Coral Reef Restoration",
       "topic": "海洋生态与珊瑚礁微生态修复 (Marine Ecology)",
-      "targetBand": 7.0,
+      "targetBand": 7,
       "recommendedMinutes": 20,
       "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
       "paragraphs": [
@@ -633,13 +633,13 @@
           "options": [
             "A. Their loud vocalizations replaced the need for artificial underwater speakers.",
             "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
-            "C. They released nitrogen fertilizers that accelerated turf algae growth across the rubble.",
+            "C. They released nitrogen compounds that encouraged competing plants to spread across the rubble.",
             "D. They drove away snapping shrimp that would otherwise damage fragile coral skeletons."
           ],
           "answer": "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
           "locateParagraph": "D",
           "evidenceQuote": "Crucially, the returning community included high numbers of herbivorous grazers whose continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly.",
-          "explanationZh": "【人话破题】抓题干 `herbivorous fish`（植食性鱼类）回 D 段末句找强调信号词 `Crucially`（尤为关键的是——雅思阅读中凡是 `Crucially / Notably / Significantly` 后面十有八九出考点！）。\n【同义替换】原文 `continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly` 同义替换为 `B` 项中的 `grazing cleared away suffocating algae so new coral polyps could attach to clean rock`。`C` 因果反了（它们是吃掉草皮藻，不是促进草皮藻疯长）；`A`、`D` 无中生有。"
+          "explanationZh": "D 段中 herbivorous grazers 对应题干的 herbivorous fish。先看动作 stripped away，再看结果 so newly arriving coral polyps could cement themselves firmly。鱼类清除了覆盖物，给珊瑚虫留出了附着的地方。C 把清除覆盖物说成促进它们生长，方向恰好相反。"
         },
         {
           "id": "read_03_q8",
@@ -653,7 +653,7 @@
           ],
           "answer": "C. Strategically combining acoustic attraction with tailored probiotic treatments and genomic diagnostics.",
           "locateParagraph": "F",
-          "evidenceQuote": "Temporary acoustic playback can reassemble grazing fish guilds to prepare clean substrate, while tailored probiotic consortia fortify outplanted and naturally recruited corals against warming seas, offering a holistic blueprint for self-sustaining reef recovery.",
+          "evidenceQuote": "Looking ahead, the most promising frontier in marine conservation lies in uniting bioacoustic rehabilitation with genomic microbiome engineering. Autonomous solar-powered hydrophones paired with environmental DNA (eDNA) metabarcoding now allow conservationists to diagnose both the acoustic vitality and the invisible microbial deficits of threatened reefs at unprecedented spatial resolution. ... Temporary acoustic playback can reassemble grazing fish guilds to prepare clean substrate, while tailored probiotic consortia fortify outplanted and naturally recruited corals against warming seas, offering a holistic blueprint for self-sustaining reef recovery.",
           "explanationZh": "【人话破题】定位末段 F 段，首句与尾句首尾呼应点明作者推崇的未来方案。\n【选项排雷】作者明确反对“只依赖费力的人工水泥粘珊瑚（`Rather than relying exclusively on labour-intensive physical transplantation`）”，这就直接排除了 `A`；相反，作者主张用自主水听器 + eDNA 诊断，按策略先后配合临时声学回放（集结食藻鱼清理基底）与定制益生菌群（增强耐热性），与 `C` 完全一致。`B` 和 `D` 均违背全文主旨。"
         },
         {
@@ -710,7 +710,7 @@
         {
           "label": "D",
           "en": "Subsequent theorists pushed Libet's temporal gap toward far bolder deterministic conclusions. In his influential treatise The Illusion of Conscious Will, Harvard psychologist Daniel Wegner championed an epiphenomenalist framework, arguing that the feeling of willing an act is not its causal engine, but rather a retrospective mental authorship tag generated alongside underlying neural computations. Advances in neuroimaging soon reinforced this scepticism. Employing functional magnetic resonance imaging (fMRI) coupled with machine-learning pattern classifiers, neuroscientist John-Dylan Haynes asked volunteers to choose freely between pressing a left or right button. Remarkably, subtle activation patterns in the frontopolar and parietal cortices allowed Haynes's team to predict which hand a participant would select up to ten full seconds before the individual consciously experienced making up their mind.",
-          "zh": "随后的理论家将利贝特发现的时间差推向了大胆得多的决定论结论。哈佛大学心理学家丹尼尔·韦格纳在其影响深远的著作《有意识意志的错觉》中提倡一种“副现象论”框架，认为“我想要做某事”的主观意志感并非驱动行为的因果引擎，而是大脑在底层神经计算进行的同时附带生成的事后心理归属标签。神经影像学的进步很快加深了这种怀疑。神经科学家约翰-迪伦·海恩斯利用功能性磁共振成像（fMRI）结合机器学习模式分类算法，请志愿者自由选择用左手还是右手按键。惊人的是，额极皮层与顶叶皮层中的微弱激活模式，使海恩斯团队能够在受试者自己意识到“做好决定”之前整整十秒钟，就预测出对方最终会选哪只手。"
+          "zh": "随后的理论家将利贝特发现的时间差推向了大胆得多的决定论结论。哈佛大学心理学家丹尼尔·韦格纳在其影响深远的著作《有意识意志的错觉》中提倡一种“副现象论”框架，认为“我想要做某事”的主观意志感并非驱动行为的因果引擎，而是大脑在底层神经计算进行的同时附带生成的事后心理归属标签。神经影像学的进步很快加深了这种怀疑。神经科学家约翰-迪伦·海恩斯利用功能性磁共振成像（fMRI）结合机器学习模式分类算法，请志愿者自由选择用左手还是右手按键。惊人的是，额极皮层与顶叶皮层中的微弱激活模式，使海恩斯团队能够在受试者自己意识到“做好决定”之前最多十秒钟，就预测出对方最终会选哪只手。"
         },
         {
           "label": "E",
@@ -747,7 +747,7 @@
         {
           "inQuestion": "forecast a person's motor selection well before conscious awareness",
           "inPassage": "predict which hand a participant would select up to ten full seconds before the individual consciously experienced making up their mind",
-          "meaning": "在受试者意识到自己做好决定前整整10秒预测出其手部选择"
+          "meaning": "在受试者意识到自己做好决定前最多10秒预测出其手部选择"
         },
         {
           "inQuestion": "punishing lawbreakers because they morally deserve blame",
@@ -797,7 +797,7 @@
         {
           "id": "read_04_q3",
           "type": "TFNG",
-          "prompt": "John-Dylan Haynes's fMRI study predicted participants' left-or-right button choices noticeably earlier before conscious awareness than Libet's EEG readiness potential did.",
+          "prompt": "In Haynes's experiment, patterns of brain activity allowed researchers to predict a hand choice as much as ten seconds before the participant was aware of deciding.",
           "options": [
             "TRUE",
             "FALSE",
@@ -806,7 +806,7 @@
           "answer": "TRUE",
           "locateParagraph": "D",
           "evidenceQuote": "Remarkably, subtle activation patterns in the frontopolar and parietal cortices allowed Haynes's team to predict which hand a participant would select up to ten full seconds before the individual consciously experienced making up their mind.",
-          "explanationZh": "【人话破题】这是一道跨段数值比对型判断题（Band 7.5 经典考法）：对比 `John-Dylan Haynes's fMRI`（D 段）与 `Libet's EEG readiness potential`（C 段）提前于意识的时间窗口。\n【数值比对】C 段利贝特脑电图的准备电位提前了约 **350 毫秒（0.35 秒）**，而 D 段海恩斯团队通过 fMRI 提前了**整整 10 秒钟（`up to ten full seconds`）**预测出按键选择！10 秒显然远远早于 350 毫秒（`noticeably earlier`）。\n【结论】事实完全成立，判 `TRUE`。"
+          "explanationZh": "D 段的 predict which hand 对应题干中的 predict a hand choice，up to ten full seconds 与 as much as ten seconds 都是说最长可达十秒。题干没有说每一次预测都提前十秒，故选 TRUE。"
         },
         {
           "id": "read_04_q4",
@@ -820,7 +820,7 @@
           "answer": "NOT GIVEN",
           "locateParagraph": "E",
           "evidenceQuote": "Philosophical incompatibilism contends that strict neurobiological determinism undermines traditional retributive justice—the doctrine that offenders morally deserve punishment because they freely chose evil over good—urging legal systems to pivot instead toward forward-looking rehabilitation and public safety.",
-          "explanationZh": "【人话破题】抓题干中硬凑在一起的两个概念：`polychronic countries`（多向度时间国家）和 `formally abolished retributive criminal punishment`（已正式废除报应性刑罚），回 E 段核查。\n【逻辑比对】E 段前半部分只说哲学上的“不相容论”敦促（`urging`）法律体系从报应性司法转向矫治康复，并未说任何最高法院“已经正式废除”；后半部分讲霍尔的 `polychronic` 文化侧重人际关系优先于准点，**把这两件事强行拼贴成因果事实纯属无中生有**！\n【FALSE vs NOT GIVEN 进阶秘诀】注意剑桥 Band 7.5+ 最爱考这种“原文同段两个真实词汇混搭嫁接”的 `NOT GIVEN` 题——词都在原文里，但它们之间的事件关系原文根本没发生过！"
+          "explanationZh": "E 段前半部分的 urging 表示有人呼吁改革刑罚，并未报告法院已采取行动。后半部分的 polychronic 讨论人们如何看待守时。原文没有将这两点联系起来，也没有提供相反的法院裁决，因此选 NOT GIVEN。"
         },
         {
           "id": "read_04_q5",
@@ -916,7 +916,7 @@
       "id": "read_05",
       "title": "Algorithmic Automation, Attention Economics, and the Cognitive Restructuring of Labor",
       "topic": "人工智能、注意力经济与劳动力重构 (AI & Labor)",
-      "targetBand": 8.0,
+      "targetBand": 8,
       "recommendedMinutes": 20,
       "sourceAttribution": "Adapted & expanded from GitHub open-source LuchoBazz/ielts-ai-dataset (CC BY 4.0)",
       "paragraphs": [
@@ -1034,7 +1034,7 @@
           "answer": "FALSE",
           "locateParagraph": "D",
           "evidenceQuote": "As knowledge workers interact with corporate software suites, their historical correspondence, code repositories, and diagnostic judgments serve as uncompensated training data for proprietary foundation models.",
-          "explanationZh": "【人话破题】用 `knowledge workers`、`code` 和 `proprietary` 锁定 D 段第四句，紧盯核心定语修饰词！\n【一词定乾坤】题干说员工通常能拿到直接财务版税分红（`receive direct financial royalties`），而原文明确用了前缀否定词 **`uncompensated`（无偿的 / 未获补偿的）** 来修饰 `training data`！\n【避坑指南】冲击阅读 8.0-8.5 分的核心内功，就是对 `un- / in- / non- / devoid of` 等负向修饰词保持极高敏感度。有偿 vs 无偿直接对立，必判 `FALSE`。"
+          "explanationZh": "D 段用 uncompensated 修饰 training data，说明提供这些数据并未获得报酬。题干声称员工会直接获得版税，与原文冲突，故选 FALSE。"
         },
         {
           "id": "read_05_q4",
@@ -1115,7 +1115,7 @@
         {
           "id": "read_05_q9",
           "type": "GAP",
-          "prompt": "Drawing on B.F. Skinner's operant conditioning principles, interface features such as ________ turn everyday apps into behavioural slot machines. (NO MORE THAN TWO WORDS from the passage)",
+          "prompt": "The writer compares apps to slot machines because of two features, ________ and unpredictable notifications of social approval. (NO MORE THAN TWO WORDS from the passage)",
           "options": [],
           "answer": "infinite scroll",
           "acceptedAnswers": [
@@ -1123,7 +1123,7 @@
           ],
           "locateParagraph": "C",
           "evidenceQuote": "Interface conventions such as infinite scroll and the randomized delivery of social validation notifications convert everyday applications into pocket-sized behavioural slot machines, locking users into compulsive checking loops that erode volitional autonomy.",
-          "explanationZh": "【人话破题】空格位于举例短语 `interface features such as ________` 之后，且后面紧跟谓语 `turn everyday apps into behavioural slot machines`。用 `B.F. Skinner` 和 `behavioural slot machines` 秒锁 C 段第一、二句。\n【原文对位】原文 `Interface conventions such as infinite scroll and the randomized delivery...`，注意字数上限为 **不超过两个词（NO MORE THAN TWO WORDS）**，因此提取 `such as` 后紧邻的双词专有界面功能名词 `infinite scroll`（无限滚动）！"
+          "explanationZh": "用 slot machines 定位 C 段。原文把 infinite scroll 与 the randomized delivery of social validation notifications 并列。题干已改写了第二项，空格只填第一项的两个词。"
         },
         {
           "id": "read_05_q10",
@@ -1248,7 +1248,7 @@
           "answer": "TRUE",
           "locateParagraph": "B",
           "evidenceQuote": "Their turning point hinged upon eight intricately engraved silver beakers—known locally as gunagi vessels—originally recovered from royal funerary contexts in the Kamtiri region of southern Iran and preserved in private and museum collections.",
-          "explanationZh": "【人话破题】用人名 `François Desset`、`eight` 和地名 `Kamtiri region` 定位 B 段最后两句。\n【8.5分学术同义替换】题干 `relied on` = 原文 `hinged upon`（系于/取决于）；`engraved silver vessels` = `intricately engraved silver beakers—known locally as gunagi vessels`；`originally been uncovered in royal burials` = `originally recovered from royal funerary contexts`（`funerary contexts` 即考古学中的“墓葬遗存/葬礼语境”）。\n【结论】每一处修饰均精准对应，判 `TRUE`。"
+          "explanationZh": "B 段中 hinged upon 对应 relied on，silver beakers 是题干中的 silver vessels。royal funerary contexts 与 royal burials 指向同一墓葬背景。数量和地域也吻合，故选 TRUE。"
         },
         {
           "id": "read_06_q3",
@@ -1261,7 +1261,7 @@
           ],
           "answer": "FALSE",
           "locateParagraph": "D",
-          "evidenceQuote": "The historical implications of unlocking Linear Elamite profoundly disrupt long-standing historiographical orthodoxies regarding the birth of literacy.",
+          "evidenceQuote": "The historical implications of unlocking Linear Elamite profoundly disrupt long-standing historiographical orthodoxies regarding the birth of literacy. Throughout most of the twentieth century, Near Eastern scholarship subscribed to a unilinear diffusionist consensus: true writing was assumed to have crystallized solely in southern Mesopotamia around 3200 BCE, radiating outward to passive peripheral societies. Desset's structural findings point instead toward an endogenous, parallel evolution on the Iranian plateau.",
           "explanationZh": "【人话破题】抓题干核心动词 `confirmed`（证实/巩固了）与 `radiated outward from southern Mesopotamia`，定位 D 段前三句。\n【逻辑比对】D 段开篇即指出破译结果**深刻打破/颠覆了（`profoundly disrupt`）**长期史学正统观念（即认为文字唯一起源于美索不达米亚南部并向外辐射的单线传播论），第三句更用 `instead` 指出线形埃兰文字是伊朗高原上源自原始埃兰文字的**内生平行演化（`endogenous, parallel evolution`）**！\n【结论】`confirmed`（证实）与 `profoundly disrupt ... point instead toward`（彻底打破并指向相反结论）直接矛盾，判 `FALSE`。"
         },
         {
