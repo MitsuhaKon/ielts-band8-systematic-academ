@@ -1,133 +1,133 @@
 {
   "stageId": 4,
   "title": "Stage 4：雅思 8.0 大师登顶期",
-  "overview": "欢迎来到六阶重塑体系的巅峰殿堂！当你稳步迈入 7.0–7.5 分平台后，冲击总分 8.0–8.5 靠的不再是盲目刷题或堆砌生僻大词，而是一场“零盲区精度与母语级质感”的范式升级：在输入端，把听力十大隐蔽干扰项与阅读刀锋级 FALSE/NOT GIVEN 失误彻底清零，稳取双 8.5–9.0；在输出端，为写作注入名物化（Nominalization）高信息密度与学术谨慎降调（Hedging），为口语雕琢重音计时节奏与意群韵律（Prosody），最后用四科语法零硬伤审计清单封死一切隐形扣分漏点。",
+  "overview": "听读时追踪每项结论的证据，写作时检查推论能走多远，口语时用重音和停顿帮助听者。六节课围绕同一个问题展开。你能否用一句话说明自己为什么选择、修改或保留某个表达？每课都配有短练习。把方法带到新材料上，观察自己能否独立完成。",
   "modules": [
     {
       "moduleId": "s4_m1",
-      "title": "模块一：听读 8.5–9.0 零失误巅峰工程",
+      "title": "模块一：听力中的决定与阅读中的证据",
       "lessons": [
         {
           "lessonId": "s4_m1_l1",
           "title": "第1课：听懂修正、排除与最终决定",
           "durationMinutes": 45,
           "skill": "listening",
-          "summary": "精准排爆卡住8.0考生进军8.5/9.0的最后2~3道高阶暗雷，用1.4x–1.5x脱稿抗噪复述法把考场原速降维成慢动作",
-          "plainExplanation": "走到 Stage 4，很多朋友听力已经能稳对 35~36 题（8.0分），却总是在 Part 3 多人学术交锋或 Part 4 结尾莫名其妙丢掉 3~4 题，离 8.5–9.0 分（37–40题）永远只差一口气。说句掏心窝的大实话：这时候拦住你的早就不是“单词没背过”，而是剑桥出题人专门给高分考生挖的“逻辑延迟暗雷”与瞬时微走神！本课带你把真题里最阴险的十大隐蔽干扰项逐一剥皮拆骨，再配上同传级“1.5倍速高压脱稿复述法”，让你坐进考场的那一刻，感觉官方原速慢得就像播音员在逐字给你喂答案！",
+          "summary": "区分最初的提议、个人偏好和共同决定。听到改口时，辨认究竟哪一项发生了变化，再按题目要求填写。",
+          "plainExplanation": "同事说“周五见吧。等等，教室有人用，改到周一。还是下午两点。”如果问日期，答案要改。如果问时间，两点仍然有效。英语对话里也一样。记住题目在问什么，比听到最后一个数字就替换答案更可靠。",
           "sections": [
             {
-              "heading": "1. 为什么总错最后 3 道题？十大隐蔽干扰项上半场（时态、范围与条件暗雷）",
-              "contentMarkdown": "7.0 分与 8.5 分考生在听力考场上的核心差距，在于**“抗诱饵定力”**。中低分题的干扰项往往直接跟一句响亮的 `but / sorry`，而高分难题的干扰项会把题干原词原封不动喂到你嘴边，等你在狂喜中选完 B 的 3 秒钟后，才轻描淡写补上一个改写结局的时间状语或限定条件。\n\n| 暗雷编号与名称 | 录音设陷诱饵信号 | 真实答案反转锚点 | 8.5+ 破局排雷铁律 |\n| --- | --- | --- | --- |\n| ① 时态偷换暗雷 | `used to be`、`initially envisaged`、`was due to open`、`in the draft proposal` | `ended up being`、`currently`、`has since shifted to` | 先看题干问的是现在、过去还是未来计划；凡带“最初设想/原定”必是垫脚废案！ |\n| ② 范围限定偷换 | 题干含 `main / exclusively / all`，录音先抛出某因素，随后补 `to a lesser extent / marginally` | `predominantly`、`virtually all`、`the overriding factor`、`solely` | 听到选项词别急着勾，必须等修饰它的**程度副词**落地，次要因素一律排除！ |\n| ③ 条件未满足暗雷 | `We could expand the lab...` + 后置条件 `provided that the grant comes through (which looks unlikely)` | `stick with the existing facility for now` | 凡遇 `unless / subject to / contingent on / if only`，立刻竖耳听条件到底成没成！ |\n| ④ 否定转移与半否定 | 语气平缓不带 `not`：`hardly convincing`、`ruled out`、`anything but straightforward`、`shied away from` | 紧随其后的正面替代方案 `opted instead for...` | 把半否定与动词短语否定当成高危红灯，它们等同于干脆利落的 NO！ |\n| ⑤ 趋势微调暗雷 | 选项写“急剧飙升”，录音说 `saw a brief spike before plateauing`（短暂冲高后进入平台期） | `remained static`、`levelled off`、`only a marginal uptick` | Part 4 学术趋势题严防“局部小波动”冒充“整体长期趋势”！ |\n\n> [!WARNING] **8.5分黄金三秒延迟落笔原则**\n> 在 Part 3 长单选与多选题中，**先听到的原词重现选项 85% 是诱饵**！哪怕听到了与选项一模一样的名词，笔尖也必须悬停 3 秒，等说话人把后半句的时态、范围或附加条件彻底说完再一锤定音。",
+              "heading": "1. 同一段对话，三个问题有三个答案",
+              "contentMarkdown": "**先读问题，再听下面的对话。** 你需要记下原定日期、现在的日期和开始时间。读完后先写答案，再往下看。\n\n> Nina — We had Friday in mind for the workshop, at two.\n> Ben — The only room available on Friday seats twelve. We've got eighteen people coming.\n> Nina — The larger room is free on Monday. Could we keep the same time?\n> Ben — Yes. I'll book it for Monday at two.\n\n原定周五，改到周一，下午两点不变。十二人是小教室容量，十八人是预计出席人数。这两个数解释换教室的理由，不能直接填入询问时间的空格。\n\n**先给信息找位置。** 把题干里容易忽略的小词译成简短问题。originally 是“起初怎样”，eventually 是“最后怎样”，available 是“可选什么”，agree to do 是“同意做什么”。一个选项被提起、被称赞、被接受，是三件不同的事。\n\n| 容易混淆的情况 | 需要听清的区别 | 换一个问法会怎样 |\n| --- | --- | --- |\n| 原计划和现状 | was due to 与 now | 问旧计划就保留前者 |\n| 备选和确认 | could 与 I'll book it | 问可能安排可选前者 |\n| 个人和共同立场 | I prefer 与 let's do that | 问谁主张，先找说话人 |\n| 条件和事实 | if the room is free | 条件未满足时仍是提案 |\n| 总数和部分 | eighteen in all, including six visitors | 六人已包含在十八人中 |\n\n**再做一次，别急着把最后一句当答案。**\n\n> I was going to send the report on Tuesday. I can do Monday if your figures are ready. Are they?\n> They won't be ready until Tuesday morning.\n> Right, Tuesday it is. I'll send the invoices on Wednesday.\n\n报告哪天发？周一需要数字提前备好，条件没满足。最后确认的是周二。周三对应发票，换了对象。这一次最初的日期也是最终日期。\n\n**听懂礼貌回应。** 看另一组对话。主持人问两个人选定了哪项调查方法。\n\n> Sam — Shall we phone everyone who visited?\n> Jo — I can see why you'd suggest that. The trouble is, we only have their email addresses.\n> Sam — In that case, I'll send out a short questionnaire.\n> Jo — Good. I'll draft the questions this afternoon.\n\nJo 理解打电话的理由，随后却指出缺少电话号码。两人后来分工发问卷和拟问题，行动比一句礼貌的附和更能说明共同决定。调换题干，若问“为什么没有打电话”，就要回到第二句找联系方式。若问“谁准备题目”，还要保留人物分工。\n\n**自己出题。** 把最后一句中的 invoices 改成 revised report。现在问第一版和修订版的发送日，答案分别是什么？只要你能用两个名词区分日期，就说明你听懂了指代。",
               "examples": [
                 {
-                  "en": "While the museum was initially scheduled to relocate its marine archive to the harbour wing, budget constraints meant the collection remained housed in the basement, with digital access prioritized instead.",
-                  "zh": "尽管博物馆最初计划将海洋档案迁至海港侧厅，但预算限制意味着馆藏仍留在地下室，转而优先推进数字化访问。——【8.5分排雷】若题干问“目前海洋档案存放在哪”，听到 harbour wing 就下笔必错，initially scheduled 是典型废案诱饵，remained housed in the basement 才是现行事实。",
-                  "ttsText": "While the museum was initially scheduled to relocate its marine archive to the harbour wing, budget constraints meant the collection remained housed in the basement, with digital access prioritized instead."
+                  "en": "We were going to set off at nine, but we needed more time to load the van. We left at half past ten in the end.",
+                  "zh": "我们原来打算九点出发，但装车还需要些时间。结果我们十点半才出发。were going to 说的是计划，left 指实际出发时间。",
+                  "ttsText": "We were going to set off at nine, but we needed more time to load the van. We left at half past ten in the end."
                 },
                 {
-                  "en": "Extending the field trial to coastal wetlands would be ideal, provided we secure municipal clearance by Friday—which, frankly, seems out of the question at this stage.",
-                  "zh": "把实地试验扩展到沿海湿地固然理想，前提是我们周五前拿到市政许可——坦率讲，现阶段这几乎绝无可能。——【8.5分排雷】provided 引出前置条件，破折号后的 out of the question（绝无可能）直接判了该方案死刑。",
-                  "ttsText": "Extending the field trial to coastal wetlands would be ideal, provided we secure municipal clearance by Friday, which, frankly, seems out of the question at this stage."
+                  "en": "I like the idea of a poster, but I need to check the printing costs before I agree.",
+                  "zh": "我喜欢做海报这个主意，不过同意之前得先核实印刷费。喜欢这个想法还不等于已经同意。",
+                  "ttsText": "I like the idea of a poster, but I need to check the printing costs before I agree."
                 },
                 {
-                  "en": "Early hypotheses attributed bird migration errors solely to light pollution, whereas recent telemetry data point predominantly to geomagnetic anomalies.",
-                  "zh": "早期假说将候鸟迁徙偏差完全归咎于光污染，而近期遥测数据主要指向地磁异常。——【8.5分排雷】同时叠加“旧假说 vs 新数据”与“solely vs predominantly”双重限定替换。",
-                  "ttsText": "Early hypotheses attributed bird migration errors solely to light pollution, whereas recent telemetry data point predominantly to geomagnetic anomalies."
+                  "en": "There will be eighteen people at the workshop, including six visitors from another department.",
+                  "zh": "参加研讨会的共有十八人，其中六人来自其他部门。问总人数时不再把六人加进去。",
+                  "ttsText": "There will be eighteen people at the workshop, including six visitors from another department."
                 }
               ]
             },
             {
-              "heading": "2. 十大隐蔽干扰项下半场（移花接木、假赞真贬与拼写零微瑕）",
-              "contentMarkdown": "除了时间与范围，Part 3 的导师与两位学生交锋（Tutor + Student A + Student B）最擅长玩**“观点移花接木”**与**“英式绵里针礼貌否定”**；而到了 Part 1 和 Part 4 填空题，真正扼杀 9.0 分满分的往往是词尾被连读吞掉的一个 `-s` 或不可数名词陷阱。\n\n| 暗雷编号与名称 | 典型中招场景解剖 | 考官级识别与零失误对策 |\n| --- | --- | --- |\n| ⑥ 主语张冠李戴 | 题干问 **Maya 认为**实验有何缺陷；录音里 Leo 抱怨样本太小，Maya 却说 `Sample size isn't my worry—it's the questionnaire bias` | 审题时把**人名或特定机构圈死**！谁嘴里承认的归谁，或对方说完后本人明确附和 `Spot on / I couldn't agree more` 才算数！ |\n| ⑦ 假赞真贬回绝 | 英式委婉否定：`That sounds plausible on paper, though I dread to think how we'd fund it` / `Intriguing, if somewhat ambitious` | 凡是 `on paper / in theory / ambitious / brave choice` 搭配微转折，潜台词100%是**不同意、不采纳**！ |\n| ⑧ 题干已给并列排除 | 填空题干写 `Besides solar panels, the island relies on ______`，录音说 `both photovoltaic panels and tidal turbines` | 认出 `photovoltaic panels = solar panels` 是题干已知项，绝不能重复填，必须填并列后项 `tidal turbines`！ |\n| ⑨ 单复数与不可数微瑕 | `new equipment` 误加 `s`；`a wide range of species` 漏写 `s`；词尾辅音连读 `diagnostic tests are` 听漏复数 `s` | 音频听不清词尾时，**用语法倒推死守**：空前无 `a/an/the` 的可数名词必用复数；死记 `feedback / accommodation / luggage / evidence / machinery` 永无复数！ |\n| ⑩ 复合词与连字符规范 | `check-up`（名词体检）vs `check up`（动词核查）；`up-to-date`（前置定语）vs `well-being` | 机考与纸笔官方评分库通常兼容常见连字符变体，但**合成一体的高频词绝不可拆开**（如 `countryside / wildlife / coastline / footprint / database / workshop` 必须连写为一个词，拆成两词一旦超出 `ONE WORD ONLY` 字数上限直接判零分！）。 |\n\n> [!IMPORTANT] **算一笔总分 8.0 的战略经济账**\n> 雅思总分 7.75 即进位为 8.0！听力从 35 题（8.0）精进到 37–39 题（8.5–9.0），只需要每套卷子少中 2~3 个干扰项或单复数暗雷，却能在总分池里直接为你多攒出 0.5–1.0 分的黄金容错垫，让写作和口语毫无心理包袱！",
+              "heading": "2. 把听到的词和空格连起来",
+              "contentMarkdown": "**一句话能给出多个正确的词，只有一个符合当前问题。** 看这份博物馆工作记录。\n\n> We considered moving the collection to the harbour building. The move was too expensive, so the originals are still in the basement. Visitors can now view digital copies in the library.\n\n假设每空只能填一个英文单词。\n\n1. The original documents are kept in the …\n2. Digital copies are available in the …\n3. The proposed move was too …\n\n答案依次是 **basement、library、expensive**。前两题的空格都能接地点名词，语法无法替你区分原件与电子副本。第三题问搬迁遇到的困难，too 后面需要描述困难的词。harbour 只说明原先考虑的去处。\n\n**再区分五组常见关系。**\n\n| 录音中的线索 | 应核对的意思 |\n| --- | --- |\n| used to blame X, now point to Y | 过去和现在的解释 |\n| praise the idea, question the cost | 肯定想法，质疑费用 |\n| no later than six | 六点是最迟时间，未说明几点开始 |\n| fifteen per group, fifty in total | 每组数量与全部数量 |\n| one ticket, two tickets, free admission | 计数对象、复数词尾和不可数用法 |\n\n**用一句话判断空格需要什么。** 例如 The guide will provide … 后面可以接 maps，也可以接 information。没有 a 或 the 不能证明答案一定是复数。若题面已经印出 two，后面又要填可数名词，应再听名词有没有复数词尾。\n\n**看限制，再检查输入。** ONE WORD ONLY 要求一个单词。若写 NO MORE THAN TWO WORDS AND/OR A NUMBER，允许的上限是两个词加一个数字，也可以更短。规范的连字符词如 check-in 按一个词计，不能为了凑字数临时加连字符。原词填空要尽量保持录音中的词形，不随意换成自己的同义词。\n\n**改错试一试。** 纸上写着 two printed …，你听到 We'll give each group two printed maps and a guidebook。若只许一个词，应写 maps。若题干改成 Each group also gets a …，再回到录音找单数的 guidebook。\n\n具体题型与答题限制见 [IELTS 听力考试说明](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening)。",
               "examples": [
                 {
-                  "en": "Conducting door-to-door interviews sounds thorough in theory, Oliver, though given our tight deadline, an automated online survey is far more realistic.",
-                  "zh": "奥利弗，挨家挨户访谈理论上听起来很周全，但考虑到我们紧迫的截止期，自动化线上问卷要现实得多。——【8.5分排雷】sounds thorough in theory 是典型的英式礼貌铺垫（假赞真贬），真正拍板敲定的是 online survey。",
-                  "ttsText": "Conducting door-to-door interviews sounds thorough in theory, Oliver, though given our tight deadline, an automated online survey is far more realistic."
+                  "en": "The archives are still in the basement, although visitors can now consult digital copies in the library.",
+                  "zh": "档案仍保存在地下室，不过参观者现在可以在图书馆查阅电子副本。原件存放处和查阅副本的地点不同。",
+                  "ttsText": "The archives are still in the basement, although visitors can now consult digital copies in the library."
                 },
                 {
-                  "en": "Alongside robust coastal defences, municipal planners must invest in permeable pavements to mitigate flash flooding.",
-                  "zh": "除了坚固的海岸防御设施外，市政规划者还必须投资透水路面以缓解山洪暴发。——【8.5分排雷】注意 pavements 词尾的复数 s（空前无冠词，可数名词泛指必加 s），且 alongside 引出已给已知项。",
-                  "ttsText": "Alongside robust coastal defences, municipal planners must invest in permeable pavements to mitigate flash flooding."
+                  "en": "The fee covers two printed maps. A guidebook is available for an extra three pounds.",
+                  "zh": "费用包含两张纸质地图。另付三英镑可以买一本指南。问费用包含什么时，先辨认 covers 的宾语。",
+                  "ttsText": "The fee covers two printed maps. A guidebook is available for an extra three pounds."
                 }
               ]
             },
             {
-              "heading": "3. 降维打击训练场：1.4x–1.5x 高压脱稿抗噪复述法（四步SOP）",
-              "contentMarkdown": "为什么平时原速做题也能对 35 个，一上考场稍一紧张就掉到 32 个？因为你的大脑在原速下刚好处于“100%满负荷运转”，没有任何算力余量去应对考场耳机的电流声、陌生澳音/苏格兰口音或突发走神。就像短跑运动员绑沙袋训练一样，冲刺 8.5–9.0 必须通过 **1.4x–1.5x 倍速意群脱敏**，强行扩充你的听觉工作记忆带宽！\n\n| 训练维度 | 低效“逐字听写”伪精听（不推荐在Stage 4使用） | 8.5+“1.5x 高压脱稿意群复述法”（大师级推荐） |\n| --- | --- | --- |\n| 单篇耗时与效率 | 1篇 Part 4 折腾 2 小时，大量时间浪费在抄写 `the / of / is` | **35 分钟吃透 1 个高难 Part 3 或 Part 4**，直击逻辑主干与陷阱机制 |\n| 大脑神经训练点 | 惯坏“盯单字”坏毛病，导致考场顾此失彼漏听后句 | 强迫大脑以**整句意群（Chunk）**为单位缓存逻辑，彻底治愈走神 |\n| 倍速设定梯度 | 全程 1.0x 原速舒适区打转 | `1.25x 实战盲测` → `1.45x 脱稿整句复述` → `1.5x 影子跟读` |\n\n**每日 35 分钟高压脱敏四步标准作业流程（SOP）：**\n\n1. **第一步（1.25x 实战盲测，7分钟）**：直接将剑桥真题 Part 3 或 Part 4 调至 `1.25x` 倍速做题，逼自己在压缩审题时间内闪电划出题干主干词，训练高压抓路标能力。\n2. **第二步（1.4x–1.5x 脱稿整句复述，15分钟）**：**严禁翻看听力原文！**用 `1.4x–1.5x` 播放音频，每听完一个完整长句按下暂停，立刻用英文（或极简中文逻辑链）脱口复述这句话的“谁 + 对什么持什么态度 + 转折后结论是什么”。复述不出来的卡点最多重听 3 遍。\n3. **第三步（原速红笔病理标注，8分钟）**：打开原文核对刚才复述卡壳处——用荧光笔标出**路标过渡词**、用红笔框出**设陷诱饵句**、用绿笔连线**题干与原文的同义替换链**。\n4. **第四步（1.4x 闭眼影子跟读 Shadowing，5分钟）**：合上文本，滞后音频 0.5 秒同步模仿说话人的重音、连读与停顿语气。练满 14 天后切回考场 `1.0x` 原速，你会惊喜地发现每个单词之间仿佛都有半秒钟的思考空白！\n\n> [!TIP] **成年在职考生通勤妙用**\n> 早晚通勤路上不需要动笔，直接把昨天已经做完四步精析的 Part 3/Part 4 音频调到 `1.4x` 倍速盲听磨耳朵，在脑海里像放电影一样预判“下一秒出题人该扔转折陷阱了”，抗噪定力突飞猛进！",
+              "heading": "3. 原速复述与回听，找出判断在哪一步改变",
+              "contentMarkdown": "**先用正常速度取得一份可以比较的记录。** 挑一段有明确决定的对话，长度以能够完整听一遍为宜。可以用本课例句、实训中的对话或自己已经有权使用的录音。听第一遍时遮住文字，写下答案和一句理由。\n\n| 你在回听时发现什么 | 下一步怎么练 |\n| --- | --- |\n| 看原文才知道说了 won't | 对照 will 和 won't 的上下文，回放原来那一句 |\n| 单词都听到了，却认错说话人 | 给两个人各留一行，分别写提议和回应 |\n| 听懂了结论，但改错了日期 | 把日期、时间和地点分栏，只改被纠正的一栏 |\n| 答案说对了，输入时少了字母 | 单独听写目标短语，再还原到整句检查 |\n\n**试一段有两次修正的留言。**\n\n> I said I'd meet you outside the bank at a quarter past six. Sorry, I meant a quarter to six. The bank closes early, so let's use the café next door. Six o'clock is when the talk starts.\n\n别看原文，用英语向同伴转述“几点、在哪里、去做什么”。可以说 We’re meeting at the café at five forty-five. The talk starts at six. 两次修正分别改变了钟点和地点。活动开始时间与碰面时间是两个独立信息。\n\n**难度怎样调整？** 若原速下连谁在说话都分不清，先缩短材料，按意思分段回听。能准确复述后，可以尝试略微加快一遍，或直接换一段陌生材料。加速时若只剩下追赶单词，就回原速比较。下一次进步的证据是听清新的决定和条件，而非播放器上的倍速。\n\n**收尾练习。** 另找一段有计划变更的对话。第一遍写事实，第二遍标出改变判断的原话。最后用两句英文区分原计划与最终决定。若只听到某人表达偏好，保留这个不确定性，例如 Sam prefers Monday, but we haven't agreed on a date yet.",
               "examples": [
                 {
-                  "en": "What distinguishes this longitudinal study from earlier snapshots is not the sheer volume of participants, but rather the consistency of follow-up assessments over two decades.",
-                  "zh": "这项纵向研究与早期横截面快照研究的区别，不在于庞大的参与者数量，而在于长达二十年追踪评估的一致性。——【1.5x 意群复述靶标】听完暂停应瞬间抓住 `not A (volume), but rather B (consistency over two decades)` 的核心对比骨架，不被长主语带偏。",
-                  "ttsText": "What distinguishes this longitudinal study from earlier snapshots is not the sheer volume of participants, but rather the consistency of follow-up assessments over two decades."
+                  "en": "We could meet at the station, unless you would rather go straight to the library.",
+                  "zh": "我们可以在车站碰面，除非你更愿意直接去图书馆。此时尚未听到对方的选择。",
+                  "ttsText": "We could meet at the station, unless you would rather go straight to the library."
                 },
                 {
-                  "en": "Had the municipal council consulted hydrologists prior to paving over the floodplain, much of the downstream erosion could well have been averted.",
-                  "zh": "倘若市议会在硬化河漫滩路面之前咨询了水文学家，下游的大部分侵蚀本完全可以避免。——【1.5x 高阶听力语法】听懂倒装虚拟语气 Had... done, ... could have been averted，其真实事实含义是：“当时没咨询专家，下游侵蚀已经发生了”！",
-                  "ttsText": "Had the municipal council consulted hydrologists prior to paving over the floodplain, much of the downstream erosion could well have been averted."
+                  "en": "Let’s meet outside the café at a quarter to six. The talk starts at six, so that gives us fifteen minutes.",
+                  "zh": "我们五点四十五分在咖啡馆外碰面。讲座六点开始，这样我们还有十五分钟。用时间差校验自己有没有把 to 听成 past。",
+                  "ttsText": "Let’s meet outside the café at a quarter to six. The talk starts at six, so that gives us fifteen minutes."
                 }
               ]
             }
           ],
           "keyFormulas": [
-            "三秒延迟落笔铁律：Part 3 听到与选项一模一样的原词先别勾，悬笔 3 秒等完时态、程度限定词与附加条件再拍板",
-            "废案信号秒排公式：used to / initially envisaged / on paper / in theory / ambitious 后面紧跟的方案 95% 是已被推翻的干扰项",
-            "填空语法双保险：空前无冠词的可数名词泛指必加复数 -s；ONE WORD ONLY 遇 wildlife / coastline / database 等合成词必须连写",
-            "1.5x 降维脱敏法则：平时 1.4x–1.5x 脱稿整句抓逻辑主干，考场 1.0x 原速自然慢如播音喂饭"
+            "先读题干中的对象和时间范围，再判断哪一句能回答它。",
+            "提议、条件与双方确认分别记录。有人说“听起来不错”时，继续听他是否接受。",
+            "原词填空依次核对词数、语法位置、具体含义和拼写。",
+            "回听时找出改变答案的最短片段，换一段对话再验证一次。"
           ],
           "commonPitfalls": [
             {
-              "wrong": "把“精听”理解成原速逐字默写整篇听力稿，连 a / the / and 都反复倒带抄写两小时",
-              "right": "采用 1.4x–1.5x 脱稿按句暂停复述主干法，只聚焦连读盲点、干扰反转信号与同义替换锚点",
-              "why": "Stage 4 考生的瓶颈不是基础拼写，而是高速语流下的整句意群缓存与逻辑抗干扰力；逐字听写反而会固化“只盯单字不听整句”的低分习惯。"
+              "wrong": "听见 Monday 就把所有日期改成周一。",
+              "right": "先确认 Monday 指碰面、交稿还是活动开始。",
+              "why": "日期和事件成对出现。同一段话可能同时讨论三件事。"
             },
             {
-              "wrong": "听到录音说 'Hardly anyone disputed the initial findings'，看到选项有 'disputed' 就选“研究结果备受争议”",
-              "right": "瞬间捕捉句首半否定词 Hardly（几乎没有人质疑 = 普遍认同），果断选肯定共识项",
-              "why": "剑桥高阶听力极爱用 hardly / scarcely / rarely / anything but / ruled out 实施无 not 否定，漏听句首半秒就会彻底颠倒黑白。"
+              "wrong": "空前没冠词，最后补一个 s。",
+              "right": "先确认这个词在这里能不能计数，再听原词和数量限制。",
+              "why": "maps 可以计数，information 在这类表达里通常不可数。"
             },
             {
-              "wrong": "填空题听到录音念 'essential equipments' 顺手在 equipment 后面加上 s",
-              "right": "严守不可数名词铁律（录音绝不会念 equipments，往往是后接动词 starts 的连读错觉），稳写 equipment",
-              "why": "听力 8.5–9.0 分容错极低，当耳听受连读干扰模糊时，扎实的语法词性知识（equipment / feedback / accommodation / evidence 永不可数）就是你的最后一道防波堤。"
+              "wrong": "用能跟上多快的播放速度衡量理解。",
+              "right": "按正常速度复述谁决定了什么，并说明哪个条件改变了选择。",
+              "why": "复述和新材料能帮助分辨听懂了意思还是记住了原文。"
             }
           ],
           "quiz": [
             {
               "qId": "s4_m1_l1_q1",
-              "question": "在剑桥听力 Part 3 讨论中，男学生说：'Distributing printed leaflets at the station sounds straightforward on paper, Mia, though I doubt commuters rushing for trains would even glance at them—a QR code poster inside the carriages makes more sense.' 若题干问“两人最终决定采用哪种宣传方式”，正确答案与干扰机制分别是什么？",
+              "question": "讨论宣传方式时，Leo 说 “Leaflets sound easy, but commuters might not stop. A poster inside each carriage makes more sense.” Mia 回答 “Let’s do that. I’ll design it tonight.” 两人同意了什么？",
               "options": [
-                "车厢内的二维码海报。前面提到的办法只是初步设想，要以最后的共同决定为准。",
-                "尚未做出决定，因为后面用了 makes more sense",
-                "选分发印刷传单，因为最先提到且评价了 straightforward",
-                "两种方式同时采用，因为都没出现明确否定词 no"
+                "在车厢内张贴宣传海报",
+                "在车站出口分发传单",
+                "在车厢里发放宣传单",
+                "在站台入口处张贴宣传海报"
               ],
               "answerIndex": 0,
-              "explanation": "判断共同决定要看谁接受了哪一项提案。前面说纸面上可行，不代表这是最后的选择。"
+              "explanation": "Mia 的 do that 指向紧接在前面的车厢海报提议，接着她主动承担设计工作。只有 Leo 的偏好还不足以证明双方同意。"
             },
             {
               "qId": "s4_m1_l1_q2",
-              "question": "Part 4 填空题要求 'ONE WORD ONLY'，题干为：'Recent excavations indicate that ancient settlers abandoned the valley primarily due to prolonged ______.' 录音原文为：'While sporadic border skirmishes were once blamed for the exodus, sediment cores now confirm that a decade-long drought was the overriding catalyst.' 应填入哪个词？",
+              "question": "填空限一个词。Ancient settlers left the valley mainly because of a prolonged … 录音为 “Earlier accounts blamed a border conflict, but new evidence points to a decade-long drought as the main cause of the migration.”",
               "options": [
-                "exodus",
+                "conflict",
                 "drought",
-                "skirmishes",
-                "catalyst"
+                "migration",
+                "border"
               ],
               "answerIndex": 1,
-              "explanation": "overriding catalyst 指最重要的诱因。把它和题干中的主要原因对应起来，再保留录音里的名词 drought。"
+              "explanation": "earlier accounts 引出旧说，new evidence 指向当前解释。持续十年的干旱符合 prolonged，migration 则是需要解释的迁徙。"
             },
             {
               "qId": "s4_m1_l1_q3",
-              "question": "如果在原速下已经能听懂大意，怎样利用可选的加速练习？",
+              "question": "原速下能听懂对话，想试试加速是否能帮助自己辨认说话人的改口。哪种练法能检验这一点？",
               "options": [
-                "把所有剑桥真题都用 0.75 倍慢速逐字默写一遍",
-                "边看中文翻译边开 1.5 倍速听音频当背景音乐",
-                "只用 1.5 倍速练 Part 1 电话号码拼写，Part 3 和 Part 4 不用练",
-                "小幅提高语速，暂停后复述中心意思，再回到原速核对转折与结论。"
+                "稍微加速后听写所有名词，对照两遍词数差异",
+                "跟着字幕快速跟读，记录同一段的跟读速度",
+                "反复加速一段已经听熟的录音，记录追上的最高倍速",
+                "稍微加速后复述，再用原速核对改变决定的那句话"
               ],
               "answerIndex": 3,
-              "explanation": "加速只能作为可选练习。原速能听清后，再试小幅加速和复述，并回到原速检查变化。"
+              "explanation": "目标是听清改口。对照原速下的关键句可以发现遗漏了什么，下一次还可换一段新录音验证。"
             }
           ],
           "application": {
@@ -144,117 +144,117 @@
           "title": "第2课：比较范围、作者态度和阅读配速",
           "durationMinutes": 50,
           "skill": "reading",
-          "summary": "斩断 Passage 3 哲学/认知科学长文里最纠结的最后2道判断与态度单选，跑通 15+18+21=54 分钟冠军配速模型",
-          "plainExplanation": "阅读能考到 7.5–8.0 的同学，定位和同义替换早已炉火纯青；真正挡在 8.5–9.0 分（38–40题）门前的，全天下只有两道鬼门关：第一关是 Passage 3 那些探讨认知心理学、艺术评论或科学哲学的抽象段落里，FALSE 和 NOT GIVEN 只隔着一层蝉翼，稍微顺着常识往前推半步就掉进脑补深渊；第二关是文章末尾问“作者整体态度（writer's attitude/tone）”，全文找不到一个 good 或 bad，全靠微妙的高阶形容词暗藏褒贬。今天我把剑桥命题组的“反证互斥标尺”和“态度词光谱表”交给你，再配合 54 分钟冠军配速模型，让你每次交卷前都有 6 分钟从容复查！",
+          "summary": "核对一个判断中的对象、范围和比较基准，区分作者与被引用者的立场。用一篇限时练习检查配速是否适合自己。",
+          "plainExplanation": "“两座图书馆周日都开放”和“这座城市的图书馆全部在周日开放”听着相似。要判断后一句，得先知道全市有几座馆、其他馆怎样安排。读判断题时，先把缺的那块证据说出来，再选择答案。",
           "sections": [
             {
-              "heading": "1. 刀锋级 FALSE vs NOT GIVEN 终极判别矩阵（反证互斥试金石）",
-              "contentMarkdown": "面对 Passage 3 最绕脑的判断题，请把这条**“反证互斥黄金试金石”**刻在脑门上：\n**假设原文这句话是 100% 宇宙真理——如果由此能直接推导出题干 100% 为假（两者水火不容、不可共存），才判 `FALSE / NO`；如果原文为真时，题干“既可能真、也可能假，原文压根没在那个维度上开口”，哪怕题干 95% 的词都在原文出现了，也必须铁面无私判 `NOT GIVEN`！**\n\n| 四大刀锋设陷维度 | 判 `FALSE / NO`（逻辑水火不容） | 判 `NOT GIVEN`（同框出现但未建关系） |\n| --- | --- | --- |\n| ① 比较级与最高级 | 原文：方法 B 的能耗低于方法 A；题干：方法 A 比方法 B 更节能（**反向互斥**） | 原文：方法 A 造价高昂，方法 B 在欧洲广受欢迎；题干：方法 A 比方法 B 造价更高（**原文根本没拿两者的造价做横向对比！**） |\n| ② 因果与目的嫁接 | 原文：珊瑚白化纯粹由水温上升引发，与游客防晒霜无关；题干：防晒霜导致了该海域珊瑚白化 | 原文：90年代当地旅游业激增，同期珊瑚白化现象也频繁出现；题干：旅游业激增直接导致了珊瑚白化（**只提时间伴随，未证因果！**） |\n| ③ 绝对排他词 vs 局部概率词 | 原文：该疗法仅在少数早期患者中观察到暂时的缓解（`only in rare cases`）；题干：该疗法能普遍治愈所有患者（`universally cures all`） | 原文：该研究所重点测试了青少年群体的睡眠反应；题干：该研究所只关注（`exclusively focuses on`）青少年睡眠（**讲了做A，没说做不做B，未排他则NG！**） |\n| ④ 主观企图 vs 既成结果 | 原文：这项税改未能缩小贫富差距（`failed to narrow`）；题干：税改成功缓解了收入不平等 | 原文：政府推出该法案旨在（`aims to / aspires to`）十年内消除贫困；题干：该法案已有效降低了贫困率（**只提目标抱负，未提实际成效！**） |\n\n> [!IMPORTANT] **破解 Passage 3 `YES / NO / NOT GIVEN` 的额外微妙点**\n> 当题目要求写 `YES / NO / NOT GIVEN`（而非 TRUE/FALSE）时，考的是**作者本人的观点（Writer's views/claims）**！如果原文写 `Proponents of AI contend that..., yet this view overlooks...`，作者引用“支持者观点”只是为了当靶子批驳——千万别把靶子观点当成作者观点判 YES！",
+              "heading": "1. 从原文能推出什么，哪一步需要额外假设？",
+              "contentMarkdown": "**给题干标出四处信息。** 谁或什么，发生了什么，在哪个范围内，和谁比较。看这段为练习编写的材料。\n\n> Only two of the city's five libraries opened on Sundays throughout the winter. A third joined the scheme in April. The council has not published attendance figures for the spring.\n\n试着判断下面三句。每次先找证据，再看解释。\n\n| 题干 | 判断 | 证据 |\n| --- | --- | --- |\n| Two branches opened on Sundays in winter. | TRUE | 数量和季节都相同 |\n| All five branches opened on Sundays throughout the winter. | FALSE | 这个时间范围内原文明示是五家中的两家 |\n| More people visited the libraries on Sundays in April than in March. | NOT GIVEN | 新增一家分馆开门不等于读者总数一定增加 |\n\n**检验没有提到的比较。** 假设四月有人出游，到馆人数反而少了。再假设四月在馆里办了活动，到馆人数增加。这两种结果都不违反原文，说明无法凭原文选其中之一。这里的假设只为检验信息边界，不能拿去当作文章提供的事实。\n\n**小心 some 和 only some。** 如果原文说 Some visitors arrived by bus，能确认有人乘公交，但仅凭这一句没有交代其余人用什么方式。若补上一句 The rest came on foot，才有证据反驳“所有人都乘公交”。同样，at least 20 包含 20，也允许 21，和 exactly 20 的范围不同。\n\n**把改写和偷换分开。** The new filter used less electricity than the original model 可以支持“比旧型号省电”。换成 cheaper to run 就多出了电价、维护等费用信息。换成 more efficient than other brands 又换了参照物。一个句子里出现了相同技术名词，不足以确定比较关系。\n\n题目问文中信息时常用 TRUE / FALSE / NOT GIVEN，问作者观点或主张时常用 YES / NO / NOT GIVEN。先读当组题目的指示，参考 [IELTS 学术阅读题型说明](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading)。",
               "examples": [
                 {
-                  "en": "Passage: While neuroscientists have long mapped the regions activated during musical improvisation, whether formal conservatory training enhances or inhibits this spontaneous neural connectivity remains an open question.",
-                  "zh": "原文：尽管神经科学家早已绘制出音乐即兴演奏时激活的脑区，但正规音乐学院训练究竟是增强还是抑制这种自发神经连接，仍是一个悬而未决的问题。——【刀锋判别】若题干写“正规音乐训练会削弱即兴神经连接”，判 NOT GIVEN（原文明确说 remains an open question 尚无定论）；但若题干写“科学家已经证实正规训练对即兴神经连接有益”，则与“尚无定论”直接互斥，判 FALSE / NO！",
-                  "ttsText": "While neuroscientists have long mapped the regions activated during musical improvisation, whether formal conservatory training enhances or inhibits this spontaneous neural connectivity remains an open question."
+                  "en": "The first trial involved only adults. A later trial also included teenagers.",
+                  "zh": "首次试验只涉及成年人，之后一次试验还纳入了青少年。若问首次试验，不能把后一次的参与者算进去。",
+                  "ttsText": "The first trial involved only adults. A later trial also included teenagers."
                 },
                 {
-                  "en": "Passage: The seventeenth-century archive survived the great fire intact, largely owing to its vaulted limestone cellar rather than any deliberate rescue effort by the town guild.",
-                  "zh": "原文：这座十七世纪档案馆在大火中完好幸存，主要归功于其拱形石灰岩地窖，而非城镇行会任何刻意的抢救行动。——【刀锋判别】若题干写“城镇行会的及时抢救保住了档案馆”，原文 rather than any deliberate rescue effort 已明确否定该原因，水火不容，铁判 FALSE！",
-                  "ttsText": "The seventeenth-century archive survived the great fire intact, largely owing to its vaulted limestone cellar rather than any deliberate rescue effort by the town guild."
+                  "en": "Both designs reduced noise in the workshop, but neither has been tested outdoors.",
+                  "zh": "两种设计都降低了车间里的噪声，但都没有在室外测试过。没有室外数据，不足以判定室外效果。",
+                  "ttsText": "Both designs reduced noise in the workshop, but neither has been tested outdoors."
                 }
               ]
             },
             {
-              "heading": "2. 读懂英式学者的“绵里针”：作者隐含态度词光谱表",
-              "contentMarkdown": "Passage 3 最后一道大BOSS单选题常问：`What is the writer's attitude towards...?` 或 `In the final paragraph, the writer's tone can best be described as...`。西方学术文章极少气急败坏地骂街，也不会盲目吹捧，考官最爱考的是**中间地带的审慎分寸感**。背熟下面这张光谱表，一眼看穿原文暗语：\n\n| 态度倾向阵营 | 选项高频核心态度词（必背！） | 原文潜台词信号词（看到它们立刻连线！） |\n| --- | --- | --- |\n| **审慎质疑 / 不轻信** | `skeptical`、`dubious`、`unconvinced`、`questioning` | `allegedly`、`purports to`（自称能）、`sweeping generalisation`、`rests on shaky premises`、`hardly persuasive` |\n| **克制保留 / 试探肯定** | `tentative`、`cautious`、`guarded optimism`、`qualified support` | `preliminary findings`、`promising yet premature`、`warrants further scrutiny`、`to a limited extent` |\n| **矛盾复杂 / 喜忧参半** | `ambivalent`、`mixed`、`conflicted` | 同时呈现 `undeniable breakthrough` 与 `troubling ethical ramifications` 且未偏废任何一方 |\n| **客观冷静 / 不偏不倚** | `measured`、`impartial`、`detached`、`analytical` | 平衡陈述正反两派学界证据，无个人感情色彩副词 |\n| **尖锐批评 / 轻蔑否定** | `dismissive`、`critical`、`scathing`、`ironic` | `ill-conceived`（构想拙劣的）、`simplistic`、`myopic`（短视的）、`misses the point entirely`、反讽双引号 `so-called \"miracle\"` |\n| **由衷赞赏 / 高度推崇** | `laudatory`、`admiring`、`enthusiastic`、`appreciative` | `groundbreaking`、`tour de force`（绝世佳作）、`compelling`、`masterfully reconciles` |\n\n> [!TIP] **秒杀态度题的“极端态度淘汰法则”**\n> 雅思学术阅读选项中凡出现 `indifferent`（漠不关心——作者若漠不关心根本不会写几千字论文探讨它！）、`hostile / outraged`（愤怒敌视）、`unreservedly enthusiastic`（毫无保留狂热吹捧）这类极端情绪词，**98% 是陪跑废选项**！优先在 `cautious / skeptical / measured / ambivalent / qualified` 中精准对号入座。",
+              "heading": "2. 分清引用、评价和保留意见",
+              "contentMarkdown": "**先在原文旁写下“谁说的”。** 学术文章常常先把某种观点讲得很充分，再指出一处限制。如果只找到和选项措辞接近的句子，容易把被引用的观点当成作者自己的主张。\n\n> Supporters argue that planting trees will solve the city's flooding problem. The pilot scheme did absorb more rainwater than the paved square it replaced. Yet a single square offers little evidence about what would happen across the entire city.\n\n第一句的 will solve 属于支持者。第二句 did absorb 承认试点观察到的效果。第三句 little evidence 限制的是从一个广场推到全市的力度。作者不必同时否定“广场吸收了更多雨水”和“能解决全市积水”这两个不同命题。\n\n**判断语气要连同宾语看。**\n\n| 写法 | 说话人在做什么 | 仍需核对 |\n| --- | --- | --- |\n| The results suggest… | 提出有依据的推测 | 原文有无其他解释 |\n| The claim remains untested. | 指出尚未检验 | 不能推出主张必然错误 |\n| The effect was modest. | 评价效果大小 | 有一定效果，幅度有限 |\n| The comparison is misleading. | 批评比较方式 | 被批评的是否是整个方案 |\n| There is little doubt that… | 表明把握较高 | little 修饰的是 doubt |\n\n**同一个保留词可能指向不同对象。** 比较 The method is promising, although expensive 和 The method is cheap, although unreliable。前者质疑成本，后者质疑可靠性。看到 although 后，都需要问“作者保留了哪一部分肯定”。\n\n**二选一小练习。** 读 The library’s late opening hours are welcome. Whether the extra hours justify the cost is less clear. 作者是在反对延长开放时间，还是认可便利但对成本效益有疑问？第一句 welcome 已表明支持的一面。第二句 less clear 提醒你不要把支持扩大成“作者认为值得任何代价”。\n\n**换成主张判断题。** 还是看延长开放时间的材料。若问作者是否认为延长时间是好事，welcome 支持 YES。若问作者是否确信花这笔钱值得，less clear 表明他并没有这种把握，可判 NO。若问作者认为雇用更多兼职员工是否更划算，材料没有涉及这种安排，应判 NOT GIVEN。\n\n这里 NO 对应的是“作者确信”这个有明确语气强度的说法。若有人把题干换成 The longer hours actually cost more than the library expected，原句就没有交代实际费用是否超出预算。做题时必须读完判断中的动词和比较对象。\n\n**练习时给态度词补一条理由。** 例如 The writer welcomes the extra access but questions the cost. 若你无法从原文分别划出这两个部分，就回去检查自己的概括有没有替作者添加意见。",
               "examples": [
                 {
-                  "en": "For all its rhetorical elegance, Dr. Vance's monograph purports to explain consciousness through a single algorithmic metaphor, conveniently sidelining decades of clinical neuropathology.",
-                  "zh": "尽管修辞优雅，万斯博士的专著却妄图用单一算法隐喻解释意识，轻巧地把数十年的临床神经病理学搁置一旁。——【态度解码】For all...（尽管有表面优点）+ purports to（自称/企图）+ conveniently sidelining（避重就轻地无视），对应选项 critical / skeptical / unconvinced。",
-                  "ttsText": "For all its rhetorical elegance, Doctor Vance's monograph purports to explain consciousness through a single algorithmic metaphor, conveniently sidelining decades of clinical neuropathology."
+                  "en": "The survey offers a useful starting point, although the sample was too small to support a national estimate.",
+                  "zh": "这次调查提供了有用的起点，不过样本太小，无法据此估算全国情况。保留意见针对推论范围。",
+                  "ttsText": "The survey offers a useful starting point, although the sample was too small to support a national estimate."
                 },
                 {
-                  "en": "While these early clinical trials offer grounds for guarded optimism, extrapolating universal dietary guidelines from such a homogeneous cohort would be premature.",
-                  "zh": "尽管这些早期临床试验提供了谨慎乐观的理由，但从如此同质化的样本群体外推出普适饮食指南仍为时过早。——【态度解码】guarded optimism + premature，完美对应 cautious / tentative / qualified support（有保留的支持）。",
-                  "ttsText": "While these early clinical trials offer grounds for guarded optimism, extrapolating universal dietary guidelines from such a homogeneous cohort would be premature."
+                  "en": "Some planners call the scheme a failure. In my view, it is too early to judge its effects.",
+                  "zh": "一些规划者认为方案失败了。依我看，现在评价效果还为时过早。作者暂缓判断，并未接受前一句的结论。",
+                  "ttsText": "Some planners call the scheme a failure. In my view, it is too early to judge its effects."
                 }
               ]
             },
             {
-              "heading": "3. 冠军级“15 + 18 + 21 = 54 分钟”极限配速表与 90 秒熔断机制",
-              "contentMarkdown": "很多 7.5 分考生习惯平均分配“每篇 20 分钟”，结果 Passage 1 慢悠悠做完花了 19 分钟，到 Passage 3 遇到哲学长难句只剩 17 分钟，最后 4 道题心慌意乱连错 3 个。要冲 8.5–9.0，必须执行**梯度加速的 54 分钟冠军配速模型**，硬生生抢出最后 **6 分钟黄金审计窗口**！\n\n| 作战阶段 | 严格时间红线 | 文章体裁特征与核心战术 | 目标容错上限 |\n| --- | --- | --- | --- |\n| **Passage 1** | `00:00 – 15:00`（**15分钟**） | 说明文/历史记叙文（多填空+判断）：不读全文！直接平行阅读抓年代/专有名词闪电定位填词 | **0 失误**（13/13全拿） |\n| **Passage 2** | `15:00 – 33:00`（**18分钟**） | 社会科学/管理/生态实验（常含段落匹配/Headings+多选）：捆绑全套题型按自然段推进，一网打尽 | **≤ 1 题** |\n| **Passage 3** | `33:00 – 54:00`（**21分钟**） | 认知哲学/前沿评论（长单选+Y/N/NG+有词库Summary）：沉心精读定位段句间逻辑与态度修饰词 | **≤ 1 题** |\n| **黄金审计期** | `54:00 – 60:00`（**6分钟**） | ① 专项攻坚前面打星号熔断的 1~2 道悬案题；② 逐空严查字数上限与语法单复数；③ 确认零漏填 | **总分锁死 38–40/40** |\n\n> [!WARNING] **考场救命铁律：单题 90 秒强制熔断机制**\n> 尤其是遇到疑似 `NOT GIVEN` 的题——因为原文真的没提，很多高分考生不甘心，把整篇文章从头到尾重扫三遍找它，白白烧掉 5 分钟！立下死规矩：**只要定位到了上一题和下一题的夹心区间，精读两遍仍找不到题干所问的逻辑关系，90 秒一到立刻果断选 NOT GIVEN 并打上复查标记往前走！**",
+              "heading": "3. 把六十分钟用在找证据和核对答案上",
+              "contentMarkdown": "学术阅读共 40 题，60 分钟包含答案录入。题号、答题方式和字数限制都要在这段时间内核实。以下安排是一次试验，用来了解自己卡在哪里。\n\n| 练习环节 | 本轮用时 | 累计用时 |\n| --- | --- | --- |\n| 第一篇 | 15 分钟 | 15 分钟 |\n| 第二篇 | 18 分钟 | 33 分钟 |\n| 第三篇 | 21 分钟 | 54 分钟 |\n| 复查 | 6 分钟 | 60 分钟 |\n\n**怎样判断该继续找，还是先往下做？** 如果已经找到对应段落，只差核对一个主语或比较对象，可以在原句及前后各一句寻找。若连续两次重读同一处都没有新发现，记录缺少的证据，例如“需要找与旧型号的成本比较”，再转到下一题。回头时这条记录能提醒你从哪里继续。\n\n**练习一次偏离计划。** 第二篇结束时已经用了 36 分钟，剩下 24 分钟。若保留 4 分钟检查，第三篇还有 20 分钟。先看题组数与自己擅长的任务。安排是帮助决策的参照，不需要为了追平原有数字而随意舍弃一道正在得出答案的题。\n\n**复查时做两种不同的工作。** 先核实已经有证据、却可能录错的答案，例如题号、单复数、词数限制和 YES 与 TRUE 的区别。然后回到标记的难题，尝试用一句话指出原文如何支持、否定或没有交代某个判断。若仍缺信息，按题意决定如何作答，不根据往年答案分布猜测。\n\n**下一轮只改一个变量。** 记录每篇用时、未完成题数、找不到证据的题数和检查时改对或改错的题数。假如第三篇没做完，检查时间却几乎没有用到，下轮可以调整为 16、18、22 分钟加 4 分钟复查。换一套难度接近的新材料，比较漏题是否减少。",
               "examples": [
                 {
-                  "en": "By sandwiching Question 34 between the clearly located anchors of Questions 33 and 35, you immediately confine your search radius to a single eight-line paragraph.",
-                  "zh": "通过利用已精准定位的第33题和第35题做“三明治夹心锚点”，你能瞬间将第34题的搜索半径锁死在一个仅有八行的自然段内。——【配速精析】顺序题型用“上下夹心法”锁定区间，区间内未建立对应比较或因果关系即刻判 NG，绝不全篇乱翻。",
-                  "ttsText": "By sandwiching Question 34 between the clearly located anchors of Questions 33 and 35, you immediately confine your search radius to a single eight-line paragraph."
+                  "en": "The first passage took longer than I expected, so I saved four minutes for checking and used the rest to finish the last passage.",
+                  "zh": "第一篇比预期花的时间长，于是我留出四分钟检查，用其余时间完成最后一篇。",
+                  "ttsText": "The first passage took longer than I expected, so I saved four minutes for checking and used the rest to finish the last passage."
                 },
                 {
-                  "en": "Never sacrifice six guaranteed fill-in-the-blank marks at the end of Passage 3 by obsessing over a single ambiguous multiple-choice item for five minutes.",
-                  "zh": "永远不要为了死磕一道模棱两可的单选题耗费五分钟，从而牺牲掉第三篇末尾那六道稳拿分的填空题。——【冠军心态】每道阅读题无论难易都只值1分，90秒熔断是保住 8.5+ 底线的战略纪律。",
-                  "ttsText": "Never sacrifice six guaranteed fill-in-the-blank marks at the end of Passage 3 by obsessing over a single ambiguous multiple-choice item for five minutes."
+                  "en": "I found the figures for electricity use, but I still need evidence about the total cost.",
+                  "zh": "我找到了耗电量数据，但仍需要关于总成本的证据。把剩下的问题写清楚，回看时就知道要找什么。",
+                  "ttsText": "I found the figures for electricity use, but I still need evidence about the total cost."
                 }
               ]
             }
           ],
           "keyFormulas": [
-            "F/NG 反证互斥试金石：原文为真 → 题干必假（水火不容）判 FALSE；原文同框提及两事物但未建比较/因果/排他关系，铁判 NOT GIVEN",
-            "YES/NO 靶子剥离律：作者引用某派观点（Proponents argue / Conventional wisdom holds）往往是为了后文批驳，切勿把靶子当成作者本人立场",
-            "态度题极端词秒杀律：indifferent（冷漠）/ hostile（敌视）/ unreservedly（毫无保留吹捧）必排除，锁定 skeptical / cautious / measured / ambivalent",
-            "54分钟冠军配速公式：15min (P1零失误) + 18min (P2平行捆绑) + 21min (P3深度逻辑) + 6min (星号复查与字数单复数审计) + 单题90秒熔断"
+            "判断前对齐主体、动作、范围与比较基准。",
+            "能找出相反证据才判矛盾。支持与反对都缺证据时，再考虑未提及。",
+            "把引用者和作者分开，明确保留意见指向哪一个结论。",
+            "各篇用时与复查时间合计 60 分钟，下一轮按实际记录调整。"
           ],
           "commonPitfalls": [
             {
-              "wrong": "原文说 'The institute's flagship project investigates adolescent sleep patterns'，题干说 'The institute exclusively studies teenagers' sleep'，考生认为 flagship 就是只做这个，或者相反认为肯定还有别的项目直接判 FALSE",
-              "right": "严守零脑补原则判 NOT GIVEN（除非原文明确提及该所还同时开展老年睡眠等其他项目才判 FALSE）",
-              "why": "说某机构重点做 A，既不等于它只做 A，也没告诉我们它做不做 B；在原文未交代是否有其他项目时，exclusively 属于无法证实也无法证伪的典型 NOT GIVEN。"
+              "wrong": "多开了一家图书馆，所以读者总数一定上升。",
+              "right": "开放家数有证据，读者人数还需要数据。",
+              "why": "两个指标可能相关，题目问的却是人数比较。"
             },
             {
-              "wrong": "三篇阅读平均按 20+20+20 分钟匀速推进，在疑似 NOT GIVEN 题上全文反复通读找证据耗时 4 分钟",
-              "right": "执行 15+18+21=54 分钟梯度配速，利用上下题“三明治夹心法”锁定区间，90 秒找不到逻辑关联立刻判 NG 熔断前进",
-              "why": "Passage 1 与 Passage 3 信息密度悬殊巨大；把第一篇省下的 5 分钟投入第三篇深层逻辑并留出 6 分钟审计期，是稳定 38+/40 的唯一科学路径。"
+              "wrong": "看到极端的态度选项就排除。",
+              "right": "回到作者原话，确认否定、肯定或保留的强度以及对象。",
+              "why": "有时作者会明确反对一个观点。应依靠证据，不依靠选项的语气猜题。"
             },
             {
-              "wrong": "有词库 Summary（选词填空 A-J）看到空格需要“积极影响”，扫一眼词库选了个拼写相近或原文出现过的原词",
-              "right": "先回原文锁定对应答案词，再去词库 A-J 里找它的高阶同义替换词（并核对词性与褒贬色彩完全契合）",
-              "why": "Passage 3 带词库的 Summary 考的是“双重同义替换”（题干改写原文结构 + 选项同义替换原文答案词），词库里跟原文长得太像的词往往是反向词或词性不符的诱饵。"
+              "wrong": "为赶到固定时间点，跳过已经定位到原句的题。",
+              "right": "先判断还缺哪条证据，再决定继续还是回看。",
+              "why": "时间安排服务于完成题目，场上需要按题组难度调整。"
             }
           ],
           "quiz": [
             {
               "qId": "s4_m1_l2_q1",
-              "question": "Passage 3 原文：'Although early carbon-capture prototypes consumed prohibitive amounts of electricity, second-generation membranes have cut energy demand by forty percent, sparking renewed interest among European steelmakers.' 题干（YES / NO / NOT GIVEN）：'Second-generation carbon-capture membranes are now more cost-effective than traditional emission filters.' 应判定为？",
+              "question": "作者写道 “Second-generation membranes use 40% less electricity than our original design. Several steelmakers are interested.” 判断作者是否主张 “The new membranes are more cost-effective than conventional filters.”",
               "options": [
-                "NO（欧洲钢铁商只是感兴趣，还没说更划算）",
-                "YES（能耗降低了40%且引发钢铁商兴趣，说明更划算了）",
-                "NO（原文说早期原型机耗电量高得惊人）",
-                "NOT GIVEN（原文仅对比了二代膜与一代原型机的能耗降幅，完全未提及“传统排放过滤器”及两者的性价比对比）"
+                "YES，节电数据说明新膜比传统过滤器更划算",
+                "NO，钢铁厂的兴趣不足以证明使用新膜划算",
+                "YES，两个型号的耗电量差异说明全部成本也按比例降低",
+                "NOT GIVEN，缺少与传统过滤器的成本效益比较"
               ],
               "answerIndex": 3,
-              "explanation": "原文比较的是两代薄膜的能耗，题目却换成了别的设备和性价比。缺少这组比较的依据。"
+              "explanation": "原文只把新膜与原设计的耗电量相比。题干同时更换参照物和指标。证据不足也不能判 NO。"
             },
             {
               "qId": "s4_m1_l2_q2",
-              "question": "文章末段写道：'To dismiss urban rewilding as a mere aesthetic indulgence for affluent neighbourhoods is to overlook its measurable contribution to stormwater absorption; nonetheless, heralding it as a panacea for biodiversity collapse borders on wishful thinking.' 作者对“城市再野化（urban rewilding）”的态度最接近下列哪项？",
+              "question": "作者写道 “It would be unfair to dismiss the new gardens as mere decoration. They absorb rainwater, though their value for wildlife remains uncertain.” 作者的态度最接近哪一项？",
               "options": [
-                "Utterly indifferent（完全漠不关心）",
-                "Unreservedly enthusiastic（毫无保留的热情支持）",
-                "Measured and balanced（冷静客观、兼顾其实际价值与局限性）",
-                "Completely dismissive（彻底轻蔑否定）"
+                "只赞赏景观设计，质疑吸收雨水的效果",
+                "支持继续推广，认为环境收益已有全面证据",
+                "认可吸收雨水的作用，对野生动物方面的效果仍有保留",
+                "认为实际收益还不足以抵消成本，建议恢复原有的铺装"
               ],
               "answerIndex": 2,
-              "explanation": "作者既承认实际价值，又指出局限，语气有保留。不能只靠单个褒义或贬义词归类。"
+              "explanation": "作者先反对只把花园当装饰，随后明确承认吸收雨水的作用。uncertain 仅修饰野生动物方面的价值。"
             },
             {
               "qId": "s4_m1_l2_q3",
-              "question": "练习时按 15、18、21 分钟依次安排三篇阅读，另留 6 分钟检查。第 33 分钟结束时，计划上应到哪里？",
+              "question": "本轮阅读把三篇分别安排为 15、18、21 分钟，检查另留 6 分钟。刚完成第二篇时比计划多用了 3 分钟。若仍想留足检查时间，第三篇还能用多久？",
               "options": [
-                "正在 Passage 2 的一道 NOT GIVEN 题上第 4 遍重读全文",
-                "已完成 Passage 1（15分钟）和 Passage 2（18分钟），正准备用充足的 21 分钟攻坚 Passage 3，并预留最后 6 分钟全局审计",
-                "刚刚做完 Passage 1，准备开始做 Passage 2",
-                "已经把三篇全部盲猜做完，剩下 27 分钟发呆"
+                "21 分钟，按原计划做完第三篇",
+                "18 分钟，余下 6 分钟留给检查",
+                "24 分钟，把所有剩余时间分给第三篇",
+                "15 分钟，在第三篇再补回 3 分钟"
               ],
               "answerIndex": 1,
-              "explanation": "按题设的练习方案，15 加 18 共 33 分钟。剩下 27 分钟可分给第三篇和检查。这是练习示例。"
+              "explanation": "两篇原计划用 33 分钟，实际用 36 分钟。剩余 24 分钟，预留 6 分钟检查，第三篇可用 18 分钟。"
             }
           ],
           "application": {
@@ -270,134 +270,134 @@
     },
     {
       "moduleId": "s4_m2",
-      "title": "模块二：写作 8.0 C1/C2 学术文体精修手术",
+      "title": "模块二：写作中的范围限定与论证",
       "lessons": [
         {
           "lessonId": "s4_m2_l1",
           "title": "第3课：用限定语避免过度推论",
           "durationMinutes": 50,
           "skill": "writing",
-          "summary": "告别口语化‘人+动词’碎句与绝对化武断断言，掌握西方学术期刊最核心的两大C1/C2文体基因",
-          "plainExplanation": "很多同学练到后期，从句会写了，大词也背了一大把，可大作文就是死死卡在 6.5 或 7.0，怎么也摸不到 7.5–8.0 的天花板。症结在哪？因为你写的依然是“穿了西装的口语（People do X because they want Y, and this will definitely ruin Z）”，而不是真正的**学术书面语**！你去翻剑桥考官的 8.5 分范文，几乎看不到满篇的 people / we / they 和 will definitely / prove——母语学者全靠两把手术刀撑起高级质感：一把叫**名物化（把零碎动作浓缩成高密度名词词组）**，另一把叫**学术降调 Hedging（说话留三分余地，逻辑滴水不漏）**。今天就把这两大绝技焊进你的肌肉记忆！",
+          "summary": "把动作改写成名词短语，用它承接前文。对照证据选择 may、tend to 和具体限制条件，避免把同时出现的变化写成确定因果。",
+          "plainExplanation": "“开放晚自习后，这个班交作业的人多了”和“晚自习让所有学生成绩提高”差得很远。第二句话换了人群和衡量结果，还替变化指定了原因。改写的第一项任务是让意思准确。",
           "sections": [
             {
-              "heading": "1. 名物化（Nominalization）炼金术：三步把口语流水句浓缩为高密度学术句",
-              "contentMarkdown": "日常口语以**“人 + 动态动词”**为中心（谁去干了什么事），句子松散冗长；而 C1/C2 学术英语以**“抽象名词短语 + 关系谓语”**为中心（某种现象/举措引发了某种结构性影响），一句话的信息密度顶口语两三句！\n\n**名物化三步点石成金公式：**\n1. **第一步（动/形转名）**：把原句里的核心动词或形容词升级为抽象名词（如 `rely heavily on` → `excessive reliance on`；`cities expand rapidly` → `rapid urban sprawl`；`people consume too much` → `rampant consumerism`）。\n2. **第二步（主语降级挂后）**：把原本占着主语位置的 `people / governments / companies` 变成介词短语（`among adolescents / by municipal authorities / of fossil fuels`）挂在抽象名词后面当定语，或者干脆省略泛指的 `people`！\n3. **第三步（换装高阶关系谓语）**：用精准的学术因果/促进/侵蚀动词把前后两个名词词组焊接起来（如 `precipitates / exacerbates / underpins / erodes / stems from / hinges upon`）。\n\n| 口语化 6.5 分原句（人+动词松散结构） | 8.0 分名物化浓缩组件 | 焊接后的学术高阶主干（C1/C2质感） |\n| --- | --- | --- |\n| `Because young people use smartphones too much at night, they cannot sleep well.` | `Excessive nocturnal smartphone usage among youth` + `disrupts` + `circadian sleep quality` | `Excessive nocturnal smartphone usage among adolescents severely disrupts circadian sleep architecture.` |\n| `If governments invest more money in railways, fewer cars will block the roads.` | `Sustained public investment in rail infrastructure` + `alleviates` + `urban traffic congestion` | `Sustained public investment in rail infrastructure can substantially alleviate urban traffic gridlock.` |\n| `Companies are automating factories fast, so many low-skilled workers lose jobs.` | `The rapid automation of manufacturing` + `has triggered` + `widespread displacement of...` | `The rapid automation of manufacturing lines has triggered widespread displacement among low-skilled labourers.` |\n| `When parents protect children too much, children fail to become independent.` | `Parental overprotection` + `stifles` + `the cultivation of self-reliance` | `Parental overprotection often stifles the cultivation of resilience and self-reliance in early adulthood.` |\n\n> [!TIP] **名物化的隐藏奇效：顺手拯救 CC（衔接与连贯）8.0！**\n> 上一句刚说完一个长现象，下一句开头直接用 `This demographic shift...` / `Such fiscal intervention...`（这一定语浓缩名词）指代整句内容，连生硬的 `Therefore / Moreover` 都省了，考官看到直接眼冒金光！",
+              "heading": "1. 什么时候适合把动作变成名词？",
+              "contentMarkdown": "**先看同一件事的两种镜头。** 假设市里延长了图书馆开放时间。\n\n> The council extended the library’s opening hours in September.\n>\n> The extension of the library’s opening hours gave shift workers more time to study there.\n\n第一句让读者看到谁做了什么。第二句用 extension 把已经出现的动作当成讨论对象，接着写它的作用。把动词或形容词表达的内容改成名词结构，称为**名词化**。它适合概括已知信息，也适合比较两个过程。\n\n**试着保留四个位置。** 改写之前先圈动作，再找执行者、对象和范围。以 Developers built hotels along the coast 为例，动作是 built，对象是 hotels，地点是沿海，执行者是开发商。\n\n| 想突出什么 | 一种写法 | 容易遗漏什么 |\n| --- | --- | --- |\n| 谁做了决定 | Developers built hotels along the coast. | 开发商的责任 |\n| 过程本身 | Hotel construction along the coast continued. | 具体建造的是什么 |\n| 前一句的变化 | This development affected nearby wetlands. | this 指哪一件事 |\n| 两个方案 | Building hotels costs more than renovating them. | 两边比较的动作是否平行 |\n\n这些句子有意承担不同任务。continued、affected 和 costs more 分别增加新信息，只有题目或你的论证支持时才可使用。单纯改写原句时可以写 Developers were responsible for the construction of hotels along the coast，但它比原句长，未必值得改。\n\n**名词化后检查介词。** 用下面的词组分别造一句话。注意有些动词后直接跟宾语，变成名词后需要介词把对象接回去。\n\n| 原来的动作 | 改成名词短语 |\n| --- | --- |\n| approve a plan | approval of a plan |\n| invest in public transport | investment in public transport |\n| rely on imported fuel | reliance on imported fuel |\n| expand evening services | the expansion of evening services |\n\n例如，The committee approved the plan 变成 The committee’s approval of the plan 后，整个词组还没说完一件事。接上 allowed work to begin 才能成为完整的句子。写完数一次完整谓语，避免把名词短语独立留在文章里。\n\n**试一次正反两向改写。**\n\n- 初稿写道 The city decided to close two branches. Residents criticised the decision.\n- 如果第二句要强调居民的反应，可以合为 Residents criticised the city’s decision to close two branches.\n- 如果文章正在解释谁承担责任，可以保留第一句的主动语态。把主语写成 The closure of two branches 还可能悄悄把“已决定关闭”变成“已经关闭”。\n\n**用还原法检查。** 看到 The implementation of a reduction in fees，先问谁降低什么费用。能还原成 The college cut course fees 就优先考虑短句。若下一句要讨论学费减免本身，可以接 This reduction made evening classes more affordable for some students。动词负责把事情说清，名词短语负责把读者带到下一个问题。\n\n**动手练。** 把 More families are moving out of the city centre 接成下一句。先写出谁搬走了，再决定 This move、This rise in the number of families leaving the centre 和 The growth of the suburbs 哪个最贴合。第一个概括行动，第二个保留了“越来越多”的趋势，第三个额外假设了这些家庭搬去郊区。",
               "examples": [
                 {
-                  "en": "Chronic underfunding of rural healthcare facilities has exacerbated regional disparities in life expectancy.",
-                  "zh": "农村医疗设施长期资金投入不足，加剧了预期寿命上的地区差距。——【8.0名物化精析】如果按6分写法是：Because the government does not give enough money to rural hospitals for a long time, rural people live shorter lives than city people（23词口水话）。名物化后仅13个词，零口语词，学术气场拉满！",
-                  "ttsText": "Chronic underfunding of rural healthcare facilities has exacerbated regional disparities in life expectancy."
+                  "en": "The college cut its evening course fees. This reduction enabled more part-time students to enrol.",
+                  "zh": "学院降低了夜校课程费用。这次降费使更多非全日制学生得以报名。this reduction 承接降费动作。",
+                  "ttsText": "The college cut its evening course fees. This reduction enabled more part-time students to enrol."
                 },
                 {
-                  "en": "The relentless commercialization of traditional festivals risks eroding their authentic cultural significance.",
-                  "zh": "传统节日无休止的商业化，正面临侵蚀其本真文化内涵的风险。——【8.0名物化精析】把 businesses use festivals to make money and people forget culture 浓缩为 commercialization... risks eroding... significance，精准洗练。",
-                  "ttsText": "The relentless commercialization of traditional festivals risks eroding their authentic cultural significance."
+                  "en": "Residents objected to the council’s decision to close the reading room.",
+                  "zh": "居民反对市政委员会关闭阅览室的决定。反对的是这一决定，句子没有断言阅览室已经关闭。",
+                  "ttsText": "Residents objected to the council’s decision to close the reading room."
                 },
                 {
-                  "en": "Public acceptance of autonomous vehicles ultimately hinges upon the establishment of transparent liability frameworks.",
-                  "zh": "公众对自动驾驶汽车的接受度，归根结底取决于透明责任认定框架的建立。——【8.0名物化精析】前后双名物化结构（Public acceptance of... + the establishment of...）由学术短语动词 hinges upon（取决于）强力咬合。",
-                  "ttsText": "Public acceptance of autonomous vehicles ultimately hinges upon the establishment of transparent liability frameworks."
+                  "en": "Hotel construction along the coast can reduce the habitat available to local wildlife.",
+                  "zh": "在沿海地区兴建酒店可能缩小当地野生动物的栖息地。句子保留了开发活动、地点和受影响的对象。",
+                  "ttsText": "Hotel construction along the coast can reduce the habitat available to local wildlife."
                 }
               ]
             },
             {
-              "heading": "2. 为什么越“斩钉截铁”分数越低？学术谨慎降调（Hedging）四维矩阵",
-              "contentMarkdown": "中国考生从小写议论文习惯“气势压倒对方”，满篇都是 `will definitely`、`undoubtedly prove`、`all children`、`destroy society`。但在雅思官方评分表里，**TR（任务回应）6.0 分有一条致命扣分项叫 `tendency to over-generalise`（过度泛化武断）**！考官是受过严格西方学术训练的评委，如果你写“看电视导致青少年犯罪”，考官心里立刻反驳：“我也看电视，我怎么没犯罪？”一句话就把你的论证逻辑击穿了！\n\n真正的 8.0 分大师永远懂得**“立场鲜明坚定，但推导过程严谨留有分寸（Hedging）”**。请熟练调用以下四维学术降调矩阵：\n\n| 降调维度 | 6.0 分武断踩雷黑名单（禁用！） | 8.0 分学术谨慎降调白名单（随手调用！） |\n| --- | --- | --- |\n| **① 模态助动词降调** | `will definitely`、`must cause`、`cannot` | `may well`、`tends to`、`is liable to`（易于导致负面结果）、`can potentially`、`could arguably` |\n| **② 频率与范围副词** | `always`、`never`、`all people`、`completely` | `predominantly`、`disproportionately`（不成比例地影响弱势群体）、`in many instances`、`to a considerable extent` |\n| **③ 归因与趋势动词** | `prove`、`make people do`、`solve all problems` | `suggest`、`point towards`、`be conducive to`（有助于）、`mitigate`（缓解而非根除）、`pose a threat to` |\n| **④ 评价性句首/插入结构** | `Everybody knows that...`、`Obviously...` | `It is plausible to argue that...`、`Empirical evidence suggests that...`、`There is a growing consensus that...` |\n\n> [!WARNING] **分清“总立场”与“因果推导”的分寸边界**\n> 在首段亮明个人立场时，你要自信清晰：`I firmly contend that the merits of this trend far outweigh its drawbacks.`（立场绝不骑墙！）；但在主体段解释“某政策会带来什么具体社会后果”时，必须穿上 Hedging 防弹衣：`Such subsidies could alleviate financial strain for low-income households, particularly in underserved suburbs.`——既有说服力，又挑不出任何逻辑漏洞！",
+              "heading": "2. 观点可以明确，推论需要有边界",
+              "contentMarkdown": "**把主张与预测分开写。** 比较下面两句话。\n\n> I support extending the library’s opening hours.\n>\n> Later closing times may help students who work during the day.\n\n第一句是立场。第二句预测可能的效果，用 may 表示可能性，who work during the day 限定人群。这里不确定的是受益程度，作者的态度仍然清楚。学术写作中这种为结论留下适当余地的做法叫 hedging。\n\n| 你想表达的意思 | 可以考虑 | 使用时检查 |\n| --- | --- | --- |\n| 某种情况可能发生 | may, might, could | 解释它如何发生 |\n| 有反复出现的倾向 | tend to, often | 你有理由说它经常发生吗 |\n| 只涉及一部分人 | some, many, students who… | 有无依据把 some 扩大到 many |\n| 在特定条件下成立 | when, if, provided that | 条件是否真的改变结果 |\n| 只描述这次观察 | in this survey, among the respondents | 调查对象与结论的人群是否一致 |\n\n**用一个课堂情境检验措辞。** 假设只有一名同学告诉你，录播课让她能反复听难懂的部分。你可以举例说 A student who misses a step in a demonstration can replay it. 如果说 Students who use recordings tend to score higher，就引入了关于多人分数的普遍趋势。tend to 比 always 谨慎，仍然需要依据。\n\n**数字清楚时不要故意模糊。** 图表标出 2015 年 25%、2020 年 40%，可写 The share rose from 25% to 40%. 写成 The share may have risen 会让已经明确的变化显得不确定。若图上只能读到大致位置，可以用 about 或 just under 说明估数。关于增长原因，图中没有给出就不要补写猜测。\n\n**删掉重复的保留词。** Maybe online lessons might possibly be useful 同时放了三个不确定标记，却没说怎样有用。试改为 Recorded lessons may help learners who need to revisit a difficult explanation. 再加一个条件，例如 if they can ask a tutor about anything that remains unclear。\n\n**自己试一试。** 给 Weekend workshops always make people better speakers 加两条批注。谁更可能受益？什么条件让这种帮助发生？写完后检查，你是否把“有机会多练习”直接跨成了“口语一定进步”。",
               "examples": [
                 {
-                  "en": "Unregulated algorithmic recommendations tend to trap adolescent users within ideological echo chambers, potentially polarizing public discourse.",
-                  "zh": "不受监管的算法推荐往往会将青少年用户困在意识形态信息茧房中，潜在地加剧公共讨论的极化。——【8.0 Hedging精析】用 tend to（往往会）和 potentially（潜在地）替代绝对化的 will definitely force all teenagers，学术严谨度满分。",
-                  "ttsText": "Unregulated algorithmic recommendations tend to trap adolescent users within ideological echo chambers, potentially polarizing public discourse."
+                  "en": "I support evening classes because they give people with daytime jobs another way to study.",
+                  "zh": "我支持开设夜间课程，因为白天工作的人能多一种学习选择。这里明确表达主张和理由。",
+                  "ttsText": "I support evening classes because they give people with daytime jobs another way to study."
                 },
                 {
-                  "en": "Imposing punitive tariffs on imported food products may disproportionately burden lower-income households, who allocate a larger share of their budget to daily necessities.",
-                  "zh": "对进口食品征收惩罚性关税可能会不成比例地加重低收入家庭的负担，因为他们将更大比例的预算用于日常必需品。——【8.0高分利器】may disproportionately burden 是社会经济类大作文的王牌搭配，精准指出政策影响的群体差异。",
-                  "ttsText": "Imposing punitive tariffs on imported food products may disproportionately burden lower-income households, who allocate a larger share of their budget to daily necessities."
+                  "en": "Recorded lessons may help students who need to hear an explanation more than once.",
+                  "zh": "录播课可能帮助需要反复听讲解的学生。may 表示可能性，who 引出受益人群。",
+                  "ttsText": "Recorded lessons may help students who need to hear an explanation more than once."
                 },
                 {
-                  "en": "While state subsidies alone cannot eradicate structural unemployment, they remain conducive to smoothing the transition towards a green economy.",
-                  "zh": "尽管单靠国家补贴无法根除结构性失业，但它们仍有助于平缓向绿色经济的转型。——【8.0思辨分寸】承认政策的有限性（cannot eradicate），同时精准界定其正向作用（conducive to smoothing），考官最欣赏这种成熟客观的笔触。",
-                  "ttsText": "While state subsidies alone cannot eradicate structural unemployment, they remain conducive to smoothing the transition towards a green economy."
+                  "en": "The survey covered commuters who used the station on weekdays, so its findings may not apply to weekend passengers.",
+                  "zh": "调查对象是在工作日使用该车站的通勤者，结果未必适用于周末乘客。适用范围由样本决定。",
+                  "ttsText": "The survey covered commuters who used the station on weekdays, so its findings may not apply to weekend passengers."
                 }
               ]
             },
             {
-              "heading": "3. 双剑合璧：名物化 + Hedging 锻造无懈可击的 8.0 因果链",
-              "contentMarkdown": "很多同学误以为 GRA 8.0 就是要写那种三行不换气、套了四个定语从句的“怪兽长句”。大错特错！真正优雅的 8.0 学术句往往只有 18–26 个词，主干清晰如刀刻，它的力量全部来自于 **`[名物化主语] + [Hedging谨慎降调] + [高阶学术谓语] + [名物化宾语] + [分词结果延伸]`** 的黄金五件套！\n\n**三分钟自查改写手术清单（写完作文改3句，文体直接跨级）：**\n- **查人称泛滥**：全文出现了超过 3 次无意义的 `people / we / you` 吗？→ 立刻挑 2 句用名物化砍掉 `people`（如把 `people migrate to cities` 改成 `rural-to-urban migration`）。\n- **查万能软动词**：还在满篇用 `make / have / get / bring / give` 吗？→ 升级为精准学术动词（正向促进用 `foster / cultivate / catalyse / bolster`；负向恶化用 `exacerbate / undermine / erode / jeopardize`）。\n- **查绝对化大话**：有没有 `will definitely / all / completely solve`？→ 加上 `tend to / largely / alleviate / mitigate` 护甲。\n\n> [!TIP] **大师句长平衡律（Sentence Rhythm）**\n> 考官最讨厌整段全是 35 词以上的憋气长句！最佳的 GRA + CC 8.0 段落节奏是：**1句 14~18 词的名物化短促主题句立威 + 2句 22~28 词的复合因果/分词延伸句展开 + 1句精炼对比收束**，长短错落有致，可读性极佳！",
+              "heading": "3. 用一个短段落区分观察、解释和建议",
+              "contentMarkdown": "**练习材料。** 一所学校把两个答疑时段从下午移到晚上。报名人数从 18 人增加到 27 人。学校同一周还发送了报名提醒。这里的数据只供写作练习。\n\n先用英文写三句。第一句报告变化，第二句提出一种解释，第三句说明还不能确定什么。\n\n> Attendance at the evening sessions rose from 18 to 27.\n\n这句有一个容易漏掉的错误。材料提供的是**报名人数**，没有说实际到场多少人。还要注意原来是下午的时段。可以改为下面这段。\n\n> After the school moved two help sessions to the evening, registrations rose from 18 to 27. The change of schedule may have made it easier for working students to sign up. However, the school also sent a reminder that week, so the increase cannot be attributed to the new timetable alone.\n\n**拆开检查每一层。**\n\n1. registrations 与报名一致。after 只说明先后。\n2. The change of schedule 指向调整时间，working students 限定可能受益的人。may have made 对已发生事件提出解释。\n3. the increase 指报名人数上升。提醒邮件是另一个可能的解释，不能据此认定一定是邮件起了作用。\n\n若写的是学术写作 Task 1，而图表只给报名人数，保留观察和相关比较，把未提供的原因留在分析练习中。若写 Task 2，希望论证夜间答疑的价值，可以进一步说明学生下班后有时间参加，或说明还需比较实际到场情况。两项任务需要不同的信息。\n\n**迁移到新材料。** 一家公司把后台工作搬到小城市。接上 This relocation may create jobs for local residents, particularly if the company hires locally. 倘若原有员工全部随迁，新增本地岗位就未必出现。反例能帮你找出值得写进句子的条件。\n\n**再做一次反向修订。** 看看下面这句在刚才的学校情境里错在哪里。\n\n> The new timetable led to a 50% improvement in students’ performance.\n\n18 到 27 的确多了 9 人，相对于 18 是增加 50%。但这个数字衡量的是报名人数，不能修饰 performance。led to 又把先后关系变成了因果。只改一个词还不够，可以写 Registrations rose by 50% after the timetable changed. 如果想从报名进一步谈到实际效果，还缺到课记录、学习结果和可比较的条件。\n\n最后把英文倒译为中文。若译文多出了“全部、一定、已经证明”，回到主语、情态动词和连接词逐个检查。",
               "examples": [
                 {
-                  "en": "Greater corporate transparency regarding carbon emissions could incentivise greener supply-chain practices, thereby accelerating industrial decarbonisation.",
-                  "zh": "企业在碳排放方面更高的透明度能够激励更绿色的供应链实践，从而加速工业脱碳进程。——【黄金五件套示范】[名物化主语 Greater corporate transparency...] + [Hedging模态词 could] + [学术谓语 incentivise] + [名物化宾语 greener supply-chain practices] + [分词结果状语 thereby accelerating...]。",
-                  "ttsText": "Greater corporate transparency regarding carbon emissions could incentivise greener supply-chain practices, thereby accelerating industrial decarbonisation."
+                  "en": "Registrations increased after the timetable changed, but the school sent a reminder in the same week.",
+                  "zh": "时间表改变后，报名人数增加了，但学校同一周还发了提醒。after 表达时间先后。",
+                  "ttsText": "Registrations increased after the timetable changed, but the school sent a reminder in the same week."
                 },
                 {
-                  "en": "Prolonged exposure to hyper-competitive academic environments is liable to erode intrinsic curiosity among primary school pupils.",
-                  "zh": "长期暴露在过度内卷竞争的学业环境中，极易侵蚀小学生内在的求知好奇心。——【黄金五件套示范】Prolonged exposure to... 名物化开篇，is liable to erode（易于侵蚀）兼顾谨慎降调与负面色彩精准度。",
-                  "ttsText": "Prolonged exposure to hyper-competitive academic environments is liable to erode intrinsic curiosity among primary school pupils."
+                  "en": "This relocation could create jobs for local residents if the company recruits staff in the area.",
+                  "zh": "如果公司在当地招人，这次搬迁可能为当地居民创造就业机会。if 交代就业机会形成的条件。",
+                  "ttsText": "This relocation could create jobs for local residents if the company recruits staff in the area."
                 }
               ]
             }
           ],
           "keyFormulas": [
-            "名物化三步浓缩公式：动词/形容词转抽象名词 + 原主语降级为 by/among/of 后置介词短语 + 高阶学术关系谓语（exacerbate / underpin / erode）",
-            "8.0 黄金学术句五件套：[名物化主语] + [Hedging 降调词] + [精准学术谓语] + [名物化宾语] + [, thereby V-ing 分词结果延伸]",
-            "Hedging 防过度泛化铁律：总立场用 firmly contend 旗帜鲜明，具体因果推导用 tends to / may disproportionately / mitigate / conducive to 滴水不漏",
-            "指代衔接连招：前句展开具体分析，后句句首直接用 This structural shift / Such fiscal intervention 名物化打包指代，告别机械连接词"
+            "动作改成名词短语后，再问一次谁做了什么、涉及谁、发生在哪里。",
+            "表达个人主张时可以直接说 I support… 或 I disagree…。预测效果时说明条件。",
+            "一次观察支持这一次的描述。讨论反复出现的倾向，需要更充分的依据。",
+            "区分先后、相关与因果。用一个相反情境检查还缺什么条件。"
           ],
           "commonPitfalls": [
             {
-              "wrong": "为了显得学术，把句子写成僵尸被动名词堆砌：'The implementation of the regulation of the pollution by the government was conducted.'（连续套三个 of，啰嗦生硬）",
-              "right": "适度名物化配强有力主动学术谓语：'Stringent environmental regulations enacted by the government have curbed industrial emissions.'",
-              "why": "名物化是为了“浓缩信息密度”，而不是为了消灭一切有生命力的动词；连续嵌套三个以上 of 短语会导致可读性崩塌（CC 扣分），一主一宾各一个核心名词短语最优雅。"
+              "wrong": "The implementation of the reduction of fees was carried out by the college.",
+              "right": "The college reduced its fees.",
+              "why": "动作和执行者都明确时，直接用动词更简洁。下一句如需承接，可用 This reduction。"
             },
             {
-              "wrong": "误解 Hedging，在开头立场句写道：'Maybe I somewhat agree and also possibly disagree with this view to some extent.'",
-              "right": "立场句干脆利落不模棱两可：'While this proposal holds superficial appeal, I contend that its long-term drawbacks are far more pronounced.' 仅在事实推演处做概率降调",
-              "why": "TR 8.0 要求 'presents a clear position throughout the response'；立场犹豫骑墙会被判立场不清（TR 6分），Hedging 修饰的是客观现象的概率边界而非你本人的态度摇摆。"
+              "wrong": "Maybe I might possibly agree that the programme is useful.",
+              "right": "I support the programme. It may help learners who need regular feedback.",
+              "why": "第一句表态，第二句限定预测。三个模糊词并不能说明适用条件。"
             },
             {
-              "wrong": "在学术大作文里频繁使用第二人称 'If you work from home, you can look after your kids!' 及感叹号、反问句",
-              "right": "彻底去口语化，转化为客观第三人称名物化表达：'Remote working arrangements enable employees with caregiving responsibilities to reconcile professional obligations with family life.'",
-              "why": "Task 2 属于正式学术议论文（Academic Essay），使用 you、缩写 don't/can't、感叹号或煽情反问句属于语域不当（Register mismatch），会直接锁死 LR 7.0 上限。"
+              "wrong": "报名人数增加，所以学生的成绩一定提高了。",
+              "right": "先写报名人数的变化，再说明判断成绩还需要什么资料。",
+              "why": "报名、出勤和成绩是三个不同的指标。"
             }
           ],
           "quiz": [
             {
               "qId": "s4_m2_l1_q1",
-              "question": "请将口语化 6.0 分句子 'Because people build too many hotels on the beach, wild animals lose their homes.' 升级为最地道、信息密度最高的 8.0 分名物化学术句：",
+              "question": "原句 Building too many hotels along the coast can reduce the habitat available to local wildlife. 改用名词短语作主语，哪句保留了原来的活动、可能性和结果？",
               "options": [
-                "You can see that hotels on beaches destroy every animal's house obviously.",
-                "Unchecked hospitality development along coastlines has precipitated severe habitat loss for indigenous wildlife.",
-                "People building too many hotels on the beach will definitely make all wild animals have no homes at all.",
-                "The building of the hotels of the people on the beach is bad for the homes of the wild animals."
+                "Coastal tourism has reduced the number of animals living near every new hotel.",
+                "Excessive hotel construction on the coast can lead to habitat loss for local wildlife.",
+                "The loss of wildlife habitat along the coast may limit the construction of new hotels.",
+                "Coastal hotel development is the main cause of the recent decline in local wildlife."
               ],
               "answerIndex": 1,
-              "explanation": "把海岸开发作为主语可凸显原因。但名词化后仍要保留原有的主体、过程与结果，不能随意增强因果。"
+              "explanation": "hotel construction 保留了建酒店这一活动，can 保留可能性。其他选项改变了结果、因果方向或证据强度。"
             },
             {
               "qId": "s4_m2_l1_q2",
-              "question": "在剑桥考官眼中，下列哪一句的学术分寸感（Hedging）最符合 TR 8.0 与 LR 8.0 标准（既无过度泛化漏洞，又表达精准有力）？",
+              "question": "一次访谈中，几名上夜班的学员说录播课让他们更方便复习。哪句话最贴合已有证据？",
               "options": [
-                "Everybody knows that online courses completely prove traditional universities are useless.",
-                "Playing video games will undoubtedly turn all teenagers into violent criminals.",
-                "Habitual exposure to violent digital media may desensitise impressionable adolescents, particularly in the absence of parental guidance.",
-                "Maybe video games are possibly a little bit bad or maybe good sometimes."
+                "Recorded courses tend to improve exam results for employees who work at night.",
+                "Students with full-time jobs prefer recordings to classroom teaching.",
+                "Some employees on night shifts said they found it easier to revise with recorded lessons.",
+                "The interviews show that changing the timetable increases attendance among shift workers."
               ],
               "answerIndex": 2,
-              "explanation": "用 may 和具体人群收窄论断，比把可能的影响说成人人都会出现的结果更准确。"
+              "explanation": "访谈提到的是部分夜班学员的复习体验，没有比较成绩、出勤率或课程偏好。said 保留了信息来自受访者。"
             },
             {
               "qId": "s4_m2_l1_q3",
-              "question": "上一句写完 'More multinational corporations are relocating their back-office operations to smaller regional cities.' 下一句若想用“名物化隐性指代衔接”冲击 CC 8.0，最佳句首写法是？",
+              "question": "前一句是 Several companies have moved their accounting teams to smaller cities. 想概括这件事，再提出对当地就业的有条件影响，哪句最合适？",
               "options": [
-                "For another thing, moving offices is very good.",
-                "This geographical decentralisation not only eases housing pressure in megacities but also revitalises local economies.",
-                "Secondly, and what is more, they also bring jobs there.",
-                "So people in small cities get rich definitely!"
+                "This recruitment drive has made regional employment more stable across the country.",
+                "This relocation may create local jobs if the companies recruit in those cities.",
+                "This expansion of city centres could increase rents if more housing is needed.",
+                "These new offices have reduced unemployment because each team now has a larger budget."
               ],
               "answerIndex": 1,
-              "explanation": "This geographical decentralisation 把前面描述的地域分散现象概括成名词，方便继续展开影响。"
+              "explanation": "This relocation 概括已知的搬迁行为。是否在当地招聘仍是条件。原句未说明正在扩大招聘、增加预算或扩大市中心。"
             }
           ],
           "application": {
@@ -414,117 +414,117 @@
           "title": "第4课：让论据经得起反例检验",
           "durationMinutes": 55,
           "skill": "writing",
-          "summary": "三大高频母题同题三档对比手术，显微镜级看清 TR/CC/LR/GRA 每一项是如何从6分一步步净提至8分的",
-          "plainExplanation": "很多朋友背了二十篇考官 8.5 分范文，可一合上书自己动笔，写出来的还是老一套 6.5 分大白话。为什么？因为市面上的范文书只给你看“整容后的完美明星照”，从不给你看“从素颜 6.0 分、微调 7.0 分到骨相重塑 8.0 分的完整手术过程”！其实 8 分考官和你想到的中文点子往往一模一样（比如远程办公省通勤时间、大学不能只教打工技能），真正的分差全在**论点纵深感**和**语言包装手术**上。今天我们把三大高频母题推上无影灯手术台，同一句中文意思三档英文对照解剖，让你彻底顿悟每一分是怎么挣回来的！",
+          "summary": "用反例检查观点的适用范围。比较三个短段落如何从一句判断走向可验证的解释，再把这种检查方式用到图表概述。",
+          "plainExplanation": "写完“在家办公能省时间”，想想刚入职、每一步都要问同事的人。他省下通勤时间，却可能多花时间等回复。这个反例让你看见原句缺了什么条件，也能帮助你写出更具体的判断。",
           "sections": [
             {
-              "heading": "1. 一号手术台（科技与职场母题）：远程办公对员工效能与城市生态的深层影响",
-              "contentMarkdown": "**完全相同的中文核心点子**：*远程办公省去了上下班挤车的时间，员工工作更自主高效，而且路上车少了也能减轻大城市堵车和污染。*\n请逐行对比下方三档英文写法的质变——注意看 **TR（论证深度）、CC（隐性衔接）、LR（学术词伙）与 GRA（句式密度）** 是如何同步跃升的：\n\n| 段落功能槽位 | Band 6.0（中式流水句 + 机械连接） | Band 7.0（规范从句 + 准确搭配） | Band 8.0（名物化 + 隐性指代 + Hedging 考官级） |\n| --- | --- | --- | --- |\n| **主题句 (Point)** | `First, working at home has many good points for workers and cities.` | `Primarily, telecommuting brings substantial benefits to both individual employees and urban environments.` | `Foremost among the merits of remote working arrangements is the dual dividend yielded for workforce productivity and urban sustainability.` |\n| **因果纵深 (Explain)** | `Workers do not need to waste two hours on buses every day, so they feel happy and work faster.` | `By eliminating lengthy daily commutes, staff suffer less exhaustion and can concentrate better on complex tasks.` | `Freed from the daily ordeal of peak-hour commuting, knowledge workers tend to experience lower burnout and greater autonomy over their deep-work schedules.` |\n| **宏观延伸 (Extend)** | `Also, fewer people drive cars to offices. Therefore, there are fewer traffic jams and air gets cleaner.` | `Moreover, reduced car travel during rush hours helps ease traffic congestion and lowers carbon emissions.` | `At a macro level, this spatial flexibility curtails rush-hour vehicular volume, thereby alleviating chronic gridlock and shrinking a metropolis's carbon footprint.` |\n\n> [!IMPORTANT] **显微镜复盘：为什么第三列稳拿 8.0+？**\n> 1. **TR 8.0 精确边界**：6分笼统说所有 `workers`，8分精准限定为 `knowledge workers`（知识型工作者——因为流水线工人无法远程办公！这一个词就堵死了考官挑刺的空间！）。\n> 2. **CC 8.0 零机械词**：砍掉了 `First / Also / Therefore`，改用倒装强调衔接 `Foremost among...`、过去分词衔接收尾 `Freed from...` 以及指代衔接 `this spatial flexibility`。\n> 3. **LR 8.0 地道词伙**：`dual dividend`（双重红利）、`daily ordeal`（每日煎熬）、`chronic gridlock`（长期瘫痪拥堵）、`shrinking... carbon footprint`（缩减碳足迹），无一生僻怪词，却处处是母语级搭配！",
+              "heading": "1. 居家办公的好处落在哪个人、哪件事上？",
+              "contentMarkdown": "**练习题。** More employees now work from home for at least part of the week. Do the benefits for individuals and society outweigh the disadvantages?\n\n这道题有两个人群层次，还要求比较利弊。先看下面三段试写。每段只完成论证中的一小步，不能据此给一篇作文估分。\n\n**第一稿**\n\n> Working from home is good for people. They save time and feel happier. It is good for society too.\n\n中文可以概括成“省时、开心、对社会也好”。追问两件事。原来花在什么地方的时间被省了？同一个变化怎样影响员工之外的人？\n\n**第二稿**\n\n> Employees who used to spend an hour each way on the train can gain two hours on a day when they work from home. Some may use that time to care for a child or an older relative.\n\n这次给出了一个明确的通勤情境，还限制为不必出门的那一天。两小时来自单程一小时的往返计算，不能写成所有人每天都能节省两小时。家庭责任更容易安排，已经解释了一个个人层面的收益。\n\n**第三稿**\n\n> For a parent who must collect a child at four, even one day at home can make a job possible. Consider a firm that needs someone to handle accounts until half past three. A parent who lives an hour from the office would have to turn down the post if the school run fell on that day. Allowing the parent to work remotely gives the firm access to an applicant it would otherwise lose.\n\n这一段从时间转到就业。申请人受益，企业也保留了一个可选人选。如果要进一步讨论社会层面，可以说明类似安排如何扩大某些群体的就业选择。注意段落举了一个例子，仍不能证明整体就业率一定上升。\n\n**用反例校准。** 假设新人正在学一项陌生任务。他在办公室很快能向同事确认一个数字，在家却需要等待回复。这个例子削弱了“在家效率总是更高”的判断，对“当天不必通勤能省下在途时间”并没有构成反驳。先确认反例到底挑战哪一句。\n\n**词语也要符合证据。** Job satisfaction 指员工主观的工作满意度，productivity 涉及工作产出，两者不能互换。把 feel happier 改成 report higher job satisfaction 又增加了“有人报告过”的意思。没有调查资料时，可写 Flexible hours may suit parents who need to collect children from school，再解释其中的关系。\n\n**你的任务。** 先写一句对谁有帮助，再补一项可说明的变化。最后换一个角色，说明为什么这项变化对他未必有同样的好处。",
               "examples": [
                 {
-                  "en": "Freed from the daily ordeal of peak-hour commuting, knowledge workers tend to experience lower burnout and greater autonomy over their deep-work schedules.",
-                  "zh": "摆脱了每日高峰期通勤的煎熬，知识型工作者往往职业倦怠感更低，并对深度工作日程拥有更大自主权。——【6→8手术刀】用过去分词短语 Freed from... 替代冗长的 Because workers do not need to take buses，既省字数又秀出 GRA 8.0 非谓语功底。",
-                  "ttsText": "Freed from the daily ordeal of peak-hour commuting, knowledge workers tend to experience lower burnout and greater autonomy over their deep-work schedules."
+                  "en": "A shorter commute saves time, but it does not necessarily mean that an employee completes more work.",
+                  "zh": "通勤时间缩短能省时，但员工未必因此能完成更多工作。省下时间与工作产出之间还差一步解释。",
+                  "ttsText": "A shorter commute saves time, but it does not necessarily mean that an employee completes more work."
                 },
                 {
-                  "en": "At a macro level, this spatial flexibility curtails rush-hour vehicular volume, thereby alleviating chronic gridlock and shrinking a metropolis's carbon footprint.",
-                  "zh": "在宏观层面上，这种空间灵活性削减了高峰期车流量，从而缓解长期交通拥堵并缩减大都市的碳足迹。——【6→8手术刀】this spatial flexibility 四两拨千斤承接上文，thereby alleviating... and shrinking... 并列分词结果状语一气呵成。",
-                  "ttsText": "At a macro level, this spatial flexibility curtails rush-hour vehicular volume, thereby alleviating chronic gridlock and shrinking a metropolis's carbon footprint."
+                  "en": "New staff may find it harder to ask for help at home, particularly when no one is available to answer a quick question.",
+                  "zh": "新员工在家时可能更难求助，尤其是在没有人能及时回答小问题的时候。particularly when 点明不利条件。",
+                  "ttsText": "New staff may find it harder to ask for help at home, particularly when no one is available to answer a quick question."
                 }
               ]
             },
             {
-              "heading": "2. 二号手术台（教育与社会母题）：让步反驳段（Concession-Rebuttal）的三档境界",
-              "contentMarkdown": "**考题争鸣**：*有人认为大学只应教授实用的就业技能，不应浪费资源在哲学、历史等纯学术通识学科上。你是否同意？*\n在 Stage 3 我们学过“让步-反驳段”，但 6.5 分的让步段往往写成“左右互搏精神分裂（先夸就业技能好重要，再夸哲学也好重要，最后自己打自己脸）”；真正的 **8.0 分让步反驳**是**“先退半步承认对方表面合理性，再挖出时代底层规律一剑封喉”**！\n\n| 演进档位 | 实战英文段落呈现 | 考官四维评分诊断 |\n| --- | --- | --- |\n| **Band 6.0（左右互搏型）** | `I agree practical skills are very important because students need to find a good job after graduation to pay bills. However, history and philosophy are also good subjects because they make people smart and cultured.` | **TR 6.0 / CC 6.0**：两边各夸一句，没有指出对方逻辑死穴，反驳无力；`good job / make people smart` 词汇停留在初中水平。 |\n| **Band 7.0（规范反驳型）** | `Admittedly, equipping undergraduates with job-ready skills helps them secure employment quickly in a competitive market. Nevertheless, focusing solely on vocational training is short-sighted, because specific technical skills may soon become outdated.` | **TR 7.0 / LR 7.0**：掌握了 `Admittedly... Nevertheless...` 让步骨架，且点出了“单一技能易过时”的反驳支点，词伙准确规范，但句式密度尚有提升空间。 |\n| **Band 8.0+（降维打击型）** | `Granted, equipping graduates with marketable competencies is vital for easing their transition into a fiercely competitive labour market. Yet reducing tertiary institutions to mere vocational training camps would be profoundly myopic. In an era of relentless technological disruption, narrow technical know-how can be rendered obsolete within half a decade, whereas the critical inquiry, ethical reasoning, and intellectual agility cultivated by the humanities remain indispensable across a lifetime of career pivots.` | **全面 8.0–8.5**：`Granted... Yet...` 短促有力；`reducing... to mere vocational training camps` 隐喻精准；最后用 `whereas` 句内正反同框对比“五年即被淘汰的窄技能”与“支撑一生职业转型的批判性思维与心智敏捷度（intellectual agility）”，思辨力彻底征服考官！ |\n\n> [!TIP] **让步反驳段 8.0 破壁金律**\n> 让步句控制在 **1 句（不超过 25 词）**，千万别帮对手举例子把对手夸得天花乱坠！紧接着用 `Yet / Nonetheless` 调转枪头，用 **2~3 句深度因果+对比**把对手的短视（`myopic / superficial`）彻底击穿！",
+              "heading": "2. 让步之后还需要一个判断标准",
+              "contentMarkdown": "**换一道题。** Some people believe that universities should focus on preparing students for work. Others believe that the pursuit of knowledge should come first. Discuss both views and give your opinion.\n\n先写出对方最有力的理由。比如，实习能让工科学生练习如何向施工人员说明设计要求。这比笼统地说“很多人只想多赚钱”更公平。再决定自己的判断标准。你关心的是毕业第一天能否上手、十年后能否适应新工具，还是大学有无空间研究暂时没有应用价值的问题？\n\n**同一个立场的三次改写**\n\n> Practical skills matter. However, academic knowledge is more important.\n\n这两句可以表达态度，尚未解释排序。however 提示转折，无法替你提供理由。\n\n> Work placements help students understand what a job involves. However, the tools used in that job may change soon after graduation.\n\n第二版有了冲突。变化快的是某些工具，许多实习也会教不易过时的能力。若不注意范围，就会把一项局限写成对所有职业训练的否定。\n\n> A placement can teach an accounting student how to use the software favoured by a local employer. That is a good reason to offer placements, but a weaker reason to replace a statistics course. Once the software changes, graduates will still need to decide whether an unusual result reflects a genuine change in sales or an error in the data.\n\n第三版承认实习价值，把争议收窄到“是否因此取代统计课”。最后一句给出具体任务，解释判断依据在工具改变后为什么仍然有效。\n\n**给自己的反驳找一个反驳。** 有人说 Statistics can be taught on a placement too. 这句话成立时，你需要缩小原论点。可以写 A placement can reinforce these skills, provided there is time to explain the reasoning behind the task. 你的主张从“校内课堂永远更好”变成“应确保学生有机会理解原理”。\n\n**别漏掉题目的另一半。** 这组段落主要用职业适应力解释理论课的价值。题目还问追求知识本身。可以补一个不以就业为唯一标准的理由，例如历史研究帮助社区理解过去，即使研究者并未从中开发产品。做到这一点才更贴近第二种观点。\n\n**复述检查。** 遮住英文，先用中文说出“我承认什么、这能证明什么、还不能证明什么”。再写一段英文。句数可以随内容调整，重点是每一步都能接上前一步。",
               "examples": [
                 {
-                  "en": "Granted, equipping graduates with marketable competencies is vital for easing their transition into a fiercely competitive labour market. Yet reducing tertiary institutions to mere vocational training camps would be profoundly myopic.",
-                  "zh": "诚然，赋予毕业生契合市场需求的能力对于平缓他们步入激烈竞争就业市场的过渡至关重要。然而，将高等学府矮化为纯粹的职业培训营则是极其短视的。——【8.0让步反驳模板】Granted 优雅让步，reducing A to mere B would be profoundly myopic 一针见血反戈一击，适用于几乎所有功利主义类考题！",
-                  "ttsText": "Granted, equipping graduates with marketable competencies is vital for easing their transition into a fiercely competitive labour market. Yet reducing tertiary institutions to mere vocational training camps would be profoundly myopic."
+                  "en": "A placement can prepare a graduate for a particular job without covering every skill the graduate will need in later roles.",
+                  "zh": "实习可以让毕业生为某个岗位做好准备，但未必涵盖今后其他岗位需要的全部技能。承认作用，同时界定范围。",
+                  "ttsText": "A placement can prepare a graduate for a particular job without covering every skill the graduate will need in later roles."
                 },
                 {
-                  "en": "In an era of relentless technological disruption, narrow technical know-how can be rendered obsolete within half a decade, whereas the intellectual agility cultivated by the humanities remains indispensable.",
-                  "zh": "在技术颠覆永不停歇的时代，狭隘的技术实操知识可能在五年内就被淘汰，而人文学科所培育的心智敏捷度却始终不可或缺。——【8.0高分词伙】rendered obsolete（沦为过时）与 intellectual agility（心智敏捷度）构成绝佳的长期 vs 短期思辨张力。",
-                  "ttsText": "In an era of relentless technological disruption, narrow technical know-how can be rendered obsolete within half a decade, whereas the intellectual agility cultivated by the humanities remains indispensable."
+                  "en": "Local history is worth studying even when the research has no immediate commercial use.",
+                  "zh": "即使一项地方史研究没有即时的商业用途，也值得开展。even when 保留了不以商业价值为准的理由。",
+                  "ttsText": "Local history is worth studying even when the research has no immediate commercial use."
                 }
               ]
             },
             {
-              "heading": "3. 三号手术台（政府政策 + 小作文 Overview 升格）与交卷前“精修四刀法”",
-              "contentMarkdown": "不仅大作文需要升格，占总分 1/3 的**小作文（Task 1）总体特征段（Overview）**同样能用一刀手术拉开 6.5 与 8.0 的鸿沟：\n\n| 题型模块 | Band 6.0 流水账写法 | Band 8.0 结构整合写法 |\n| --- | --- | --- |\n| **Task 1 动态图 Overview** | `Overall, solar energy went up, wind energy also went up, and coal went down from 2000 to 2020.`（机械罗列每条线涨跌） | `Overall, the two-decade period witnessed a decisive structural shift away from coal towards renewables, with solar power registering the most dramatic surge despite starting from a negligible base.`（提炼宏观能源转型本质 + `with + N + V-ing` 伴随锁定极值反差！） |\n| **Task 2 环保燃油税条件辩证** | `Raising fuel prices cannot solve pollution because rich people still drive and poor workers have no buses in suburbs.` | `Raising fuel duties in isolation yields limited ecological returns: while affluent motorists remain largely price-insensitive, suburban commuters lacking viable public transit alternatives bear a regressive financial burden.`（冒号解释 + `while` 句内贫富群体精准分流 + 经济学地道词伙 `price-insensitive / regressive burden`！） |\n\n**自己平时练笔如何完成“7分升8分”？执行交卷前 5 分钟【外科精修四刀法】：**\n1. **第一刀（砍万能模糊词）**：全文搜索 `people / things / good / bad / big / more and more`，精准替换为特定群体词（`commuters / adolescents / taxpayers`）与学术形容词（`viable / detrimental / pronounced / burgeoning`）。\n2. **第二刀（砍句首机械路标）**：把刺眼的 `First, Second, Moreover, So` 换成一个指代名词词组（`This fiscal deterrent / Such infrastructural investment`）。\n3. **第三刀（补 Hedging 护甲）**：给太绝对的 `will cause` 补上 `tends to / may well / disproportionately`。\n4. **第四刀（碎句焊成伴随/结果分词）**：挑出一处 `..., and this makes...` 的松散尾巴，改成 `, thereby fostering...` 或 `, with X accounting for...`。",
+              "heading": "3. 用交通政策和图表分别练一次校对",
+              "contentMarkdown": "**政策题先问“在什么条件下会改变行为”。** 假设有人主张 Higher fuel prices alone would eliminate congestion。你需要找的反例是油价提高后仍然得开车的人。\n\n> A worker whose shift begins before the first bus leaves may have little choice but to drive. Higher prices would raise the cost of the journey without changing it. An earlier bus could give that worker an alternative.\n\n早班工人没有合适的替代路线。增加首班车回应了这项限制。它不保证道路一定畅通，也不证明价格政策对任何人都无效。若题目要求比较哪种措施更有效，还可以对照已有公交服务但车票偏贵的线路。此时调整价格可能起到另一种作用。\n\n**图表题再问“原图能看出什么”。** 下面是示例数据，单位均为可再生能源发电占比。\n\n| 国家 | 2015 年 | 2025 年 |\n| --- | --- | --- |\n| 德国 | 31% | 56% |\n| 西班牙 | 37% | 51% |\n\n三个写法各自在做什么？\n\n1. Germany recorded 31% and 56%, while Spain recorded 37% and 51%. 给出了读数，读者还需要自己比较。\n2. The share of electricity from renewables rose in both countries, with Germany overtaking Spain. 概括共同方向和排名变化，适合这张小表的概述。\n3. Germany overtook Spain because it offered generous subsidies. 原表没有补贴数据。把未得到支持的解释删去，可以改写为 Germany went from six percentage points behind Spain to five points ahead.\n\n如果原题展示四个国家和四个年份，还要回头找其余两国最显著的特点。不能拿一个局部概括直接充当整张图的概述。\n\n**试着把两种任务分开批注。** 假设有人在第一段的交通政策题里只写公交班次数和油价的变化，在表格汇报里却写了整段政策理由。前者需要一个把数字接到结论上的解释，后者则需要回到可见数字。恰当的理由放错了任务，也会让回答偏离要求。\n\n用这组数字做个单位检查。德国的占比从 31% 到 56%，增加了 25 个百分点。若你写 rose by 25%，读者会把它理解为相对原值增长四分之一，得到 38.75%。直接写 rose from 31% to 56% 也能准确表达变化。计算越复杂，越要问这个数字是否真正帮助了比较。\n\n**练一段完整的比较。**\n\n> In 2015, renewable sources accounted for 37% of electricity generation in Spain, compared with 31% in Germany. By 2025 the ranking had reversed. Germany's share had risen to 56%, five percentage points above Spain's 51%.\n\n第一句以 Spain 为参照说起点，第二句预告排名变化，第三句给出支持这个判断的终值。检查 Spain’s 51% 指的是哪个指标，上下文是否清楚。\n\n**交稿前的四个问题。** 题目每一问都有回应吗？每段下一句是在推进同一件事吗？表达能区分“占比”和“总量”吗？动词与主语、时态和标点合适吗？它们分别帮助检查任务、连贯、词汇和语法。四方面的官方说明见 [IELTS 学术写作说明](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing)。\n\n最后完成本课实作。先独立写下油价政策的一个反例，再挑一项真正能改变该群体选择的配套措施。",
               "examples": [
                 {
-                  "en": "Overall, the two-decade period witnessed a decisive structural shift away from coal towards renewables, with solar power registering the most dramatic surge despite starting from a negligible base.",
-                  "zh": "总体而言，这二十年间见证了从煤炭向可再生能源的决定性结构转型，其中太阳能尽管起点微乎其微，却录得了最剧烈的飙升。——【Task 1 8.5分 Overview 万能骨架】the period witnessed a shift away from A towards B, with C registering the most dramatic surge despite...，任何动态折线/柱状图直接套用！",
-                  "ttsText": "Overall, the two-decade period witnessed a decisive structural shift away from coal towards renewables, with solar power registering the most dramatic surge despite starting from a negligible base."
+                  "en": "An earlier bus would give workers on the morning shift an alternative to driving.",
+                  "zh": "把公交首班车提前，能让上早班的工人多一种开车以外的出行方式。措施与时间限制直接相关。",
+                  "ttsText": "An earlier bus would give workers on the morning shift an alternative to driving."
                 },
                 {
-                  "en": "Raising fuel duties in isolation yields limited ecological returns, unless revenues are ring-fenced to subsidise affordable mass transit.",
-                  "zh": "孤立地提高燃油税生态回报有限，除非将税收专款专用（ring-fenced）于补贴平价公共交通。——【Task 2 政策题封神句】in isolation（孤立地实施单行政策）+ unless...（提出配套互补方案），展现出超越非黑即白的顶级政策思辨力（TR 8.5）！",
-                  "ttsText": "Raising fuel duties in isolation yields limited ecological returns, unless revenues are ring-fenced to subsidise affordable mass transit."
+                  "en": "Germany was six percentage points behind Spain in 2015 but five points ahead in 2025.",
+                  "zh": "2015 年德国比西班牙低 6 个百分点，2025 年则高 5 个百分点。两组差值都使用同一指标。",
+                  "ttsText": "Germany was six percentage points behind Spain in 2015 but five points ahead in 2025."
                 }
               ]
             }
           ],
           "keyFormulas": [
-            "TR 8.0 群体细分法则：永远别泛泛只写 people，细分为 knowledge workers / low-income commuters / impressionable adolescents，论证瞬间立体且防反例",
-            "让步反驳段黄金比例：1句精炼让步（Granted, ... is vital for...）+ 2~3句底层规律降维反驳（Yet reducing A to mere B would be profoundly myopic...）",
-            "小作文 8.0 Overview 公式：Overall, the period witnessed a structural shift away from A towards B, with C registering the most pronounced surge despite...",
-            "自我精修四刀法：一砍 people/good/bad 模糊词，二换 This shift 指代衔接，三补 tends to 降调护甲，四焊 , thereby V-ing 分词尾巴"
+            "写出受影响的人、发生的动作和可以观察到的结果。",
+            "先公平陈述对方的理由，再说明这个理由能够支持多大的结论。",
+            "反例用来检验一句具体判断。针对同一限制选择改进办法。",
+            "Task 1 从图表提炼主要特征，Task 2 用理由与例子说明自己的判断。"
           ],
           "commonPitfalls": [
             {
-              "wrong": "误以为 8 分范文等于“专背 GRE 生僻怪词”，在作文里硬塞 obfuscate / pulchritudinous / plethora（还经常搭配错介词）",
-              "right": "追求 C1 级“精准话题词伙（Topic-specific Collocations）”，如 ease traffic gridlock / shrink carbon footprint / render skills obsolete / viable alternatives",
-              "why": "考官一秒就能认出硬塞进去的生僻字典词！LR 8.0 奖励的是 'skilfully uses uncommon lexical items'（重点在 skilfully 搭配地道自然），搭配错误的生僻词反而暴露生搬硬套直接扣分。"
+              "wrong": "Working from home makes everyone more productive.",
+              "right": "Working from home may suit staff who need long periods of uninterrupted work.",
+              "why": "改写先限定任务与人群。若要断言生产率提高，还需解释如何衡量产出。"
             },
             {
-              "wrong": "写让步反驳段时，前半段花了 80 个词还举了个感人例子证明反方观点超级有道理，最后只用一句 'However, I still disagree' 草草收尾",
-              "right": "让步严格限缩在 1 句（承认表面局部合理性），把 75% 的篇幅与具体对比证据留给自己的反驳主阵地",
-              "why": "头重脚轻的让步段会导致你自己把自己的核心立场推翻，考官读完只觉得反方更有说服力，TR 直接跌回 6.0–6.5。"
+              "wrong": "实习有帮助，所以大学课程应该全部按当地一家公司要求设置。",
+              "right": "说明实习教会了什么，再判断其价值是否足以取代某门基础课。",
+              "why": "能证明一项安排有用的证据，未必足以证明它应取代其他安排。"
             },
             {
-              "wrong": "小作文 Overview 段抄了一堆具体百分比数字（如 34.2% 和 78.9%），或者干脆漏写 Overview 直接报细节",
-              "right": "Overview 绝对不放琐碎具体数字，专注提炼“宏观总趋势 + 结构主导权更替 + 极值异常点”",
-              "why": "雅思官方 Task 1 评分标准明文规定：没有清晰有效的 Overview 段，Task Achievement（TA）封顶 5.0–6.0；而在 Overview 中堆砌具体数字会与主体细节段混淆，丧失宏观概括分（TA 8.0 核心要求）。"
+              "wrong": "图表显示可再生能源占比上升，说明补贴政策取得成功。",
+              "right": "先写共同趋势、排名和差距。没有政策信息时，删去原因推断。",
+              "why": "图表支持占比比较，没有交代政策投入或其他影响因素。"
             }
           ],
           "quiz": [
             {
               "qId": "s4_m2_l2_q1",
-              "question": "对比下列两句：句① 'Workers work at home and feel good.' 句② 'Knowledge workers granted flexible telecommuting options tend to report higher job satisfaction.' 句②在 TR（任务回应）维度上最大的加分突破是什么？",
+              "question": "要把 Working from home makes everyone more productive 改成一个有适用条件、仍讨论工作产出的判断，哪句更合适？",
               "options": [
-                "句②将泛化的 workers 精准界定为可远程办公的 knowledge workers（知识型工作者），并加入 tend to 客观分寸感，彻底消除了过度泛化的逻辑漏洞",
-                "句②没有用连词 and",
-                "句②使用了被动语态",
-                "单纯因为句②字母更多，凑够了字数"
+                "Staff who need quiet may finish more reports at home if they face fewer interruptions.",
+                "Staff who can work remotely often report greater satisfaction with their working hours.",
+                "Everyone who works at home completes more work because the daily commute takes less time.",
+                "People with flexible hours may have more time to collect their children after school."
               ],
               "answerIndex": 0,
-              "explanation": "不是所有工作都能远程完成。限定岗位类别并用 tend to 表达倾向，避免扩大结论范围。"
+              "explanation": "第一句限定了工作任务、可能性和干扰条件，结果仍是完成的报告数量。满意度、接孩子的时间和工作产出是不同指标。"
             },
             {
               "qId": "s4_m2_l2_q2",
-              "question": "写让步反驳段时，怎样让自己的立场有说服力？",
+              "question": "有人以“实习可以教会学生操作软件”为由，主张用实习取代统计课。哪一回应最直接检验了这个推论？",
               "options": [
-                "绝不提及任何反方观点，假装反方完全不存在，只重复自己的话三遍",
-                "承认另一方理由成立的条件，再用证据说明局限，并解释自己的结论。",
-                "第一句同意，第二句反对，第三句又同意，最后说很难判断谁对谁错",
-                "用 4 句话并举两个例子详细论证对手观点，最后 1 句写 However, my view is better"
+                "实习可以帮助学生建立职业联系，时间长一些还能了解不同部门如何合作。",
+                "实习教操作很有用，但软件换代后判断结果是否可靠仍需统计基础。",
+                "统计课能训练逻辑思维，大学开设的课程也应该尽可能丰富。",
+                "实习有时需要额外交通费，学校可以考虑是否提供必要的补贴。"
               ],
               "answerIndex": 1,
-              "explanation": "让步要回应有力的反方理由，再解释为什么主张仍然成立。篇幅取决于论证需要。"
+              "explanation": "问题在于一种学习能否替代另一种。承认软件操作的用处，再指出另一项仍需保留的能力，论证才落在争议上。"
             },
             {
               "qId": "s4_m2_l2_q3",
-              "question": "针对政府环保政策类大作文（如“单靠提高油价能否解决污染”），下列哪一论证切入角度最能拿到 TR 8.0+ 的深度思辨高分？",
+              "question": "有人认为只提高油价就能消除拥堵。哪组论据既提出反例，又给出了与反例相符的改进办法？",
               "options": [
-                "大篇幅背诵一段与油价无关的海洋塑料垃圾万能模板",
-                "痛骂开车的人都没有道德良心",
-                "只写一句话：油价贵了所有人就都不开车了，地球明天就变干净了",
-                "跳出非黑即白：指出“孤立涨税（in isolation）”对高收入车主缺乏弹性且会加重无公交郊区通勤者负担，唯有将税收专款补贴公共交通（配套组合拳）才能真正见效"
+                "市区公交票价较低，涨价后部分司机愿意改乘公交。可增加市中心的班次。",
+                "郊区工人平时没有公交车可乘。可向他们说明私家车对交通的影响。",
+                "节假日游客会承担更高的交通支出。可为外地游客提供更多停车优惠。",
+                "夜班工人下班时公交已停运。把末班车延后，才让他们多一种选择。"
               ],
               "answerIndex": 3,
-              "explanation": "涨价的效果取决于是否有替代方案。比较不同通勤者的选择，并说明公共交通如何配合价格政策。"
+              "explanation": "夜班工人即使面对较高油价也可能必须开车。调整末班车时间与这个限制相对应。单纯宣传没有增加可选路线。"
             }
           ],
           "application": {
@@ -540,134 +540,134 @@
     },
     {
       "moduleId": "s4_m3",
-      "title": "模块三：口语 8.0 韵律雕琢与四科零硬伤审计",
+      "title": "模块三：口语表达与英文校对",
       "lessons": [
         {
           "lessonId": "s4_m3_l1",
           "title": "第5课：意群、重音与自然表达",
           "durationMinutes": 45,
           "skill": "speaking",
-          "summary": "揭秘 Pronunciation 8.0 绝不是模仿播音腔，而是靠重音节奏、呼吸停顿、语调潜台词与不油腻的地道习语征服考官",
-          "plainExplanation": "一提起口语 8.0，好多成年朋友心里就打退堂鼓：“老师，我三十多岁才重新捡起英语，也没留过学，说话带一点中国口音，是不是这辈子跟口语 8 分无缘了？”今天我必须给你吃一颗定心丸：雅思官方评分表白纸黑字写着，**Pronunciation 8.0 明确允许保留轻微母语口音（occasional mother-tongue accent），只要毫不影响听者理解！**真正把中国高分考生卡在 6.5/7.0 的，根本不是口音，而是像“导航机器人蹦字”一样每个词平均用力、平铺直叙！英语的灵魂在于**音乐韵律感（Prosody）**：学会实词拉长踩重音、虚词压缩滑过去、意群交界微呼吸，再点缀几个毫不油腻的成年人自然习语，考官一听就会眼前一亮！",
+          "summary": "按意思组织停顿。用同一句话练三种不同的重音，再选择符合自己经历的口语搭配，回听时检查对方能否听懂重点。",
+          "plainExplanation": "同样一句“我把报告发给了米娅”，你可能是在纠正收件人，也可能是在纠正文件类型。英语里把对应的词稍微说得突出些，听者就能跟上。先决定想让人记住什么，再安排停顿和重音。",
           "sections": [
             {
-              "heading": "1. 告别“机关枪蹦词”：重音计时节奏（Stress-Timing）与意群呼吸切分（Chunking）",
-              "contentMarkdown": "为什么你流利度也不错、语法也没错，考官却给你 Pronunciation 6.0？因为中文是**“音节计时语言（Syllable-timed）”**——每个汉字占用的时长几乎相等（哒-哒-哒-哒）；而英语是**“重音计时语言（Stress-timed）”**——**两个重读核心实词之间的时间节拍是恒定的，夹在中间的虚词不管有 1 个还是 4 个，都必须像弹簧一样弱读压缩成 `/ə/` 一闪而过！**\n\n同时，长句子绝不能一口气憋到脸红乱喘，也绝不能每两个词卡顿一下，必须按**逻辑意群（Thought Groups，用 `/` 标记 0.2 秒微呼吸）**优雅切分：\n\n| 发音处理维度 | 6.0 分中式“机器人平调”特征 | 8.0 分母语级“波浪韵律”特征 |\n| --- | --- | --- |\n| **实词处理**（名/动/形/否定/程度副词） | 跟 `to / the / of` 读得一样快、一样短促 | **音高抬升、元音饱满拉长 1.5 倍**，像锤子敲在鼓点上 |\n| **虚词处理**（介词/冠词/代词/助动词） | 把 `for` 读成饱满分明的 `/fɔː/`，把 `and` 读成 `/ænd/` | 极速弱读滑过：`for` → `/fə/`，`to` → `/tə/`，`and` → `/ən/`，与前后词丝滑连读 |\n| **意群切分（Chunking）** | 在主谓之间或介词后乱断句：`I think that... uh... the government... of... my city...` | 在**从句交界、长主语末尾、转折对比词前后**做 0.2 秒自然微停顿 `/` |\n\n> [!TIP] **3秒练出重音节奏的“桌面敲击法”**\n> 朗读下面例句时，用手指在桌面上匀速敲拍子：只允许在大写**重读实词**落下的那一刻敲桌子，中间的小写虚词必须一口气轻巧滑过去赶上下一拍！练 10 分钟，你说话的“老外腔韵律”立刻脱胎换骨！",
+              "heading": "1. 把一句话分成能听懂的意思单位",
+              "contentMarkdown": "**先按意思划线。** 读两遍下面的句子。第一遍每个词都花差不多的时间，第二遍试着按斜线分组。斜线是练习标记，不需要读出来。\n\n> When I first started working from home, / I missed the quick conversations / we used to have after lunch.\n\n第一组交代时间背景，第二组告诉听者你怀念什么，第三组补充这些对话一般发生在什么时候。若你能轻松说完后两组，也可以把它们连起来。说话时不需要每遇到斜线就停下来吸气。\n\n**先找不宜拆开的地方。** working from home 是完整动作，quick conversations 是名词短语，used to have 表示过去经常有。若把停顿放在 from 和 home 之间，听者要等后一个词出现才能补全地点。先在较长的从句边界停一下，往往更好控制。\n\n**重音要帮助传递信息。** 读 I can meet you at the station after work. 第一次交代计划时，station 和 work 可能比较突出。can、at、the 在自然语流里常较轻。若对方以为你没空，你可以强调 I **can** meet you。助动词此时承载了关键对比。\n\n英语中重读和非重读音节往往有轻重变化，有时会用 stress timing 描述这种节奏倾向。不要据此把每组读成等长的节拍，更不要把所有轻读的词都读成同一个音。词尾的复数、过去时、否定等信息仍应能被听清。可参考 British Council 关于[弱读形式](https://www.teachingenglish.org.uk/professional-development/teachers/teaching-knowledge-database/t-w/weak-forms)的说明。\n\n**听辨一个词的两种读法。** 参考 [Cambridge Dictionary 的 can 发音示例](https://dictionary.cambridge.org/pronunciation/english/can)。在 I can meet you at six 里，如果重点在 six，can 常轻读为 /kən/。若对方以为你完全没空，可以说 Actually, I **can** meet you，强调 can 时可读 /kæn/。两个读法都是肯定。不能因为一个词读得比较响就把它听成否定。\n\n试着请同伴随意问你 Can you make it at six? 再根据自己真正的安排回答。可以说 Yes, I can 或 I can't get there before seven。让同伴复述你能否在六点到，以及还有什么需要确认。如果复述不对，优先检查 can、can't、before 和时间是否传达清楚。\n\n**一分钟小练习。** 先用自己的声音说一遍本课例句。合上文字回听，写下听得最清楚的两个词。如果只听清 I、the 等词，却错过地点或时间，下一遍把关键信息说完整，其他词自然带过。没有录音也可以请同伴复述，或隔一会儿根据关键词重新说。",
               "examples": [
                 {
-                  "en": "To be HONEST, / what REALLY DREW me to that NEIGHBOURHOOD / wasn't the MODERN ARCHITECTURE, / but the VIBRANT sense of COMMUNITY.",
-                  "zh": "说实话，真正吸引我来到那个街区的并不是现代建筑，而是那种充满活力的社区人情味。——【8.0韵律谱】注意 `/` 处的 0.2 秒从容微停顿，大写实词拉长重读，中间的 what / me to that / wasn't the / of 全部轻巧弱读连滑！",
-                  "ttsText": "To be honest, what really drew me to that neighbourhood wasn't the modern architecture, but the vibrant sense of community."
+                  "en": "When I first started working from home, I missed the quick conversations we used to have after lunch.",
+                  "zh": "刚开始居家办公时，我怀念过去午饭后那些简短的交谈。先在 home 后试着停一下。",
+                  "ttsText": "When I first started working from home, I missed the quick conversations we used to have after lunch."
                 },
                 {
-                  "en": "Had I KNOWN / how DEMANDING the SCHEDULE would BE, / I might have THOUGHT TWICE / before SIGNING UP for the MARATHON.",
-                  "zh": "要是早知道日程会这么吃紧，我报名跑马拉松前可能就会三思而行了。——【8.0语法+韵律双杀】口语里自然流淌出一句倒装虚拟语气 Had I known...，配合 might have (/maɪtəv/) 弱读连读与四个意群停顿，GRA 和 Pronunciation 同时冲8！",
-                  "ttsText": "Had I known how demanding the schedule would be, I might have thought twice before signing up for the marathon."
+                  "en": "Although working remotely saves commuting time, it can make it harder to switch off after work.",
+                  "zh": "虽然远程办公能节省通勤时间，下班后却可能更难放下工作。在让步分句结束的 time 后留出自然的边界。",
+                  "ttsText": "Although working remotely saves commuting time, it can make it harder to switch off after work."
                 },
                 {
-                  "en": "From a PRACTICAL standpoint, / INVESTING in PREVENTIVE healthcare / SAVES taxpayers a FORTUNE / down the LINE.",
-                  "zh": "从务实的角度看，投资预防性医疗从长远来看能为纳税人省下一大笔钱。——【8.0意群示范】长动名词主语 investing in preventive healthcare 读完后微停 0.2 秒再落谓语 saves，听感极其沉稳清晰。",
-                  "ttsText": "From a practical standpoint, investing in preventive healthcare saves taxpayers a fortune down the line."
+                  "en": "If the library is still open, I can return the books on my way home.",
+                  "zh": "如果图书馆还开着，我可以在回家的路上还书。把 on my way home 当作一个意思单位。",
+                  "ttsText": "If the library is still open, I can return the books on my way home."
                 }
               ]
             },
             {
-              "heading": "2. 语调里的潜台词：对比重音（Contrastive Stress）与欲抑先扬“降升调”",
-              "contentMarkdown": "Pronunciation 8.0 有一条关键评分指标叫 **`uses a wide range of pronunciation features to convey and enhance precise meaning`（运用丰富发音特征传递并强化微妙语意）**。怎么让考官一耳朵听出你的潜台词？靠两招：\n\n1. **对比重音（Contrastive Stress）**：当你想表达“理论 vs 现实”、“短期 vs 长期”、“不是A而是B”时，刻意在这组反义词上**陡然拔高音调并加重音量**（如：`On PAPER it sounds ideal, / whereas in PRACTICE / it's a logistical nightmare.`），考官闭着眼都能感受到你极强的逻辑张力！\n2. **戒掉心虚句尾上扬，善用“降升调 + 果断降调”**：很多中国考生因为紧张，陈述句结尾习惯性往上飘（像在怯生生问考官“我这么说对吗？”）。记住：**肯定陈述句尾必须果断下沉（降调）传递笃定自信**；而在 Part 3 表达辩证转折的前半句（如 `It's undeniably convenient...`），尾音先降后微微轻挑（**降升调**），考官一听这挑起的尾音，就知道你后面憋着一句精彩的 `but / though` 转折潜台词！",
+              "heading": "2. 用重音回答对方真正关心的问题",
+              "contentMarkdown": "**一句话，三个不同的纠正。** 对方听错了你昨天的安排。先看问题，再读回答。粗体表示想让听者注意的词，突出重点可以通过音高变化、稍微延长或更清楚地发音来实现。\n\n| 对方以为 | 你的回答 | 重点 |\n| --- | --- | --- |\n| Tom 发的报告 | **I** sent Mia the report. | 谁发的 |\n| 发给了 Leo | I sent **Mia** the report. | 谁收的 |\n| 发过去的是账单 | I sent Mia the **report**. | 发了什么 |\n\n**换到口语讨论。** 看这句话 In the short term, it saves money, but in the long run it may cost us more. 先把 short 与 long 读得突出一些，保持 in the short term、in the long run 各自连贯。再把注意力转到 saves 和 cost，听听两遍分别突出时间差还是结果差。\n\n**语调结合上下文判断。** 对 I liked the location 这句话，若准备继续说 but the rent was too high，可以在 location 处保留一点“还没说完”的语气，然后把 rent 和 high 说清楚。降升调有时能表达保留，也可能提示后面还有补充。仅凭声调无法得知某个人究竟喜不喜欢一个地方，应该把完整句意说出来。\n\n**回听时检查三件事。**\n\n1. 纠正对象能否从声音中听出来？如果三个名词都读得很重，试着只突出需要纠正的那个。\n2. 转折后最重要的短语是否读清了？比如 It’s cheap, but it’s too far away. 若 far away 变得模糊，就放慢这一段。\n3. 是否把否定词说清？对照 I can work late 和 I can't work late，可以补一句说明实际安排，让听者有第二条线索。\n\n口语评分还包括流利与连贯、词汇、语法等方面。只知道一位考生有某种口音，不能推出具体分数。参考 [IELTS 口语评分维度](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail)。",
               "examples": [
                 {
-                  "en": "In the SHORT term, / cutting maintenance budgets looks economical; / in the LONG run, however, / it almost always backfires.",
-                  "zh": "短期来看，削减维护预算似乎很省钱；然而从长远来看，这几乎总是适得其反。——【对比重音精析】把重音狠狠砸在 SHORT 与 LONG 这对时间对比词上，句尾 backfires 果断降调收束，气场十足。",
-                  "ttsText": "In the short term, cutting maintenance budgets looks economical; in the long run, however, it almost always backfires."
+                  "en": "I sent Mia the report yesterday. I’ll send her the invoice tomorrow.",
+                  "zh": "我昨天把报告发给了米娅，明天会把账单发给她。可分别突出 report 和 invoice，再练习突出 yesterday 和 tomorrow。",
+                  "ttsText": "I sent Mia the report yesterday. I’ll send her the invoice tomorrow."
                 },
                 {
-                  "en": "Online tutorials are convenient, / don't get me wrong, / yet they can hardly replicate / the spontaneous spark of an in-person seminar.",
-                  "zh": "线上教程确实方便，别误会我的意思，但它们很难复刻线下研讨会那种自发碰撞的思维火花。——【语调潜台词】convenient 和 don't get me wrong 带一点欲抑先扬的微挑语调，为后半句 replicate the spontaneous spark 铺垫反转。",
-                  "ttsText": "Online tutorials are convenient, don't get me wrong, yet they can hardly replicate the spontaneous spark of an in-person seminar."
+                  "en": "I liked the location, but I couldn’t afford the rent.",
+                  "zh": "我喜欢那个位置，但租金超出了我的预算。读到 location 时保留后续信息，在 rent 上收住。",
+                  "ttsText": "I liked the location, but I couldn’t afford the rent."
                 }
               ]
             },
             {
-              "heading": "3. 拒绝“阿猫阿狗下大雨”老套俗语！15组毫不油腻的成年人 8.0 自然习语",
-              "contentMarkdown": "想拿 Lexical Resource（词汇）7.5–8.0，官方要求 **`uses idiomatic language naturally and accurately`**。但千万注意：考官最痛恨考生生硬背诵八十年代老掉牙课本俗语（什么 `rain cats and dogs`、`every coin has two sides`、`a piece of cake`、`busy as a bee`）——考官一天听二十遍耳朵都起茧了，不仅不加分，还会被判套用陈词滥调（Cliché）！\n\n真正让考官拍案叫绝的 Idiomatic Language，是母语职场人士和知识分子每天挂在嘴边的**高阶动词短语与自然习语词伙**。把下面 15 组百搭珍品挑最顺口的 6~8 组练熟，整场 14 分钟口语自然点缀 3~4 处即可稳冲 LR 8.0：\n\n| 高频使用场景 | 8.0 母语级自然习语（拒绝油腻做作） | 地道语境释义与造句锚点 |\n| --- | --- | --- |\n| **利弊权衡类** | `cut both ways` / `strike a delicate balance` / `come with strings attached` | 是一把双刃剑（秒杀 two sides of a coin！）/ 寻找微妙平衡 / 附带隐性代价或条件 |\n| **直击本质类** | `boil down to` / `at the heart of the issue` / `the tip of the iceberg` | 归根结底在于（`It all boils down to trust`）/ 问题的核心 / 仅仅是冰山一角 |\n| **职场与身心类** | `take a heavy toll on` / `burn the candle at both ends` / `let off some steam` | 对健康或关系造成沉重损耗 / 日夜透支拼命工作 / 释放生活压力 |\n| **今昔对比类** | `a far cry from` / `by leaps and bounds` / `keep pace with` | 与过去大相径庭、天壤之别 / 突飞猛进地发展 / 跟上时代步伐 |\n| **审慎表态类** | `on the fence` / `play it by ear` / `food for thought` | 对某事持观望犹豫态度 / 不死定计划见机行事（旅行题神词！）/ 发人深省的事 |\n\n> [!WARNING] **习语黄金剂量法则：少即是多（Less is More）**\n> 切忌为了炫技每两句话塞一个习语！Part 1 用 1 个生活短语（如 `let off some steam`），Part 2 故事里融进 2 个（如 `a far cry from`、`took a toll on`），Part 3 思辨里亮出 2 个（如 `cuts both ways`、`boils down to`），自然贴切得像呼吸一样，这就是 8.0 大师风范！",
+              "heading": "3. 让常用搭配为具体内容服务",
+              "contentMarkdown": "**先给自己一个日常问题。** What has changed about the way you work? 如果先想着“今天要用几个习语”，常会忘记回答变化是什么。先说一个事实，再看有没有一个短语能把它说得更清楚。\n\n下面十五组表达按用途放在一起。右栏给出可以直接观察的情境。只选和你自己有关的几组，换掉其中的人物、时间和动作。\n\n| 表达 | 大意 | 放进一句话 |\n| --- | --- | --- |\n| get the hang of | 逐渐学会 | I got the hang of the software after a few tries. |\n| work out | 想明白 | We worked out why the figures were wrong. |\n| run into | 遇到困难 | I ran into a problem with the booking. |\n| walk someone through | 带人一步步做 | She walked me through the form. |\n| keep track of | 持续记录 | I keep track of what I spend on lunch. |\n| put off | 推迟 | I kept putting off that phone call. |\n| fit something in | 抽时间做 | I can fit in a walk before lunch. |\n| switch off | 暂时放下工作 | I find it hard to switch off at home. |\n| catch up on | 补做积压的事 | I caught up on my emails on the train. |\n| make up for | 弥补 | The view made up for the long climb. |\n| come in handy | 派上用场 | The spare key came in handy. |\n| be a far cry from | 与……大不相同 | This is a far cry from my old office. |\n| cut both ways | 有利有弊 | Working from home cuts both ways. |\n| come down to | 归结为 | For me, it comes down to cost. |\n| strike a balance | 取得平衡 | We try to strike a balance between work and rest. |\n\n**具体说出两面。** Automation cuts both ways 只给出判断。接上 It saves staff time on routine checks, but it can leave trainees with fewer chances to practise. 现在听者知道哪一面是谁的好处，另一面是谁的困难。也可以直接说出后面两句。\n\n**搭配练习。** 如果把 walk someone through 换到自己的经历里，先选出谁帮助你，再选需要做完的事。例如 My colleague walked me through my first order. 下一次回答遇到困难的经历，可以从问题开始，说明自己后来独立解决了哪一步，避免照搬上一题的整段回答。\n\n最后录两遍本课实作。第一遍标清分组，第二遍强调两个环境的差别。回放时能否听清这两处对比，比使用了多少个短语更有参考价值。",
               "examples": [
                 {
-                  "en": "Social media connectivity really cuts both ways: while it keeps dispersed families in touch, constant upward comparison can take a heavy toll on teenagers' mental well-being.",
-                  "zh": "社交媒体的互联性真是一把双刃剑：它固然能让分散各地的家人保持联系，但持续的向上攀比也会对青少年的心理健康造成沉重损耗。——【习语双连击】cuts both ways 自然替代烂大街的 double-edged sword，take a heavy toll on 地道精准。",
-                  "ttsText": "Social media connectivity really cuts both ways: while it keeps dispersed families in touch, constant upward comparison can take a heavy toll on teenagers' mental well-being."
+                  "en": "My neighbour walked me through the booking process, so I could do it myself the next time.",
+                  "zh": "邻居一步一步教我完成预约，所以下次我就能自己做了。walk someone through 后接要处理的事情。",
+                  "ttsText": "My neighbour walked me through the booking process, so I could do it myself the next time."
                 },
                 {
-                  "en": "Today's high-speed rail network is a far cry from the overcrowded overnight trains I used to take back in my late teens.",
-                  "zh": "如今的高铁网络，与我十几岁末常坐的那种拥挤过夜绿皮火车真是天壤之别。——【成年人故事神器】a far cry from 非常适合有社会阅历的成年考生在 Part 2 和 Part 3 谈论过去二十年的城市、交通或职场变迁！",
-                  "ttsText": "Today's high-speed rail network is a far cry from the overcrowded overnight trains I used to take back in my late teens."
+                  "en": "Remote work cuts both ways. I save an hour on the train, but I miss asking my colleagues quick questions.",
+                  "zh": "远程工作有利有弊。我每天能省下一小时的乘车时间，但少了随时请教同事的机会。",
+                  "ttsText": "Remote work cuts both ways. I save an hour on the train, but I miss asking my colleagues quick questions."
                 },
                 {
-                  "en": "Ultimately, retaining talented staff boils down to whether companies help employees strike a delicate balance between career ambition and family life.",
-                  "zh": "归根结底，留住优秀人才在于企业能否帮助员工在职业抱负与家庭生活之间达成微妙的平衡。——【Part 3 万能收官】boils down to + strike a delicate balance，任何管理、社会、教育题收尾都能用上。",
-                  "ttsText": "Ultimately, retaining talented staff boils down to whether companies help employees strike a delicate balance between career ambition and family life."
+                  "en": "The choice came down to cost. The smaller flat was close enough to work and much cheaper.",
+                  "zh": "最后决定取决于费用。那套小公寓离单位不远，租金也便宜得多。第二句解释了判断标准。",
+                  "ttsText": "The choice came down to cost. The smaller flat was close enough to work and much cheaper."
                 }
               ]
             }
           ],
           "keyFormulas": [
-            "重音计时弹簧律：实词（名/动/形/否定词）抬高音调饱满拉长，虚词（介/冠/代/助动词）压缩成 /ə/ 连读滑过",
-            "意群 0.2 秒微呼吸：在从句交界、长主语末尾、转折词前后自然切分（Chunking），绝不在主谓之间或介词后卡壳喘气",
-            "对比重音与语调潜台词：在 SHORT vs LONG / PAPER vs PRACTICE 反义词上砸重音；陈述收尾果断降调显自信，铺垫转折用降升调",
-            "习语黄金剂量法则：彻底拉黑 rain cats and dogs 等课本陈词滥调，全场自然点缀 4~5 处 cuts both ways / boils down to / a far cry from"
+            "从意思完整的地方切分，先保护固定搭配与名词短语。",
+            "用重音突出新信息或纠正的对象。轻读不能丢掉关键的否定和词尾。",
+            "语调与上下文一起表达态度。要说清保留意见，可以补一句具体的转折。",
+            "先回答问题，再选适合内容的搭配，最后回听是否容易理解。"
           ],
           "commonPitfalls": [
             {
-              "wrong": "为了追求所谓的“流利度（Fluency）”，像竹筒倒豆子一样全程高语速狂飙不停顿，导致元音吞没、毫无重弱节奏",
-              "right": "保持从容沉稳的中等语速，靠清晰的意群微停顿（Chunking）和实词重音起伏营造母语呼吸感",
-              "why": "Fluency 8.0 考的是“语义连贯顺畅无卡壳找词”，绝不是比谁嘴皮子快；没有意群停顿和重音起伏的超快语速会严重拉低可理解度，导致 Pronunciation 跌至 6.0。"
+              "wrong": "在每个斜线处都停相同的时间。",
+              "right": "先按分句练习，能自然连起来时缩短或省去部分停顿。",
+              "why": "斜线只是帮助组织意思的标记，句子长短和说话意图都会影响停顿。"
             },
             {
-              "wrong": "狂背网红“俚语炸街词库”，在严肃的 Part 3 社会政策讨论里冒出 chill out / awesome / rain cats and dogs 等不合时宜的俗俚语",
-              "right": "Part 1 & 2 用温和自然的生活短语（play it by ear / let off steam），Part 3 用得体的知识分子习语（boil down to / take a heavy toll on）",
-              "why": "LR 8.0 极度看重 Style & Collocation Awareness（语体分寸感）；在严肃议题中滥用轻佻俚语或陈旧课本俗语，会被考官直接扣掉语域适配分。"
+              "wrong": "听起来有口音，就据此给自己估一个分数。",
+              "right": "请听者复述时间、地点和主要对比，找出第一次没有听清的词。",
+              "why": "能否听懂关键信息比口音来自哪里更适合作为本轮训练的反馈。"
             },
             {
-              "wrong": "刻意捏着嗓子模仿夸张的伦敦贵族腔或美剧卷舌腔，结果一遇到难问题顾不上装口音，前后腔调判若两人",
-              "right": "完全放松声带用最舒服的自然音色说话，把精力 100% 放在元音饱满度、/θ/ /ð/ /v/ 咬字清晰度以及句子的重音语调曲线上",
-              "why": "雅思发音评分只看语音清晰度与超音段韵律特征（重音、节奏、语调），从不给特定地域口音加分；刻意拿腔拿调反而会分散大脑组织高级观点的算力。"
+              "wrong": "Automation cuts both ways. It is a double-edged sword.",
+              "right": "Automation cuts both ways. It saves time but can remove entry-level tasks.",
+              "why": "原来的两句重复了同一判断。改写后分别点明好处和代价。"
             }
           ],
           "quiz": [
             {
               "qId": "s4_m3_l1_q1",
-              "question": "一位考生带有家乡口音，但能用意群和重音表达清楚。根据这些信息，能得出什么结论？",
+              "question": "一位考生的口音很明显，但听者能准确复述他比较的两个地点，也能听出他更喜欢哪一处。从这次观察中可以得出什么结论？",
               "options": [
-                "只能拿 5.0 分",
-                "必须先背熟英国皇室 RP 腔才能上 7 分",
-                "最高只能拿 6.0 分，因为只要听得出不是英美本土口音就不能上 7 分",
-                "可以肯定清晰表达的价值，无法仅凭有无口音判断具体分数。"
+                "他的口音影响词汇使用，应更换描述地点的形容词",
+                "听者能复述地点，说明他在陌生话题上也能准确处理所有重音",
+                "这一次地点描述已经足够判断他在整场口试中的发音等级",
+                "这次对比传达清楚，仍需观察其他场景中的发音表现"
               ],
               "answerIndex": 3,
-              "explanation": "评价发音要看能否轻松理解、音段和韵律的控制等多方面表现。仅凭是否有口音不能定分。"
+              "explanation": "听者复述的是一次作答中的具体内容。可以肯定这次传达清楚，无法从口音或单次表现推断整场分数。"
             },
             {
               "qId": "s4_m3_l1_q2",
-              "question": "朗读句子 'Although working remotely saves commuting time, it can blur the boundary between office and home.' 时，最地道自然的意群切分（Chunking）位置在哪里？",
+              "question": "按让步分句和主句的边界只停一次，哪种切分最合适？",
               "options": [
-                "Although working remotely / saves commuting time, / it can blur the boundary / between office and home.",
-                "全程憋一口气绝不停顿读到底",
-                "Although working / remotely saves / commuting time it / can blur the / boundary between office / and home.",
-                "Although / working / remotely / saves / commuting / time..."
+                "Although working remotely saves commuting time, / it can blur the boundary between work and home.",
+                "Although working remotely saves / commuting time, it can blur the boundary between work and home.",
+                "Although working remotely saves commuting time, it can blur / the boundary between work and home.",
+                "Although working remotely saves commuting time, it can blur the boundary between / work and home."
               ],
               "answerIndex": 0,
-              "explanation": "停顿要跟随意义边界。让步分句与主句的交界处通常适合停顿，别拆散固定搭配。"
+              "explanation": "time 后面的逗号结束让步分句，接着是主句。其余位置拆开了动词与宾语或介词与后面的内容。"
             },
             {
               "qId": "s4_m3_l1_q3",
-              "question": "在口语 Part 3 探讨“人工智能自动化对就业的利弊”时，下列哪一句的习语运用最地道自然、最受 8.0 考官青睐？",
+              "question": "讨论自动化对就业的影响，哪一段把 cuts both ways 的两面都解释清楚了？",
               "options": [
-                "As the old Chinese saying goes, water can carry a boat and overturn a boat.",
-                "Every coin has two sides, AI is a piece of cake and rains cats and dogs on workers!",
-                "AI automation really cuts both ways: while it relieves workers from repetitive drudgery, rapid displacement could take a heavy toll on communities reliant on manufacturing.",
-                "AI is super duper cool and awesome, chill out bro!"
+                "Automation cuts both ways. Firms save staff time, and customers get answers sooner.",
+                "Automation cuts both ways. New staff get less practice, and some junior posts disappear.",
+                "Automation cuts both ways. It saves time but gives trainees fewer routine tasks to learn from.",
+                "Automation cuts both ways. Some firms use it to file orders, while others use it to check bills."
               ],
               "answerIndex": 2,
-              "explanation": "cuts both ways 表示一件事有利也有弊。后面把两个方向都说清，习语才服务于内容。"
+              "explanation": "第三项分别说明效率收益和新人失去练习机会的代价。其余选项只写同一方向的影响，或只对比了用途。"
             }
           ],
           "application": {
@@ -684,117 +684,117 @@
           "title": "第6课：校对主谓一致和修饰对象",
           "durationMinutes": 45,
           "skill": "grammar",
-          "summary": "对标官方 GRA 8.0‘绝大多数句子完全无误’铁律，一次性清零中国高分考生最隐蔽的六大顽固语法硬伤",
-          "plainExplanation": "在 Stage 4 的收官之课，我要为你点破一层无数 7.0 分老烤鸭都没悟透的窗户纸：雅思写作和口语的语法项（GRA），从 6 分升 7 分比的是“你会不会用复杂句型”；但**从 7.0 升 8.0，比的根本不是谁的倒装句更花哨，而是“谁能做到几乎零低级语法硬伤”**！官方评分表写得冷酷无比：GRA 7 分叫“频繁产出无错句”，而 **GRA 8.0 的准入门槛是 `the majority of sentences are error-free`（绝大多数句子完全零错误）**！由于中文没有冠词、没有单复数变形、一个逗号能打到底，中国高分考生笔下常藏着六类自己毫无察觉的“隐形语法虫”。今天这张终极审计清单，就是帮你把四科硬伤彻底清零的封神封印！",
+          "summary": "用三遍校对分别检查名词的范围、主谓一致与修饰对象、分句连接和代词指向。改完再核对原句想表达的事实。",
+          "plainExplanation": "“查完时刻表，末班车已经走了。”中文听者大概知道查表的人是谁。直接把“查完时刻表”放在英文句首，紧跟着写 the last bus，读者却会以为查表的是公交车。改稿时，先找每个动作究竟由谁完成。",
           "sections": [
             {
-              "heading": "1. 一号与二号隐形硬伤：单数可数名词“裸奔”与泛指概念“乱戴 the 帽”",
-              "contentMarkdown": "哪怕是词汇量过万的中国考生，一急起来写大作文，十句话里照样能冒出三个冠词和单复数错误——这在英语母语考官眼里就像白衬衫上的墨点一样刺眼！请死守两条铁律：\n\n- **铁律一（禁绝单数可数名词裸奔）**：在英文里，任何一个**单数可数名词**（如 `government / child / car / policy / university / advantage`）绝对不能光溜溜独自出现在句子里！它前面要么有冠词/限定词（`a / an / the / this / their / every`），要么就必须老老实实**变成复数泛指**（`governments / children / policies`）！\n- **铁律二（泛指全天下概念绝不加 `the`，被后置限定特指时必加 `the`）**：泛指整个社会、科技、教育或某类人群时，**绝不加 `the`**（`Technology transforms society` ✅；写成 `The technology transforms the society` ❌ 直接扣分！）。只有当后面跟了 `of... /定语从句` 把它缩小到某一个特定范围时，才戴上 `the` 帽（如 `the technology deployed in intensive care units` ✅）。\n\n| 高危重灾区类别 | 7.0 瓶颈期高频隐形错句（❌） | 8.0 零硬伤标准写法（✅） | 考官级除虫口诀 |\n| --- | --- | --- | --- |\n| **单数可数裸奔** | `Government should build hospital in rural area.` | `Governments should fund hospitals in rural areas.`（或 `The government...`） | 写完每个名词问一嘴：它可数吗？单数戴帽了吗？泛指优先用复数！ |\n| **泛指误加 the** | `The globalization threatens the traditional culture.` | `Globalization can erode traditional cultures.` | 聊宏观抽象概念（`nature / society / crime / education`）泛指一律脱掉 `the`！ |\n| **不可数名词误加 s 或 a** | `Many researches and evidences give good advices.` | `Extensive research and empirical evidence offer sound advice.` | 死记八大不可数金刚：`research / evidence / advice / information / equipment / legislation / progress / homework`！ |\n| **other vs another** | `On the other hand...` 乱接 `Another people think...` | `Other commentators argue...` / `Another compelling reason is...` | `another` = `an + other` 后接**单数**；`other` 后接**复数或不可数**！ |",
+              "heading": "1. 第一遍，名词说的是哪一个或哪一类？",
+              "contentMarkdown": "**从一个场景开始。** A student borrowed a laptop from the library. The laptop had a cracked screen. 首次介绍设备时，读者还不知道是哪一台，用 a laptop。第二句回指这一台，用 the laptop。图书馆在具体场景里可以是双方都知道的那一处，所以首次提到也能用 the。\n\n**中文里没有对应冠词时，先检查可数性。** 当一个普通的单数可数名词独立表示一个人或物，往往需要限定词。除了 a、an 和 the，也可能用 this、each、my 等。写 my course 时无需再加 the。a university 与 an hour 的区别在于开头的读音。\n\n| 表达 | 想说的范围 |\n| --- | --- |\n| A child may need time to settle in. | 以一个典型个体谈一般可能性 |\n| Children may need time to settle in. | 泛指儿童这个群体 |\n| The children in this class need more time. | 已能确定是这个班的孩子 |\n| Children who start school in a new language may need extra support. | 泛指符合某一条件的儿童 |\n\n最后一句有 who 引出的修饰成分，仍然可以不用 the。关键在于读者能否确定你指哪一组具体对象，不能看到定语就自动加冠词。\n\n**再检查名词的具体含义。** research 常表示研究活动，通常写 conduct research 或 a piece of research。若要数几项具体研究，可写 three studies。evidence、information、advice 在常见学术语境中一般不可数。表达数量时可写 two pieces of advice、several sources of information 或 three examples。换词时还要核对含义，study 与 evidence 并非同一个概念。\n\n**同一个词也可能有两种用法。** Experience helps teachers respond to unexpected questions 泛指经验。An experience I had at school changed my view 指一次具体经历。把第一句误改为 Experiences help… 可能仍然合乎语法，却把讨论对象换成了一件件经历。\n\n**试改两处。** Student needs reliable informations about course fees. 若是泛指，改为 Students need reliable information about course fees. 若是指刚刚提到的学生，就写 The student needs reliable information about course fees. 选择单复数时，别漏掉动词的变化。\n\n参考 [Cambridge Dictionary 冠词用法](https://dictionary.cambridge.org/grammar/british-grammar/a-an)。",
               "examples": [
                 {
-                  "en": "Extensive empirical research indicates that early exposure to nature fosters emotional resilience in children.",
-                  "zh": "大量实证研究表明，早期接触大自然能培养儿童的情感韧性。——【零硬伤审计】research（不可数，绝不加 es）、exposure（抽象泛指不加 the）、nature（自然界泛指绝不加 the）、resilience（抽象不可数）、children（复数泛指全体儿童，绝不裸奔写 child）——短短14词避开5个中国考生冠词单复数大坑！",
-                  "ttsText": "Extensive empirical research indicates that early exposure to nature fosters emotional resilience in children."
+                  "en": "A student asked for advice about the project. The advice helped her narrow down the topic.",
+                  "zh": "一名学生就项目寻求建议。得到的建议帮助她缩小了选题范围。第二句中的 advice 虽不可数，但可以特指。",
+                  "ttsText": "A student asked for advice about the project. The advice helped her narrow down the topic."
                 },
                 {
-                  "en": "While automation boosts industrial productivity, the rapid automation of clerical roles poses new challenges for municipal authorities.",
-                  "zh": "尽管自动化提升了工业生产力，但文职岗位的快速自动化给市政当局带来了新挑战。——【泛指 vs 特指同句对比】前半句 automation 泛指整个自动化概念（零冠词）；后半句因带有后置限定 of clerical roles 特指“文职岗位的自动化”，精准加上定冠词 the！",
-                  "ttsText": "While automation boosts industrial productivity, the rapid automation of clerical roles poses new challenges for municipal authorities."
+                  "en": "Children who read in two languages may choose different books at home and at school.",
+                  "zh": "用两种语言阅读的孩子在家和在学校可能会选择不同的书。who 从句限定一类人，整句仍可泛指。",
+                  "ttsText": "Children who read in two languages may choose different books at home and at school."
                 }
               ]
             },
             {
-              "heading": "2. 三号与四号隐形硬伤：长主语主谓失配与“悬垂分词（Dangling Participle）”惨案",
-              "contentMarkdown": "当你开始在 Stage 4 写高密度的名物化长主语和非谓语分词句首状语时，最容易踩中下面两颗高阶语法地雷：\n\n1. **长距离修饰导致的主谓不一致**：主语核心词后面挂了一长串 `of A and B / accompanied by / as well as / ranging from X to Y`，写到谓语动词时早忘了真正的主语是单数还是复数，顺手跟着离谓语最近的那个词走了！**破局铁律：用括号把第一个介词之后的所有修饰成分全括掉，只看最前面那个核心名词（Head Noun）是单是复！**\n2. **句首悬垂分词（Dangling Participle）主语错位**：在句首写 `V-ing...,` 或 `V-ed...,` 做状语时，英文铁律规定——**分词的逻辑主语必须 100% 等于逗号后面主句的主语！**中国考生极爱写：`Faced with soaring housing prices, the birth rate in major cities has plummeted.` ❌——请仔细想想：难道是“出生率（birth rate）”自己面临高房价买不起房吗？！面临高房价的是**年轻夫妇（young couples）**！主语偷换在考官眼里属于严重句法逻辑断裂！\n\n| 硬伤类型 | 高频翻车病句解剖（❌） | 8.0 外科修复正解（✅） |\n| --- | --- | --- |\n| **长主语主谓失配** | `The proliferation of short-video apps among teenagers HAVE shortened attention spans.`（被复数 apps 和 teenagers 带偏！） | `The proliferation [of short-video apps among teenagers] HAS shortened attention spans.`（核心词是单数 `proliferation`！） |\n| **动名词主语误用复数谓语** | `Subsidising electric cars and expanding metro lines ARE effective.`（注：两件事并列用 are；若是一件事 `Investing in railways and buses IS...` 核心动名词仅一个 Investing 则用单数！） | `Investing heavily in commuter railways and electric buses IS essential for curbing smog.` |\n| **悬垂分词主语错位** | `Having worked overtime for months, burnout became inevitable for the team.`（burnout 不会加班！） | `Having worked overtime for months, the engineering team inevitably succumbed to severe burnout.`（主句主语必须换回加班的“人/团队”！） |\n\n> [!WARNING] **一秒自检悬垂分词的“主语代入法”**\n> 凡是在句首写了 `Faced with... / Equipped with... / By investing in... / Having analysed...`，写完逗号后的主句主语立刻停笔问自己：**“是后面这个主语亲自做了前面的动作吗？”**如果是无生命的现象做主句主语（如 `pollution / crime rate`），前面老老实实改成完整状语从句 `As young couples face soaring housing prices, the birth rate...`！",
+              "heading": "2. 第二遍，找主语的中心词，再给修饰语找主人",
+              "contentMarkdown": "**先找主句谓语，再把较长的主语缩短。**\n\n> The rapid expansion of rail services in several coastal towns has changed local travel patterns.\n\n把 of rail services 和 in several coastal towns 暂时放到一边，主干是 The expansion has changed… 。services 和 towns 离谓语更近，都没有决定 has 的形式。再把句子换成 Rail services in several coastal towns have expanded rapidly，主语就是复数 services。\n\n**不要把这个办法用成“第一个名词决定一切”。** 比较以下句子。\n\n| 句子 | 判断依据 |\n| --- | --- |\n| The number of evening classes has risen. | 讨论的是数量 |\n| A number of evening classes have moved online. | a number of 表示若干，谈的是多门课 |\n| The library, together with two schools, runs the project. | together with 引入补充成分 |\n| The library and two schools run the project. | 两个并列成分一起作主语 |\n| Some of the equipment is old. | 指不可数的设备 |\n| Some of the computers are old. | 指多台电脑 |\n\n**再看句首修饰语。** 碰到 Equipped with…、Having checked…、After reviewing…，把它展开成一个有明确主语的小句。看接下来的主语能不能完成这个动作，或能不能处在这个状态。\n\n> Having checked the timetable, the last bus had already left.\n\n按现在的连接关系，像是公交车自己查了时刻表。谁查时刻表？如果是我，可以写 Having checked the timetable, I realised that the last bus had already left. 若你想让公交车继续作主句主语，就给前一部分单独加主语。By the time I checked the timetable, the last bus had already left.\n\n**另一种错位更隐蔽。** Equipped with binoculars, several birds were spotted by the guide. 句尾确实出现了导游，但主句主语仍是 birds。可以让导游作主语，写 Equipped with binoculars, the guide spotted several birds. 也可以写 The guide used binoculars to spot several birds. 分词只是表达选择之一。\n\n**一分钟自查。** 给这句话补动词并改开头。After comparing the figures, the difference between the two groups (was / were) clear. 中心词 difference 需要 was，但还要问是谁比较的。可写 After we compared the figures, the difference between the two groups was clear.\n\n参考 Purdue OWL 的[主谓一致](https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html)和[悬垂修饰语](https://owl.purdue.edu/owl/general_writing/mechanics/dangling_modifiers_and_how_to_correct_them.html)说明。",
               "examples": [
                 {
-                  "en": "A growing body of longitudinal data collected across thirty coastal cities confirms that sea-level rise is accelerating.",
-                  "zh": "在三十座沿海城市收集到的越来越多纵向数据证实，海平面上升正在加速。——【长主语锁核审计】尽管后面跟着复数的 data 和 thirty coastal cities，但第一个介词 of 之前的核心主语是单数 A growing body（一批/体系），因此谓语稳稳使用单数 confirms！",
-                  "ttsText": "A growing body of longitudinal data collected across thirty coastal cities confirms that sea-level rise is accelerating."
+                  "en": "The number of passengers using the two new stations has risen since April.",
+                  "zh": "自四月以来，使用这两座新车站的乘客数量有所上升。中心词是 number，谓语用 has risen。",
+                  "ttsText": "The number of passengers using the two new stations has risen since April."
                 },
                 {
-                  "en": "Confronted with shrinking domestic demand, export-oriented manufacturers are diversifying into emerging Southeast Asian markets.",
-                  "zh": "面对萎缩的国内需求，出口导向型制造商正将业务多元化拓展至东南亚新兴市场。——【分词逻辑对齐】谁面对需求萎缩（Confronted with...）？正是主句主语 manufacturers（制造商），前后逻辑主语严丝合缝。",
-                  "ttsText": "Confronted with shrinking domestic demand, export-oriented manufacturers are diversifying into emerging Southeast Asian markets."
+                  "en": "Having reviewed the applications, the panel invited six candidates to an interview.",
+                  "zh": "评审小组看完申请材料后，邀请了六名候选人来面试。reviewed 与 invited 的执行者都是评审小组。",
+                  "ttsText": "Having reviewed the applications, the panel invited six candidates to an interview."
                 }
               ]
             },
             {
-              "heading": "3. 五号与六号隐形硬伤：逗号粘连（Comma Splice）、伪连词 However 与跨句代词漂移",
-              "contentMarkdown": "最后两处硬伤直接决定了你的 GRA 能否迈过 8.0 大关：\n\n1. **逗号粘连（Comma Splice）与把副词 `however / therefore` 当连词用**：中文里“虽然今天下雨，但是我们还是去了公园，因此玩得很开心”一路逗号到底完全合法；但在英文里，**一个普通逗号绝对没有资格连接两个完整的主谓句！**更要命的是，**`however / therefore / moreover / nevertheless / consequently` 在语法词性上是连接副词（Conjunctive Adverbs），根本不是连词（`but / so / whereas / although`）**！写出 `The policy is costly, however, it works well.` ❌ 100% 属于硬核语法病句！必须用**句号（`. However,`）**或**分号（`; however,`）**断开，或者换成真正的连词（`, whereas / , yet`）！\n2. **跨句单复数代词与口语时态漂移**：写作前半句写 `When an individual enters university`，后半句写成 `they often struggle with their budget` 或 `he...` 跳来跳去；口语 Part 2 讲去年的旅行故事，开头两句还记得用 `went / visited`，讲嗨了后半段全飘回一般现在时 `go / see / feel`！\n\n**听说读写四科考场 60 秒“零硬伤”终极联防表：**\n\n| 科目战场 | 交卷/开口关键 60 秒自审靶点 |\n| --- | --- |\n| **听力 & 阅读填空** | 把填进去的词代入题干完整默读一遍：① 单复数跟前后的 `is/are/a/many` 咬合吗？② 词性对槽位吗？③ 没超 `ONE WORD` 红线吧？ |\n| **大小作文精修** | ① 扫所有逗号：有没有两边都是完整句却没连词（尤其严查 `, however,`）？② 扫单数名词裸奔；③ 泛指人群统一用复数 `students ... they` 杜绝代词漂移！ |\n| **口语三部分输出** | ① Part 2 回忆往事全程钉死**过去时态锚点**；② 第三人称男女 `he / she` 绝不混说；③ 说错一词自然微笑顺手微调（Self-correction 不扣分反证语法意识），切勿惊慌卡死！ |\n\n> [!TIP] **一招永绝代词性别与单复数尴尬**\n> 在大作文和口语 Part 3 举泛指人群例子时，**全程默认使用复数名词起步**（写 `When university freshmen leave home, they...`，别写单数 `When a freshman leaves home, he or she...`）——既省掉了啰嗦的 `he or she`，又顺手消灭了“单数可数名词忘加冠词”和“第三人称单数动词忘加 `-s`”三大隐患，一石三鸟！",
+              "heading": "3. 第三遍，分清两个句子，再检查指代",
+              "contentMarkdown": "**试着把逗号左右各读一遍。**\n\n> The last train leaves at six, however, the workshop ends at seven.\n\nThe last train leaves at six 和 The workshop ends at seven 都有自己的主语和谓语，也各自表达了完整意思。这里的 however 是连接副词，单靠两个逗号不能把两个独立分句接成一个规范的书面句子。\n\n可以按你想突出的位置来改。\n\n- The last train leaves at six. However, the workshop ends at seven. 分开写，转折落在新句开头。\n- The last train leaves at six, but the workshop ends at seven. 用并列连词把两个事实放在一起。\n- Although the last train leaves at six, the workshop ends at seven. 把前半句处理成从属分句。\n\n再看 The workshop, however, ends at seven. 此时全句只有一个独立主干，however 插在主语和谓语之间，两个逗号就有道理了。不要看到 however 就机械改成句号。\n\n**检查代词能否明确还原。**\n\n> When the students spoke to the tutors, they suggested a later start.\n\nthey 可以指学生，也可以指导师。若是学生提议，可以写 The students asked the tutors to start the class later. 若是导师提议，则可写 The tutors suggested starting later after speaking to the students. 代词本身没有错，问题是两种解读会改变责任归属。\n\n**给 this 补一个准确的名词。** The council cut fares and added two evening buses. This helped shift workers. 若两项措施一起起作用，可写 These changes helped shift workers. 若你只想解释增加晚班车的效果，可用 The extra buses allowed staff to travel home after ten. 后一种写法也更容易接一个具体例子。\n\n**把三遍检查合起来。** 试改 After reviewing the timetables, a new service were proposed, however, they rejected it. 先决定谁查看时间表，再确认谁反对建议。假设是工作人员提议、委员会否决，可以写 After reviewing the timetables, staff proposed a new service. The committee, however, rejected the proposal. 原句没有明确反对者，如果材料未给出这个信息，就不要擅自加上委员会，可改写为 The proposal was later rejected.\n\n分句连接的更多示例见 [Purdue OWL 分句与标点](https://owl.purdue.edu/owl/general_writing/punctuation/independent_and_dependent_clauses/index.html)。",
               "examples": [
                 {
-                  "en": "Stringent carbon taxes can deter heavy polluters; however, without parallel green subsidies, such levies risk driving manufacturing jobs offshore.",
-                  "zh": "严厉的碳税能够震慑重污染企业；然而，若缺乏配套的绿色补贴，此类税负恐会将制造业岗位逼向海外。——【标点满分示范】however 前面使用分号 `;`（或直接句号 `. However,`），后跟逗号，彻底杜绝 Comma Splice 逗号粘连硬伤！",
-                  "ttsText": "Stringent carbon taxes can deter heavy polluters; however, without parallel green subsidies, such levies risk driving manufacturing jobs offshore."
+                  "en": "The scheme reduced waiting times, but the cost of running it increased.",
+                  "zh": "这项计划缩短了等候时间，但运行成本增加了。but 将两个可以独立成句的分句连接起来。",
+                  "ttsText": "The scheme reduced waiting times, but the cost of running it increased."
                 },
                 {
-                  "en": "When young professionals relocate to megacities, they frequently encounter acute housing stress before establishing stable career trajectories.",
-                  "zh": "当年轻职场人迁往超大城市时，他们在建立起稳定的职业轨迹之前，往往会遭遇严峻的住房压力。——【复数泛指防漂移】全程采用复数 young professionals -> they -> trajectories，零冠词负担、零性别代词拧巴、零三单漏 s 风险！",
-                  "ttsText": "When young professionals relocate to megacities, they frequently encounter acute housing stress before establishing stable career trajectories."
+                  "en": "The students asked for a later start. The tutors agreed to move the class to ten.",
+                  "zh": "学生要求推迟开课，导师同意把课调到十点。重复具体名词，避免读者弄错是谁提出、谁同意。",
+                  "ttsText": "The students asked for a later start. The tutors agreed to move the class to ten."
                 }
               ]
             }
           ],
           "keyFormulas": [
-            "单数可数不裸奔铁律：凡遇单数可数名词必带限定帽（a/the/this/their），学术泛指一律优先用复数（children / governments）一劳永逸",
-            "泛指脱帽、特指戴帽律：宏观抽象概念泛指（technology / society / nature）零冠词；带 of / 定语从句缩窄范围特指时必加 the",
-            "长主语括号锁核律：括掉第一个介词（of / among / with）后的全部修饰语，谓语单复数只听最前方核心名词调遣；句首分词逻辑主语必等于主句主语",
-            "禁绝逗号粘连铁律：however / therefore / moreover 是副词不是连词！前面必须用句号（. However,）或分号（; however,），严禁用普通逗号硬连两句"
+            "先确定含义与可数性，再决定用单数、复数、冠词或其他限定词。",
+            "把较长主语还原为核心结构，也要留意 a number of 和 the number of 的差别。",
+            "把句首分词结构展开成带主语的分句，检查动作或状态是否属于主句主语。",
+            "若逗号两侧都能独立成句，核对连接方式。若代词能指两方，换回准确的名词。"
           ],
           "commonPitfalls": [
             {
-              "wrong": "大作文里满篇写：'Electric cars reduce emissions, however, their batteries are expensive, therefore, governments should give subsidies.'",
-              "right": "正确断句：'Electric vehicles curb tailpipe emissions; however, high battery costs remain a barrier, prompting governments to introduce purchase subsidies.'",
-              "why": "在一句里连续两次用逗号加连接副词（however / therefore）硬拼三个独立主谓句，是雅思写作最典型的 Comma Splice 硬伤，一旦频繁出现，GRA 直接被锁死在 6.0–6.5。"
+              "wrong": "The new service offers passengers many useful informations.",
+              "right": "The new service offers passengers useful information.",
+              "why": "information 在这里不可数。若要强调有多条消息，可写 several pieces of information。"
             },
             {
-              "wrong": "句首套用高级分词模板却搞错主语：'By reading classic literature, critical thinking skills can be significantly improved.'",
-              "right": "对齐逻辑主语：'By reading classic literature, students can significantly sharpen their critical thinking skills.'（或改名物化主语 'Immersion in classic literature sharpens...'）",
-              "why": "critical thinking skills（技能）自己不会看书！By doing... 的逻辑执行者必须是逗号后的主句主语 students，悬垂结构是阻碍 7.5 升 8.0 的头号隐形杀手。"
+              "wrong": "Having checked the map, the nearest station was still a mile away.",
+              "right": "Having checked the map, I realised that the nearest station was still a mile away.",
+              "why": "查地图的是人。让 I 作主句主语，地点与距离放回从句。"
             },
             {
-              "wrong": "把不可数学术高频词当可数名词用：'Scientists found many new evidences and gave useful advices for making progresses.'",
-              "right": "精准不可数表达：'Researchers uncovered substantial new evidence and offered constructive advice for achieving sustained progress.'",
-              "why": "evidence / advice / research / information / equipment / progress / legislation 在学术英语中永远不可数，加上复数 -s 会瞬间破坏 C1/C2 词汇精准度（LR & GRA 双扣分）。"
+              "wrong": "The fare is low, however, the last bus leaves early.",
+              "right": "The fare is low. However, the last bus leaves early.",
+              "why": "两个独立分句不能只靠逗号和连接副词拼接。也可用 but 连接。"
             }
           ],
           "quiz": [
             {
               "qId": "s4_m3_l2_q1",
-              "question": "请对下面四个句子进行 GRA 8.0“语法零硬伤审计”，选出唯一完全没有冠词、不可数名词、主谓一致或标点粘连错误的一句：",
+              "question": "哪一句同时处理好了长主语的谓语形式和两个分句的连接？",
               "options": [
-                "Faced with rising tuition fees, student debt levels have reached a record high.",
-                "The technology has changed the society, however, many old people feel lonely.",
-                "The rapid expansion of high-speed rail networks across inland provinces has stimulated regional tourism; however, ticket affordability remains a concern.",
-                "Many recent researches provide strong evidences that regular exercise improves mental health."
+                "The expansion of rail services have helped commuters, but fares remain high.",
+                "The expansion of rail services has helped commuters, however, fares remain high.",
+                "The expansion of rail services has helped commuters, but fares remain high.",
+                "The expansion of rail services have helped commuters. However, fares remain high."
               ],
               "answerIndex": 2,
-              "explanation": "主语中心词是 expansion。判断谓语单复数时，要跳过后面修饰它的介词短语。"
+              "explanation": "expansion 是单数，主句谓语用 has helped。but 能连接两个独立分句。第二项在 however 前只用了逗号。"
             },
             {
               "qId": "s4_m3_l2_q2",
-              "question": "在检查下面这句话时：'Equipped with state-of-the-art laboratories, breakthroughs in gene therapy occurred frequently at the institute.' 你发现了什么隐蔽硬伤，应如何修正？",
+              "question": "想表达“研究所配有新型扫描仪，因此缩短了等候时间”。哪句让 Equipped with new scanners 修饰了正确的对象？",
               "options": [
-                "存在“悬垂分词”主语错位硬伤——配备先进实验室的是“研究所/科学家”，而不是“突破（breakthroughs）”！应改为：Equipped with state-of-the-art laboratories, the institute achieved frequent breakthroughs in gene therapy.",
-                "把逗号删掉",
-                "没有任何错误，句首过去分词非常高级，直接可得 8.5 分",
-                "把 laboratories 改成单数裸奔 laboratory"
+                "Equipped with new scanners, the institute reduced waiting times for visitors.",
+                "Equipped with new scanners, waiting times at the institute fell.",
+                "Equipped with new scanners, a reduction in waiting times was recorded by staff.",
+                "Equipped with new scanners, the time needed for each test was shorter."
               ],
               "answerIndex": 0,
-              "explanation": "句首 Equipped with ... 的逻辑主语应当是拥有设备的研究人员或机构。不能把研究突破当作设备的使用者。"
+              "explanation": "配有设备的是研究所。后三项的主句主语分别是等候时间、缩短这一变化、检测用时，都不是使用设备的人或机构。"
             },
             {
               "qId": "s4_m3_l2_q3",
-              "question": "描述一般现象时，使用复数主语 children 有什么好处？",
+              "question": "要泛指多名儿童，并用 they 回指，哪一句的限定词、代词和谓语都合适？",
               "options": [
-                "可以自然地用 they 回指，谓语也不用加第三人称单数词尾。",
-                "因为复数单词字母多能凑字数",
-                "因为考官不喜欢 a 这个字母",
-                "因为英文不允许使用单数单词"
+                "Children often ask questions when they encounter a word they have never heard before.",
+                "The children in our class ask questions when they hear an unfamiliar word.",
+                "Children often asks questions when they hear an unfamiliar word.",
+                "A child often ask questions when they hear a word they have not heard before."
               ],
               "answerIndex": 0,
-              "explanation": "泛指多个个体时可以用复数。单数也成立，但要同时检查冠词、代词和第三人称单数动词。"
+              "explanation": "第一句用没有冠词的复数 children 泛指，ask 和 hear 与主语一致。第二句语法正确但特指本班孩子。第三句 asks 与复数不符，第四句 a child 后应为 asks。"
             }
           ],
           "application": {
