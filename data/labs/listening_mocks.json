@@ -356,16 +356,16 @@
           "prompt": "What actually reminded David to phone the company this morning?",
           "options": [
             "A recommendation from a fellow carpenter",
-            "An advertisement heard on the radio",
+            "An online search for Auckland shipping lines",
             "A leaflet delivered to his workshop",
-            "An online search for Auckland shipping lines"
+            "An advertisement heard on the radio"
           ],
           "answer": "An advertisement heard on the radio",
           "acceptedAnswers": [
             "an advertisement heard on the radio"
           ],
           "trapNote": "朋友去年提到过这家公司，容易让人误选 A。听清 though wait 后的更正。",
-          "explanationZh": "分清两件事发生的时间。去年朋友介绍过这家公司，今天早上的电台广告才促使 David 拨出电话。",
+          "explanationZh": "去年朋友介绍过这家公司，今天早上的电台广告才促使 David 拨出电话。题目中的 this morning 是区分两个事件的关键。",
           "evidenceTurns": [
             25,
             26
@@ -684,9 +684,9 @@
           "type": "MCQ",
           "prompt": "Which document does the receptionist ask Callum to bring as proof of address?",
           "options": [
-            "His previous hospital shoulder X-ray",
-            "A printed monthly bank statement",
             "His signed flat tenancy agreement",
+            "A printed monthly bank statement",
+            "His previous hospital shoulder X-ray",
             "A confirmation letter from his employer"
           ],
           "answer": "His signed flat tenancy agreement",
@@ -694,7 +694,7 @@
             "his signed flat tenancy agreement"
           ],
           "trapNote": "X-ray 和 bank statement 先从说话人嘴里问出来，但随即被两个现实理由（X光走电子调档、银行账单改新地址要等好几周）双双排除。",
-          "explanationZh": "先说人话：刚搬家一周的新住户，银行账单地址还没来得及更新，肩部X光片又已经线上联网传输了，因此在英国诊所建档最直接的辖区住址证明（proof of address）就是签好字的租房合同（signed tenancy agreement）。",
+          "explanationZh": "前台说明医院的资料可以电子传输，银行账单上的住址又来不及更新。please bring your signed tenancy agreement 才是对方要求带来的文件。",
           "evidenceTurns": [
             20,
             21
@@ -933,16 +933,16 @@
           "prompt": "[Park Map] Where is the Sensory Meditation Pavilion located on the map?",
           "options": [
             "Immediately opposite the Main Gate across the cobbled plaza",
-            "Just beyond the northern bank of the central circular pond",
+            "Beside the bicycle racks along the western entrance wall",
             "Halfway down the western lime-tree avenue near the lawn",
-            "Beside the bicycle racks along the western entrance wall"
+            "Just beyond the northern bank of the central circular pond"
           ],
           "answer": "Just beyond the northern bank of the central circular pond",
           "acceptedAnswers": [
             "just beyond the northern bank of the central circular pond"
           ],
           "trapNote": "选项 A 是八角售票亭（Heritage Ticket Kiosk）的位置，选项 C 是果园咖啡馆（Orchard Café）的位置，都是同一张地图上的真实相邻地标干扰！",
-          "explanationZh": "先说人话：做地图题最忌讳“只盯场馆名、不跟路线走”。讲解员先带大家沿蜿蜒步道绕过园区正中央的圆形池塘（follow the winding footpath past the circular pond），紧接着定位：Just beyond the northern bank of that circular pond（就在圆形池塘北岸紧上方）便是感官冥想亭。",
+          "explanationZh": "先沿小路走到中央池塘，再听 just beyond the northern bank。冥想亭位于池塘北岸稍靠北的位置，面向水面。",
           "evidenceTurns": [
             11,
             12
@@ -1733,7 +1733,7 @@
           "accent": "en-US",
           "en": "That brings us to the costliest segment of logistics: last-mile delivery. Forget sensational headlines about flying drones; the real urban revolution is automated micro-fulfillment hubs tucked directly inside dense residential districts.",
           "zh": "这就把我们引向了物流中最昂贵的环节：最后一公里配送。别管那些关于送货无人机的噱头头条了；真正的城市物流革命，是直接嵌在高密度居民区内部的自动化“微履约前置仓”。",
-          "keySignal": "压轴多选题焦点登场（对应第8题）：Forget sensational headlines about flying drones（否定无人机噱头），主角是城市居民区里的 micro-fulfillment hubs（微履约中心/前置仓），听下一句它如何放大冲动消费偏差！"
+          "keySignal": "讲者用 Forget sensational headlines about flying drones 排除无人机话题，随后引入居民区内的微型配送中心。"
         },
         {
           "speaker": "Prof. Marcus Vance",
@@ -1883,16 +1883,16 @@
           "prompt": "According to Prof. Vance, why do urban 'micro-fulfillment hubs' worsen irrational consumer spending?",
           "options": [
             "Autonomous delivery drones charge hidden surcharges for midnight orders",
-            "Ultra-fast delivery removes the cooling-off period during which buyers cancel regretful orders",
+            "Predictive AI intentionally ships extra unrequested items to tired customers",
             "Shoppers trust neighbourhood storage hubs more than overseas factories",
-            "Predictive AI intentionally ships extra unrequested items to tired customers"
+            "Ultra-fast delivery removes the cooling-off period during which buyers cancel regretful orders"
           ],
           "answer": "Ultra-fast delivery removes the cooling-off period during which buyers cancel regretful orders",
           "acceptedAnswers": [
             "ultra-fast delivery removes the cooling-off period during which buyers cancel regretful orders"
           ],
           "trapNote": "前面刚闪过 drones（无人机）和 predictive AI（预测性AI），分别被教授排除或归入前一段前置调拨环节；必须抓住最后两段将【微履约中心两小时极速达】与【深夜冲动后悔期】闭合的因果链！",
-          "explanationZh": "先说人话：以前快递要走三天，你半夜两点迷迷糊糊冲动剁手下的单，第二天早上睡醒恢复理智还能一键取消退单；现在居民楼下的微履约前置仓（micro-fulfillment hubs）把送货压缩到两小时内，彻底抹杀了这段“购后冷静反悔期（eliminates the traditional post-purchase cooling-off window）”，把睡眠剥夺与极速供应链两大主题完美闭环！",
+          "explanationZh": "讲者认为，配送从几天缩短到两小时以内，使消费者来不及在第二天清醒后取消冲动订单。重点是购后冷静期缩短。",
           "evidenceTurns": [
             16,
             17

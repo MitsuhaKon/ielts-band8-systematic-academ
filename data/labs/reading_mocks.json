@@ -175,15 +175,15 @@
           "type": "MCQ",
           "prompt": "Why did a few early scholars suggest that the mechanism might have fallen onto the seabed centuries after the Roman shipwreck?",
           "options": [
-            "A. Chemical tests showed the wood casing came from eighteenth-century Europe.",
+            "A. Its intricate gearwork seemed far too advanced for the second century BCE.",
             "B. Divers discovered modern navigational tools scattered next to the statues.",
-            "C. Its intricate gearwork seemed far too advanced for the second century BCE.",
+            "C. Chemical tests showed the wood casing came from eighteenth-century Europe.",
             "D. Inscriptions on the outer plate referred to medieval cathedral clocks."
           ],
-          "answer": "C. Its intricate gearwork seemed far too advanced for the second century BCE.",
+          "answer": "A. Its intricate gearwork seemed far too advanced for the second century BCE.",
           "locateParagraph": "B",
           "evidenceQuote": "Radiocarbon and typographic dating of the wreck placed the artefact firmly in the second or early first century BCE, yet its intricate internal gearing rivalled the complexity of eighteenth-century European pendulum clocks.",
-          "explanationZh": "【人话破题】用题干关键词 `fallen onto the seabed centuries after` 定位到 B 段最后一句，再往前追索原因（为什么早期学者不敢相信它是古物？）。\n【同义替换与排雷】B 段指出它的年代在公元前2世纪左右，但内部精密齿轮却堪比18世纪欧洲摆钟，且当时学界认为古希腊缺乏这种实用冶金工艺，因此才有人误以为是后世掉下去的近代钟表——对应 `C`。`A` 偷换概念（18世纪摆钟是用来比喻复杂度的，不是木盒测年结果）；`B` 无中生有；`D` 把 F 段的后世大教堂钟表张冠李戴到了铭文内容上。"
+          "explanationZh": "B 段说齿轮结构复杂到足以媲美十八世纪的欧洲摆钟。少数学者因此怀疑它是后来掉入海中的近代装置。原文拿摆钟作比较，没有说外壳经检测属于十八世纪。"
         },
         {
           "id": "read_01_q8",
@@ -404,14 +404,14 @@
           "prompt": "Why does the writer mention mid-century Brutalist concrete blocks in Paragraph D?",
           "options": [
             "A. To argue that concrete buildings are structurally safer for heavy rooftop greenhouses.",
-            "B. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
+            "B. To show that concrete walls retain heat better than modern glass skyscrapers.",
             "C. To praise twentieth-century planners for lowering urban housing costs.",
-            "D. To show that concrete walls retain heat better than modern glass skyscrapers."
+            "D. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress."
           ],
-          "answer": "B. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
+          "answer": "D. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
           "locateParagraph": "D",
           "evidenceQuote": "Whereas imposing mid-century Brutalist concrete blocks often provoke feelings of alienation and vulnerability, and endless glass skyscrapers induce visual fatigue, buildings softened by living edible walls, sunlit atrium gardens, and legible green corridors restore depleted cognitive attention.",
-          "explanationZh": "【人话破题】用大写专有名词 `Brutalist` 锁定 D 段第三句，注意句首对比连词 `Whereas`（然而/反观）。\n【逻辑拆解】作者举“粗野主义混凝土建筑往往引发疏离感与脆弱感（`provoke feelings of alienation and vulnerability`）”，是为了与后半句“由可食绿墙、阳光中庭花园柔化的生态建筑能够修复认知注意力”做正反对比，说明缺乏自然元素的冷硬建筑会给人带来疏离与心理压力——对应 `B`。`A`、`C`、`D` 均属凭空捏造的物理或成本比较。"
+          "explanationZh": "D 段借 whereas 做对比。缺少绿意的大型混凝土建筑可能带来疏离感，而有植物的建筑有助于恢复注意力。这个例子讨论的是心理感受。"
         },
         {
           "id": "read_02_q8",
@@ -631,15 +631,15 @@
           "type": "MCQ",
           "prompt": "Why was the recruitment of herbivorous fish particularly important during the Great Barrier Reef loudspeaker trials?",
           "options": [
-            "A. Their loud vocalizations replaced the need for artificial underwater speakers.",
-            "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+            "A. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+            "B. Their loud vocalizations replaced the need for artificial underwater speakers.",
             "C. They released nitrogen compounds that encouraged competing plants to spread across the rubble.",
             "D. They drove away snapping shrimp that would otherwise damage fragile coral skeletons."
           ],
-          "answer": "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+          "answer": "A. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
           "locateParagraph": "D",
           "evidenceQuote": "Crucially, the returning community included high numbers of herbivorous grazers whose continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly.",
-          "explanationZh": "D 段中 herbivorous grazers 对应题干的 herbivorous fish。先看动作 stripped away，再看结果 so newly arriving coral polyps could cement themselves firmly。鱼类清除了覆盖物，给珊瑚虫留出了附着的地方。C 把清除覆盖物说成促进它们生长，方向恰好相反。"
+          "explanationZh": "D 段把 herbivorous fish 称为 herbivorous grazers。它们不断啃食，清除了海床上的藻类，让新的珊瑚虫有地方附着。注意 stripped away 表示清除，促进藻类生长恰好说反了。"
         },
         {
           "id": "read_03_q8",
@@ -860,14 +860,14 @@
           "prompt": "According to Paragraph B, why do uneventful years often feel compressed when older adults look back on them?",
           "options": [
             "A. Aging causes the amygdala to remain permanently in a state of hyper-arousal.",
-            "B. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
+            "B. The basal ganglia completely stop measuring millisecond intervals after middle age.",
             "C. Older adults produce excessive bursts of dopamine during mundane household tasks.",
-            "D. The basal ganglia completely stop measuring millisecond intervals after middle age."
+            "D. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences."
           ],
-          "answer": "B. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
+          "answer": "D. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
           "locateParagraph": "B",
           "evidenceQuote": "By contrast, adults entrenched in predictable daily routines record far fewer novel memory landmarks than children, causing uneventful years to feel startlingly compressed in hindsight.",
-          "explanationZh": "【人话破题】用 `uneventful years` 和 `compressed` 秒锁 B 段最后一句。\n【同义替换与排雷】原文 `entrenched in predictable daily routines record far fewer novel memory landmarks than children`（深陷可预测的日常惯例，记录的新奇记忆地标远少于儿童）完美对应 `B` 项！`A` 张冠李戴（杏仁核高度唤起是危机时刻觉得时间变慢的原因，刚好反了）；`C` 和 `D` 均属违背原文生理机制的捏造选项。"
+          "explanationZh": "B 段指出日常生活越是重复，成年人形成的新记忆地标就越少。in hindsight 对应题干中的 look back，问的是事后回想时的感觉。"
         },
         {
           "id": "read_04_q8",
@@ -1332,13 +1332,13 @@
           "options": [
             "A. Private collectors have refused to let linguists photograph the Kamtiri silver beakers.",
             "B. The geometric signs represent musical tones rather than spoken human words.",
-            "C. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
-            "D. Later cuneiform archives never recorded any royal blessings in the Elamite language."
+            "C. Later cuneiform archives never recorded any royal blessings in the Elamite language.",
+            "D. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar."
           ],
-          "answer": "C. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
+          "answer": "D. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
           "locateParagraph": "F",
           "evidenceQuote": "The fundamental obstacle lies in the Elamite tongue itself: linguists classify Elamite as a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian.",
-          "explanationZh": "【人话破题】题干问“为什么读得出音，却依然很难全文翻译成现代散文？”，直接对位 F 段第三句的因果路标短语 **`The fundamental obstacle lies in...`（根本障碍在于……）**！\n【同义替换与排雷】原文明确解释：埃兰语是一种孤立语言（`language isolate`），与闪米特、印欧或苏美尔语均无已证实的亲缘关系（`no demonstrated genealogical kinship`），因此缺乏现存亲属语言的同源词典来推导生僻词汇与动词变位——即 `C` 项。`D` 与原文 `translate formulaic royal blessings known from later cuneiform Elamite archives` 直接相反；`A`、`B` 均属荒谬干扰项。"
+          "explanationZh": "F 段把埃兰语称为 language isolate，也就是尚无确证亲属语言的语言。知道怎么读仍不足以推断所有词义和语法，尤其缺少可供比对的同源词。"
         },
         {
           "id": "read_06_q9",

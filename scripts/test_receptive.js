@@ -15,7 +15,8 @@ function auditQuestions() {
     assert.ok(unit.questions.length > 0);
     const visible = [unit.title, ...unit.questions.flatMap(q => [q.prompt, ...q.options])].join('\n').toLowerCase();
     let previousAnchor = 0;
-    for (const q of unit.questions) {
+    for (const [index, q] of unit.questions.entries()) {
+      assert.equal(q.id, unit.id + '_q' + (index + 1));
       assert.ok(!ids.has(q.id), 'Duplicate ' + q.id);
       ids.add(q.id);
       assert.ok(q.prompt && q.answer && q.explanationZh && q.evidenceQuote, q.id);
@@ -100,6 +101,15 @@ function auditNorthbank(list, sizes) {
 
 auditNorthbank(passages, [13, 13, 14]);
 auditNorthbank(units, [10, 10, 10, 10]);
+
+// Restrict this distribution check to the audited papers, leaving room for new exercise sets.
+for (const [list, size] of [[passages, 9], [units, 10]]) {
+  const frequencies = [0, 0, 0, 0];
+  for (const q of list.slice(0, size).flatMap(u => u.questions).filter(q => q.type === 'MCQ')) {
+    frequencies[q.options.indexOf(q.answer)]++;
+  }
+  assert.ok(Math.max(...frequencies) - Math.min(...frequencies) <= 1, 'Choice position imbalance');
+}
 
 // Tiny event fixture for the project's HTML strings. It deliberately does not model layout or audio quality.
 function harness() {
