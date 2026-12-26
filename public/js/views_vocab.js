@@ -744,6 +744,96 @@
     };
   }
 
+  function checkSentenceUse(value, target, examples = []) {
+    const text = value.trim();
+    const observed = variantKey(text);
+    const used = ` ${observed} `.includes(` ${variantKey(target)} `);
+    const copied = examples.some(example => variantKey(example) === observed);
+    const notes = [];
+    if (!used) notes.push('没有找到目标原形。如果使用了其他词形，可以再写一句保留原形的句子。');
+    if (copied) notes.push('这句话和刚才的例句相同。试试换一个人物、情境或数字。');
+    if (/^[a-z]/.test(text)) notes.push('看看句首字母是否需要大写。');
+    if (!/[.!?]["’”']?$/.test(text)) notes.push('确认句末标点是否完整。');
+    if (/\b(can|could|may|will|should)\s+access\s+to\b/i.test(text)) {
+      notes.push('情态动词后用 access 作动词时，可以直接接访问对象。名词结构才是 have access to。');
+    }
+    if (/\b(?:an|one|two|many|several)\s+advices?\b/i.test(text)) {
+      notes.push('advice 通常不可数。可用 a piece of advice 或 two pieces of advice。');
+    }
+    if (/\b(?:can|could|may|will|should)\s+affect\s+on\b/i.test(text)) {
+      notes.push('affect 作动词时直接接受影响的对象。名词结构是 have an effect on。');
+    }
+    if (/\b(?:go|went|travel|travelled|traveled|move|moved)\s+to\s+abroad\b/i.test(text)) {
+      notes.push('abroad 在这里可直接跟在动词后面，试着去掉 to。');
+    }
+    if (/\b(?:is|are|was|were|be)\s+consisted\s+of\b/i.test(text)) {
+      notes.push('描述组成部分时，通常用主动的 consist of，或被动的 be made up of。');
+    }
+    if (/\baccounts?\s+(?:of|to)\s+\d+(?:\.\d+)?\s*%/i.test(text)) {
+      notes.push('如果在说占比，请检查是否用了 account for 加比例。');
+    }
+    if (/\b(?:is|are|was|were)\s+likely\s+(?:be|have|get|use|take|do|make)\b/i.test(text)) {
+      notes.push('be likely 和后面的动词原形之间通常需要 to。');
+    }
+    return { used, notes };
+  }
+
+  function bindSentencePractice(holder, entries) {
+    const tasks = entries.filter(r => r.card.contexts[0]?.use);
+    if (!tasks.length) return;
+    const drafts = new Map();
+    holder.innerHTML = `
+      <div class="recall-use no-lookup">
+        <div class="recall-meta">
+          <strong>换个场景，自己造句</strong>
+          <select class="select" id="use-word" aria-label="造句目标词">
+            ${tasks.map(({card}, i) => `<option value="${i}">${esc(card.word)}</option>`).join('')}
+          </select>
+        </div>
+        <form id="use-form" autocomplete="off">
+          <label for="use-sentence" id="use-task"></label>
+          <textarea class="textarea" id="use-sentence" lang="en" maxlength="400" rows="2" placeholder="保留上方词形，写一句新句子" autocomplete="off" spellcheck="false"></textarea>
+          <div class="recall-actions">
+            <button class="btn btn-secondary btn-sm" type="submit">对照自检</button>
+            <span class="recall-help">只在本页核对词形、标点和部分搭配，不上传或评分。</span>
+          </div>
+        </form>
+        <div id="use-feedback" role="status"></div>
+      </div>`;
+    const pick = holder.querySelector('#use-word');
+    const input = holder.querySelector('#use-sentence');
+    const output = holder.querySelector('#use-feedback');
+    const card = () => tasks[Number(pick.value)].card;
+    const task = () => card().contexts[0].use;
+    pick.onchange = () => {
+      holder.querySelector('#use-task').textContent = task().task;
+      input.value = drafts.get(pick.value) || '';
+      output.textContent = '';
+    };
+    pick.onchange();
+    input.oninput = () => {
+      drafts.set(pick.value, input.value);
+      output.textContent = '';
+    };
+    holder.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      const word = card().word;
+      if ((input.value.match(/[a-z]+/gi) || []).length < 2 || variantKey(input.value) === variantKey(word)) {
+        output.textContent = '先试着写一句完整的话，再打开示例。';
+        input.focus();
+        return;
+      }
+      const examples = card().contexts.map(row => row.en.replace('___', word));
+      const { used, notes } = checkSentenceUse(input.value, word, examples);
+      output.innerHTML = `<div class="recall-note">
+        ${used ? '<p>找到了目标词形。再检查句意和搭配。</p>' : ''}
+        ${notes.map(note => `<p>${esc(note)}</p>`).join('')}
+        <p class="contrast-example" lang="en">${esc(task().example)}</p>
+        <p>${esc(task().focus)}</p>
+      </div>`;
+    };
+  }
+
   /**
    * Character-level Levenshtein / LCS alignment diff between user typed spelling and target word.
    * Highlights matching chars (.diff-ok), wrong/extra chars (.diff-err), and missing chars (.diff-miss).
@@ -824,7 +914,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       normalizeBookStats, makeRecallPrompt, checkSpelling, answerForms,
-      enqueueRetry, buildCharDiffHtml, makeContrastPool, shuffleOptions
+      enqueueRetry, buildCharDiffHtml, makeContrastPool, shuffleOptions, checkSentenceUse
     };
     return;
   }
@@ -1960,7 +2050,9 @@
                 ${onward.length && !drill ? `<button type="button" class="btn btn-primary" id="recall-transfer">${misses.length ? '重练难点' : '换语境再练'} · ${onward.length} 题</button>` : ''}
                 <button type="button" class="btn btn-secondary" id="recall-more">${more ? '继续下一组' : '返回词书'}</button>
               </div>
+              <div id="recall-production"></div>
             </section>`;
+          bindSentencePractice(stageArea.querySelector('#recall-production'), [...misses, ...first.filter(r => r.independent)]);
           stageArea.querySelectorAll('[data-recall-word]').forEach(b => {
             b.onclick = () => speakText(b.dataset.recallWord);
           });

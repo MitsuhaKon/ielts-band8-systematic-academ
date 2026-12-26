@@ -227,6 +227,16 @@
 .contrast-more .flex { min-width: 0; overflow-wrap: anywhere; }
 .contrast-more .syn-chip { max-width: 100%; overflow-wrap: anywhere; }
 .contrast-more .cambridge-pair-box { overflow-wrap: anywhere; }
+.recall-use {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+.recall-use .select { width: auto; max-width: 100%; }
+.recall-use .textarea { min-height: 68px; margin-top: 10px; font-size: 16px; }
+.recall-use .recall-help { margin: 0; }
+.recall-use .recall-note p + p { margin-top: 8px; }
+.recall-use [role="status"] { margin-top: 10px; }
 @media (max-width: 700px) {
   .recall-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
   .recall-controls #fsrs-book-select { grid-row: 2; grid-column: 1 / -1; }
