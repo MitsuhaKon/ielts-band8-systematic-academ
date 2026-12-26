@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * IELTS 8.0 Academy — Local Band 8.0 4D Writing Diagnostic Engine
+ * Rule-based writing feedback for revision. Numeric fields are retained for older clients.
  * Evaluates Task 1 & Task 2 essays across TR/TA, CC, LR, and GRA with zero external dependencies.
  */
 
@@ -652,54 +652,343 @@ function extractWords(text) {
   return matches || [];
 }
 
-function getBandDescriptor(dimension, score) {
-  if (score >= 8.0) {
-    return {
-      tr: '任务回应全面深刻，立场清晰连贯，论点展开充分且具思辨深度。',
-      cc: '行文衔接自然流畅，善用指代与隐性逻辑推进，分段均衡合理。',
-      lr: '词汇丰富精准，熟练运用高阶学术词伙（AWL），几乎无中式低幼表达。',
-      gra: '句式结构灵活多变，从句、非谓语与学术语态运用自如且准确率极高。'
-    }[dimension];
-  }
-  if (score >= 7.0) {
-    return {
-      tr: '完整回应题目核心任务，立场明确，主要论点得到有效拓展与例证支撑。',
-      cc: '逻辑脉络清晰，过渡衔接词丰富恰当，每段聚焦单一中心主题。',
-      lr: '具备良好的学术词汇广度与同义替换意识，偶有少量不够地道的选词。',
-      gra: '能够自然结合多种复合句式与非谓语结构，绝大部分句子无语法瑕疵。'
-    }[dimension];
-  }
-  if (score >= 6.0) {
-    return {
-      tr: '回应了题目主要部分，但部分论点展开略显泛化，让步或细节深度仍可加强。',
-      cc: '整体有清晰的段落组织，但存在一定机械过渡词依赖，隐性指代衔接偏少。',
-      lr: '词汇足以表达基本思想，但高阶学术词占比偏低，存在部分中式直译或高频口语词。',
-      gra: '综合使用了简单句与复合句，但高阶语法结构覆盖不全，偶见语域或句法失误。'
-    }[dimension];
-  }
-  return {
-    tr: '字数或任务展开明显不足，核心论点缺乏充分论证或遗漏关键写作要素。',
-    cc: '段落划分失衡或衔接生硬，句子之间缺乏严密的因果与递进推进链条。',
-    lr: '基础口语词与中式套话出现较多，词汇重复率偏高，急需系统替换学术词伙。',
-    gra: '句式较为单一，存在明显的基础句法、缩略语语域或中式双连词/存现句失误。'
-  }[dimension];
+// These are revision prompts, not expected answers. A hit locates a clue for
+// the learner to inspect, never a claim that the essay has answered the task.
+const POSITION = /\b(?:i (?:would |largely |partly |strongly )?(?:argue|think|agree|disagree|dispute|believe|support|prefer|contend|maintain|favour|favor)|in my (?:opinion|view)|should|must|outweigh\w*|on balance|my position|more important|provided that)\b/i;
+const GUIDES = {
+  t1_01: [
+    ['四国整体方向', /\b(?:rose|rising|increas\w*|growth|grew|climb\w*|upward|higher|gain\w*)\b/i, '先不列年份，用一句话交代四国占比的共同变化。'],
+    ['领跑者与追赶者', /\b(?:norway|norwegian|german\w*|spain|spanish|australi\w*)\b/i, '谁一直领先，谁增幅最大？分别用期初和期末的占比核对。'],
+    ['关键数据', /\b(?:68|92|5|56|14|51|8|34)\b/, '用两组首尾数据支撑概述，注意区分百分比和百分点。'],
+    'Renewables accounted for 5% of German electricity in 1995 and 56% in 2025, a rise of 51 percentage points.'
+  ],
+  t1_02: [
+    ['收入组对比', /\b(?:low\w*|high\w*|middle|rich\w*|poor\w*|wealth\w*)[- ](?:income|households?|families|earners?|groups?|brackets?)\b/i, '比较不同收入组的同一开支类别，避免把横截面对比写成时间变化。'],
+    ['必需品与其他开支', /\b(?:housing|utilities|food|groceries|leisure|culture|savings?|healthcare)\b/i, '住得起、吃得起和休闲消费，哪类在高收入组占比更大？'],
+    ['同一类别的两组数字', /\b(?:42|31|22|28|20|12|9|17|24|8|16|27)\b/, '为一类支出补两个组的百分比。占比低不代表支出金额低。'],
+    'Low-income households spent 42% of their income on housing and utilities, compared with 22% for the highest income group.'
+  ],
+  t1_03: [
+    ['地区差异', /\b(?:asia\w*|east|america\w*|europ\w*)\b/i, '先选用水结构差异最大的两个地区。'],
+    ['分行业用水与用水总量', /\b(?:agricultur\w*|industry|industrial|withdraw\w*|domestic|farm\w*)\b/i, '区分行业占比和总取水量，给数值配好单位。'],
+    ['单产', /\b(?:yields?|tonnes?|hectares?|productivity)\b/i, '对照单产列，避免把同一行里的差异写成因果关系。'],
+    'South Asia allocated 89% of its water to agriculture, while Western Europe used just 22% for this purpose.'
+  ],
+  t1_04: [
+    ['起点与分拣', /\b(?:collect\w*|sort\w*|bins?|bales?)\b/i, '从使用后的瓶子写起，交代回收和筛选顺序。'],
+    ['材料形态的变化', /\b(?:shred\w*|flakes?|wash\w*|melt\w*|pellets?|extrud\w*)\b/i, '挑出两个相邻工序，说明上一道工序的产物如何进入下一步。'],
+    ['产品与闭环', /\b(?:loop|cycle|circular|fibres?|fibers?|new (?:bottles?|products?)|reus\w*|remanufactur\w*)\b/i, '结尾交代颗粒变成哪些产品，说明新瓶如何回到循环。'],
+    'Once the flakes have been washed and dried, they are melted and processed into pellets that can be used to make new bottles.'
+  ],
+  t1_05: [
+    ['方位', /\b(?:north\w*|south\w*|west\w*|east\w*|centre|center|central)\b/i, '按方位把旧设施和新用途配对。'],
+    ['改造前后', /\b(?:replac\w*|convert\w*|transform\w*|became|made way|now|redevelop\w*|turn\w* into|gave way)\b/i, '挑一处旧设施，写清同一地点今天的用途。'],
+    ['保留的地标', /\b(?:unchanged|remain\w*|retained|preserv\w*|lighthouse|park)\b/i, '把东南角的公园和灯塔与改建区作对照。'],
+    'In the west, the former warehouses now house galleries and cafés, while the park and lighthouse in the south-east remain unchanged.'
+  ],
+  t1_06: [
+    ['远程办公比例', /\b(?:remote\w*|telework\w*|home|hybrid)\b/i, '先比较哪些行业的远程办公比例最高和最低。'],
+    ['每周节省时长', /\b(?:hours?|hrs?|minutes?|commut\w*)\b/i, '图中第二组数值以 0.1 小时为单位。请把 68 换算为每周 6.8 小时。'],
+    ['行业间对比', /\b(?:software|finance|legal|education|manufactur\w*|healthcare|retail)\b/i, '对同一对行业同时比较两项指标，避免推断因果。'],
+    'In IT and software, 74% of staff worked remotely and the average weekly time saving was 6.8 hours.'
+  ],
+  t2_01: [
+    ['自动化如何帮助劳动者', /\b(?:repetitive|routine|productivity|efficien\w*|monoton\w*|drudgery|hazard\w*|free\w*|liberat\w*|save\w* time)\b/i, '选一份具体工作，说明机器接手哪一步，人能把时间花在哪。'],
+    ['谁承担就业风险', /\b(?:unemploy\w*|income|job\w*|displace\w*|inequal\w*|redundan\w*|layoffs?|lost work|replace\w*|disparit\w*|wage\w*)\b/i, '指出受冲击的岗位，解释失业或收入差距如何产生。'],
+    ['自己的判断', POSITION, '比较两种影响，再写清在什么条件下你支持或反对自动化。'],
+    'When software checks invoices, experienced staff can resolve disputes sooner, but a junior clerk may lose the very task that once offered a way into the profession.'
+  ],
+  t2_02: [
+    ['职业准备', /\b(?:jobs?|employ\w*|careers?|practical|vocational|internships?|workplace)\b/i, '选一个岗位，说明大学期间练什么能帮助毕业生胜任工作。'],
+    ['知识本身的价值', /\b(?:theor\w*|research|academic\w*|knowledge|inquiry|curiosity|scholarship)\b/i, '举一门暂时没有直接就业回报的学科，解释为什么值得学。'],
+    ['大学的首要职责', POSITION, '假设只能增加一门课，说明你会优先选择哪一类，为什么。'],
+    'A nursing placement teaches students to follow a protocol, while a course in statistics helps them question the evidence behind it.'
+  ],
+  t2_03: [
+    ['人口老龄化的贡献', /\b(?:experien\w*|wisdom|mentor\w*|childcare|volunte\w*|contribut\w*|grandparents?)\b/i, '选家庭或社区，追问老人提供的帮助让谁受益。'],
+    ['人口老龄化的负担', /\b(?:pensions?|costs?|health\w*|burden\w*|tax\w*|shortage\w*|dependen\w*|caregivers?)\b/i, '写出劳动力或公共服务承受压力的原因。'],
+    ['利弊如何权衡', /\b(?:outweigh\w*|greater|heavier|more (?:significant|serious|important)|exceed\w*|on balance|overshadow\w*)\b/i, '用同一标准比较双方，例如持续时间、影响人数或公共成本。'],
+    'Grandparents may reduce a family’s childcare bill, yet this saving can disappear when a parent cuts working hours to provide elder care.'
+  ],
+  t2_04: [
+    ['税收的作用机制', /\b(?:tax\w*|lev\w*|pric\w*|charg\w*|duty|duties)\b/i, '从涨价到减少出行或燃料消耗，中间需要哪些条件？'],
+    ['与其他政策比较', /\b(?:rail\w*|alternative\w*|subsid\w*|invest\w*|renewable\w*|transit|regulat\w*|standards?|public transport)\b/i, '题干强调“最有效”。选另一项政策，比较相同场景中的效果。'],
+    ['同意程度', POSITION, '明确你对“最有效”这一判断的同意程度和适用范围。'],
+    'A tax on short flights may shift passengers to rail, but on routes without trains it may simply raise travel costs.'
+  ],
+  t2_05: [
+    ['居家办公对个人的影响', /\b(?:commut\w*|famil\w*|isolation|lonel\w*|flexib\w*|balance|time)\b/i, '用通勤时间、家庭空间或孤独感说明哪类员工受影响。'],
+    ['社会层面的影响', /\b(?:emission\w*|traffic|cities|public|congestion|pollution|local|businesses|community|societ\w*|urban)\b/i, '从一个人的选择推到整个城市，交通或街区生意会发生什么变化？'],
+    ['利弊孰重', /\b(?:outweigh\w*|on balance|more (?:important|serious|significant)|greater|exceed\w*|worth|offset\w*)\b/i, '说明为什么一种影响更持久或涉及更多人。'],
+    'Remote workers save the fare to the office, but fewer weekday commuters may also leave neighbourhood cafés struggling to cover their rent.'
+  ],
+  t2_06: [
+    ['文化趋同的原因', /\b(?:glob\w*|media|travel\w*|trade|brands?|internet|platforms?|market\w*)\b/i, '追踪某种穿着或生活方式如何传到另一个国家。'],
+    ['对传统的影响', /\b(?:tradition\w*|cloth\w*|local|customs?|identity|culture\w*|heritage)\b/i, '选一个具体习俗，说明谁在延续或放弃它。'],
+    ['正面还是负面', /\b(?:positive|negative|harm\w*|benefi\w*|loss|erod\w*|welcome\w*|undesirable|valuable)\b/i, '第二问需要价值判断。说明为什么便利或损失更值得重视。'],
+    'When the same clothing brands reach small towns through online shops, younger customers may stop buying the fabric that local weavers depend on.'
+  ],
+  t2_07: [
+    ['预防的回报', /\b(?:prevent\w*|vaccin\w*|screen\w*|educat\w*|awareness)\b/i, '给出一种预防措施，说明它可能减少哪项未来支出。'],
+    ['挤占治疗经费的代价', /\b(?:treat\w*|patients?|hospitals?|surgery|emergenc\w*|acute|cure\w*)\b/i, '追问预算从哪里调出，哪些患者会首先受影响。'],
+    ['预算应向哪边倾斜', POSITION, '区分支持预防和支持大幅转移预算，写清你能接受的边界。'],
+    'Funding blood pressure checks may prevent strokes, but cutting emergency care to pay for them would put current patients at risk.'
+  ],
+  t2_08: [
+    ['短视频与注意力', /\b(?:short[- ]form|videos?|social media|apps?|scroll\w*|feeds?|clips?)\b/i, '描述从短视频切回长文时的一次具体分心。'],
+    ['学习后果', /\b(?:read\w*|stud\w*|focus|concentrat\w*|attention|learn\w*|comprehension|homework)\b/i, '说明失去注意力之后，做哪项学习任务会变得更难。'],
+    ['措施如何解决问题', /\b(?:should|could|limit\w*|block\w*|restrict\w*|timers?|disable\w*|schedule\w*|encourag\w*|ban\w*)\b/i, '写明谁执行哪项措施，再解释它如何减少前文的干扰。'],
+    'A student who keeps checking short videos can lose the thread of an argument. Putting the phone in another room removes the cue to switch tasks.'
+  ],
+  t2_09: [
+    ['基础研究的回报周期', /\b(?:long[- ]term|uncertain\w*|profit\w*|return\w*|decades?|risk\w*|discover\w*)\b/i, '说明即时利润不确定时，长期收益可能来自哪里。'],
+    ['政府为何出资', /\b(?:govern\w*|states?|taxpay\w*|public\w*|nations?)\b/i, '追问基础研究成果有哪些受益者难以直接付费。'],
+    ['企业是否应承担大头', /\b(?:private|business\w*|firms?|industr\w*|corporat\w*|companies)\b/i, '明确回答企业是否应承担主要成本，区分基础研究和商业开发。'],
+    'A public observatory can share its data with every university, whereas a firm paying most of the cost might restrict access to paying customers.'
+  ],
+  t2_10: [
+    ['保护历史街区', /\b(?:heritage|histor\w*|preserv\w*|old|conserv\w*)\b/i, '具体指出拆掉哪种建筑会损失什么。'],
+    ['住房压力', /\b(?:housing|homes?|rent\w*|afford\w*|displace\w*|families|residents?)\b/i, '说明限制建设如何影响租金或居民的选择。'],
+    ['规划方案', /\b(?:plann\w*|convert\w*|renovat\w*|zoning|reuse|density|infill|redevelop\w*|repurpos\w*|subsid\w*)\b/i, '给出可以执行的规划方案，并检查它如何同时照顾保护和住房。'],
+    'Converting the upper floors of historic shops into flats would add homes without changing the street frontage.'
+  ]
+};
+
+// Used only to flag a possible topic mismatch. Distinct from the three
+// instructional checks, which can match generic words like "should".
+const TOPICS = {
+  t1_01: /\b(?:renewabl\w*|electric\w*|norway|german\w*|spain|australi\w*)\b/i,
+  t1_02: /\b(?:household\w*|incomes?|expenditur\w*|earnings?|housing)\b/i,
+  t1_03: /\b(?:water|freshwater|irrigat\w*|yield\w*)\b/i,
+  t1_04: /\b(?:plastic\w*|pet|bottles?|recycl\w*|pellets?)\b/i,
+  t1_05: /\b(?:harbou?r\w*|seafront|docks?|pier|waterfront|lighthouse|marina|warehouses?)\b/i,
+  t1_06: /\b(?:remote\w*|telework\w*|work\w* (?:from|at) home|commut\w*|software)\b/i,
+  t2_01: /\b(?:ai|artificial intelligence|automat\w*|machines?|robot\w*|algorith\w*|software|technolog\w*)\b/i,
+  t2_02: /\b(?:universit\w*|higher education|graduates?|students?|degree\w*|colleges?|academ\w*)\b/i,
+  t2_03: /\b(?:age?ing|elder\w*|senior\w*|older|old age|retir\w*|pension\w*|grandparents?)\b/i,
+  t2_04: /\b(?:climate|carbon|fuel\w*|aviation|flight\w*|emission\w*|air travel|pollution|warming)\b/i,
+  t2_05: /\b(?:remote\w*|commut\w*|telework\w*|home|hybrid|office\w*)\b/i,
+  t2_06: /\b(?:cultur\w*|tradition\w*|lifestyles?|clothes|clothing|customs?|globali\w*|homogen\w*)\b/i,
+  t2_07: /\b(?:health\w*|hospitals?|patients?|illness\w*|disease\w*|medical|medicin\w*|vaccin\w*)\b/i,
+  t2_08: /\b(?:video\w*|apps?|social media|tiktok|clips?|short[- ]form|scroll\w*|screen\w*|phone\w*)\b/i,
+  t2_09: /\b(?:scien\w*|research\w*|financ\w*|exploration|space|physics|biolog\w*)\b/i,
+  t2_10: /\b(?:histor\w*|heritage|housing|building\w*|preservation|neighbou?rhoods?|architecture)\b/i
+};
+
+function tokensForComparison(text) {
+  return String(text).toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) || [];
 }
 
-/**
- * Main Band 8.0 4D Writing Diagnostic Engine
- */
+// Count repeated sequences even when only punctuation or paragraph breaks change.
+// Six-word runs ignore ordinary repetitions such as the name of a country.
+function phrases(tokens, size = 6) {
+  const list = [];
+  for (let i = size; i <= tokens.length; i++) list.push(tokens.slice(i - size, i).join(' '));
+  return list;
+}
+
+function locate(text, needle, startAfter = 0) {
+  if (!needle) return null;
+  const at = text.toLowerCase().indexOf(needle.toLowerCase(), startAfter);
+  if (at === -1) return null;
+  const line = text.slice(0, at).split(/[.!?]\s+|\n/).pop().trimStart();
+  const start = at - Math.min(line.length, 55);
+  const tail = text.slice(at + needle.length, at + needle.length + 90).split(/[.!?](?=\s|$)|\n/)[0];
+  return { index: start, text: text.slice(start, at + needle.length + tail.length).slice(0, 180).trimEnd() };
+}
+
+// Only suggest a direct edit when the original words can be changed locally.
+// A longer argument still needs the learner's own meaning and examples.
+function suggestRepair(warning, evidence) {
+  if (!evidence || !evidence.text.includes(warning.matchedText)) return '';
+  const before = warning.matchedText;
+  let after;
+  switch (warning.type) {
+    case 'double_conjunction': after = before.replace(/,\s*(?:but|so)$/i, ','); break;
+    case 'uncountable_plural': after = before.slice(0, -1); break;
+    case 'preposition_error': after = before.replace(/\s+of$/i, ''); break;
+    case 'agreement':
+      after = before.replace(/\b(is|has|does)$/i, word => ({ is: 'are', has: 'have', does: 'do' })[word.toLowerCase()]);
+      break;
+    case 'modal': after = before.replace(/\s+to\s+/i, ' '); break;
+    case 'agree': after = before.replace(/\s+(am|are)\s+/i, ' '); break;
+    case 'capitalization': after = before[0].toUpperCase() + before.slice(1); break;
+    case 'punctuation': after = before + '.'; break;
+    case 'chinglish_existential':
+      after = before.replace(/^there\s+(?:are|is)\s+/i, '');
+      if (/^There/.test(before)) after = after[0].toUpperCase() + after.slice(1);
+      break;
+    default: return '';
+  }
+  return before === after ? '' : evidence.text.replace(before, () => after);
+}
+
+function reviewDraft({ writingStudio, task, promptId, rawText, sentences, wordCount, minWords, lexicalDiversity,
+                       academicRatioPercent, accuracyWarnings, hasMechanicalLinkerSpam, hasMonolithicWall }) {
+  const prompts = writingStudio[task + 'Prompts'] || [];
+  const prompt = prompts.find(p => p.id === promptId);
+  const isChart = task === 'task1';
+  const guide = prompt && Object.hasOwn(GUIDES, prompt.id) ? GUIDES[prompt.id] : null;
+  const checks = guide ? guide.slice(0, -1).map(([title, regex, action]) => {
+    const match = rawText.match(regex);
+    return { title, action, evidence: match ? locate(rawText, match[0]) : null };
+  }) : [];
+
+  const issues = [];
+  const flag = (code, title, note, action, phrase) => {
+    const issue = { code, title, note, action, evidence: locate(rawText, phrase) };
+    issues.push(issue);
+    return issue;
+  };
+  const tokens = tokensForComparison(rawText);
+  const runs = phrases(tokens);
+  const uniqueRuns = new Set(runs);
+  const repeatedShare = runs.length ? 1 - uniqueRuns.size / runs.length : 0;
+  const overlap = source => {
+    if (!source || !runs.length) return 0;
+    const sourceRuns = new Set(phrases(tokensForComparison(source)));
+    return runs.filter(run => sourceRuns.has(run)).length / runs.length;
+  };
+  const copiedShare = overlap(prompt && prompt.promptEn);
+  let modelShare = 0;
+  let sourceId = '';
+  for (const item of prompts) {
+    for (const model of Object.values(item.modelEssays || {})) {
+      const ratio = overlap(model.text);
+      if (ratio > modelShare) {
+        modelShare = ratio;
+        sourceId = item.id;
+      }
+    }
+  }
+  const sample = modelShare >= 0.55 && wordCount >= 12;
+  if (sample) {
+    flag('model', '范文对照练习', '与题库范文有较多连续重合的词组，本次只用于对照。', '先关掉范文，用自己的经历或观察重新写一段。');
+  }
+  const seen = new Set();
+  const repeatedSentence = sentences.find(sentence => {
+    const key = tokensForComparison(sentence).join(' ');
+    if (key.length < 10) return false;
+    if (seen.has(key)) return true;
+    seen.add(key);
+    return false;
+  });
+  if (repeatedSentence || repeatedShare >= 0.16) {
+    const repeated = flag('repeat', '删去重复内容', repeatedSentence ? '发现重复的句子。' : '多处连续六个词重复出现。',
+      isChart ? '合并同一特征，再从原图挑一处能形成对比的事实。' : '只留第一次表述，后一句改写成原因、结果或反例。', repeatedSentence || sentences[1]);
+    if (repeatedSentence && repeated.evidence) {
+      const second = locate(rawText, repeatedSentence, repeated.evidence.index + repeated.evidence.text.length);
+      if (second) repeated.evidence = second;
+    }
+  }
+  const openings = new Map();
+  for (const sentence of sentences) {
+    const words = tokensForComparison(sentence);
+    if (words.length < 5) continue;
+    const start = words.slice(0, 3).join(' ');
+    openings.set(start, (openings.get(start) || 0) + 1);
+  }
+  const repetitiveOpening = [...openings].find(([, count]) => count >= 4 && count >= sentences.length * 0.55);
+  if (repetitiveOpening) {
+    flag('opening', '核对反复出现的句首', '有 ' + repetitiveOpening[1] + ' 句话以相同的三个词开头。',
+      '把相同主语的句子放在一起，删去重复的判断，再解释其中一条的原因或举例。', repetitiveOpening[0]);
+  }
+  if (copiedShare >= 0.18 && wordCount >= 10) {
+    flag('question', '核对是否照抄题干', '文中有多处连续词组和问题相同。',
+      isChart ? '保留图名和单位，直接写图中最明显的差别。' : '关掉原题，用自己的话写出立场和一个理由。',
+      sentences.find(s => overlap(s) > 0.25));
+  }
+  const template = rawText.match(/\b(?:with the development of|every coin has two sides|as the old saying goes|last but not least|from what has been discussed above|this essay (?:will|aims to)|it is universally acknowledged that|there is no denying that)\b/gi) || [];
+  if (template.length || hasMechanicalLinkerSpam) {
+    flag('template', '把套话换成信息', template.length ? '这句话可以套在许多不同题目上。' : '多句使用相似的连接词开头。',
+      isChart ? '用图中的具体对象作主语，说明它发生了什么变化。' : '删去开场白或序号，写清谁受影响、为什么。读两句，确认前后关系仍然清楚。',
+      template[0] || sentences.find(s => /^(?:first|second|third|moreover|furthermore|in addition)/i.test(s)));
+  }
+  const functionWords = tokens.filter(t => /^(?:the|a|an|on|in|of|to|for|that|as|at|with|by|which|if|is|are|was|were|from|than|can|could|have|has|will|would|may|should|this|it|they|we|he|she|i)$/.test(t)).length;
+  const listLike = wordCount >= 15 && (functionWords < wordCount * 0.045 || academicRatioPercent > 58 || lexicalDiversity < 0.15);
+  if (listLike) {
+    flag('wordlist', '先写完整的句子', '词语分布接近列表或重复片段，暂时无法可靠分析篇章。',
+      '用简单的主语和动词写清一件事，再补具体细节。术语数量不计分。', sentences[0]);
+  }
+  const clueCount = checks.filter(c => c.evidence).length;
+  const missing = checks.find(c => !c.evidence);
+  const offTopic = guide && !TOPICS[prompt.id].test(rawText);
+  if (offTopic) {
+    flag('topic', '核对题目与正文', '未找到与所选题目直接相关的主题词，也可能是因为用了其他表达。',
+      '核对选题，在开头说明你讨论的对象，再展开一个与题目直接相关的细节。', sentences[0]);
+  }
+  if (promptId === 't1_06') {
+    const wrongUnit = rawText.match(/\b(?:68|52|36|15|9)\s*(?:hrs?|hours?)\b/i);
+    if (wrongUnit && rawText[wrongUnit.index - 1] !== '.') {
+      flag('unit', '核对通勤时间单位', '本图的通勤时间以 0.1 小时为单位，原数值不能直接读作小时。',
+        '若引用图中原始值，请除以 10，再配 hours。', wrongUnit[0]);
+    }
+  }
+  if (missing) {
+    flag('task', '回到题目 · ' + missing.title, '未找到明显的相关词语。若已用同义表达，请自行核对。',
+      missing.action, sentences[0]);
+  }
+  if (accuracyWarnings.length) {
+    const warning = accuracyWarnings.find(w => w.severity === 'high') || accuracyWarnings[0];
+    const issue = flag('accuracy', '检查这一处表达', warning.message, warning.suggestion, warning.matchedText);
+    issue.rewrite = warning.rewrite;
+  }
+  if (!isChart) {
+    const broadClaim = sentences.find((sentence, idx) => {
+      if (!/\b(?:very|really|important|good|bad|better|beneficial|harmful|useful|huge|terrible|serious problem|great impact)\b/i.test(sentence)) return false;
+      return extractWords(sentence).length <= 18 &&
+        !/\b(?:because|since|for example|for instance|such as|when|if|by|so that|which|as a result|therefore)\b/i.test(sentence + ' ' + (sentences[idx + 1] || ''));
+    });
+    if (broadClaim) {
+      flag('develop', '把判断写成读者看得见的结果', '这一句评价较宽泛，附近没有匹配到常见的解释线索。',
+        '追问“对谁、在什么场景、发生了什么变化”。把答案写在原句后，再检查它是否支持你的判断。', broadClaim);
+    }
+  }
+  if (hasMonolithicWall) {
+    flag('paragraph', '为读者划出分界', '有一段文字较长。', '找到讨论对象发生变化的那一句，在它之前另起一段。', sentences[Math.floor(sentences.length / 2)]);
+  }
+  if (wordCount < minWords) {
+    flag('length', '还可以补充哪些内容', '按英文单词估算，离练习目标还差 ' + (minWords - wordCount) + ' 词。',
+      isChart ? '回到图中，为刚才的概述补一组具体的比较或相邻步骤。' : '找一个只有结论的句子，补上原因与真实可想象的例子。', sentences[1] || sentences[0]);
+  }
+  if (guide && !missing) {
+    flag('verify', '核对段落是否真的回应题目', '找到了三个相关线索，仍需检查它们之间的关系。',
+      isChart ? '把概述和细节逐句连起来，核对方向、先后顺序和单位。' : '圈出最重要的观点。读者能否从下一句看出它为什么成立？补上缺少的一步。',
+      sentences[Math.floor(sentences.length / 2)]);
+  }
+  if (!guide) {
+    flag('free', '自由写作', '未匹配题库题目，无法检查具体任务。', '对着原题列出每个问题，再定位自己的回答。', sentences[0]);
+  }
+
+  // Keep the existing numeric API for compatibility. These are conservative
+  // rule-coverage values, with no points for rare words or a particular linker.
+  const severeRepeat = repeatedShare >= 0.3 || (wordCount >= 35 && lexicalDiversity < 0.24);
+  const padding = Boolean(template.length >= 3 || hasMechanicalLinkerSpam || repetitiveOpening);
+  const invalid = listLike || severeRepeat || copiedShare >= 0.45 || (sample && sourceId !== promptId);
+  let ceiling = 9;
+  if (invalid) ceiling = 4;
+  else if (offTopic || wordCount < minWords * 0.6 || sentences.length < 3 || padding) ceiling = 5;
+  else if (wordCount < minWords || repeatedSentence || repeatedShare >= 0.16 || copiedShare >= 0.18 || !guide) ceiling = 6;
+  else if (clueCount < checks.length || template.length > 1) ceiling = 7;
+  return {
+    kind: 'rule-check', disclaimer: '规则只检查词句和结构线索，不能判断论证质量、数据真伪或全部语法，也不预测雅思成绩。',
+    checks, issues, example: guide ? guide.at(-1) : '', sample,
+    allowPractice: !invalid && !sample && !offTopic && !padding && wordCount >= 15 && sentences.length >= 2,
+    repeatedPercent: Math.round(repeatedShare * 100),
+    ceiling
+  };
+}
+
 function analyzeWriting({
   taskType = 'task2',
   promptId = null,
   text = '',
-  chinglishUpgrades = [],
+  writingStudio = require('../data/labs/writing_studio.json'),
+  chinglishUpgrades = writingStudio.chinglishUpgrades || [],
   awlWords = []
 } = {}) {
   const normalizedTask = String(taskType || 'task2').toLowerCase() === 'task1' ? 'task1' : 'task2';
   const minWords = normalizedTask === 'task1' ? 150 : 250;
-  const idealMinWords = normalizedTask === 'task1' ? 170 : 270;
-  const idealMaxWords = normalizedTask === 'task1' ? 215 : 335;
-
   const rawText = String(text || '');
   const trimmedText = rawText.trim();
 
@@ -710,60 +999,6 @@ function analyzeWriting({
   const wordCount = words.length;
   const sentenceCount = sentences.length;
   const paragraphCount = paragraphs.length;
-
-  // Handle empty essay gracefully without NaN
-  if (wordCount === 0) {
-    const emptyDim = (name) => ({
-      score: 3.5,
-      name,
-      bandDescriptor: '尚未检测到有效英文正文，请输入或粘贴作文后开始诊断。',
-      summary: '尚未检测到有效英文正文。',
-      feedback: '尚未检测到有效英文正文。',
-      strengths: [],
-      weaknesses: [`当前字数为 0，${normalizedTask === 'task1' ? 'Task 1 至少需 150 词' : 'Task 2 至少需 250 词'}。`],
-      improvements: [`请按标准分段完成至少 ${minWords} 词的英文写作后再运行四维诊断。`]
-    });
-
-    return {
-      taskType: normalizedTask,
-      promptId,
-      scores: { overall: 3.5, tr: 3.5, cc: 3.5, lr: 3.5, gra: 3.5 },
-      metrics: {
-        wordCount: 0,
-        minWords,
-        sentenceCount: 0,
-        paragraphCount: 0,
-        avgSentenceLength: 0,
-        sentenceLengthStdDev: 0,
-        lexicalDiversity: 0,
-        academicWordCount: 0,
-        academicRatioPercent: 0,
-        academicWordsFound: [],
-        discourseMarkersFound: [],
-        grammarStructuresFound: [],
-        grammarStructuresMissing: [
-          '让步/条件状语从句 (Subordinate Clauses)',
-          '定语/名词性从句 (Relative & Nominal Clauses)',
-          '非谓语分词结构 (Non-finite Participles)',
-          '学术被动语态 (Passive Voice)',
-          '倒装与强调句型 (Inversion & Cleft Sentences)',
-          '虚拟语气与学术情态对冲 (Modals & Subjunctive Hedging)'
-        ]
-      },
-      dimensions: {
-        tr: emptyDim(normalizedTask === 'task1' ? 'Task Achievement (TA 任务完成度)' : 'Task Response (TR 任务回应度)'),
-        cc: emptyDim('Coherence & Cohesion (CC 连贯与衔接)'),
-        lr: emptyDim('Lexical Resource (LR 词汇资源)'),
-        gra: emptyDim('Grammatical Range & Accuracy (GRA 语法广度与准确度)')
-      },
-      upgradeSuggestions: [],
-      accuracyWarnings: [],
-      repeatedWords: [],
-      nextStepActionPlan: [
-        `先完成至少 ${minWords} 词的完整文章（推荐黄金字数区间：${idealMinWords}–${idealMaxWords} 词）。`
-      ]
-    };
-  }
 
   // Sentence length mean & standard deviation
   const sentenceWordCounts = sentences.map(s => extractWords(s).length).filter(n => n > 0);
@@ -782,10 +1017,7 @@ function analyzeWriting({
   const awlSet = buildAwlSet(awlWords);
   const lowerWords = words.map(w => w.toLowerCase().replace(/['’]/g, "'"));
   const uniqueWordSet = new Set(lowerWords);
-  const lexicalDiversity = Math.round((uniqueWordSet.size / wordCount) * 100) / 100;
-  // Guiraud / CTTR index avoids penalizing 300-word essays relative to 120-word essays
-  const guiraudIndex = uniqueWordSet.size / Math.sqrt(wordCount);
-
+  const lexicalDiversity = wordCount ? Math.round((uniqueWordSet.size / wordCount) * 100) / 100 : 0;
   const academicFoundSet = new Set();
   let academicTokenOccurrences = 0;
   const contentFreqMap = new Map();
@@ -805,16 +1037,16 @@ function analyzeWriting({
 
   const academicWordsFound = Array.from(academicFoundSet).sort();
   const academicWordCount = academicWordsFound.length;
-  const academicRatioPercent = Math.round((academicTokenOccurrences / wordCount) * 1000) / 10;
+  const academicRatioPercent = wordCount ? Math.round((academicTokenOccurrences / wordCount) * 1000) / 10 : 0;
 
   // Repeated words (>4 letters, >5 times)
   const repeatedWords = Array.from(contentFreqMap.entries())
     .filter(([, count]) => count > 5)
-    .sort((a, b) => b[1] - a[1])
+    .sort((a, b) => b[1] - a[1]).slice(0, 10)
     .map(([word, count]) => ({
       word,
       count,
-      suggestion: `高频词 "${word}" 重复出现了 ${count} 次，建议查阅【同义替换库】用同义词或上义词/代词（this phenomenon / the aforementioned issue）交替替换。`
+      suggestion: `“${word}”出现了 ${count} 次。术语可以重复，先看相邻句子是否在重复同一个意思。`
     }));
 
   // Chinglish & low-band upgrade scanning (non-overlapping exact spans)
@@ -834,7 +1066,7 @@ function analyzeWriting({
     }
 
     let match;
-    while ((match = regex.exec(rawText)) !== null) {
+    while (upgradeSuggestions.length < 40 && (match = regex.exec(rawText)) !== null) {
       if (match[0].length === 0) {
         regex.lastIndex += 1;
         continue;
@@ -850,7 +1082,7 @@ function analyzeWriting({
           length: match[0].length,
           ruleLowBand: rule.lowBand,
           replacements: rule.replacements,
-          explanation: rule.explanation,
+          explanation: '结合原句核对含义、搭配与语法。下列选项只供改写练习，原表达也可能合适。',
           category: rule.category
         });
       }
@@ -860,21 +1092,11 @@ function analyzeWriting({
 
   // Discourse markers & mechanical linker spam detection
   const textLower = trimmedText.toLowerCase();
-  const discourseMarkersByCategory = {};
   const discourseMarkersSet = new Set();
-  let activeDiscourseCategoryCount = 0;
-
-  for (const [cat, markers] of Object.entries(DISCOURSE_CATEGORIES)) {
-    discourseMarkersByCategory[cat] = [];
+  for (const markers of Object.values(DISCOURSE_CATEGORIES)) {
     for (const marker of markers) {
-      const mRegex = new RegExp(`\\b${escapeRegex(marker).replace(/\s+/g, '\\s+')}\\b`, 'i');
-      if (mRegex.test(textLower)) {
-        discourseMarkersByCategory[cat].push(marker);
-        discourseMarkersSet.add(marker);
-      }
-    }
-    if (discourseMarkersByCategory[cat].length > 0) {
-      activeDiscourseCategoryCount += 1;
+      const markerPattern = new RegExp('\\b' + escapeRegex(marker).replace(/\s+/g, '\\s+') + '\\b', 'i');
+      if (markerPattern.test(textLower)) discourseMarkersSet.add(marker);
     }
   }
   const discourseMarkersFound = Array.from(discourseMarkersSet);
@@ -899,9 +1121,7 @@ function analyzeWriting({
     (sentenceCount >= 6 && mechanicalSentenceStarts / sentenceCount > 0.55);
 
   // Paragraph balance checks
-  const paraSentenceCounts = paragraphs.map(p => splitSentences(p).length);
   const paraWordCounts = paragraphs.map(p => extractWords(p).length);
-  const hasSingleSentencePara = paragraphCount > 1 && paraSentenceCounts.some(c => c <= 1);
   const hasMonolithicWall = (paragraphCount === 1 && wordCount >= 110) || paraWordCounts.some(w => w > 165);
 
   // Grammar structures detection (6 advanced Band 8 categories)
@@ -949,7 +1169,7 @@ function analyzeWriting({
       severity: 'medium',
       matchedText: lowercaseStartSentences[0].slice(0, 38),
       message: `检测到 ${lowercaseStartSentences.length} 处句首字母未大写（如 "${lowercaseStartSentences[0].slice(0, 32)}..."）。`,
-      suggestion: '正式英文写作每句句首首字母必须大写，考场机考细节失分非常可惜。'
+      suggestion: '核对分句位置，把句首的首字母大写。'
     });
   }
 
@@ -969,14 +1189,14 @@ function analyzeWriting({
   const existentialMatch = trimmedText.match(
     /\bthere\s+(?:is|are|was|were|have|has)\s+(?:many|a\s+lot\s+of|lots\s+of|some|more\s+and\s+more|numerous|countless|a\s+number\s+of)?\s*(?:people|students|citizens|individuals|children|workers|experts|companies|countries|parents|teenagers)\s+(?:think|believe|argue|say|claim|hold|want|prefer|choose|use|like|agree|disagree|support|oppose|know|feel|live|work|spend|suffer)\b/i
   );
-  const thereHaveMatch = trimmedText.match(/\bthere\s+(?:have|has)\s+(?!been\b)[a-z]+/i);
+  const thereHaveMatch = trimmedText.match(/\bthere\s+(?:have|has)\s+(?:a|an|many|some|several|the)\b/i);
   if (existentialMatch) {
     accuracyWarnings.push({
       type: 'chinglish_existential',
       severity: 'high',
       matchedText: existentialMatch[0],
       message: `典型汉式存现句双谓语错误："${existentialMatch[0]}"（一个简单句内出现了 be 动词和实义动词两个谓语）。`,
-      suggestion: '必须在名词后加关系代词 who 构成定语从句，或直接删除 There are 改为主谓结构（如 Numerous citizens contend that...）。'
+      suggestion: '若意思是“许多人认为”，可删除 There are，直接写 Many people think… 或在 people 后补 who。'
     });
   } else if (thereHaveMatch) {
     accuracyWarnings.push({
@@ -997,9 +1217,9 @@ function analyzeWriting({
     accuracyWarnings.push({
       type: 'informal_contraction',
       severity: 'medium',
-      matchedText: uniqueContractions.join(', '),
-      message: `检测到非正式口语缩略形式（${uniqueContractions.join(', ')}，共 ${contractionMatches.length} 处），违反雅思学术写作正式语域规范。`,
-      suggestion: '学术写作（Task 1 & Academic Task 2）严禁使用缩略形式，请全部展开为 do not / cannot / will not / it is。'
+      matchedText: contractionMatches[0],
+      message: `检测到非正式口语缩略形式（${uniqueContractions.join(', ')}，共 ${contractionMatches.length} 处），请检查语体。`,
+      suggestion: '需要正式语气时，可按上下文展开缩写，如 do not、cannot 或 will not。'
     });
   }
 
@@ -1010,8 +1230,8 @@ function analyzeWriting({
       type: 'double_conjunction',
       severity: 'high',
       matchedText: doubleConjMatch[0],
-      message: '母语负迁移高频语法红线：英文中 Although 与 but、Because 与 so 绝不能在同一个句子里连用！',
-      suggestion: '保留从属连词 Although（删除 but），或改用 Admittedly, ...; nevertheless, ... 分句结构。'
+      message: '检查两个连词是否在同一层重复表达让步或因果。',
+      suggestion: '若两词连接同一对分句，保留 although 并删除 but，或保留 because 并删除 so。'
     });
   }
 
@@ -1021,7 +1241,7 @@ function analyzeWriting({
       type: 'uncountable_plural',
       severity: 'high',
       matchedText: uncountableMatch[0],
-      message: `不可数名词误加复数词尾："${uncountableMatch[0]}" 是雅思语法考官最敏感的基础扣分点之一！`,
+      message: `请检查 “${uncountableMatch[0]}” 在这里是否为不可数名词。`,
       suggestion: `请去掉词尾 -s（使用 ${uncountableMatch[0].toLowerCase().replace(/s$/, '')}），如需表达数量可用 a wealth of / pieces of。`
     });
   }
@@ -1033,433 +1253,74 @@ function analyzeWriting({
       severity: 'medium',
       matchedText: despiteOfMatch[0],
       message: '介词混用错误：despite 本身就是介词，后面绝不能加 of（in spite of 才加 of）。',
-      suggestion: '改为 despite (+ 名词/动名词) 或 notwithstanding。'
+      suggestion: '删除 of，保留 despite 和后面的名词或动名词。'
     });
   }
 
-  // ============================================================================
-  // 4D IELTS Rubric Scoring Engine (TR/TA, CC, LR, GRA)
-  // ============================================================================
-
-  const trStrengths = [];
-  const trWeaknesses = [];
-  const trSuggestions = [];
-
-  const ccStrengths = [];
-  const ccWeaknesses = [];
-  const ccSuggestions = [];
-
-  const lrStrengths = [];
-  const lrWeaknesses = [];
-  const lrSuggestions = [];
-
-  const graStrengths = [];
-  const graWeaknesses = [];
-  const graSuggestions = [];
-
-  // ---- 1. TR / TA Scoring ----
-  let trRaw = 6.0;
-
-  if (wordCount >= idealMinWords && wordCount <= idealMaxWords + 45) {
-    trRaw += 0.75;
-    trStrengths.push(`字数达标且处于黄金展开区间（${wordCount} 词，最低要求 ${minWords} 词），论证篇幅充实。`);
-  } else if (wordCount >= minWords) {
-    trRaw += 0.45;
-    trStrengths.push(`字数已达到官方最低线（${wordCount}/${minWords} 词）。`);
-    if (wordCount < idealMinWords) {
-      trSuggestions.push(`建议将篇幅进一步扩充至 ${idealMinWords}–${idealMaxWords} 词，为主体段补充更具体的因果机制或实证细节。`);
-    }
-  } else {
-    const ratio = wordCount / minWords;
-    if (ratio < 0.45) {
-      trRaw -= 2.2;
-    } else if (ratio < 0.75) {
-      trRaw -= 1.4;
-    } else {
-      trRaw -= 0.75;
-    }
-    trWeaknesses.push(`字数未达标（当前 ${wordCount} 词，官方硬性底线 ${minWords} 词），在真实考场将触发 TR/TA 降档扣分。`);
-    trSuggestions.push(`还需至少补充 ${minWords - wordCount} 词；在主体段运用“中心句 → 因果原理解释 → 具象案例 → 回扣结果”四步法扩展。`);
+  const localChecks = [
+    ['agreement', /\b(?:people|children|workers|students)\s+(?:is|has|does)\b/i,
+      '检查复数主语后的动词。', '若这里的主语是复数，分别用 are、have 或 do。'],
+    ['agree', /\b(?:i am|we are|they are)\s+agree\b/i,
+      'agree 自身是动词。', '删除前面的 be 动词，例如 I agree with this view.'],
+    ['modal', /\b(?:can|could|should|must|will|would)\s+to\s+[a-z]+\b/i,
+      '检查情态动词后是否多了 to。', '通常直接接动词原形，例如 Workers can learn new skills.']
+  ];
+  for (const [type, pattern, message, suggestion] of localChecks) {
+    const found = rawText.match(pattern);
+    if (found) accuracyWarnings.push({ type, severity: 'high', matchedText: found[0], message, suggestion });
   }
 
-  if (normalizedTask === 'task1') {
-    const hasOverview = /\b(?:overall|in general|generally speaking|it is (?:clear|evident|apparent|noticeable) that|at first glance|a glance at|main trend|most striking feature)\b/i.test(trimmedText);
-    const trendMarkers = trimmedText.match(
-      /\b(?:outstripped|surpassed|plateaued|accounted for|respectively|fluctuated|peaked|plummeted|soared|witnessed|experienced|remained stable|by contrast|in comparison|compared with|proportion|percentage|twofold|threefold|upward|downward|exceeded)\b/gi
-    ) || [];
-    const hasDataFigures = /\b(?:\d+(?:\.\d+)?%?|one-(?:third|quarter|fifth)|half|majority|minority|double|triple)\b/i.test(trimmedText);
-
-    if (paragraphCount >= 3 && paragraphCount <= 4) {
-      trRaw += 0.5;
-      trStrengths.push(`图表作文段落架构标准（${paragraphCount} 段式：改写引入 + 总体趋势 Overview + 核心特征分组对比）。`);
-    } else {
-      trRaw -= 0.4;
-      trWeaknesses.push(`当前分为 ${paragraphCount} 段，Task 1 标准高分结构通常为 3–4 段。`);
-      trSuggestions.push('推荐采用 4 段式架构：第 1 段改写题目，第 2 段独立写 Overall 宏观概述，第 3–4 段按极值/趋势分组对比数据。');
-    }
-
-    if (hasOverview) {
-      trRaw += 0.75;
-      trStrengths.push('明确检测到宏观概述段信号词（Overview / Overall），跨过 Task 1 冲击 7.0+ 的首要分水岭！');
-    } else {
-      trRaw = Math.min(trRaw, 5.8); // Official rubric: without clear overview, TA cannot exceed Band 5-6
-      trWeaknesses.push('未检测到明确的宏观趋势概述信号（如 Overall, / It is evident that...）——雅思官方评分标准规定无 Overview 难以突破 6.0 分！');
-      trSuggestions.push('务必在第二段开头用 "Overall, it is immediately apparent that..." 概括 2 个最显著的全局极值或升降趋势（且不要在概述段堆砌琐碎数字）。');
-    }
-
-    const uniqueTrendMarkers = new Set(trendMarkers.map(m => m.toLowerCase())).size;
-    if (uniqueTrendMarkers >= 4) {
-      trRaw += 0.65;
-      trStrengths.push(`熟练使用了 ${uniqueTrendMarkers} 种高阶图表趋势与对比表达（如 ${Array.from(new Set(trendMarkers.map(m => m.toLowerCase()))).slice(0, 4).join(', ')}）。`);
-    } else if (uniqueTrendMarkers >= 2) {
-      trRaw += 0.25;
-      trSuggestions.push('可引入更精准的数据对比动词，如 outstripped（超越）、plateaued at（在……企稳）、accounted for ... respectively（分别占比）。');
-    } else {
-      trRaw -= 0.3;
-      trWeaknesses.push('缺少横向对比与动态极值描写词伙，容易流于流水账式报数字。');
-      trSuggestions.push('切忌逐年罗列数字，重点使用 surpassed / plummeted / by contrast 提炼组间差距与拐点。');
-    }
-
-    if (hasDataFigures) {
-      trRaw += 0.25;
-    } else {
-      trRaw -= 0.35;
-      trWeaknesses.push('正文中几乎未引用具体数据/百分比支撑特征描述（Task 1 必须有关键极值数据佐证）。');
-    }
-  } else {
-    // Task 2 evaluation
-    const hasThesisSignal = /\b(?:i contend|i firmly believe|i argue|this essay argues|this essay will|it is my contention|i concur|outweigh|should be prioritized|both perspectives|from my standpoint|i maintain that|to a large extent)\b/i.test(trimmedText);
-    const hasConcession = /\b(?:albeit|admittedly|granted that|granted,|while it is true that|although|even though|despite the fact that|conceding that|undeniably)\b/i.test(trimmedText);
-    const hasRebuttal = /\b(?:nevertheless|nonetheless|notwithstanding|however|yet|this argument overlooks|fails to consider)\b/i.test(trimmedText);
-    const hasConclusion = /\b(?:in conclusion|to conclude|ultimately|on balance|taking everything into account|to sum up|in final analysis)\b/i.test(trimmedText);
-    const hasEvidence = /\b(?:for instance|for example|a case in point|empirically|specifically|such as|illustrated by)\b/i.test(trimmedText);
-
-    if (paragraphCount >= 4 && paragraphCount <= 5) {
-      trRaw += 0.55;
-      trStrengths.push(`议论文采用标准 ${paragraphCount} 段式结构（引言亮明立场 + 主体深化与让步反驳 + 结论升华）。`);
-    } else if (paragraphCount === 3 && wordCount >= minWords) {
-      trRaw += 0.1;
-      trSuggestions.push('当前为 3 段式，建议拆分为 4 段式（引言 + 主体段1 + 主体段2/让步反驳段 + 结论），逻辑层次更清晰。');
-    } else {
-      trRaw -= 0.5;
-      trWeaknesses.push(`段落结构异常（当前 ${paragraphCount} 段），不符合学术议论文 4–5 段黄金布局。`);
-      trSuggestions.push('严格执行 4 段式布局：引言段（背景改写+明确立场，45词）+ 两个核心主体段（各95-110词）+ 结论段（重申核心观点，40词）。');
-    }
-
-    if (hasThesisSignal) {
-      trRaw += 0.4;
-      trStrengths.push('立场声明清晰明确，回应了议论文对作者核心观点（Clear Position）的要求。');
-    } else {
-      trSuggestions.push('在首段末尾建议使用 "I contend that..." 或 "While..., I maintain that..." 一针见血亮明全文核心立场。');
-    }
-
-    if (hasConcession && hasRebuttal) {
-      trRaw += 0.65;
-      trStrengths.push('具备成熟的“让步—反驳”（Concession & Rebuttal）辩证论证闭环，极具 Band 8.0 批判性思维深度！');
-    } else if (hasConcession || hasRebuttal) {
-      trRaw += 0.25;
-      trSuggestions.push('已具备初步转折意识；如能构建完整的 "Admittedly, [对方合理处]... Nevertheless, [釜底抽薪反驳]..." 让步段，TR 分数将稳步迈向 7.5–8.0。');
-    } else {
-      trWeaknesses.push('论证偏单向线性输出，缺乏对反方观点的审视与让步反驳（容易显得论证不够严密周全）。');
-      trSuggestions.push('冲击写作 7.5+ 必备技巧：加入让步反驳逻辑（Granted that..., such a perspective overlooks the long-term ramifications...）。');
-    }
-
-    if (hasConclusion) {
-      trRaw += 0.25;
-    } else {
-      trRaw -= 0.35;
-      trWeaknesses.push('未检测到明确的结论段收束信号（如 In conclusion, / On balance,）。');
-      trSuggestions.push('尾段务必以 In conclusion, 或 On balance, 开启，用同义改写重申核心立场，切勿引入全新分论点。');
-    }
-
-    if (hasEvidence) {
-      trRaw += 0.25;
-      trStrengths.push('主体段包含具象例证或细节支撑，避免了空洞喊口号。');
-    } else {
-      trSuggestions.push('主体段论证偏抽象说理，建议用 For instance, 或 A case in point is... 补充一个具体的社会/科技/政策实例。');
-    }
+  for (const warning of accuracyWarnings) {
+    warning.rewrite = suggestRepair(warning, locate(rawText, warning.matchedText));
   }
 
-  // Cap TR realistically if severely under-length
-  if (wordCount < minWords * 0.6) {
-    trRaw = Math.min(trRaw, 5.0);
-  } else if (wordCount < minWords) {
-    trRaw = Math.min(trRaw, 6.5);
+  const assessment = reviewDraft({
+    writingStudio, task: normalizedTask, promptId, rawText, sentences, wordCount, minWords,
+    lexicalDiversity, academicRatioPercent, accuracyWarnings, hasMechanicalLinkerSpam, hasMonolithicWall
+  });
+  const { checks, issues, ceiling } = assessment;
+  const covered = checks.filter(check => check.evidence);
+  const missing = checks.filter(check => !check.evidence);
+  const hasRepeat = issues.some(issue => issue.code === 'repeat');
+  const longSentence = sentenceWordCounts.findIndex(n => n > 38);
+  const warningCount = accuracyWarnings.filter(w => w.severity === 'high').length;
+  const capped = n => wordCount ? Math.min(ceiling, roundToHalf(n)) : 0;
+  const tr = capped(5 + covered.length);
+  const cc = capped(8 - Number(hasMonolithicWall) - Number(hasMechanicalLinkerSpam) - Number(hasRepeat));
+  const lr = capped(8 - Number(hasRepeat) - Number(lexicalDiversity < 0.3) - Number(issues.some(i => i.code === 'template')));
+  const gra = capped(8 - warningCount - (accuracyWarnings.length - warningCount) * 0.5 - Number(longSentence >= 0) * 0.5);
+  const overall = wordCount ? roundToHalf((tr + cc + lr + gra) / 4) : 0;
+  const scores = { overall, tr, cc, lr, gra };
+
+  function dimension(score, name, summary, strengths, weaknesses, improvements) {
+    return { score, name, summary, bandDescriptor: summary, feedback: summary, strengths, weaknesses, improvements };
   }
 
-  // ---- 2. CC Scoring ----
-  let ccRaw = 5.8;
-
-  if (activeDiscourseCategoryCount >= 4) {
-    ccRaw += 1.1;
-    ccStrengths.push(`逻辑衔接维度全面，覆盖了 ${activeDiscourseCategoryCount} 大类衔接手段（${discourseMarkersFound.slice(0, 6).join(', ')}）。`);
-  } else if (activeDiscourseCategoryCount >= 2) {
-    ccRaw += 0.55;
-    ccStrengths.push(`使用了 ${discourseMarkersFound.length} 个逻辑过渡标记推进上下文。`);
-  } else {
-    ccRaw -= 0.4;
-    ccWeaknesses.push('句子与段落间缺乏清晰的逻辑推进路标，行文略显断裂。');
-  }
-
-  if (discourseMarkersByCategory.referencing.length > 0) {
-    ccRaw += 0.7;
-    ccStrengths.push(`运用了高阶隐性词汇指代衔接（如 ${discourseMarkersByCategory.referencing.join(', ')}），这是考官区分 7 分与 8 分的核心标志！`);
-  } else {
-    ccSuggestions.push('尝试用“this/such + 抽象概括名词”（如 this trajectory / such a discrepancy / these interventions）替代句首生硬的副词连接词，实现 8 分无缝衔接。');
-  }
-
-  if (hasMechanicalLinkerSpam) {
-    ccRaw -= 0.65;
-    ccWeaknesses.push('检测到【机械连接词堆砌警告】（如 Firstly/Secondly/Thirdly 列表式罗列，或连续多句以 Moreover/Furthermore 开头）！');
-    ccSuggestions.push('官方 8 分 CC 准则要求“衔接不留斧凿痕迹”：删除套路化的 Firstly/Secondly，改用主语指代承接（This predicament is further compounded by...）。');
-  } else if (discourseMarkersFound.length >= 3) {
-    ccRaw += 0.35;
-  }
-
-  if (hasMonolithicWall) {
-    ccRaw -= 0.85;
-    ccWeaknesses.push('存在“大段文字墙”（未分段或单段超过 165 词），严重损害视觉层次与段落中心句聚焦度。');
-    ccSuggestions.push('遵循“一段一核（One Paragraph, One Central Idea）”原则，每段控制在 3–5 句话、80–115 词左右。');
-  } else if (hasSingleSentencePara) {
-    ccRaw -= 0.4;
-    ccWeaknesses.push('检测到“单句成段”现象，雅思学术写作中单句话无法构成完整论证段落。');
-    ccSuggestions.push('每个段落至少应包含“主题句 + 解释/例证拓展”两句以上，避免新闻体单句分段。');
-  } else if (paragraphCount >= 3 && paragraphCount <= 5) {
-    ccRaw += 0.45;
-    ccStrengths.push('各自然段篇幅分配均衡，段落内部推进层次清晰。');
-  }
-
-  if (wordCount < 90) {
-    ccRaw = Math.min(ccRaw, 5.0);
-  }
-
-  // ---- 3. LR Scoring ----
-  let lrRaw = 5.6;
-
-  if (guiraudIndex >= 8.2) {
-    lrRaw += 0.9;
-    lrStrengths.push(`词汇丰富度极佳（去重词占比 ${Math.round(lexicalDiversity * 100)}%，长度归一化多样性指数 ${guiraudIndex.toFixed(1)}），同义替换功底扎实。`);
-  } else if (guiraudIndex >= 6.8) {
-    lrRaw += 0.5;
-    lrStrengths.push(`词汇多样性良好（去重词占比 ${Math.round(lexicalDiversity * 100)}%）。`);
-  } else {
-    lrRaw -= 0.3;
-    lrWeaknesses.push('用词范围偏窄，相同基础词汇反复出现，缺乏跨词性同义改写。');
-  }
-
-  if (academicRatioPercent >= 9.0 && academicWordCount >= 10) {
-    lrRaw += 1.25;
-    lrStrengths.push(`AWL 学术核心词密度达到 ${academicRatioPercent}%（共检出 ${academicWordCount} 个不同高阶学术词：${academicWordsFound.slice(0, 8).join(', ')}），完全契合 Band 8.0 学术语域标准！`);
-  } else if (academicRatioPercent >= 5.5 && academicWordCount >= 5) {
-    lrRaw += 0.7;
-    lrStrengths.push(`成功运用了 ${academicWordCount} 个 AWL 学术词汇（占比 ${academicRatioPercent}%：${academicWordsFound.slice(0, 6).join(', ')}）。`);
-    lrSuggestions.push('距离 8.0 分词汇标准还差临门一脚：可将普通动词（make/cause/stop）精准升级为学术动词（foster/precipitate/curtail），目标将 AWL 占比提升至 9%+。');
-  } else if (academicWordCount >= 2) {
-    lrRaw += 0.15;
-    lrWeaknesses.push(`高阶学术词汇偏少（仅检出 ${academicWordCount} 个，占比 ${academicRatioPercent}%），整体语体偏高中/四级日常英语。`);
-    lrSuggestions.push('建议结合平台 Stage 3《AWL 学术英语 570 核心词库》与《同义替换竞技场》，重点强化高分动宾与形名搭配（Collocations）。');
-  } else {
-    lrRaw -= 0.55;
-    lrWeaknesses.push('几乎未检出 AWL 学术核心词，全文高度依赖基础口语词汇。');
-    lrSuggestions.push('切忌生搬硬套生僻大词，优先从核心学术高频词（如 mitigate, exacerbate, indispensable, conducive, viable）开始替换。');
-  }
-
-  if (upgradeSuggestions.length === 0 && wordCount >= 120) {
-    lrRaw += 0.45;
-    lrStrengths.push('零中式陈词滥调（Chinglish Clichés）！语言纯正地道，无万能模板痕迹。');
-  } else if (upgradeSuggestions.length > 0) {
-    const penalty = Math.min(1.3, upgradeSuggestions.length * 0.25);
-    lrRaw -= penalty;
-    lrWeaknesses.push(`扫描出 ${upgradeSuggestions.length} 处中式直译或高频低幼表达（如 "${upgradeSuggestions.slice(0, 3).map(u => u.matchedText).join('", "')}"）。`);
-    lrSuggestions.push('请对照下方【Chinglish 实时高亮升格清单】，将口语化/模板化表达逐一替换为地道 8 分学术词伙。');
-  }
-
-  if (repeatedWords.length > 0) {
-    lrRaw -= Math.min(0.6, repeatedWords.length * 0.2);
-    lrWeaknesses.push(`核心实词重复过度：${repeatedWords.map(r => `${r.word} (${r.count}次)`).join('、')}。`);
-    lrSuggestions.push('同一核心概念在全文出现超过 3–4 次时，应使用同义升格词、词性转换（名词化）或上义词指代进行替换。');
-  }
-
-  if (wordCount < 80) {
-    lrRaw = Math.min(lrRaw, 5.5);
-  }
-
-  // ---- 4. GRA Scoring ----
-  let graRaw = 5.6;
-
-  const foundGrammarCount = grammarStructuresFound.length;
-  if (foundGrammarCount >= 5) {
-    graRaw += 1.5;
-    graStrengths.push(`高阶句法结构覆盖极广（6 大高分句法家族已掌握 ${foundGrammarCount} 类），长短句与主从复合句驾驭游刃有余！`);
-  } else if (foundGrammarCount >= 3) {
-    graRaw += 0.85;
-    graStrengths.push(`综合运用了 ${foundGrammarCount} 类进阶语法结构（${grammarStructuresFound.join('、')}）。`);
-  } else if (foundGrammarCount >= 1) {
-    graRaw += 0.2;
-    graWeaknesses.push(`高阶句法类型较为单一（仅检出 ${foundGrammarCount}/6 类），简单并列句占比较高。`);
-  } else {
-    graRaw -= 0.6;
-    graWeaknesses.push('全文几乎全为简单句平铺直叙，未检出从句、非谓语或被动语态等学术句法。');
-  }
-
-  if (grammarStructuresMissing.length > 0) {
-    graSuggestions.push(`下一篇练习可有意识融入尚未使用的 8 分句式：${grammarStructuresMissing.slice(0, 2).join('、')}。`);
-  }
-
-  // Sentence length rhythm & variety
-  if (avgSentenceLength >= 16 && avgSentenceLength <= 25 && sentenceLengthStdDev >= 4.5) {
-    graRaw += 0.65;
-    graStrengths.push(`句长节奏感极佳（平均句长 ${avgSentenceLength} 词，标准差 ${sentenceLengthStdDev}），既有严密长难句又有干脆短句强调核心论断。`);
-  } else if (avgSentenceLength >= 13 && avgSentenceLength <= 27) {
-    graRaw += 0.3;
-    if (sentenceLengthStdDev < 3.5 && sentenceCount >= 4) {
-      graSuggestions.push(`当前句子长度过于平均（标准差仅 ${sentenceLengthStdDev}），可在 25 词复合长句后穿插一个 10–12 词的精炼强调短句，提升行文呼吸感。`);
-    }
-  } else if (avgSentenceLength < 13) {
-    graRaw -= 0.4;
-    graWeaknesses.push(`平均句长偏短（仅 ${avgSentenceLength} 词），句子信息密度不足，略显零碎。`);
-    graSuggestions.push('可前往【长难句手术室】练习使用过去分词后置定语、", thereby + V-ing" 结果状语将两个松散短句紧凑合并。');
-  } else {
-    graRaw -= 0.25;
-    graWeaknesses.push(`平均句长过长（${avgSentenceLength} 词），部分超长句存在失控或逗点粘连（Comma Splice）风险。`);
-    graSuggestions.push('单个英文句子一般不宜超过 35 词；超长句请适当拆分，确保主干谓语一目了然。');
-  }
-
-  if (accuracyWarnings.length === 0 && sentenceCount >= 5) {
-    graRaw += 0.5;
-    graStrengths.push('未检出明显的基础句法硬伤、口语缩略或中式存现句失误，书面语规范度高！');
-  } else if (accuracyWarnings.length > 0) {
-    const highCount = accuracyWarnings.filter(w => w.severity === 'high').length;
-    const medCount = accuracyWarnings.length - highCount;
-    graRaw -= Math.min(1.5, highCount * 0.5 + medCount * 0.25);
-    graWeaknesses.push(`检出 ${accuracyWarnings.length} 类语法准确度或学术语域隐患，会直接限制 GRA 突破 7.0 分（详见下方语法纠偏提示）。`);
-  }
-
-  if (wordCount < 80) {
-    graRaw = Math.min(graRaw, 5.5);
-  }
-
-  // Finalize 0.5-step scores
-  const tr = roundToHalf(trRaw);
-  const cc = roundToHalf(ccRaw);
-  const lr = roundToHalf(lrRaw);
-  const gra = roundToHalf(graRaw);
-  const overall = roundToHalf((tr + cc + lr + gra) / 4);
-
-  // Build prioritized Next-Step Action Plan (3-5 concrete steps)
-  const nextStepActionPlan = [];
-  if (wordCount < minWords) {
-    nextStepActionPlan.push(
-      `【字数急救】优先补足 ${minWords - wordCount} 词以跨过官方最低字数红线（目标黄金字数：${idealMinWords}–${idealMaxWords} 词）。`
-    );
-  }
-  if (normalizedTask === 'task1' && trWeaknesses.some(w => w.includes('Overview'))) {
-    nextStepActionPlan.push(
-      '【TA 核心提分】立刻在第二段补写 "Overall, it is clear that..." 宏观趋势概述段，这是图表作文冲 7+ 的硬门票。'
-    );
-  }
-  if (normalizedTask === 'task2' && trWeaknesses.some(w => w.includes('让步'))) {
-    nextStepActionPlan.push(
-      '【TR 思辨升级】在主体段加入 "Admittedly, ...; nevertheless, ..." 让步反驳闭环，展现 8 分全面辩证思维。'
-    );
-  }
-  if (upgradeSuggestions.length > 0) {
-    nextStepActionPlan.push(
-      `【LR 去模板化】替换文中 ${upgradeSuggestions.length} 处中式低分词伙（重点替换：${upgradeSuggestions.slice(0, 3).map(u => `"${u.matchedText}"`).join('、')}）。`
-    );
-  }
-  if (accuracyWarnings.length > 0) {
-    nextStepActionPlan.push(
-      `【GRA 零失误清扫】修正 ${accuracyWarnings.length} 处语法/语域红线（${accuracyWarnings[0].message}）。`
-    );
-  }
-  if (hasMechanicalLinkerSpam || discourseMarkersByCategory.referencing.length === 0) {
-    nextStepActionPlan.push(
-      '【CC 隐性衔接】减少句首机械连接词（Firstly/Moreover），改用 "this trajectory / such measures" 指代前文核心概念。'
-    );
-  }
-  if (academicRatioPercent < 8.0) {
-    nextStepActionPlan.push(
-      `【LR 学术词增密】当前 AWL 学术词占比 ${academicRatioPercent}%，目标提升至 9%–12%（用 mitigate/exacerbate/indispensable 替换基础词）。`
-    );
-  }
-  if (grammarStructuresMissing.length > 0 && nextStepActionPlan.length < 5) {
-    nextStepActionPlan.push(
-      `【GRA 句式破局】尝试将其中 1–2 个普通句子改写为：${grammarStructuresMissing[0]}。`
-    );
-  }
+  const dimensions = {
+    tr: dimension(tr, normalizedTask === 'task1' ? 'TA · 任务完成' : 'TR · 任务回应',
+      checks.length ? '找到 ' + covered.length + ' / ' + checks.length + ' 组题目线索' : '请对照原题自查',
+      covered.map(c => '有相关词语 · ' + c.title), missing.map(c => '待核对 · ' + c.title),
+      missing.length ? missing.map(c => c.action) : [normalizedTask === 'task1' ? '检查概述有没有提炼最明显的特征。' : '确认每个观点都有解释或具体的例子支撑。']),
+    cc: dimension(cc, 'CC · 连贯与衔接', paragraphCount + ' 段，共 ' + sentenceCount + ' 句',
+      [], issues.filter(i => ['repeat', 'paragraph', 'template'].includes(i.code)).map(i => i.note),
+      ['只读每段第一句，能串起思路吗？再把 this 或 it 换回所指的名词，检查是否有歧义。']),
+    lr: dimension(lr, 'LR · 词汇运用', '不同词形 ' + uniqueWordSet.size + ' 种，学术词表命中 ' + academicWordCount + ' 种',
+      [], repeatedWords.slice(0, 3).map(r => r.suggestion),
+      ['找一个意思宽泛的动词，试着换成能说明具体动作的词。确认主语和宾语仍然合适。']),
+    gra: dimension(gra, 'GRA · 语法与句式', '发现 ' + accuracyWarnings.length + ' 类待核对的形式',
+      [], longSentence >= 0 ? ['第 ' + (longSentence + 1) + ' 句约 ' + sentenceWordCounts[longSentence] + ' 词，请先找出主语和谓语。'] : [],
+      ['把每句主语和谓语单独读一遍，再检查单复数和时态。没有提示也可能有错误。'])
+  };
 
   return {
-    taskType: normalizedTask,
-    promptId,
-    scores: {
-      overall,
-      tr,
-      cc,
-      lr,
-      gra
-    },
+    taskType: normalizedTask, promptId, scores, assessment,
     metrics: {
-      wordCount,
-      minWords,
-      sentenceCount,
-      paragraphCount,
-      avgSentenceLength,
-      sentenceLengthStdDev,
-      lexicalDiversity,
-      academicWordCount,
-      academicRatioPercent,
-      academicWordsFound,
-      discourseMarkersFound,
-      grammarStructuresFound,
-      grammarStructuresMissing
+      wordCount, minWords, sentenceCount, paragraphCount, avgSentenceLength, sentenceLengthStdDev,
+      lexicalDiversity, academicWordCount, academicRatioPercent, academicWordsFound, discourseMarkersFound,
+      grammarStructuresFound, grammarStructuresMissing
     },
-    dimensions: {
-      tr: {
-        score: tr,
-        name: normalizedTask === 'task1' ? 'Task Achievement (TA 任务完成度)' : 'Task Response (TR 任务回应度)',
-        bandDescriptor: getBandDescriptor('tr', tr),
-        summary: getBandDescriptor('tr', tr),
-        feedback: getBandDescriptor('tr', tr),
-        strengths: trStrengths,
-        weaknesses: trWeaknesses,
-        improvements: trSuggestions
-      },
-      cc: {
-        score: cc,
-        name: 'Coherence & Cohesion (CC 连贯与衔接)',
-        bandDescriptor: getBandDescriptor('cc', cc),
-        summary: getBandDescriptor('cc', cc),
-        feedback: getBandDescriptor('cc', cc),
-        strengths: ccStrengths,
-        weaknesses: ccWeaknesses,
-        improvements: ccSuggestions
-      },
-      lr: {
-        score: lr,
-        name: 'Lexical Resource (LR 词汇资源)',
-        bandDescriptor: getBandDescriptor('lr', lr),
-        summary: getBandDescriptor('lr', lr),
-        feedback: getBandDescriptor('lr', lr),
-        strengths: lrStrengths,
-        weaknesses: lrWeaknesses,
-        improvements: lrSuggestions
-      },
-      gra: {
-        score: gra,
-        name: 'Grammatical Range & Accuracy (GRA 语法广度与准确度)',
-        bandDescriptor: getBandDescriptor('gra', gra),
-        summary: getBandDescriptor('gra', gra),
-        feedback: getBandDescriptor('gra', gra),
-        strengths: graStrengths,
-        weaknesses: graWeaknesses,
-        improvements: graSuggestions
-      }
-    },
-    upgradeSuggestions,
-    accuracyWarnings,
-    repeatedWords,
-    nextStepActionPlan: nextStepActionPlan.slice(0, 5)
+    dimensions, upgradeSuggestions, accuracyWarnings, repeatedWords,
+    nextStepActionPlan: issues.slice(0, 5).map(i => i.action)
   };
 }
 
