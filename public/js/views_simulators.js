@@ -856,6 +856,46 @@
     container.querySelector('button').onclick = () => App.navigate('dashboard');
   }
 
+  function deviceNarrationAvailable() {
+    return Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  }
+
+  function recordedNarrationAvailable(unit) {
+    return Boolean(window.Audio && typeof window.recordedSequence === 'function' &&
+      unit.transcript?.length && unit.transcript.every(turn => turn.audio));
+  }
+
+  function preferBuiltIn() {
+    if (!deviceNarrationAvailable()) return true;
+    // Browser voice lists can load late. Prefer a bundled unit, but leave device speech selectable.
+    try {
+      const voices = window.speechSynthesis.getVoices?.();
+      return Array.isArray(voices) && !voices.some(v => /^en(?:[-_]|$)/i.test(v.lang));
+    } catch (_) {
+      return true;
+    }
+  }
+
+  function narrationLinks(model, state) {
+    if (model.reading || state.submitted || state.assisted) return '';
+    const { unit, units, review } = model;
+    const choices = units.filter(recordedNarrationAvailable);
+    if (!choices.length || (review && (deviceNarrationAvailable() || choices.includes(unit)))) return '';
+    return `<nav class="rx-narrations no-lookup" aria-label="内置配音单元">
+      <div>
+        <strong>直接练内置配音</strong>
+        <p class="text-xs text-secondary">${deviceNarrationAvailable()
+          ? '英式英语 · 无需系统语音' : '设备朗读不可用，下面的单元仍可播放。'}</p>
+      </div>
+      <div class="rx-narration-links">
+        ${choices.map(u => `<button type="button" class="btn btn-sm ${unit === u ? 'btn-primary' : 'btn-secondary'}"
+          ${unit === u ? 'data-rx-current-audio' : `data-rx-unit="${esc(u.id)}"`} data-rx-audio="${esc(u.id)}">
+          Part ${u.part} · ${esc(u.title.split(' (')[0])}
+        </button>`).join('')}
+      </div>
+    </nav>`;
+  }
+
   async function startReceptive(container, params, skill) {
     const reading = skill === 'reading';
     let disposed = false;
@@ -875,7 +915,9 @@
       return;
     }
     const unitId = params.unitId || params.id;
-    const unit = units.find(u => u.id === unitId) || (!params.reviewId && units[0]);
+    const defaultAudio = !reading && !unitId && !params.reviewId && preferBuiltIn()
+      ? units.find(recordedNarrationAvailable) : null;
+    const unit = units.find(u => u.id === unitId) || defaultAudio || (!params.reviewId && units[0]);
     const questions = unit?.questions?.filter(q => !params.reviewId || q.id === params.reviewId);
     if (!questions?.length) return missingReview(container);
 
@@ -1020,9 +1062,10 @@
     const title = reading ? '学术阅读' : '听力训练';
     const subtitle = reading
       ? '先读题，标出原文依据。提交后对照定位句和同义改写。'
-      : unit.transcript?.every(t => t.audio)
+      : recordedNarrationAvailable(unit)
         ? '先盲听，再对照原文。本单元附带 AI 合成的英式英语配音，可逐段重播。'
-        : '先盲听，再对照原文。语音由浏览器合成，实际音色取决于设备。';
+        : deviceNarrationAvailable() ? '先盲听，提交后可听写和跟读。本单元由设备朗读。'
+        : '本单元需要设备朗读。可选择内置配音单元，也可使用文字精读。';
     const unitLabel = (u, i) => u.setTitle
       ? `${esc(u.setTitle)} · 第 ${u.setPart} ${reading ? '篇' : '部分'}`
       : reading ? `Passage ${i + 1}` : `Part ${u.part} · 第 ${i + 1} 套`;
@@ -1038,7 +1081,7 @@
       ${review
         ? '<button class="btn btn-secondary btn-sm" type="button" data-rx-home>返回首页</button>'
         : `<button class="btn btn-secondary btn-sm" type="button" id="${reading ? 'cd-toggle-cards-btn' : 'ls-toggle-selector'}" data-rx-picker aria-expanded="false">切换${reading ? '篇目' : '单元'} · ${units.length}</button>`}
-    </div>` + seriesNavigation(model) + (review ? '' : `
+    </div>` + narrationLinks(model, state) + seriesNavigation(model) + (review ? '' : `
       <div class="sim-selector-grid mb-md no-lookup rx-picker" hidden>
         ${units.map((u, i) => {
           const count = unitCount(model, u);
@@ -1145,6 +1188,8 @@
       evidence = `<div class="flex flex-wrap gap-xs">
           <button type="button" class="btn btn-primary btn-sm" data-ls-evidence="${esc(q.id)}">重听第 ${range} 段</button>
           <button type="button" class="btn btn-secondary btn-sm" data-ls-locate="${esc(q.id)}">对照原文</button>
+          ${!state.assisted && (recordedNarrationAvailable(model.unit) || deviceNarrationAvailable())
+            ? `<button type="button" class="btn btn-secondary btn-sm" data-ls-train="${esc(q.id)}">听写关键段</button>` : ''}
         </div>
         <p class="text-sm"><strong>易错点</strong>　${esc(q.trapNote)}</p>`;
     }
@@ -1491,6 +1536,47 @@
     reset();
   }
 
+  function listeningTokens(text) {
+    return Array.from(text.matchAll(/[\p{L}\d]+(?:['’][\p{L}\d]+)*/gu), match => ({
+      key: gapText(match[0]), start: match.index, end: match.index + match[0].length, matched: false
+    }));
+  }
+
+  // Align in spoken order. Missing one word should not make the rest of the sentence look wrong.
+  function compareDictation(reference, attempt) {
+    const original = listeningTokens(reference);
+    const typed = listeningTokens(attempt);
+    const common = Array.from({ length: original.length + 1 }, () => new Uint16Array(typed.length + 1));
+    for (let i = original.length - 1; i >= 0; i--) {
+      for (let j = typed.length - 1; j >= 0; j--) {
+        common[i][j] = original[i].key === typed[j].key
+          ? 1 + common[i + 1][j + 1]
+          : Math.max(common[i + 1][j], common[i][j + 1]);
+      }
+    }
+    for (let i = 0, j = 0; i < original.length && j < typed.length;) {
+      if (original[i].key === typed[j].key) {
+        original[i++].matched = true;
+        typed[j++].matched = true;
+      } else if (common[i + 1][j] >= common[i][j + 1]) i++;
+      else j++;
+    }
+    function marked(text, tokens) {
+      let from = 0, html = '';
+      for (const token of tokens) {
+        if (token.matched) continue;
+        html += esc(text.slice(from, token.start)) + '<mark>' + esc(text.slice(token.start, token.end)) + '</mark>';
+        from = token.end;
+      }
+      return html + esc(text.slice(from));
+    }
+    return {
+      original: marked(reference, original),
+      typed: marked(attempt, typed),
+      aligned: common[0][0] === original.length && common[0][0] === typed.length
+    };
+  }
+
   /* 3. Listening and question-level evidence replay */
   function setupListening(container, model) {
     const { unit, review, questions, number } = model;
@@ -1499,15 +1585,31 @@
     const first = review ? questions[0].evidenceTurns[0] : 1;
     const last = review ? questions[0].evidenceTurns.at(-1) : transcript.length;
     const byId = id => document.getElementById(id);
-    const hasDeviceVoice = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
-    const hasRecording = Boolean(window.Audio && window.recordedSequence && transcript.every(t => t.audio));
+    const hasDeviceVoice = deviceNarrationAvailable();
+    const hasRecording = recordedNarrationAvailable(unit);
     let useRecording = hasRecording;
     const speechAvailable = hasRecording || hasDeviceVoice;
     let state;
     let controller;
     let rate = 1;
 
+    let runId = 0;
+    // Keep original turn numbers throughout. Post-submit playback can contain gaps.
+    const wholeUnit = transcript.map((_, i) => i + 1);
+    const missed = q => !checkQuestionAnswer(q, state.answers[q.id]);
+    const anchor = q => q.evidenceTurns.find(n => transcript[n - 1].en.includes(q.evidenceQuote)) || q.evidenceTurns[0];
+    const isLimited = () => review || (state.submitted && !state.assisted && model.questions.length < unit.questions.length);
+
+    function availableTurns() {
+      const practice = state.practice;
+      if (!isLimited() && (!practice.open || practice.scope === 'all')) return wholeUnit;
+      const selected = practice.open && practice.scope === 'errors' ? model.questions.filter(missed) : model.questions;
+      const related = new Set(selected.flatMap(q => q.evidenceTurns));
+      return wholeUnit.filter(n => related.has(n));
+    }
+
     function stop() {
+      runId++;
       if (controller) controller.stop();
       controller = null;
       App.stopSpeaking();
@@ -1520,7 +1622,8 @@
       stop();
       state = Object.assign(newAttempt(model, state), {
         layout: 'exam', current: first, playing: 'stopped', ended: false, focus: null,
-        showEn: true, showZh: false, showSignal: false
+        showEn: true, showZh: false, showSignal: false,
+        practice: { open: false, scope: 'answered', drafts: new Map() }
       });
       render();
       if (restarting) scrollToBlock('ls-player');
@@ -1530,16 +1633,22 @@
       if (model.isDisposed()) return;
       const button = byId('ls-play-pause-btn');
       const turn = transcript[state.current - 1];
+      const numbers = availableTurns();
+      const index = numbers.indexOf(state.current);
       button.textContent = state.playing === 'playing' ? '暂停' : state.playing === 'paused' ? '继续播放'
-        : state.ended ? '从头播放' : review ? '播放片段' : '播放听力';
+        : state.practice.open ? '播放本段' : state.ended ? '从头播放' : isLimited() ? '播放片段' : '播放听力';
       if (byId('ls-short-play')) byId('ls-short-play').textContent = button.textContent;
       byId('ls-current-speaker').textContent = `${turn.speaker} · ${turn.accent || 'en-GB'}`;
-      byId('ls-turn-counter').textContent = review
-        ? `第 ${state.current} 段 · 本题 ${last - first + 1} 段`
-        : `第 ${state.current} 段 / ${last}`;
-      byId('ls-progress-track').value = state.current;
-      byId('ls-prev-turn-btn').disabled = !speechAvailable || state.current <= first;
-      byId('ls-next-turn-btn').disabled = !speechAvailable || state.current >= last;
+      byId('ls-turn-counter').textContent = isLimited() || state.practice.open
+        ? `第 ${state.current} 段 · ${index + 1}/${numbers.length}`
+        : `第 ${state.current} 段 / ${numbers.length}`;
+      const track = byId('ls-progress-track');
+      track.value = index + 1;
+      track.max = numbers.length;
+      track.disabled = !speechAvailable || numbers.length < 2;
+      track.setAttribute('aria-valuetext', '原文第 ' + state.current + ' 段');
+      byId('ls-prev-turn-btn').disabled = !speechAvailable || index <= 0;
+      byId('ls-next-turn-btn').disabled = !speechAvailable || index >= numbers.length - 1;
       container.querySelectorAll('[data-ls-turn]').forEach(row => {
         const active = Number(row.getAttribute('data-ls-turn')) === state.current;
         row.classList.toggle('active', active);
@@ -1556,60 +1665,248 @@
     }
 
     function playRange(from, to = last) {
-      if (!speechAvailable || model.isDisposed()) {
-        App.toast('当前设备无法合成语音，可使用文字精读。', 'warning');
+      if (model.isDisposed()) return;
+      if (!speechAvailable) {
+        App.toast('当前单元没有可用音源。可切换到内置配音单元或使用文字精读。', 'warning');
         return;
       }
+      const numbers = availableTurns();
+      const sequence = numbers.filter(n => n >= from && n <= (state.practice.open ? from : to));
+      if (!sequence.length) return;
       stop();
-      const start = Math.max(first, Math.min(last, from));
-      const finish = Math.max(start, Math.min(last, to));
-      state.current = start;
+      const id = runId;
+      const currentRun = () => !model.isDisposed() && id === runId;
+      const recorded = useRecording;
+      const moved = state.current !== sequence[0];
+      state.current = sequence[0];
       state.ended = false;
+      if (state.practice.open && moved) renderPractice();
       let completed = 0;
-      // A bounded slice stops even a failed voice from advancing into an unrelated question.
-      const clip = transcript.slice(start - 1, finish);
-      const playSequence = useRecording ? window.recordedSequence : App.speakSequence;
-      controller = playSequence(clip, {
-        onFailure() {
-          if (model.isDisposed()) return;
-          if (hasDeviceVoice) {
-            useRecording = false;
-            if (byId('ls-source')) byId('ls-source').value = 'device';
-            App.toast('内置音频未能播放，已切到设备语音，请再点播放。', 'warning');
-          } else {
-            App.toast('音频加载失败，请检查网络后再试，或使用文字精读。', 'warning');
-          }
-        },
+
+      function fail() {
+        if (!currentRun()) return;
+        stop();
+        state.ended = false;
+        let message;
+        if (recorded && hasDeviceVoice) {
+          useRecording = false;
+          message = '内置配音未能播放，已切到设备朗读，请再点播放。';
+        } else if (!recorded && hasRecording) {
+          useRecording = true;
+          message = '设备朗读未能播放，已切到内置配音，请再点播放。';
+        } else {
+          message = recorded ? '配音加载失败。请重试或使用文字精读。'
+            : '设备未能朗读。可以改练内置配音单元，或使用文字精读。';
+        }
+        if (byId('ls-source')) byId('ls-source').value = useRecording ? 'recorded' : 'device';
+        syncPlayer();
+        App.toast(message, 'warning');
+      }
+
+      const playSequence = recorded ? window.recordedSequence : App.speakSequence;
+      const options = {
+        onFailure: fail,
         rate, autoPlay: false,
         speakerOrder: [...new Set(transcript.map(turn => turn.speaker))],
         onSegmentStart(i) {
-          state.current = start + i;
+          if (!currentRun()) return;
+          state.current = sequence[i];
           syncPlayer();
         },
         onSegmentEnd(i) {
-          state.heard.add(start + i);
+          if (!currentRun()) return;
           completed++;
+          if (state.practice.open) {
+            practiceDraft().heard = true;
+            updatePracticeCheck();
+          } else if (!state.submitted) {
+            state.heard.add(sequence[i]);
+          }
         },
         onStateChange(snapshot) {
+          if (!currentRun()) return;
           state.playing = snapshot.status;
           syncPlayer();
         },
         onComplete() {
+          if (!currentRun()) return;
+          if (!completed) {
+            state.current = sequence[0];
+            return fail();
+          }
           state.playing = 'stopped';
-          state.ended = finish === last;
+          state.ended = sequence.at(-1) === numbers.at(-1);
           syncPlayer();
-          if (!completed) App.toast('语音播放失败。请检查浏览器的英语语音，或选择文字精读。', 'warning');
         }
+      };
+      try {
+        controller = playSequence(sequence.map(n => transcript[n - 1]), options);
+        controller.play(0);
+      } catch (_) {
+        fail();
+      }
+    }
+
+    function practiceDraft() {
+      const { drafts } = state.practice;
+      if (!drafts.has(state.current)) drafts.set(state.current, { text: '', heard: false, checked: false });
+      return drafts.get(state.current);
+    }
+
+    function practiceToggle() {
+      if (!state.submitted || state.assisted || !speechAvailable) return '';
+      return `<div class="rx-practice-toggle no-lookup">
+        <button type="button" class="btn btn-primary btn-sm" id="ls-practice-toggle"
+          aria-expanded="${state.practice.open}" aria-controls="ls-practice-panel">
+          ${state.practice.open ? '收起听写，回到解析' : '逐段听写与跟读'}
+        </button>
+        <span class="text-xs text-muted">不改变答题成绩 · 听写只保留在当前页面</span>
+      </div>`;
+    }
+
+    function togglePractice(question) {
+      stop();
+      const practice = state.practice;
+      practice.open = !practice.open;
+      state.ended = false;
+      if (practice.open) {
+        const focus = question || model.questions.find(missed) || model.questions[0];
+        practice.returnTo = question?.id;
+        practice.before = state.current;
+        if (question || !practice.lastTurn) {
+          practice.scope = missed(focus) && !model.questions.every(missed) ? 'errors' : 'answered';
+          state.current = anchor(focus);
+        } else {
+          state.current = practice.lastTurn;
+        }
+      } else {
+        practice.lastTurn = state.current;
+        state.current = practice.before;
+      }
+      render();
+      if (!practice.open && practice.returnTo) scrollToBlock('ls-qcard-' + practice.returnTo);
+      else scrollToBlock('ls-practice-toggle');
+    }
+
+    function updatePracticeCheck() {
+      const check = byId('ls-dictate-check');
+      if (!check) return;
+      const draft = practiceDraft();
+      check.disabled = !draft.heard || !listeningTokens(draft.text).length;
+      byId('ls-dictate-play').textContent = draft.heard ? '重听本段' : '听本段';
+      byId('ls-dictate-status').textContent = !draft.heard
+        ? '先完整听一遍本段。' : check.disabled ? '写下听到的英文，再核对原句。' : '可以核对了。';
+    }
+
+    function renderPractice() {
+      const panel = byId('ls-practice-panel');
+      if (!state.practice.open || !panel) return;
+      const draft = practiceDraft();
+      const turn = transcript[state.current - 1];
+      const numbers = availableTurns();
+      const position = numbers.indexOf(state.current);
+      const count = numbers.filter(n => state.practice.drafts.get(n)?.checked).length;
+      const result = draft.checked ? compareDictation(turn.en, draft.text) : null;
+      const scopes = [['answered', '已答题相关']];
+      if (model.questions.some(missed) && !model.questions.every(missed)) scopes.unshift(['errors', '错题相关']);
+      if (!isLimited()) scopes.push(['all', '完整单元']);
+      panel.innerHTML = `<div class="rx-practice-heading">
+          <div>
+            <h2 class="card-title">原文第 ${state.current} 段 · ${esc(turn.speaker)}</h2>
+            <span class="text-xs text-muted">已核对 ${count} / ${numbers.length} 段</span>
+          </div>
+          ${scopes.length > 1 ? `<div class="flex flex-wrap gap-xs">
+            ${scopes.map(([key, label]) => `<button type="button" data-ls-scope="${key}" aria-pressed="${key === state.practice.scope}"
+              class="btn btn-sm ${key === state.practice.scope ? 'btn-primary' : 'btn-secondary'}">${label}</button>`).join('')}
+          </div>` : ''}
+        </div>
+        ${result ? `<div aria-live="polite">
+          <p class="text-sm">${result.aligned ? '词序和拼写一致。试着模仿说话人的停顿再读一遍。'
+            : '原句标出了可能漏听、拼错或顺序不同的词。对照听写，重听这些位置。'}</p>
+          <div class="rx-dictated">
+            <strong class="text-xs text-muted">你的听写</strong>
+            <p class="font-serif" lang="en">${result.typed}</p>
+          </div>
+          <div class="rx-original">
+            <strong class="text-xs rx-correct">原句</strong>
+            <p lang="en" class="font-serif">${result.original}</p>
+          </div>
+          <p class="text-sm text-secondary">${esc(turn.zh)}</p>
+          <p class="text-xs text-muted">忽略大小写和句末标点。缩写、数字或同音词的不同写法可能显示为差异。</p>
+          <div class="flex flex-wrap gap-xs">
+            <button type="button" class="btn btn-primary btn-sm" id="ls-shadow">播放原句，跟读一遍</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ls-dictate-reset">重新盲写</button>
+          </div>
+        </div>` : `<label for="ls-dictate-text" class="text-sm font-bold">听写本段</label>
+          <textarea id="ls-dictate-text" class="textarea" lang="en" maxlength="1200" rows="5"
+            autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"
+            placeholder="写下你听到的英文。可以重听或调慢语速。">${esc(draft.text)}</textarea>
+          <div class="flex items-center flex-wrap gap-xs">
+            <button type="button" class="btn btn-secondary btn-sm" id="ls-dictate-play">${draft.heard ? '重听本段' : '听本段'}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="ls-dictate-check" disabled>核对原句</button>
+            <span id="ls-dictate-status" class="text-sm text-muted" role="status"></span>
+          </div>`}
+        <div class="rx-practice-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="ls-dictate-prev"${position === 0 ? ' disabled' : ''}>上一段</button>
+          <span class="text-xs text-muted">${position + 1} / ${numbers.length}</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="ls-dictate-next">${position + 1 < numbers.length ? '下一段' : '回到解析'}</button>
+        </div>`;
+
+      function choose(n) {
+        stop();
+        state.current = n;
+        state.ended = false;
+        renderPractice();
+        syncPlayer();
+      }
+
+      panel.querySelectorAll('[data-ls-scope]').forEach(btn => {
+        btn.onclick = () => {
+          state.practice.scope = btn.getAttribute('data-ls-scope');
+          const turns = availableTurns();
+          choose(turns.includes(state.current) ? state.current : turns[0]);
+        };
       });
-      controller.play(0);
+      function changeTurn(offset) {
+        const target = numbers[position + offset];
+        if (!target) return togglePractice();
+        choose(target);
+        scrollToBlock('ls-player');
+      }
+      byId('ls-dictate-prev').onclick = () => changeTurn(-1);
+      byId('ls-dictate-next').onclick = () => changeTurn(1);
+      if (result) {
+        byId('ls-shadow').onclick = () => playRange(state.current, state.current);
+        byId('ls-dictate-reset').onclick = () => {
+          state.practice.drafts.delete(state.current);
+          choose(state.current);
+        };
+      } else {
+        const input = byId('ls-dictate-text');
+        input.value = draft.text;
+        input.oninput = () => {
+          draft.text = input.value.slice(0, 1200);
+          updatePracticeCheck();
+        };
+        byId('ls-dictate-play').onclick = () => playRange(state.current, state.current);
+        byId('ls-dictate-check').onclick = () => {
+          if (!draft.heard || !listeningTokens(draft.text).length) return;
+          stop();
+          draft.checked = true;
+          renderPractice();
+          syncPlayer();
+        };
+        updatePracticeCheck();
+      }
     }
 
     function player() {
       const disabled = speechAvailable ? '' : ' disabled';
+      const turns = availableTurns();
       return `<div class="audio-player-bar no-lookup" id="ls-player">
         <div class="rx-transport">
           <button type="button" class="btn btn-emerald btn-sm" id="ls-play-pause-btn"${disabled}>播放听力</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="ls-replay-turn-btn"${disabled}>重听本段</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="ls-replay-turn-btn"${disabled}${state.practice.open ? ' hidden' : ''}>重听本段</button>
           <button type="button" class="btn btn-ghost btn-sm" id="ls-prev-turn-btn"${disabled}>上段</button>
           <button type="button" class="btn btn-ghost btn-sm" id="ls-next-turn-btn"${disabled}>下段</button>
           <button type="button" class="btn btn-ghost btn-sm" id="ls-stop-btn"${disabled}>停止</button>
@@ -1619,41 +1916,57 @@
             <span id="ls-current-speaker"></span>
             <span id="ls-turn-counter"></span>
           </div>
-          <input type="range" min="${first}" max="${last}" value="${state.current}" step="1" id="ls-progress-track"
-            aria-label="选择播放语段"${first === last || !speechAvailable ? ' disabled' : ''}>
+          <input type="range" min="1" max="${turns.length}" value="${turns.indexOf(state.current) + 1}" step="1" id="ls-progress-track"
+            aria-label="选择播放语段"${turns.length < 2 || !speechAvailable ? ' disabled' : ''}>
         </div>
         <div class="flex flex-wrap items-center gap-xs">
           ${hasRecording && hasDeviceVoice ? '<select aria-label="听力音源" id="ls-source"><option value="recorded"' +
             (useRecording ? ' selected' : '') + '>内置配音</option><option value="device"' +
-            (useRecording ? '' : ' selected') + '>设备朗读</option></select>' : ''}
+            (useRecording ? '' : ' selected') + '>设备朗读</option></select>'
+            : hasRecording ? '<span class="rx-source">内置配音</span>' : ''}
           <span class="text-xs">语速</span>
           ${[0.8, 1, 1.25, 1.5].map(speed => `<button class="btn btn-sm ${rate === speed ? 'btn-secondary' : 'btn-ghost'}"
-            type="button" data-ls-rate="${speed}" aria-pressed="${rate === speed}">${speed}×</button>`).join('')}
+            type="button"${disabled} data-ls-rate="${speed}" aria-pressed="${rate === speed}">${speed}×</button>`).join('')}
         </div>
       </div>`;
     }
 
     function bindPlayer() {
-      if (byId('ls-source')) byId('ls-source').onchange = event => {
+      function selectSource(recording) {
         stop();
-        useRecording = event.target.value === 'recorded';
+        useRecording = recording;
+        if (byId('ls-source')) byId('ls-source').value = recording ? 'recorded' : 'device';
         syncPlayer();
+      }
+      const currentAudio = container.querySelector('[data-rx-current-audio]');
+      if (currentAudio) currentAudio.onclick = () => {
+        if (!useRecording) selectSource(true);
+        scrollToBlock('ls-player');
+        byId('ls-play-pause-btn').focus?.({ preventScroll: true });
+      };
+      if (byId('ls-source')) byId('ls-source').onchange = event => {
+        selectSource(event.target.value === 'recorded');
       };
       byId('ls-play-pause-btn').onclick = () => {
         if (state.playing === 'playing') controller.pause();
         else if (state.playing === 'paused') controller.resume();
-        else playRange(state.ended ? first : state.current);
+        else playRange(state.ended && !state.practice.open ? availableTurns()[0] : state.current);
       };
       byId('ls-replay-turn-btn').onclick = () => playRange(state.current, state.current);
-      byId('ls-prev-turn-btn').onclick = () => playRange(state.current - 1);
-      byId('ls-next-turn-btn').onclick = () => playRange(state.current + 1);
+      function step(offset) {
+        const turns = availableTurns();
+        const n = turns[turns.indexOf(state.current) + offset];
+        if (n) playRange(n);
+      }
+      byId('ls-prev-turn-btn').onclick = () => step(-1);
+      byId('ls-next-turn-btn').onclick = () => step(1);
       byId('ls-stop-btn').onclick = () => {
         stop();
-        state.current = first;
+        if (!state.practice.open) state.current = availableTurns()[0];
         state.ended = false;
         syncPlayer();
       };
-      byId('ls-progress-track').onchange = e => playRange(Number(e.currentTarget.value));
+      byId('ls-progress-track').onchange = e => playRange(availableTurns()[Number(e.currentTarget.value) - 1]);
       const speeds = container.querySelectorAll('[data-ls-rate]');
       speeds.forEach(btn => {
         btn.onclick = () => {
@@ -1675,7 +1988,7 @@
       const to = q.evidenceTurns.at(-1);
       if (!play) {
         stop();
-        state.current = q.evidenceTurns.find(n => transcript[n - 1].en.includes(q.evidenceQuote)) || from;
+        state.current = anchor(q);
         state.ended = false;
         state.showEn = true;
         if (state.layout === 'exam') {
@@ -1694,6 +2007,7 @@
     function renderTranscript() {
       const pane = byId('ls-transcript-pane');
       if (!pane || (!state.submitted && !state.assisted)) return;
+      const visible = new Set(availableTurns());
       const toggles = [['showEn', 'en', '原文'], ['showZh', 'zh', '译文'], ['showSignal', 'sig', '提示']];
       pane.innerHTML = `<div class="flex-between flex-wrap gap-sm mb-sm no-lookup">
           <h2 class="card-title">逐段精听</h2>
@@ -1704,7 +2018,7 @@
         </div>
         <div class="transcript-list">${transcript.slice(first - 1, last).map((turn, i) => {
           const n = first + i;
-          if (state.pending.length && !model.questions.some(q => q.evidenceTurns.includes(n))) return '';
+          if (!visible.has(n)) return '';
           const selected = state.focus?.evidenceTurns.includes(n);
           const phrase = selected && state.focus.evidenceQuote;
           const keyTurn = phrase && turn.en.includes(phrase);
@@ -1733,15 +2047,17 @@
         };
       });
       pane.querySelectorAll('[data-ls-single]').forEach(btn => {
+        btn.disabled = !speechAvailable;
         const n = Number(btn.getAttribute('data-ls-single'));
         btn.onclick = () => playRange(n, n);
       });
       pane.querySelectorAll('[data-ls-seek]').forEach(btn => {
+        btn.disabled = !speechAvailable;
         btn.onclick = () => playRange(Number(btn.getAttribute('data-ls-seek')));
       });
       pane.querySelectorAll('[data-ls-turn]').forEach(row => {
         row.onclick = ev => {
-          if (ev.target.closest('button, .transcript-en') || window.getSelection()?.toString().trim()) return;
+          if (!speechAvailable || ev.target.closest('button, .transcript-en') || window.getSelection()?.toString().trim()) return;
           playRange(Number(row.getAttribute('data-ls-turn')));
         };
       });
@@ -1775,6 +2091,19 @@
     }
 
     function render() {
+      if (state.practice.open) {
+        observer?.disconnect();
+        // Replace the review panes entirely so neither text nor answers are visible while writing.
+        container.innerHTML = `<div class="rx-workspace">
+          ${practiceToggle()}
+          ${player()}
+          <section class="rx-practice-panel no-lookup" id="ls-practice-panel"></section>
+        </div>`;
+        byId('ls-practice-toggle').onclick = () => togglePractice();
+        bindPlayer();
+        renderPractice();
+        return;
+      }
       const unlocked = state.submitted || state.assisted;
       const split = state.layout === 'split';
       const layouts = [['split', '双栏'], ['exam', '题目'], ['transcript', '逐段精听']];
@@ -1782,10 +2111,12 @@
         ${picker(model, state)}
         <h2 class="card-title mb-sm">Part ${unit.part} · ${esc(unit.title)}</h2>
         ${resultPanel(model, state)}
+        ${practiceToggle()}
+        <section id="ls-practice-panel" hidden></section>
         ${player()}
         <div class="rx-mode-row no-lookup">
           ${unlocked
-            ? `<p class="text-sm text-secondary">${review || state.pending.length ? '只展示已答题对应的原文片段。' : esc(unit.scenario)}</p>
+            ? `<p class="text-sm text-secondary">${isLimited() ? '只展示已答题对应的原文片段。' : esc(unit.scenario)}</p>
                <div class="flex flex-wrap gap-xs">${layouts.map(([key, name]) => `
                  <button type="button" data-ls-layout="${key}" aria-pressed="${state.layout === key}"
                    class="btn btn-sm ${state.layout === key ? 'btn-primary' : 'btn-secondary'}">${name}</button>`).join('')}
@@ -1809,7 +2140,15 @@
       bindExercise(container, model, state, submit, reset);
       renderTranscript();
       bindPlayer();
+      if (!speechAvailable) {
+        if (byId('ls-submit-btn') && !state.assisted) byId('ls-submit-btn').disabled = true;
+        container.querySelectorAll('[data-ls-evidence]').forEach(btn => { btn.disabled = true; });
+      }
       if (byId('ls-study')) byId('ls-study').onclick = showTextStudy;
+      if (byId('ls-practice-toggle')) byId('ls-practice-toggle').onclick = () => togglePractice();
+      container.querySelectorAll('[data-ls-train]').forEach(btn => {
+        btn.onclick = () => togglePractice(model.questions.find(q => q.id === btn.getAttribute('data-ls-train')));
+      });
       container.querySelectorAll('[data-ls-layout]').forEach(btn => {
         btn.onclick = () => {
           state.layout = btn.getAttribute('data-ls-layout');
