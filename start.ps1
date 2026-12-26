@@ -21,7 +21,7 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
 $NodeVer = (& node -v)
 Write-Host "[就绪] 已检测到 Node.js 版本: $NodeVer" -ForegroundColor Green
 Write-Host "[启动] 正在启动本地服务: $Url" -ForegroundColor Green
-Write-Host "[提示] 学习进度自动保存在 data/user_state.json；按 Ctrl+C 可关闭服务。" -ForegroundColor DarkGray
+Write-Host "[提示] 访客和账号进度保存在 data/users/。按 Ctrl+C 关闭服务。" -ForegroundColor DarkGray
 Write-Host ""
 
 Start-Job -ScriptBlock {

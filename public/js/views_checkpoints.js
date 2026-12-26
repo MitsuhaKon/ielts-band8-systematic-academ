@@ -35,7 +35,9 @@
             <span>${f.date ? '看解析' : '开始'} →</span>
           </button>`).join('')}
         </div>
-      </section>`;
+      </section>
+      <section id="benchmarks" aria-label="整卷和外部成绩"></section>`;
+    window.Benchmarks.mount(container.querySelector('#benchmarks'));
     container.querySelector('[data-history]').onclick = () => App.navigate('practice', { mode: 'review' });
     container.querySelectorAll('[data-form]').forEach(b => b.onclick = () => App.navigate('checkpoints', { id:b.dataset.form }));
   }

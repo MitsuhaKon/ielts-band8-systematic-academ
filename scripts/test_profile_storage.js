@@ -53,6 +53,11 @@ async function check() {
       action:'saveEssayDraft', promptId:'t2_01', text:'Revised sentence.', firstDraft:'Original sentence.'
     });
     await request('user/progress?view=app', device, {action:'selectPlan', planId:'plan_12m_solid'});
+    const marks = await request('user/benchmarks', device);
+    assert.equal(marks.records.length, 0);
+    await request('user/benchmarks', device, {
+      action:'add', skill:'reading', source:'paper', score:28, date:marks.today, focus:'evidence'
+    });
     await request('auth/login', device, profile);
     await stop();
     await start();
@@ -66,7 +71,20 @@ async function check() {
     assert.equal(current.essayDrafts.t2_01.firstDraft, 'Original sentence.');
     assert.equal(current.essayDrafts.t2_01.text, 'Revised sentence.');
     assert.equal(current.selectedPlanId, 'plan_12m_solid');
+    const restored = await request('user/benchmarks', headers);
+    assert.equal(restored.records[0].score, 28);
+    const revision = await request('user/benchmarks', headers, { action:'edit', id:restored.records[0].id,
+      skill:'reading', source:'paper', score:31, date:marks.today, focus:'pace'
+    });
+    assert.equal(revision.records.length, 1);
+    assert.equal(revision.records[0].score, 31);
+    assert.equal((await request('user/benchmarks', device)).records[0].score, 28);
+    const cleaned = await request('user/benchmarks', headers, { action:'remove', id:restored.records[0].id });
+    assert.equal(cleaned.records.length, 0);
+    assert.equal(current.learning.events.length, 1);
     assert(!Object.hasOwn(current, 'vocabProgress'));
+    assert(!Object.hasOwn(current, 'benchmarks'));
+    assert(!Object.hasOwn((await request('user/state', headers)).userState, 'benchmarks'));
     await request('user/progress', headers, { action:'saveDiagnostic', result:{ score:17, total:30 } });
     const complete = await request('user/state', headers);
     assert.equal(complete.userState.diagnosticDraft, null);

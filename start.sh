@@ -75,7 +75,7 @@ if command -v lsof >/dev/null 2>&1 && lsof -iTCP:"${PORT}" -sTCP:LISTEN -t >/dev
 fi
 
 echo "[启动] 正在启动本地学习服务器: ${URL}"
-echo "[存档] 个人学习进度自动保存于: ${SCRIPT_DIR}/data/user_state.json"
+echo "[存档] 访客和账号进度保存在 data/users/，请按档案备份。"
 echo "[提示] 学习期间请保持本终端窗口开启；按 Ctrl + C 可随时停止服务。"
 echo ""
 

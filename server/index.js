@@ -13,6 +13,7 @@ const { URL } = require('url');
 
 const httpPolicy = require('./http_policy');
 const checkpoints = require('./checkpoints');
+const { updateBenchmarks } = require('./benchmarks');
 const sessions = require('./browser_session');
 const { normalizeLearning, recordPractice } = require('./learning');
 const { httpError } = httpPolicy;
@@ -690,6 +691,7 @@ function createDefaultUserState() {
     diagnosticResult: null,
     diagnosticDraft: null,
     checkpoints: {},
+    benchmarks: [],
     completedLessons: [],
     lessonQuizScores: {},
     vocabProgress: {},
@@ -717,6 +719,7 @@ function normalizeUserState(raw) {
     diagnosticResult: raw.diagnosticResult || null,
     diagnosticDraft: raw.diagnosticDraft || null,
     checkpoints: raw.checkpoints || {},
+    benchmarks: Array.isArray(raw.benchmarks) ? raw.benchmarks : [],
     completedLessons: Array.isArray(raw.completedLessons) ? Array.from(new Set(raw.completedLessons)) : [],
     lessonQuizScores: (raw.lessonQuizScores && typeof raw.lessonQuizScores === 'object') ? raw.lessonQuizScores : {},
     vocabProgress: (raw.vocabProgress && typeof raw.vocabProgress === 'object') ? raw.vocabProgress : {},
@@ -787,7 +790,7 @@ function hasAnyStudyActivity(state) {
     (Array.isArray(state.starredWords) && state.starredWords.length > 0) ||
     (Array.isArray(state.mistakeWords) && state.mistakeWords.length > 0) ||
     Boolean(state.diagnosticResult || state.diagnosticDraft) ||
-    state.learning.events.length > 0 ||
+    (state.learning.events.length > 0 || state.benchmarks.length > 0) ||
     (Array.isArray(state.practiceHistory) && state.practiceHistory.length > 0) ||
     (state.essayDrafts && Object.keys(state.essayDrafts).length > 0)
   );
@@ -1928,6 +1931,15 @@ async function handleApiRequest(req, res, parsedUrl) {
     return;
   }
 
+  if (pathname === '/api/user/benchmarks' && (method === 'GET' || method === 'POST')) {
+    if (method === 'POST') {
+      state.benchmarks = updateBenchmarks(state.benchmarks, requestBody, today);
+      saveUserState(state);
+    }
+    sendJson(res, 200, { records: state.benchmarks, today });
+    return;
+  }
+
   if (pathname === '/api/user/checkpoints') {
     if (method === 'GET') {
       sendJson(res, 200, checkpoints.getCheckpoint(state, query.get('id')));
@@ -1977,11 +1989,11 @@ async function handleApiRequest(req, res, parsedUrl) {
     const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
     const streakDays = computeStreakDays(state.studyDays);
     if (query.get('view') === 'app') {
-      const { vocabProgress, wordBookHints, ...client } = state;
+      const { vocabProgress, wordBookHints, benchmarks, ...client } = state;
       sendJson(res, 200, { ok: true, userState: client, today, todayTasks, streakDays });
       return;
     }
-    const snapshot = { ...state };
+    const { benchmarks, ...snapshot } = state;
     sendJson(res, 200, {
       ok: true,
       ...snapshot,
@@ -2130,10 +2142,11 @@ async function handleApiRequest(req, res, parsedUrl) {
     const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
     const streakDays = computeStreakDays(state.studyDays);
 
-    const { vocabProgress, wordBookHints, ...client } = state;
+    const { benchmarks, ...standard } = state;
+    const { vocabProgress, wordBookHints, ...client } = standard;
     sendJson(res, 200, {
       ok: true,
-      userState: query.get('view') === 'app' ? client : state,
+      userState: query.get('view') === 'app' ? client : standard,
       todayTasks,
       streakDays
     });

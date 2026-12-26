@@ -202,3 +202,18 @@
 .example-card [hidden] {display:none!important}
 [data-mask-examples][aria-pressed=true] {color:var(--navy);background:var(--navy-soft)}
 #lesson-reader-top,#lesson-quiz-section {scroll-margin-top:120px}
+
+/* Keep all ten destinations visible on short laptop screens. */
+@media (min-width:961px) and (max-height:820px) {
+  .sidebar-brand {padding-block:11px}
+  .sidebar-nav {padding:5px 10px;gap:1px}
+  .sidebar-nav .nav-group-label {padding-block:8px 3px}
+  .sidebar-nav .nav-item {padding-block:5px}
+  .sidebar-nav .nav-caption {display:none}
+  .sidebar-footer {padding:8px 12px}
+}
+@media (min-width:961px) and (max-height:660px) {
+  .sidebar-nav .nav-item {padding-block:3px}
+  .sidebar-footer .blueprint-mini-scores,.sidebar-footer .blueprint-mini-header {display:none}
+  .sidebar-footer .blueprint-mini-card {padding:0;border:0}
+}

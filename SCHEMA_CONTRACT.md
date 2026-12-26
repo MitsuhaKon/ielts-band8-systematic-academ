@@ -319,3 +319,9 @@
 - `data/paraphrase_drills.json` 的 `contrastSets` 和 `wordPairs` 由 `GET /api/synonyms` 和原有 `groups` 一起返回。独立文件不会被旧的词组构建脚本重写。
 - 阅读、听力可用 `unitId` 和 `reviewId` 直接定位一道题，`remaining=1` 继续未做部分。听力题的 `evidenceTurns` 按 1 起算。内置音频在 `transcript[].audio` 指向站内 MP3，未设置时使用设备语音。听写与辅助阅读不覆盖盲听成绩。
 - 阅读与听力的 `setId, setTitle, setPart` 表示可连续练习的原创卷。口语练习和写作改写分别支持 `mode=transfer` 和 `mode=rewrite`。
+
+## 7. 独立测量
+
+- `GET /api/user/benchmarks` 与 `POST /api/user/benchmarks` 均返回 `{ records, today }`。记录字段为 `id, source, skill, date, score, focus`。按日期倒序排列，同一天、同来源、同科目保留一个观测值，最多 100 条。
+- `add`、`edit`、`remove` 分别新增、更正和移除。`paper` 是 40 题完整听力或学术阅读的正确数。`teacher` 对应教师评阅的写作或口语。`official` 对应单项正式成绩。后两者以 0.5 分为步长。
+- 练习记录、课程完成和外部成绩相互独立，不把任务完成次数换算为分数，也不把录入成绩算成当日答题。
