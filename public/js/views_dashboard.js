@@ -25,11 +25,11 @@
   };
 
   const TIER_META = {
-    A2_HighSchool: { code: 'A2', label: 'A2 · 高中核心唤醒级', bandHint: '对应 4.0–5.0 地基' },
-    B1_CET4: { code: 'B1', label: 'B1 · 四级语法桥梁级', bandHint: '对应 5.0–5.5 进阶' },
-    B2_IELTS6: { code: 'B2', label: 'B2 · 雅思 6.0–6.5 破冰级', bandHint: '对应主流合格线' },
-    C1_IELTS7: { code: 'C1', label: 'C1 · 雅思 7.0–7.5 高分级', bandHint: '对应名校学术线' },
-    C2_IELTS8: { code: 'C2', label: 'C2 · 雅思 8.0+ 大师登顶级', bandHint: '对应高阶同义替换与长难句' }
+    A2_HighSchool: { code: '第 1 组', label: '基础表达', bandHint: '日常语境' },
+    B1_CET4: { code: '第 2 组', label: '句法与搭配', bandHint: '连接分句' },
+    B2_IELTS6: { code: '第 3 组', label: '基础学术表达', bandHint: '理解改写' },
+    C1_IELTS7: { code: '第 4 组', label: '学术论证', bandHint: '抓住限定条件' },
+    C2_IELTS8: { code: '第 5 组', label: '复杂推理', bandHint: '区分证据和推断' }
   };
 
   const DEFAULT_DAILY_TASKS = [
@@ -392,8 +392,8 @@
       '<section class="card mb-lg">' +
         '<div class="card-header">' +
           '<div>' +
-            '<h2 class="card-title">六阶通关路线图 (Stage 0 → Stage 5)</h2>' +
-            '<p class="text-xs text-muted mt-xs">从 48 国际音标连读与高中 3500 词唤醒起步，逐阶攻克长难句、剑桥同义替换、学术名物化写作与考前冲刺</p>' +
+            '<h2 class="card-title">六阶课程路线</h2>' +
+            '<p class="text-xs text-muted mt-xs">选择起点，完成课后表达任务。阶段目标只用于规划，不代表当前考试成绩。</p>' +
           '</div>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-nav="curriculum">进入课程目录</button>' +
         '</div>' +
@@ -401,7 +401,7 @@
           '<div class="grid-3">' +
             stages.map(function (st) {
               const sid = st.stageId;
-              const seqCode = 'STAGE 0' + sid;
+              const seqCode = 'STAGE ' + sid;
               const stLessons = Array.isArray(st.lessons)
                 ? st.lessons
                 : Array.isArray(st.modules)
@@ -505,7 +505,7 @@
         '</div>' +
       '</section>';
 
-    window.LearningDesk.mountDesk(container.querySelector('#learn-desk'));
+    window.LearningDesk.mountDesk(container.querySelector('#learn-desk'), stages);
 
     container.querySelectorAll('[data-nav]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -838,7 +838,7 @@
             '五项基础摸底' +
           '</button>' +
           '<button type="button" class="tab-btn ' + (activeTab === 'plans' ? 'active' : '') + '" data-diag-tab="plans">' +
-            '6 / 9 / 12 个月专属冲8作息规划' +
+            '6 / 9 / 12 个月计划' +
           '</button>' +
         '</div>' +
 
@@ -923,7 +923,7 @@
             '<div class="grid-2">' +
               '<div class="card" style="background:var(--bg-surface-alt);">' +
                 '<div class="card-body">' +
-                  '<h3 style="font-size:15px;" class="mb-sm">五阶难度梯度能力拆解 (A2 → C2)</h3>' +
+                  '<h3 style="font-size:15px;" class="mb-sm">各组题目表现</h3>' +
                   barsHtml +
                 '</div>' +
               '</div>' +
@@ -1357,7 +1357,7 @@
                     '<p class="text-sm text-secondary">' + esc(plan.targetUser || '') + '</p>' +
                   '</div>' +
                   '<button type="button" class="btn ' + (isSelected ? 'btn-emerald' : 'btn-primary') + ' btn-sm no-lookup" data-select-plan="' + esc(plan.planId) + '">' +
-                    (isSelected ? '✓ 已设为我的专属冲8方案' : '启用此作息方案') +
+                    (isSelected ? '当前学习计划' : '启用此作息方案') +
                   '</button>' +
                 '</div>' +
               '</div>'
@@ -1385,8 +1385,8 @@
                         '<table class="data-table">' +
                           '<thead>' +
                             '<tr>' +
-                              '<th style="width:210px;">每日黄金时段</th>' +
-                              '<th>核心执行动作与量化指标</th>' +
+                              '<th style="width:210px;">建议练习时段</th>' +
+                              '<th>练习和自查方法</th>' +
                             '</tr>' +
                           '</thead>' +
                           '<tbody>' +
@@ -1418,7 +1418,7 @@
               planId: pid,
               selectedPlanId: pid
             });
-            App.toast('已为您激活并保存专属冲 8.0 作息方案！', 'success');
+            App.toast('已保存学习计划。', 'success');
           } catch (err) {
             App.toast(err.message || '保存方案失败', 'error');
           }

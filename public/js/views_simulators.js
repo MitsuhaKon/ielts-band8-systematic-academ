@@ -964,7 +964,7 @@
         if (!state.retried.has(item.id)) model.firstResults.set(item.id, item.correct);
         model.previous.add(item.id);
       });
-      if (App.recordPractice) App.recordPractice({ skill, unitId: unit.id, items, retry, seconds: state.seconds });
+      if (App.recordPractice) App.recordPractice({ skill, unitId: unit.id, items, retry, seconds: state.seconds, unitSize: unit.questions.length });
     }
     showResults();
     scrollToBlock('rx-result');

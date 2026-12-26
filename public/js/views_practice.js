@@ -19,11 +19,25 @@
   const pad = n => String(n).padStart(2, '0');
   const percent = (n, total) => total ? Math.round(n * 100 / total) : 0;
 
-  function mountDesk(root) {
+  function mountDesk(root, stages) {
     const log = logNow();
     const date = today();
     const level = App.state.userState?.diagnosticResult;
-    const weak = Plan.weakest(level);
+    const focus = Plan.nextFocus(log, date, level);
+    const weak = focus.dimension;
+    const lessons = stages.flatMap(st => (st.modules || []).flatMap(m => m.lessons || []));
+    const recommended = lessons.find(l => l.lessonId === focus.lessonId && !l.completed) ||
+      lessons.find(l => l.lessonId.startsWith('s' + (level?.recommendedStage || 0) + '_') && !l.completed) ||
+      lessons.find(l => !l.completed) || lessons[0];
+    const courseTarget = recommended ? { lessonId: recommended.lessonId, mode: 'apply' } : {};
+    const tests = Object.values(App.state.userState?.checkpoints || {}).sort((a,b) => a.date.localeCompare(b.date));
+    const lastTest = tests.at(-1);
+    const daysSince = lastTest ? Math.max(0,Math.round((Date.parse(date)-Date.parse(lastTest.date))/86400000)) : 7;
+    const testCall = tests.length === 8 ? '对照八套首答' : daysSince < 7 ? '查看本周解析' : '做一套新题';
+    const testDetail = lastTest ? '上次答对 ' + lastTest.score + ' / 6 题' : '独立作答 · 建议 6 分钟';
+    const nudge = focus.misses ? '近两周有 ' + focus.misses + ' 道相关错题' :
+      weak ? '根据摸底结果推荐' : '任选一个易错点';
+    const targetLabel = weak ? '巩固' + focus.label : '辨析同义改写';
     const { report, rows } = Plan.schedule(log, date, App.state.overview?.stats?.dueReviewsCount || 0);
     const completed = rows.filter(r => r.done).length;
     const next = rows.find(r => !r.done);
@@ -37,7 +51,8 @@
         <span>${n || ''}</span><div><i style="height:${Math.max(3, percent(n, max))}%"></i></div><span>${d.key === date ? '今' : d.label}</span>
       </div>`;
     }).join('');
-    const heading = report.due.length ? '先回到上次的错题' : !next ? first.title : weak && first.target[0] === 'practice'
+    const reviewing = next?.target[1]?.reviewId;
+    const heading = reviewing ? '先回到上次的错题' : !next ? first.title : weak && first.target[0] === 'practice'
       ? '从' + names[weak] + '开始' : first.title;
     root.innerHTML = `
       <div class="learn-heading">
@@ -57,7 +72,7 @@
               <h2>${esc(heading)}</h2>
               <p>${esc(first.hint)}</p>
             </div>
-            <button type="button" class="btn btn-primary btn-lg" data-start>${next ? (report.due.length ? '开始复测' : '开始练习') : '查看记录'} ${icon('arrow')}</button>
+            <button type="button" class="btn btn-primary btn-lg" data-start>${next ? (reviewing ? '开始复测' : '开始练习') : '查看记录'} ${icon('arrow')}</button>
           </div>
           <div class="learn-list">
             ${rows.map((row, i) => `<button class="learn-line ${row.done ? 'is-done' : ''}" type="button" data-step="${i}">
@@ -80,7 +95,15 @@
             错题与练习记录 <span>${report.due.length ? report.due.length + ' 题到期' : report.later.length ? report.later.length + ' 题待复测' : ''} ${icon('arrow')}</span>
           </button>
         </section>
-      </div>`;
+      </div>
+      <section class="desk-more" aria-label="延伸练习">
+        <button type="button" data-lesson><small>课堂表达 · 3 分钟</small><strong>${esc(recommended?.title?.replace(/^第\d+课[：:]\s*/, '') || '继续课程')}</strong>${icon('arrow')}</button>
+        <button type="button" data-skill><small>${esc(nudge)}</small><strong>${esc(targetLabel)}</strong>${icon('arrow')}</button>
+        <button type="button" data-bench><small>${esc(testDetail)}</small><strong>周测 · ${esc(testCall)}</strong>${icon('arrow')}</button>
+      </section>`;
+    root.querySelector('[data-lesson]').onclick = () => App.navigate('curriculum', courseTarget);
+    root.querySelector('[data-skill]').onclick = () => weak ? App.navigate('practice', { dimension: weak }) : App.navigate('vocab', { tab:'synonyms', mode:'quiz' });
+    root.querySelector('[data-bench]').onclick = () => App.navigate('checkpoints');
     root.querySelector('[data-start]').onclick = () => go(first.target);
     root.querySelector('[data-report]').onclick = () => App.navigate('diagnostic');
     root.querySelector('[data-history]').onclick = () => App.navigate('practice', { mode: 'review' });
@@ -93,7 +116,7 @@
         const res = await App.apiPost('/api/user/practice', { action: 'minutes', minutes: Number(b.dataset.minute) });
         if (App.state.authToken !== owner || !root.isConnected) return;
         App.state.userState.learning = res.learning;
-        mountDesk(root);
+        mountDesk(root, stages);
       } catch (e) {
         App.toast('未能更新计划，' + e.message, 'warning');
         root.querySelectorAll('[data-minute]').forEach(el => { el.disabled = false; });
@@ -293,7 +316,7 @@
         const correct = !skip && current.answers.some(a => normal(a) === normal(answer));
         const payload = {
           skill: current.skill, unitId: current.unitId, retry: review, seconds: Math.round((Date.now() - started) / 1000),
-          items: [{ id: current.id, tag: current.tag, correct }]
+          items: [{ id: current.id, tag: current.tag, dimension: current.dimension, correct }]
         };
         results.push({ correct, current });
         form.querySelectorAll('input,button').forEach(el => el.disabled = true);
@@ -385,8 +408,8 @@
     }
     const { sets } = await App.apiGet('/api/labs/practice-sets');
     if (cancelled) return;
-    const preferred = Object.hasOwn(names, params.dimension) ? params.dimension : Plan.weakest(App.state.userState?.diagnosticResult);
-    const chosen = Plan.choosePairs(sets, logNow(), today(), preferred);
+    const preferred = Object.hasOwn(names, params.dimension) ? params.dimension : Plan.nextFocus(logNow(), today(), App.state.userState?.diagnosticResult, sets).dimension;
+    const chosen = Plan.choosePairs(sets, logNow(), today(), preferred, 3, Object.hasOwn(names, params.dimension));
     const tasks = [0,1].flatMap(i => chosen.map(set => makeTask(set, set.tasks[i], i ? '换语境' : '独立作答')));
     renderQuestionSeries(container, tasks, false);
   };

@@ -42,6 +42,7 @@ function updateQuestion(prev, item, event) {
     firstDate: date, turns: 0, step: 0, due: null
   };
   const scheduled = Boolean(row.due && row.due <= date);
+  if (item.dimension) row.dimension = item.dimension;
   row.turns++;
   row.lastDate = date;
   row.correct = item.correct;
@@ -80,6 +81,9 @@ function recordPractice(learning, payload, date) {
     first: 0, firstHits: 0, delayed: 0, delayedHits: 0,
     total: 0, hits: 0
   };
+  if ((skill === 'reading' || skill === 'listening') && Number.isInteger(payload.unitSize) && payload.unitSize > 0 && payload.unitSize <= 100) {
+    event.unitSize = payload.unitSize;
+  }
   if (Number.isFinite(payload.seconds)) event.seconds = Math.round(Math.min(14400, Math.max(0, payload.seconds)));
 
   if (OUTPUT.has(skill)) {
@@ -95,6 +99,7 @@ function recordPractice(learning, payload, date) {
       const item = {
         id: required(raw?.id, skill === 'vocab' ? 512 : 100),
         tag: raw.tag ? required(raw.tag, 40) : event.tag,
+        dimension: typeof raw.dimension === 'string' ? required(raw.dimension, 25) : '',
         correct: raw.correct
       };
       if (typeof item.correct !== 'boolean' || seen.has(item.id)) throw httpError(400, '练习结果重复或无效。');
