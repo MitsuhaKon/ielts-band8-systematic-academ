@@ -73,23 +73,13 @@
     return gid;
   }
 
-  const savedAuthToken = safeStorageGet(STORAGE_KEYS.AUTH_TOKEN) || '';
-  let savedAuthUser = null;
-  try {
-    const rawUser = safeStorageGet(STORAGE_KEYS.AUTH_USER);
-    if (rawUser) savedAuthUser = JSON.parse(rawUser);
-  } catch (_) {
-    savedAuthUser = null;
-  }
   const browserGuestId = getOrCreateGuestId();
 
   function buildAuthHeaders(baseHeaders) {
     const headers = Object.assign({}, baseHeaders || {});
     headers['X-IELTS-Guest-Id'] = browserGuestId;
-    const tok = window.App?.state ? window.App.state.authToken : savedAuthToken;
-    if (tok) {
-      headers['X-IELTS-Token'] = tok;
-    }
+    const user = window.App?.state?.currentUser;
+    headers['X-IELTS-Profile'] = user ? 'u:' + encodeURIComponent(user.userKey) : 'guest';
     return headers;
   }
 
@@ -905,12 +895,12 @@
 
   function recordPractice(entry) {
     const id = window.crypto?.randomUUID?.() || (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
-    const owner = App.state.authToken;
+    const owner = App.state.profileVersion;
     const payload = { ...entry, id };
     practiceQueue = practiceQueue.then(async () => {
-      if (App.state.authToken !== owner) return null;
+      if (App.state.profileVersion !== owner) return null;
       const res = await apiPost('/api/user/practice', payload);
-      if (App.state.authToken !== owner) return null;
+      if (App.state.profileVersion !== owner) return null;
       if (App.state.userState) App.state.userState.learning = res.learning;
       return res.learning;
     }).catch(err => {
@@ -922,14 +912,14 @@
 
   async function refreshOverview() {
     const seq = ++syncSequence;
-    const owner = App.state.authToken;
+    const owner = App.state.profileVersion;
     await practiceQueue;
     try {
       const [ovRes, stateRes] = await Promise.all([
         apiGet('/api/overview'),
         apiGet('/api/user/state').catch(function () { return null; })
       ]);
-      if (seq !== syncSequence || owner !== App.state.authToken) return App.state.overview;
+      if (seq !== syncSequence || owner !== App.state.profileVersion) return App.state.overview;
       if (ovRes) App.state.overview = ovRes;
       if (stateRes) {
         App.state.userState = extractUserState(stateRes);
@@ -946,9 +936,9 @@
 
   async function saveProgress(action, payload) {
     const body = Object.assign({ action: action }, payload || {});
-    const owner = App.state.authToken;
+    const owner = App.state.profileVersion;
     const res = await apiPost('/api/user/progress', body);
-    if (owner !== App.state.authToken) return res;
+    if (owner !== App.state.profileVersion) return res;
     const extracted = extractUserState(res);
     if (extracted && (res.userState || res.state || extracted.completedLessons || extracted.dailyTasks)) {
       App.state.userState = extracted;
@@ -1770,27 +1760,29 @@
   }
 
   async function syncAuthSessionOnBoot() {
-    if (!App.state.authToken) {
-      App.state.currentUser = null;
-      updateAuthHeaderBadge();
-      return;
-    }
     try {
-      const me = await apiGet('/api/auth/me');
-      if (me && me.authenticated && me.user) {
-        App.state.currentUser = me.user;
-        safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(me.user));
-      } else {
-        App.state.authToken = '';
-        App.state.userState = App.state.overview = null;
-        App.state.currentUser = null;
+      const legacy = safeStorageGet(STORAGE_KEYS.AUTH_TOKEN);
+      if (legacy) {
+        const migration = await fetch('/api/auth/me', {
+          headers: { 'X-IELTS-Token': legacy, 'X-IELTS-Migrate': '1' }
+        });
+        if (!migration.ok) throw new Error('请刷新后重试。');
         safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
-        safeStorageRemove(STORAGE_KEYS.AUTH_USER);
       }
+      safeStorageRemove(STORAGE_KEYS.AUTH_USER);
+      const me = await apiGet('/api/auth/me');
+      App.state.currentUser = me.authenticated ? me.user : null;
     } catch (_) {
-      /* keep local session if temporarily offline */
+      toast('暂时无法确认学习档案，请检查网络后刷新。', 'warning');
     }
     updateAuthHeaderBadge();
+  }
+
+  async function finishPendingWork() {
+    await practiceQueue;
+    if (App.beforeProfileChange && !await App.beforeProfileChange()) {
+      throw new Error('草稿尚未保存。请先返回写作页保存草稿。');
+    }
   }
 
   function openAuthModal() {
@@ -1842,11 +1834,14 @@
       logoutBtn.onclick = async function () {
         logoutBtn.disabled = true;
         try {
+          await finishPendingWork();
           await apiPost('/api/auth/logout', {});
-        } catch (_) {
-          /* ignore */
+        } catch (e) {
+          logoutBtn.disabled = false;
+          toast(e.message || '退出失败，请稍后重试。', 'error');
+          return;
         }
-        App.state.authToken = '';
+        App.state.profileVersion++;
         App.state.userState = App.state.overview = null;
         App.state.currentUser = null;
         safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
@@ -1885,12 +1880,16 @@
           submitBtn.textContent = '正在验证并加载档案...';
         }
         try {
-          const res = await apiPost('/api/auth/login', { nickname: nickname, passcode: passcode });
+          await finishPendingWork();
+          const res = await apiPost('/api/auth/login', { nickname, passcode, sessionMode: 'browser' });
+          const me = await apiGet('/api/auth/me');
+          if (!me.authenticated || me.user.userKey !== res.user.userKey) {
+            throw new Error('未能保存会话，请确认浏览器允许本站使用 Cookie。');
+          }
           App.state.userState = App.state.overview = null;
-          App.state.authToken = res.token || '';
-          App.state.currentUser = res.user || { displayName: nickname };
-          safeStorageSet(STORAGE_KEYS.AUTH_TOKEN, App.state.authToken);
-          safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(App.state.currentUser));
+          App.state.profileVersion++;
+          App.state.currentUser = me.user;
+          passInput.value = '';
           updateAuthHeaderBadge();
           closeModal();
           await refreshOverview();
@@ -1922,8 +1921,8 @@
     state: {
       overview: null,
       userState: null,
-      authToken: savedAuthToken,
-      currentUser: savedAuthUser,
+      profileVersion: 0,
+      currentUser: null,
       guestId: browserGuestId,
       accent: savedAccent,
       theme: savedTheme,
@@ -1941,6 +1940,7 @@
     lookupWord: lookupWord,
     closeWordPopover: closeWordPopover,
     toggleNotebookWord: toggleNotebookWord,
+    beforeProfileChange: null,
     recordPractice,
     hasAttempt,
     saveProgress: saveProgress,

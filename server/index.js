@@ -13,6 +13,7 @@ const { URL } = require('url');
 
 const httpPolicy = require('./http_policy');
 const checkpoints = require('./checkpoints');
+const sessions = require('./browser_session');
 const { normalizeLearning, recordPractice } = require('./learning');
 const { httpError } = httpPolicy;
 const scrypt = require('node:util').promisify(crypto.scrypt);
@@ -569,7 +570,6 @@ function generateStemCandidates(cleanLower) {
 
 const userStateCache = new Map();
 let accountsRegistryMemory = null;
-const SESSION_LIFETIME = 30 * 86400000;
 const pendingLogins = new Set();
 
 function rememberState(file, state) {
@@ -595,7 +595,7 @@ function getAccountsRegistry() {
     const loaded = fs.existsSync(ACCOUNTS_REGISTRY_PATH)
       ? JSON.parse(fs.readFileSync(ACCOUNTS_REGISTRY_PATH, 'utf8').replace(/^\uFEFF/, ''))
       : { users: {}, sessions: {} };
-    if (!loaded.users || !loaded.sessions) throw new Error('Invalid profile registry');
+    if (!loaded.users || typeof loaded.users !== 'object') throw new Error('Invalid profile registry');
     accountsRegistryMemory = {
       users: Object.assign(Object.create(null), loaded.users),
       sessions: Object.assign(Object.create(null), loaded.sessions)
@@ -615,11 +615,11 @@ function userKeyToStatePath(userKey) {
 }
 
 function resolveRequestUser(req) {
-  const token = String(req.headers['x-ielts-token'] || '').trim();
+  const token = sessions.readSession(req);
   if (token) {
     const reg = getAccountsRegistry();
-    const sess = reg.sessions[token];
-    if (sess && Date.parse(sess.createdAt) + SESSION_LIFETIME > Date.now() && reg.users[sess.userKey]) {
+    const sess = sessions.getSession(reg, token);
+    if (sess && reg.users[sess.userKey]) {
       const acc = reg.users[sess.userKey];
       return {
         authenticated: true,
@@ -1115,6 +1115,11 @@ async function handleApiRequest(req, res, parsedUrl) {
 
   // 0. Multi-User Auth Endpoints (/api/auth/me, /api/auth/login, /api/auth/logout)
   if (method === 'GET' && pathname === '/api/auth/me') {
+    if (reqUser.authenticated && req.headers['x-ielts-token'] && req.headers['x-ielts-migrate'] === '1') {
+      sessions.setBrowserSession(req, res, reqUser.token);
+    } else if (!reqUser.authenticated && req.headers.cookie) {
+      sessions.setBrowserSession(req, res);
+    }
     sendJson(res, 200, {
       ok: true,
       authenticated: reqUser.authenticated,
@@ -1122,6 +1127,11 @@ async function handleApiRequest(req, res, parsedUrl) {
       user: reqUser.user || null
     });
     return;
+  }
+
+  const expected = req.headers['x-ielts-profile'];
+  if (expected && expected !== (reqUser.authenticated ? 'u:' + encodeURIComponent(reqUser.user.userKey) : 'guest')) {
+    throw httpError(409, '学习档案已切换或会话已到期。请保留当前草稿，刷新后再继续。');
   }
 
   if (method === 'POST' && pathname === '/api/auth/login') {
@@ -1193,17 +1203,8 @@ async function handleApiRequest(req, res, parsedUrl) {
         existingAcc.lastLoginAt = new Date().toISOString();
       }
 
-      const active = [];
-      for (const [key, value] of Object.entries(reg.sessions)) {
-        if (!(Date.parse(value.createdAt) + SESSION_LIFETIME > Date.now())) delete reg.sessions[key];
-        else if (value.userKey === userKey) active.push(key);
-      }
-      while (active.length >= 8) delete reg.sessions[active.shift()];
-      const token = crypto.randomBytes(24).toString('hex');
-      reg.sessions[token] = {
-        userKey,
-        createdAt: new Date().toISOString()
-      };
+      const browser = body.sessionMode === 'browser';
+      const token = sessions.issue(reg, userKey, browser ? reqUser.token : '');
       try {
         saveAccountsRegistry();
       } catch (err) {
@@ -1212,10 +1213,11 @@ async function handleApiRequest(req, res, parsedUrl) {
       }
 
       const acc = reg.users[userKey];
+      if (browser) sessions.setBrowserSession(req, res, token);
       sendJson(res, 200, {
         ok: true,
         isNewAccount,
-        token,
+        ...(!browser && { token }),
         user: {
           userKey: acc.userKey,
           displayName: acc.displayName
@@ -1228,14 +1230,12 @@ async function handleApiRequest(req, res, parsedUrl) {
   }
 
   if (method === 'POST' && pathname === '/api/auth/logout') {
-    const token = String(req.headers['x-ielts-token'] || '').trim();
-    if (token) {
+    if (reqUser.token) {
       const reg = getAccountsRegistry();
-      if (reg.sessions[token]) {
-        delete reg.sessions[token];
-        saveAccountsRegistry();
-      }
+      sessions.forget(reg, reqUser.token);
+      saveAccountsRegistry();
     }
+    sessions.setBrowserSession(req, res);
     sendJson(res, 200, { ok: true });
     return;
   }

@@ -110,11 +110,11 @@
     root.querySelectorAll('[data-step]').forEach(b => b.onclick = () => go(rows[Number(b.dataset.step)].target));
     root.querySelectorAll('[data-minute]').forEach(b => b.onclick = async function () {
       if (Number(b.dataset.minute) === log.minutes) return;
-      const owner = App.state.authToken;
+      const owner = App.state.profileVersion;
       root.querySelectorAll('[data-minute]').forEach(el => { el.disabled = true; });
       try {
         const res = await App.apiPost('/api/user/practice', { action: 'minutes', minutes: Number(b.dataset.minute) });
-        if (App.state.authToken !== owner || !root.isConnected) return;
+        if (App.state.profileVersion !== owner || !root.isConnected) return;
         App.state.userState.learning = res.learning;
         mountDesk(root, stages);
       } catch (e) {

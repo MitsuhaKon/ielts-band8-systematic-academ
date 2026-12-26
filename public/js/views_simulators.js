@@ -2688,10 +2688,10 @@
     const localDrafts = new Map();
     const rewrites = new Map();
     const creditedDrafts = new Set();
-    const session = App.state.authToken;
+    const session = App.state.profileVersion;
 
     function validSession() {
-      return !disposed && session === App.state.authToken;
+      return !disposed && session === App.state.profileVersion;
     }
 
     function updateDraftStatus(text) {
@@ -2721,7 +2721,7 @@
       // Serialize changes made across prompts so slow replies cannot restore
       // older text. Do not carry a queued draft into another account.
       saveSerial = saveSerial.then(async function () {
-        if (session !== App.state.authToken) return;
+        if (session !== App.state.profileVersion) return;
         const saved = await saveUserProgress('saveEssayDraft', draft);
         if (!validSession() || state.demoReturn || state.promptId !== draft.promptId || state.essayText !== draft.text) return;
         draftDirty = !saved;
@@ -2729,6 +2729,13 @@
         if (!saved || showToast) App.toast(saved ? '草稿已保存' : '草稿保存失败，请复制备份或稍后再试', saved ? 'success' : 'error');
       });
     }
+
+    async function flushBeforeSwitch() {
+      if (draftDirty && !state.demoReturn) persistDraftNow(false);
+      await saveSerial;
+      return !draftDirty;
+    }
+    App.beforeProfileChange = flushBeforeSwitch;
 
     function clearWritingTimers() {
       for (const draft of rewrites.values()) draft.runningAt = null;
@@ -2741,6 +2748,7 @@
     }
 
     App.registerCleanup(function () {
+      if (App.beforeProfileChange === flushBeforeSwitch) App.beforeProfileChange = null;
       clearWritingTimers();
       disposed = true;
       discardOral();

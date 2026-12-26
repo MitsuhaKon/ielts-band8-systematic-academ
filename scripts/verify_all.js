@@ -272,6 +272,29 @@ async function main() {
     assert(loggedOut.status === 200, 'Logout');
     const me = await httpRequest(testPort, 'GET', '/api/auth/me', null, auth);
     assert(!me.json.authenticated, 'Logout ends session');
+    const browserLogin = await httpRequest(testPort, 'POST', '/api/auth/login',
+      { nickname: '测试学员张三', passcode: 'pass1234', sessionMode: 'browser' }, guest);
+    assert(browserLogin.status === 200 && !browserLogin.json.token, 'Browser login returns only profile metadata');
+    const cookie = browserLogin.headers['set-cookie'][0];
+    assert(cookie.includes('HttpOnly') && cookie.includes('SameSite=Strict'), 'Browser session flag check');
+    const browserHeaders = { Cookie: cookie.split(';')[0], 'X-IELTS-Profile': 'u:' + encodeURIComponent('测试学员张三') };
+    const sessionState = await httpRequest(testPort, 'GET', '/api/user/state', null, browserHeaders);
+    assert(sessionState.status === 200 && sessionState.json.completedLessons.length === 1, 'Existing learner restored');
+    const startPaper = await httpRequest(testPort, 'GET', '/api/user/checkpoints?id=A', null, browserHeaders);
+    assert(startPaper.status === 200 && startPaper.json.tasks.every(q => !q.answer), 'Independent material');
+    const submit = await httpRequest(testPort, 'POST', '/api/user/checkpoints', {
+      id: 'A', seconds: 162, answers: ['False', 'Not Given', 'parts', '?', 'bought', 'in']
+    }, browserHeaders);
+    assert(submit.status === 200 && submit.json.score === 5, 'Checkpoint scoring');
+    const oldPaper = await httpRequest(testPort, 'GET', '/api/user/checkpoints?id=A', null, browserHeaders);
+    assert(oldPaper.json.score === 5 && oldPaper.json.tasks[0].why, 'Saved result and feedback');
+    const elsewhere = await httpRequest(testPort, 'GET', '/api/user/checkpoints?id=A', null, guest);
+    assert(!elsewhere.json.tasks[0].answer, 'Weekly results remain in the current profile');
+    const staleTab = await httpRequest(testPort, 'POST', '/api/user/practice',
+      {action:'minutes', minutes:60}, { ...browserHeaders, 'X-IELTS-Profile': 'guest' });
+    assert(staleTab.status === 409, 'An older guest page cannot update a different learner');
+    const bye = await httpRequest(testPort, 'POST', '/api/auth/logout', {}, browserHeaders);
+    assert(bye.headers['set-cookie'][0].includes('Max-Age=0'), 'Logout removes the browser cookie');
     console.log('  OK: Multi-user scrypt passcode auth & 100% isolated user profiles verified!');
   } finally {
     await new Promise(resolve => server.close(resolve));

@@ -803,7 +803,7 @@
     let currentQIdx = 0;
     const userAnswers = {};
     let pendingDraft = Promise.resolve();
-    const owner = App.state.authToken;
+    const owner = App.state.profileVersion;
     const restoreAnswers = answers => {
       Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
       questions.forEach(q => {
@@ -816,9 +816,9 @@
     function syncDraft(answers) {
       const copy = { ...answers };
       pendingDraft = pendingDraft.then(async () => {
-        if (owner !== App.state.authToken) return;
+        if (owner !== App.state.profileVersion) return;
         const res = await App.apiPost('/api/user/practice', { action: 'diagnosticDraft', answers: copy });
-        if (owner === App.state.authToken && App.state.userState) App.state.userState.diagnosticDraft = res.answers;
+        if (owner === App.state.profileVersion && App.state.userState) App.state.userState.diagnosticDraft = res.answers;
       }).catch(() => { App.toast('答题进度暂未同步，请检查网络。', 'warning'); });
     }
     let latestSubmission = savedReport;
@@ -1264,7 +1264,7 @@
 
         try {
           await pendingDraft;
-          if (owner !== App.state.authToken) return;
+          if (owner !== App.state.profileVersion) return;
           await App.saveProgress('saveDiagnostic', { result: resultObj });
           await App.recordPractice({ skill: 'diagnostic', unitId: 'placement', items });
           App.toast('已完成摸底，可以按薄弱项选择新题。', 'success');

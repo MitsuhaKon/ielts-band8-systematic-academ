@@ -80,7 +80,7 @@
   }
 
   function run(container, paper) {
-    const owner = App.state.authToken;
+    const owner = App.state.profileVersion;
     if (draftOwner !== owner) { drafts.clear(); draftOwner = owner; }
     const key = (App.state.currentUser?.userKey || 'guest') + ':' + paper.id;
     const draft = drafts.get(key) || { answers: [], began:Date.now() };
@@ -165,9 +165,9 @@
         const result = await App.apiPost(endpoint, { id: paper.id, seconds: elapsed(), answers: draft.answers });
         clearInterval(timer);
         drafts.delete(key);
-        if (owner !== App.state.authToken) return;
+        if (owner !== App.state.profileVersion) return;
         await App.refreshOverview();
-        if (!disposed && owner === App.state.authToken) showResult(container, result);
+        if (!disposed && owner === App.state.profileVersion) showResult(container, result);
       } catch (err) {
         msg.textContent = err.message;
         groups.forEach(g => { g.disabled = false; });
