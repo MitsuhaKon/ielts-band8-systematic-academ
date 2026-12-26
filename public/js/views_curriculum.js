@@ -486,9 +486,9 @@
               (quizSubmitted
                 ? '<div class="callout ' + (quizScore === quizList.length ? 'callout-emerald' : 'callout-gold') + ' mb-md">' +
                     '<div class="callout-title">' +
-                      (quizScore === quizList.length ? '满分通关！您已彻底掌握本课核心精髓！' : '随堂检测完成：答对 ' + quizScore + ' / ' + quizList.length + ' 题') +
+                      (quizScore === quizList.length ? '这次全部答对了。试着合上讲义，用自己的话再解释一遍。' : '随堂检测完成：答对 ' + quizScore + ' / ' + quizList.length + ' 题') +
                     '</div>' +
-                    '<p class="text-sm">本课学习记录已自动打卡保存。请仔细阅读下方每道题的解析，确保零疑问后进入下一课！</p>' +
+                    '<p class="text-sm">答对至少三分之二会自动标记完课。错题会安排在次日复测。</p>' +
                   '</div>'
                 : '') +
 
@@ -528,7 +528,7 @@
 
               '<div class="flex flex-wrap gap-sm no-lookup">' +
                 (!quizSubmitted
-                  ? '<button type="button" id="submit-lesson-quiz-btn" class="btn btn-primary">✓ 提交答案并完成本课打卡</button>'
+                  ? '<button type="button" id="submit-lesson-quiz-btn" class="btn btn-primary">提交并查看解析</button>'
                   : '<button type="button" id="retry-lesson-quiz-btn" class="btn btn-secondary btn-sm">重新作答随堂检测</button>') +
               '</div>' +
             '</div>'
@@ -716,16 +716,32 @@
             if (quizAnswers[qi] === resolveQuizCorrectIndex(q, opts)) score++;
           });
 
+          const passed = score * 3 >= quizList.length * 2;
+          const lessonId = currentLid;
+          const items = quizList.map((q, i) => ({
+            id: q.qId || q.id || (lessonId + '_q' + (i + 1)),
+            tag: currentLesson.skill || '随堂题',
+            correct: quizAnswers[i] === resolveQuizCorrectIndex(q, q.options || [])
+          }));
           quizSubmitted = true;
-          completedSet.add(String(currentLid));
+          if (passed) completedSet.add(String(lessonId));
           renderFullCurriculum(stageDetail, flatLessons);
 
           const quizSec = document.getElementById('lesson-quiz-section');
           if (quizSec) quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
           try {
+            const saved = await App.recordPractice({ skill: 'lesson', unitId: lessonId, items });
+            if (!saved) {
+              if (!App.isLessonCompleted(lessonId)) completedSet.delete(String(lessonId));
+              return;
+            }
+            if (!passed) {
+              App.toast('先看看错题解析，明天再测一次。', 'info');
+              return;
+            }
             await App.saveProgress('completeLesson', {
-              lessonId: currentLid,
+              lessonId,
               stageId: activeStageId,
               title: currentLesson.title || '',
               quizScore: score,
@@ -733,6 +749,7 @@
             });
             App.toast('随堂检测得分 ' + score + '/' + quizList.length + '，本课已自动打卡完成！', 'success');
           } catch (err) {
+            if (!App.isLessonCompleted(lessonId)) completedSet.delete(String(lessonId));
             App.toast(err.message || '保存测验进度失败', 'warning');
           }
         });

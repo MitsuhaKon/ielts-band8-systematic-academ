@@ -513,7 +513,7 @@
     // Stop any existing speech before initializing sequence
     stopSpeaking();
 
-    const speakerMap = {};
+    const speakerMap = Object.create(null);
     let speakerCounter = 0;
     const pitchVariations = [1.0, 0.92, 1.08, 0.96, 1.04];
 
@@ -529,6 +529,7 @@
       };
     }
 
+    if (Array.isArray(opts.speakerOrder)) opts.speakerOrder.forEach(getSpeakerProfile);
     const state = {
       playing: false,
       paused: false,
@@ -1496,6 +1497,8 @@
     switch (viewId) {
       case 'dashboard':
         return { navId: 'dashboard', renderName: 'renderDashboard', params: p };
+      case 'practice':
+        return { navId: 'practice', renderName: 'renderPractice', params: p };
       case 'diagnostic':
       case 'placement':
         return { navId: 'diagnostic', renderName: 'renderDiagnostic', params: p };

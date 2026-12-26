@@ -183,18 +183,6 @@
     const vocabStats = ov.vocabStats || ovStats || summary || {};
 
     const roadmap = (curriculumRes && (curriculumRes.roadmap || curriculumRes)) || ov.roadmap || {};
-    const blueprint =
-      ov.scoreBlueprint ||
-      roadmap.scoreBlueprint || {
-        overall: 8.0,
-        listening: 8.5,
-        reading: 8.5,
-        writing: 7.5,
-        speaking: 7.5,
-        rationale:
-          '雅思总分采取 0.25 进位制：四科均分达 7.75 即官方进位为 8.0！中国成年考生最稳健路径是：客观输入项听力与阅读锤炼至 8.5–9.0，主观输出项写作与口语稳扎稳打冲 7.0–7.5。'
-      };
-
     // Extract KPI numbers defensively
     const masteredVocab =
       Number(
@@ -282,26 +270,8 @@
       ? us.mistakeWords.length
       : Number(ovStats.mistakeCount ?? ov.mistakesCount ?? summary.mistakesCount ?? 0);
 
-    const diagResult = us.diagnosticResult || us.diagnostic || null;
-    const lastLesson = us.lastLesson || ov.lastLesson || null;
     let dailyTasks = resolveDailyTasks(ov, us);
     const repositories = Array.isArray(sourcesData.repositories) ? sourcesData.repositories : [];
-
-    // Recommended starting stage
-    const recommendedStageId =
-      lastLesson && lastLesson.stageId !== undefined
-        ? lastLesson.stageId
-        : diagResult && diagResult.recommendedStage !== undefined
-        ? diagResult.recommendedStage
-        : 0;
-
-    const continueBtnText = lastLesson && lastLesson.title
-      ? '继续学习：' + lastLesson.title.slice(0, 18) + (lastLesson.title.length > 18 ? '...' : '')
-      : '开始 Stage ' + recommendedStageId + ' 系统课程';
-
-    const diagBtnText = diagResult
-      ? ('入学定级报告（预估 ' + (diagResult.estimatedBand || '6.0') + ' 分）')
-      : '30 题入学摸底定级';
 
     function renderChecklistItemsHtml() {
       if (!dailyTasks.length) {
@@ -323,68 +293,8 @@
     const doneTasksCount = dailyTasks.filter(function (t) { return t.done; }).length;
 
     container.innerHTML =
-      /* 1. Editorial Hero + Integrated Band 8.0 Score Blueprint Matrix */
-      '<section class="editorial-hero">' +
-        '<div class="editorial-hero-left">' +
-          '<div>' +
-            '<div class="editorial-eyebrow">' +
-              '<span class="editorial-eyebrow-dot" aria-hidden="true"></span>' +
-              '<span>高中英语起点 · 六阶系统重塑体系</span>' +
-            '</div>' +
-            '<h1 class="editorial-title">从零唤醒英语地基，循序进阶雅思 8.0</h1>' +
-            '<p class="editorial-desc">' +
-              '摒弃晦涩语法黑话与万能套话模板。以「直白讲透底层逻辑 → 剑桥学术语料输入 → 四科机考闭环实训」为主线，整合 13 本开源分级词库（' +
-              formatNumber(totalUniqueWords) + ' 独立词条 / ' + formatNumber(totalEntriesAcrossBooks) + ' 精校词项），稳步建立学术英语能力。' +
-            '</p>' +
-          '</div>' +
-          '<div>' +
-            '<div class="editorial-actions no-lookup">' +
-              '<button type="button" id="hero-continue-btn" class="btn btn-primary btn-lg">' + esc(continueBtnText) + '</button>' +
-              '<button type="button" id="hero-diag-btn" class="btn btn-secondary btn-lg">' + esc(diagBtnText) + '</button>' +
-              '<button type="button" id="hero-fsrs-btn" class="btn btn-secondary btn-lg">今日 FSRS 单词记忆</button>' +
-            '</div>' +
-            '<div class="editorial-lookup-strip no-lookup">' +
-              '<span>全站任意英文<strong>双击即查</strong>，点击体验：</span>' +
-              '<button type="button" id="demo-lookup-btn" class="lookup-demo-word">pivotal</button>' +
-              '<button type="button" class="lookup-demo-word" data-demo-word="ameliorate">ameliorate</button>' +
-              '<button type="button" class="lookup-demo-word" data-demo-word="ubiquitous">ubiquitous</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="editorial-score-panel">' +
-          '<div class="score-panel-top">' +
-            '<div class="score-panel-overall">' +
-              '<span class="score-panel-big">' + Number(blueprint.overall || 8.0).toFixed(1) + '</span>' +
-              '<span class="score-panel-label">目标总分 Target Band</span>' +
-            '</div>' +
-            '<span class="badge badge-outline">均分 7.75 进位 8.0</span>' +
-          '</div>' +
-          '<div class="score-matrix-2x2 no-lookup">' +
-            '<button type="button" class="score-matrix-item" data-nav="listening" title="前往听力精听舱">' +
-              '<span class="score-matrix-skill">听力 Listening</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.listening || 8.5).toFixed(1) + '</span>' +
-            '</button>' +
-            '<button type="button" class="score-matrix-item" data-nav="reading" title="前往阅读机考舱">' +
-              '<span class="score-matrix-skill">阅读 Reading</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.reading || 8.5).toFixed(1) + '</span>' +
-            '</button>' +
-            '<button type="button" class="score-matrix-item" data-nav="writing" title="前往写作工坊">' +
-              '<span class="score-matrix-skill">写作 Writing</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.writing || 7.5).toFixed(1) + '</span>' +
-            '</button>' +
-            '<button type="button" class="score-matrix-item" data-nav="speaking" title="前往口语模考舱">' +
-              '<span class="score-matrix-skill">口语 Speaking</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.speaking || 7.5).toFixed(1) + '</span>' +
-            '</button>' +
-          '</div>' +
-          '<div class="score-panel-note">' +
-            '成年学习者高容错配分策略：客观输入项（听/读）冲刺 8.5 奠定基本盘，主观输出项（写/说）稳扎 7.0–7.5 即可总分进位 8.0。' +
-          '</div>' +
-        '</div>' +
-      '</section>' +
-
-      /* 2. 4 Clean Metric Tiles (Zero Rainbow Left Stripes) */
+      '<div class="no-lookup" id="learn-desk"></div>' +
+      '<details class="learn-fold"><summary>词库与课程统计</summary>' +
       '<section class="grid-4 mb-lg">' +
         '<div class="stat-card">' +
           '<div class="stat-label"><span>词汇掌握进度</span><span class="badge badge-outline">13 本词库</span></div>' +
@@ -423,12 +333,13 @@
         '</div>' +
       '</section>' +
 
-      /* 3. Two-Column Section: Today's Checklist + Direct Skill Studios */
+      '</details>' +
+      '<details class="learn-fold"><summary>自选任务与专项入口</summary>' +
       '<section class="grid-2 mb-lg">' +
         /* Today's Actionable Checklist */
         '<div class="card">' +
           '<div class="card-header">' +
-            '<h2 class="card-title">今日学习清单</h2>' +
+            '<h2 class="card-title">自选学习清单</h2>' +
             '<span id="daily-task-counter" class="badge badge-emerald">已完成 ' + doneTasksCount + ' / ' + dailyTasks.length + '</span>' +
           '</div>' +
           '<div class="card-body">' +
@@ -446,7 +357,7 @@
         '<div class="card">' +
           '<div class="card-header">' +
             '<h2 class="card-title">核心专项与模考训练舱</h2>' +
-            '<span class="badge badge-outline">全真机考交互</span>' +
+            '<span class="badge badge-outline">专项模拟</span>' +
           '</div>' +
           '<div class="card-body">' +
             '<div class="skill-quick-grid no-lookup">' +
@@ -455,15 +366,15 @@
                 '<span class="skill-quick-desc">一键剥离主谓宾主干与多重嵌套从句，打通阅读速度与高分句法。</span>' +
               '</button>' +
               '<button type="button" class="skill-quick-tile" data-nav="reading">' +
-                '<div class="skill-quick-head"><span>阅读真题机考舱</span><span class="text-muted text-xs">双栏同屏</span></div>' +
-                '<span class="skill-quick-desc">1:1 还原机考分屏高亮、倒计时判分、原文证据定位与同义替换复盘。</span>' +
+                '<div class="skill-quick-head"><span>阅读模拟练习</span><span class="text-muted text-xs">双栏同屏</span></div>' +
+                '<span class="skill-quick-desc">分屏阅读、原文证据定位与同义替换复盘。</span>' +
               '</button>' +
               '<button type="button" class="skill-quick-tile" data-nav="listening">' +
                 '<div class="skill-quick-head"><span>听力精听模考舱</span><span class="text-muted text-xs">Part 1–4</span></div>' +
                 '<span class="skill-quick-desc">多角色英美澳音色变速播报、王陆干扰项陷阱提示与盲听逐句跟读。</span>' +
               '</button>' +
               '<button type="button" class="skill-quick-tile" data-nav="writing-speaking">' +
-                '<div class="skill-quick-head"><span>写作批改与口语舱</span><span class="text-muted text-xs">四维评分</span></div>' +
+                '<div class="skill-quick-head"><span>写作批改与口语舱</span><span class="text-muted text-xs">对照练习</span></div>' +
                 '<span class="skill-quick-desc">图表/议论文四维诊断与中式表达升格；8 大成年人串题母题与录音自检。</span>' +
               '</button>' +
             '</div>' +
@@ -477,7 +388,7 @@
         '</div>' +
       '</section>' +
 
-      /* 4. Stage 0 -> Stage 5 Mastery Roadmap Cards */
+      '</details>' +
       '<section class="card mb-lg">' +
         '<div class="card-header">' +
           '<div>' +
@@ -594,45 +505,7 @@
         '</div>' +
       '</section>';
 
-    /* Bind Dashboard Events */
-    const continueBtn = document.getElementById('hero-continue-btn');
-    if (continueBtn) {
-      continueBtn.addEventListener('click', function () {
-        if (lastLesson && lastLesson.lessonId) {
-          App.navigate('curriculum', { stageId: lastLesson.stageId ?? 0, lessonId: lastLesson.lessonId });
-        } else {
-          App.navigate('curriculum', { stageId: recommendedStageId });
-        }
-      });
-    }
-
-    const diagBtn = document.getElementById('hero-diag-btn');
-    if (diagBtn) {
-      diagBtn.addEventListener('click', function () {
-        App.navigate('diagnostic');
-      });
-    }
-
-    const fsrsBtn = document.getElementById('hero-fsrs-btn');
-    if (fsrsBtn) {
-      fsrsBtn.addEventListener('click', function () {
-        App.navigate('vocab', { tab: 'fsrs' });
-      });
-    }
-
-    const demoLookupBtn = document.getElementById('demo-lookup-btn');
-    if (demoLookupBtn) {
-      demoLookupBtn.addEventListener('click', function () {
-        App.lookupWord('pivotal', demoLookupBtn);
-      });
-    }
-
-    container.querySelectorAll('[data-demo-word]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const w = btn.getAttribute('data-demo-word');
-        if (w) App.lookupWord(w, btn);
-      });
-    });
+    window.LearningDesk.mountDesk(container.querySelector('#learn-desk'));
 
     container.querySelectorAll('[data-nav]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -866,8 +739,9 @@
       percentage: pct,
       estimatedBand: String(m.estimatedBand || m.band || m.currentBand || '5.5'),
       recommendedStage: Number(recStage) || 0,
-      recommendedPlan: m.recommendedPlan || m.planId || 'plan_9m_steady',
+      recommendedPlan: m.recommendedPlanId || m.recommendedPlan || m.planId || 'plan_9m_steady',
       prescription:
+        m.diagnosisZh ||
         m.prescription ||
         m.advice ||
         m.description ||
@@ -884,7 +758,7 @@
     container.innerHTML =
       '<div class="initial-loading">' +
         '<div class="loading-spinner"></div>' +
-        '<p class="text-muted mt-sm">正在加载五阶自适应入学摸底题库与冲8规划表...</p>' +
+        '<p class="text-muted mt-sm">正在准备摸底练习...</p>' +
       '</div>';
 
     const [diagRes, currRes] = await Promise.all([
@@ -909,7 +783,8 @@
         idx: idx,
         id: q.id || q.qId || ('diag_q_' + (idx + 1)),
         tier: normalizeTierKey(q.tier || q.level || q.difficulty),
-        skill: q.skill || q.category || q.type || '综合测评',
+        dimension: q.dimension,
+        skill: window.LearningPlan.dimensions[q.dimension] || q.skill || q.category || q.type || '综合测评',
         passage: q.passage || q.context || q.readingText || '',
         question: q.question || q.prompt || q.stem || '',
         options: opts.map(normalizeOptionText),
@@ -923,10 +798,29 @@
     let selectedPlanId = us.selectedPlanId || us.activePlanId || us.studyPlanId || 'plan_9m_steady';
 
     // Exam interactive state
-    let isTakingExam = !savedReport;
+    let isTakingExam = !savedReport || Boolean(us.diagnosticDraft);
     let viewAllMode = false;
     let currentQIdx = 0;
-    const userAnswers = {}; // idx -> chosenOptionIndex
+    const userAnswers = {};
+    let pendingDraft = Promise.resolve();
+    const owner = App.state.authToken;
+    const restoreAnswers = answers => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      questions.forEach(q => {
+        const a = answers?.[q.idx];
+        if (Number.isInteger(a) && a >= -1 && a < q.options.length) userAnswers[q.idx] = a;
+      });
+      currentQIdx = Math.max(0, questions.findIndex(q => userAnswers[q.idx] === undefined));
+    };
+    restoreAnswers(us.diagnosticDraft || savedReport?.answers);
+    function syncDraft(answers) {
+      const copy = { ...answers };
+      pendingDraft = pendingDraft.then(async () => {
+        if (owner !== App.state.authToken) return;
+        const res = await App.apiPost('/api/user/practice', { action: 'diagnosticDraft', answers: copy });
+        if (owner === App.state.authToken && App.state.userState) App.state.userState.diagnosticDraft = res.answers;
+      }).catch(() => { App.toast('答题进度暂未同步，请检查网络。', 'warning'); });
+    }
     let latestSubmission = savedReport;
     let reviewOnlyWrong = false;
 
@@ -934,14 +828,14 @@
       container.innerHTML =
         '<div class="page-header">' +
           '<div>' +
-            '<h1 class="page-title">入学摸底定级与冲 8.0 作息规划</h1>' +
-            '<p class="page-subtitle">精准定位 A2(高中) → C2(雅思8.0) 五阶真实能力断层，匹配最适合你的起始课程与每日时间表</p>' +
+            '<h1 class="page-title">英语基础摸底与学习规划</h1>' +
+            '<p class="page-subtitle">30 道题检查词汇、语法与阅读基础，答题进度自动保存。结果用于选择课程起点，不预测雅思成绩。</p>' +
           '</div>' +
         '</div>' +
 
         '<div class="tabs-bar no-lookup">' +
           '<button type="button" class="tab-btn ' + (activeTab === 'test' ? 'active' : '') + '" data-diag-tab="test">' +
-            '30题五阶自适应摸底测试' +
+            '五项基础摸底' +
           '</button>' +
           '<button type="button" class="tab-btn ' + (activeTab === 'plans' ? 'active' : '') + '" data-diag-tab="plans">' +
             '6 / 9 / 12 个月专属冲8作息规划' +
@@ -969,6 +863,13 @@
       if (!rep) return '';
       const tierKeys = ['A2_HighSchool', 'B1_CET4', 'B2_IELTS6', 'C1_IELTS7', 'C2_IELTS8'];
       const breakdown = rep.tierBreakdown || {};
+      const dimNames = window.LearningPlan.dimensions;
+      const focus = window.LearningPlan.weakest(rep);
+      const skillButtons = Object.entries(dimNames).filter(([k]) => rep.dimensions?.[k]).map(([k, label]) => {
+        const item = rep.dimensions[k];
+        return '<button class="learn-dimension" type="button" data-dimension="' + k + '">' +
+          '<span>' + label + '</span><strong>' + esc(item.correct) + ' / ' + esc(item.total) + '</strong><small>换题练习 →</small></button>';
+      }).join('');
 
       const barsHtml = tierKeys.map(function (tk) {
         const meta = TIER_META[tk];
@@ -993,7 +894,7 @@
           '<div class="card-header" style="background:var(--navy-soft);">' +
             '<div class="flex items-center gap-sm">' +
               '<span class="badge badge-navy">最新诊断报告</span>' +
-              '<h2 class="card-title">您的五阶英语能力画像与冲 8.0 处方</h2>' +
+              '<h2 class="card-title">基础能力与下一步</h2>' +
             '</div>' +
             '<button type="button" id="retake-diag-btn" class="btn btn-secondary btn-sm">重新开始完整测试</button>' +
           '</div>' +
@@ -1005,12 +906,12 @@
                 '<div class="stat-meta">总正确率 ' + esc(rep.percentage ?? 0) + '%</div>' +
               '</div>' +
               '<div class="stat-card stat-gold">' +
-                '<div class="stat-label">当前预估雅思起点水平</div>' +
-                '<div class="stat-value" style="color:var(--gold);">Band ' + esc(rep.estimatedBand || '5.5') + '</div>' +
-                '<div class="stat-meta">目标终点：Overall Band 8.0</div>' +
+                '<div class="stat-label">建议优先练习</div>' +
+                '<div class="stat-value" style="color:var(--gold);font-size:24px">' + (dimNames[focus] || '综合应用') + '</div>' +
+                '<div class="stat-meta">仅反映本卷表现</div>' +
               '</div>' +
               '<div class="stat-card stat-emerald">' +
-                '<div class="stat-label">强烈推荐起始阶段</div>' +
+                '<div class="stat-label">建议起始阶段</div>' +
                 '<div class="stat-value" style="color:var(--emerald);">Stage ' + esc(rep.recommendedStage ?? 0) + '</div>' +
                 '<div class="stat-meta">' +
                   '<button type="button" id="jump-rec-stage-btn" class="btn btn-emerald btn-sm">进入 Stage ' + esc(rep.recommendedStage ?? 0) + ' 课程 →</button>' +
@@ -1018,6 +919,7 @@
               '</div>' +
             '</div>' +
 
+            (skillButtons ? '<div class="learn-dimensions">' + skillButtons + '</div>' : '') +
             '<div class="grid-2">' +
               '<div class="card" style="background:var(--bg-surface-alt);">' +
                 '<div class="card-body">' +
@@ -1027,7 +929,7 @@
               '</div>' +
               '<div class="callout callout-gold" style="display:flex;flex-direction:column;justify-content:space-between;">' +
                 '<div>' +
-                  '<div class="callout-title">个性化冲 8.0 诊断处方</div>' +
+                  '<div class="callout-title">起始阶段建议</div>' +
                   '<p class="text-sm">' + esc(rep.prescription || '') + '</p>' +
                 '</div>' +
                 '<div class="flex flex-wrap gap-sm mt-md">' +
@@ -1066,7 +968,7 @@
                 '<h3 class="card-title">逐题答案与名师中文精析 (' + filteredQs.length + ' 题)</h3>' +
                 '<div class="pill-group no-lookup">' +
                   '<button type="button" class="pill-btn ' + (!reviewOnlyWrong ? 'active' : '') + '" data-review-filter="all">全部题目</button>' +
-                  '<button type="button" class="pill-btn ' + (reviewOnlyWrong ? 'active' : '') + '" data-review-filter="wrong">仅看错题/未答</button>' +
+                  '<button type="button" class="pill-btn ' + (reviewOnlyWrong ? 'active' : '') + '" data-review-filter="wrong">仅看错题</button>' +
                 '</div>' +
               '</div>' +
               '<div class="card-body">' +
@@ -1154,7 +1056,7 @@
                     '<div class="font-serif">' + esc(q.passage) + '</div>' +
                   '</div>'
                 : '') +
-              '<h3 style="font-size:17px;line-height:1.55;" class="mb-md">' + esc(q.question) + '</h3>' +
+              '<div class="mb-md" style="font-size:17px;line-height:1.6">' + App.renderMarkdown(q.question) + '</div>' +
               '<div class="option-list no-lookup">' +
                 q.options.map(function (optText, oi) {
                   const letter = String.fromCharCode(65 + oi);
@@ -1166,12 +1068,14 @@
                     '</button>'
                   );
                 }).join('') +
+                '<button class="btn btn-ghost btn-sm ' + (chosen === -1 ? 'active' : '') + '" type="button" data-q-idx="' + q.idx + '" data-opt-idx="-1">' +
+                  (chosen === -1 ? '已标记为不确定' : '暂时不会，加入复习') + '</button>' +
               '</div>' +
             '</div>' +
             (!viewAllMode
               ? '<div class="card-footer no-lookup">' +
                   '<button type="button" class="btn btn-secondary btn-sm" id="prev-q-btn" ' + (q.idx === 0 ? 'disabled' : '') + '>← 上一题</button>' +
-                  '<span class="text-xs text-muted">提示：拿不准的题请凭第一直觉选择，切勿百度查词以保证定级准确</span>' +
+                  '<span class="text-xs text-muted">独立作答，暂时不会可标记复习</span>' +
                   (q.idx < questions.length - 1
                     ? '<button type="button" class="btn btn-primary btn-sm" id="next-q-btn">下一题 →</button>'
                     : '<button type="button" class="btn btn-emerald btn-sm" id="finish-q-btn">✓ 完成并交卷</button>') +
@@ -1184,7 +1088,7 @@
       panel.innerHTML =
         (savedReport
           ? '<div class="callout callout-info mb-md flex-between flex-wrap gap-sm">' +
-              '<span>您有一份历史摸底记录（预估 Band ' + esc(savedReport.estimatedBand) + ' · 推荐 Stage ' + esc(savedReport.recommendedStage) + '）。正在进行新一轮摸底测试。</span>' +
+              '<span>上次摸底答对 ' + esc(savedReport.score) + ' 题（推荐 Stage ' + esc(savedReport.recommendedStage) + '）。正在进行新一轮摸底测试。</span>' +
               '<button type="button" id="cancel-retake-btn" class="btn btn-secondary btn-sm">返回查看上次报告</button>' +
             '</div>'
           : '') +
@@ -1228,10 +1132,10 @@
                 }).join('') +
               '</div>' +
               '<div class="text-xs text-muted mb-md">' +
-                '当前梯度：<strong>' + esc(curTierMeta.code) + '</strong>（全卷覆盖 A2 高中 → C2 雅思8分 5个梯度）' +
+                '当前梯度：<strong>' + esc(curTierMeta.code) + '</strong>（共五组难度）' +
               '</div>' +
               '<button type="button" id="submit-diag-btn" class="btn btn-emerald" style="width:100%;">' +
-                '交卷并生成冲8诊断报告' +
+                '提交并查看练习建议' +
               '</button>' +
             '</div>' +
           '</div>' +
@@ -1242,6 +1146,8 @@
       if (cancelRetakeBtn) {
         cancelRetakeBtn.onclick = function () {
           isTakingExam = false;
+          restoreAnswers(savedReport?.answers);
+          syncDraft({});
           renderTestTab(panel);
         };
       }
@@ -1259,6 +1165,7 @@
           const qi = Number(btn.getAttribute('data-q-idx'));
           const oi = Number(btn.getAttribute('data-opt-idx'));
           userAnswers[qi] = oi;
+          syncDraft(userAnswers);
           if (!viewAllMode && qi < questions.length - 1) {
             // Brief visual highlight then advance smoothly
             currentQIdx = qi + 1;
@@ -1304,8 +1211,11 @@
 
       async function handleDiagnosticSubmit() {
         const answeredN = Object.keys(userAnswers).length;
-        if (answeredN === 0) {
-          App.toast('请至少作答部分题目后再交卷诊断', 'warning');
+        if (answeredN < questions.length) {
+          currentQIdx = questions.findIndex(q => userAnswers[q.idx] === undefined);
+          viewAllMode = false;
+          renderTestTab(panel);
+          App.toast('还有 ' + (questions.length - answeredN) + ' 题未作答。不会的题可标记复习。', 'warning');
           return;
         }
 
@@ -1334,6 +1244,18 @@
 
         const resultObj = evaluateBandMapping(score, questions.length, bandMapping, tierStats);
         resultObj.completedAt = new Date().toISOString();
+        resultObj.answers = { ...userAnswers };
+        resultObj.dimensions = {};
+        const items = questions.map(q => {
+          const correct = userAnswers[q.idx] === q.correctIndex;
+          const tag = q.dimension || 'general';
+          const d = resultObj.dimensions[tag] ||= { total: 0, correct: 0 };
+          d.total++;
+          if (correct) d.correct++;
+          return { id: q.id, tag, correct };
+        });
+        if (!isTakingExam) return;
+        panel.querySelectorAll('button').forEach(btn => { btn.disabled = true; });
 
         latestSubmission = resultObj;
         savedReport = resultObj;
@@ -1341,17 +1263,11 @@
         reviewOnlyWrong = false;
 
         try {
-          await App.saveProgress('saveDiagnostic', {
-            diagnosticResult: resultObj,
-            score: resultObj.score,
-            total: resultObj.total,
-            percentage: resultObj.percentage,
-            estimatedBand: resultObj.estimatedBand,
-            recommendedStage: resultObj.recommendedStage,
-            tierBreakdown: resultObj.tierBreakdown,
-            prescription: resultObj.prescription
-          });
-          App.toast('摸底诊断完成！已为您生成专属冲 8.0 起点方案', 'success');
+          await pendingDraft;
+          if (owner !== App.state.authToken) return;
+          await App.saveProgress('saveDiagnostic', { result: resultObj });
+          await App.recordPractice({ skill: 'diagnostic', unitId: 'placement', items });
+          App.toast('已完成摸底，可以按薄弱项选择新题。', 'success');
         } catch (err) {
           App.toast('诊断已完成（本地保存提示：' + err.message + '）', 'warning');
         }
@@ -1365,6 +1281,9 @@
     }
 
     function bindReportButtons(panel, rep) {
+      panel.querySelectorAll('[data-dimension]').forEach(button => {
+        button.onclick = () => App.navigate('practice', { dimension: button.dataset.dimension });
+      });
       const retakeBtn = document.getElementById('retake-diag-btn');
       if (retakeBtn) {
         retakeBtn.onclick = function () {

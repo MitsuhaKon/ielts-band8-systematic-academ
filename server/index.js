@@ -52,6 +52,10 @@ const CANONICAL_BOOK_META = {
 };
 
 const LAB_FILE_MAP = {
+  'practice-sets': {
+    file: 'data/practice_sets.json',
+    fallback: () => ({ sets: [] })
+  },
   diagnostic: {
     file: 'data/labs/diagnostic_test.json',
     fallback: () => ({ title: '雅思起点摸底诊断测试', questions: [], bandMapping: [] })
@@ -671,6 +675,7 @@ function createDefaultUserState() {
     updatedAt: new Date().toISOString(),
     selectedPlanId: 'plan_9m_steady',
     diagnosticResult: null,
+    diagnosticDraft: null,
     completedLessons: [],
     lessonQuizScores: {},
     vocabProgress: {},
@@ -696,6 +701,7 @@ function normalizeUserState(raw) {
     updatedAt: raw.updatedAt || base.updatedAt,
     selectedPlanId: typeof raw.selectedPlanId === 'string' ? raw.selectedPlanId : base.selectedPlanId,
     diagnosticResult: raw.diagnosticResult || null,
+    diagnosticDraft: raw.diagnosticDraft || null,
     completedLessons: Array.isArray(raw.completedLessons) ? Array.from(new Set(raw.completedLessons)) : [],
     lessonQuizScores: (raw.lessonQuizScores && typeof raw.lessonQuizScores === 'object') ? raw.lessonQuizScores : {},
     vocabProgress: (raw.vocabProgress && typeof raw.vocabProgress === 'object') ? raw.vocabProgress : {},
@@ -765,7 +771,7 @@ function hasAnyStudyActivity(state) {
     (state.vocabProgress && Object.keys(state.vocabProgress).length > 0) ||
     (Array.isArray(state.starredWords) && state.starredWords.length > 0) ||
     (Array.isArray(state.mistakeWords) && state.mistakeWords.length > 0) ||
-    Boolean(state.diagnosticResult) ||
+    Boolean(state.diagnosticResult || state.diagnosticDraft) ||
     state.learning.events.length > 0 ||
     (Array.isArray(state.practiceHistory) && state.practiceHistory.length > 0) ||
     (state.essayDrafts && Object.keys(state.essayDrafts).length > 0)
@@ -1844,7 +1850,7 @@ async function handleApiRequest(req, res, parsedUrl) {
   const labMatch = pathname.match(/^\/api\/labs\/([^/]+)$/);
   if (method === 'GET' && labMatch) {
     const labName = decodeURIComponent(labMatch[1]).toLowerCase();
-    const spec = LAB_FILE_MAP[labName];
+    const spec = Object.hasOwn(LAB_FILE_MAP, labName) && LAB_FILE_MAP[labName];
     if (!spec) {
       sendJson(res, 404, { ok: false, error: `Unknown lab module: ${labName}` });
       return;
@@ -1918,6 +1924,17 @@ async function handleApiRequest(req, res, parsedUrl) {
   }
 
   if (method === 'POST' && pathname === '/api/user/practice') {
+    if (requestBody.action === 'diagnosticDraft') {
+      const answers = requestBody.answers;
+      if (!answers || Array.isArray(answers) || typeof answers !== 'object' ||
+          Object.entries(answers).some(([key, value]) => !/^\d{1,2}$/.test(key) || !Number.isInteger(value) || value < -1 || value > 8)) {
+        throw httpError(400, '摸底题答案格式无效。');
+      }
+      state.diagnosticDraft = Object.keys(answers).length ? answers : null;
+      saveUserState(state);
+      sendJson(res, 200, { ok: true, answers: state.diagnosticDraft });
+      return;
+    }
     if (requestBody.action === 'minutes') {
       if (![15, 30, 60].includes(requestBody.minutes)) throw httpError(400, '请选择学习时长。');
       state.learning.minutes = requestBody.minutes;
@@ -1985,6 +2002,7 @@ async function handleApiRequest(req, res, parsedUrl) {
     } else if (action === 'saveDiagnostic') {
       const payload = (body.result && typeof body.result === 'object') ? body.result : body;
       const { action: _ignored, ...rest } = payload;
+      state.diagnosticDraft = null;
       state.diagnosticResult = {
         ...rest,
         completedAt: new Date().toISOString()
