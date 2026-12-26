@@ -259,7 +259,7 @@
     };
   }
 
-  function renderQuestionSeries(container, tasks, review) {
+  function renderQuestionSeries(container, tasks, review, batch = '') {
     let cursor = 0;
     let disposed = false;
     const results = [];
@@ -315,7 +315,7 @@
         locked = true;
         const correct = !skip && current.answers.some(a => normal(a) === normal(answer));
         const payload = {
-          skill: current.skill, unitId: current.unitId, retry: review, seconds: Math.round((Date.now() - started) / 1000),
+          skill: current.skill, unitId: current.unitId, retry: review, review, batch, seconds: Math.round((Date.now() - started) / 1000),
           items: [{ id: current.id, tag: current.tag, dimension: current.dimension, correct }]
         };
         results.push({ correct, current });
@@ -409,9 +409,10 @@
     const { sets } = await App.apiGet('/api/labs/practice-sets');
     if (cancelled) return;
     const preferred = Object.hasOwn(names, params.dimension) ? params.dimension : Plan.nextFocus(logNow(), today(), App.state.userState?.diagnosticResult, sets).dimension;
-    const chosen = Plan.choosePairs(sets, logNow(), today(), preferred, 3, Object.hasOwn(names, params.dimension));
-    const tasks = [0,1].flatMap(i => chosen.map(set => makeTask(set, set.tasks[i], i ? '换语境' : '独立作答')));
-    renderQuestionSeries(container, tasks, false);
+    const { chosen, done } = Plan.planDrill(sets, logNow(), today(), preferred, Object.hasOwn(names, params.dimension));
+    const tasks = [0,1].flatMap(i => chosen.map(set => makeTask(set, set.tasks[i], i ? '换语境' : '独立作答')))
+      .filter(task => !done.has(task.id));
+    renderQuestionSeries(container, tasks, false, chosen.map(set => set.id).join('.'));
   };
   window.LearningDesk = { mountDesk };
 })();

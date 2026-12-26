@@ -81,6 +81,14 @@ function recordPractice(learning, payload, date) {
     first: 0, firstHits: 0, delayed: 0, delayedHits: 0,
     total: 0, hits: 0
   };
+  if (payload.review === true) event.review = true;
+  if (skill === 'drill' && Array.isArray(payload.items) && payload.items.length === 1 &&
+      typeof payload.batch === 'string' && /^set_\d{2}\.set_\d{2}\.set_\d{2}$/.test(payload.batch) &&
+      payload.batch.split('.').includes(String(payload.items[0]?.id || '').slice(0,-1)) &&
+      /^set_\d{2}[ab]$/.test(payload.items[0]?.id)) {
+    event.batch = payload.batch;
+    event.taskId = payload.items[0].id;
+  }
   if ((skill === 'reading' || skill === 'listening') && Number.isInteger(payload.unitSize) && payload.unitSize > 0 && payload.unitSize <= 100) {
     event.unitSize = payload.unitSize;
   }

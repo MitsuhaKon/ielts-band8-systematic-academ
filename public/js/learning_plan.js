@@ -73,9 +73,38 @@
     return { dimension, label, lessonId: links[dimension], misses: tally[dimension] || 0 };
   }
 
+  // Count unique questions from the same three complete pairs. A reload or an
+  // interrupted run must never turn three repeated A tasks into six successes.
+  function drillBatches(events, today) {
+    const batches = new Map();
+    for (const e of events) {
+      if (e.date !== today || e.skill !== 'drill' || !e.batch || !e.taskId || e.retry) continue;
+      const set = batches.get(e.batch) || new Set();
+      set.add(e.taskId);
+      batches.delete(e.batch);
+      batches.set(e.batch, set);
+    }
+    return Array.from(batches, ([key, done]) => ({ sets:key.split('.'), done })).reverse();
+  }
+
+  function planDrill(sets, log, today, preferred, focused) {
+    const active = drillBatches(log.events, today).find(row => row.done.size < 6 &&
+      row.sets.every(id => sets.some(set => set.id === id && (!focused || set.dimension === preferred))));
+    return {
+      chosen: active ? active.sets.map(id => sets.find(s => s.id === id)) : choosePairs(sets, log, today, preferred, 3, focused),
+      done: active?.done || new Set()
+    };
+  }
+
+  function coreEvent(e) {
+    if (e.review) return false;
+    if (['reading','listening'].includes(e.skill)) return e.total === e.unitSize || e.first > 0;
+    return true;
+  }
+
   function nextCoreSkill(events, today, minutes) {
     // Keep today's assignment stable as each part gets completed.
-    const prior = events.filter(e => e.date < today && !e.retry);
+    const prior = events.filter(e => e.date < today && coreEvent(e));
     const candidates = minutes === 15 ? ['speaking', 'sentence', 'writing']
       : minutes === 30 ? ['listening', 'reading', 'writing', 'speaking'] : ['writing', 'listening', 'reading', 'speaking'];
     const last = skill => prior.map(e => e.skill).lastIndexOf(skill);
@@ -83,7 +112,7 @@
   }
 
   function nextUnit(events, skill, prefix, size, today) {
-    const past = events.filter(e => e.skill === skill && !e.retry && e.date < today);
+    const past = events.filter(e => e.skill === skill && coreEvent(e) && e.date < today);
     const ids = past.map(e => e.unitId);
     return Array.from({length:size}, (_, i) => prefix + String(i + 1).padStart(2, '0'))
       .sort((a, b) => ids.lastIndexOf(a) - ids.lastIndexOf(b))[0];
@@ -95,7 +124,8 @@
     const todayEvents = events.filter(e => e.date === today);
     const rows = [];
     const completed = skill => todayEvents.some(e => e.skill === skill && !e.retry);
-    const drillCount = total(todayEvents.filter(e => e.skill === 'drill' && !e.retry), 'total');
+    const batches = drillBatches(todayEvents, today);
+    const drillCount = batches.some(b => b.done.size === 6) ? 6 : (batches[0]?.done.size || 0);
     const reviewCount = total(todayEvents, 'delayed');
     const reviewGoal = Math.min(report.due.length + reviewCount, minutes / 5);
     const firstDue = reviewCount < reviewGoal ? report.due[0] : null;
@@ -133,12 +163,13 @@
     const unitId = nextUnit(events, core, prefix, n, today);
     const receptive = core === 'reading' || core === 'listening';
     const shortWrite = core === 'writing' && minutes < 60;
-    const attempts = todayEvents.filter(e => e.skill === core);
-    const pending = attempts.find(e => !e.retry) || attempts[0];
-    const completedPair = attempts.some((event,i) => event.retry && attempts.slice(0,i).some(first =>
-      !first.retry && first.unitId === event.unitId && first.tag === event.tag));
+    const attempts = todayEvents.filter(e => e.skill === core && coreEvent(e) &&
+      (core !== 'writing' || shortWrite || !e.tag?.includes('改写')));
+    const pending = attempts.at(-1);
+    // A second draft may legitimately follow a draft begun on a previous day.
+    const completedPair = attempts.some(event => event.retry);
     // Continue a partially answered set without giving away any remaining answers.
-    const units = events.filter(e => e.skill === core && e.unitSize);
+    const units = events.filter(e => e.skill === core && !e.review && e.unitSize);
     const seen = id => log.attempts.filter(q => q.skill === core && q.unitId === id).length;
     const incomplete = receptive && units.find(e => seen(e.unitId) < e.unitSize);
     const finished = receptive && attempts.some(e => e.unitSize &&
@@ -194,7 +225,7 @@
     return chosen;
   }
 
-  const api = { skills, dimensions, stats, weakest, nextFocus, schedule, choosePairs, reviewLink, datesEnding };
+  const api = { skills, dimensions, planDrill, drillBatches, stats, weakest, nextFocus, schedule, choosePairs, reviewLink, datesEnding };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LearningPlan = api;
 })(typeof window === 'undefined' ? {} : window);

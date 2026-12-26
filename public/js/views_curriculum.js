@@ -512,7 +512,7 @@
         // Key Formulas Block
         const formulasHtml = formulas.length
           ? '<div class="lesson-section-block">' +
-              '<h3 class="lesson-section-heading">核心提分公式与速记口诀</h3>' +
+              '<h3 class="lesson-section-heading">本课自查要点</h3>' +
               '<div class="formula-grid">' +
                 formulas.map(function (f) {
                   const text = typeof f === 'string' ? f : ((f.title ? f.title + '：' : '') + (f.formula || f.text || ''));
@@ -525,7 +525,7 @@
         // Common Pitfalls Side-by-Side Comparison
         const pitfallsHtml = pitfalls.length
           ? '<div class="lesson-section-block">' +
-              '<h3 class="lesson-section-heading">中国考生高频避坑指南（6分误区 vs 8分正解）</h3>' +
+              '<h3 class="lesson-section-heading">常见问题与改法</h3>' +
               pitfalls.map(function (pit) {
                 return (
                   '<div class="pitfall-card">' +

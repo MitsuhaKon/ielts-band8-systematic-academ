@@ -74,3 +74,37 @@ recordPractice(coaching, { skill:'drill', unitId:'foundation', id:'drill', items
 assert.equal(plan.nextFocus(coaching, nextDay(today,1)).dimension,'grammar');
 assert.equal(plan.nextFocus(coaching, nextDay(today,16)).misses,0);
 console.log('  OK: partial paper continuity, targeted drills and recent-mistake recommendations');
+
+const interrupted = normalizeLearning();
+const setsABC = ['set_01','set_02','set_03'];
+for (const which of ['a','a','b']) {
+  for (const id of setsABC) {
+    recordPractice(interrupted, {id:'step-'+interrupted.events.length, skill:'drill',unitId:'foundation',
+      batch:setsABC.join('.'),items:[{id:id+which, correct:true}]},today);
+  }
+  const assigned = plan.schedule(interrupted,today,0).rows[0];
+  assert.equal(assigned.done, which === 'b');
+  if (which === 'a') {
+    const resume = plan.planDrill(sets,interrupted,today,'',false);
+    assert.equal(resume.done.size,3);
+    assert.deepEqual(resume.chosen.map(s=>s.id),setsABC);
+  }
+}
+const revising = normalizeLearning({minutes:60});
+for(const retry of [false,true]) recordPractice(revising,
+  {id:'short'+retry, skill:'writing',unitId:'t2_01',tag:'Task 2 · 改写',retry},today);
+assert.equal(plan.schedule(revising,today,0).rows.at(-1).done,false);
+recordPractice(revising,{id:'long',skill:'writing',unitId:'t2_02',tag:'Task 2',retry:true},today);
+assert.equal(plan.schedule(revising,today,0).rows.at(-1).done,true);
+const rotate = normalizeLearning({minutes:30});
+for(let i=0;i<28;i++) {
+  const unit = 'list_' + String(i%10 + 1).padStart(2,'0');
+  const prev = plan.schedule(rotate,today,0).rows.at(-1);
+  if (i > 9) assert.equal(prev.target[1].unitId,unit);
+  recordPractice(rotate,{id:'l'+i,skill:'listening',unitId:unit,unitSize:1,items:[{id:unit+'q',correct:true}],retry:i>=10},today);
+  for(const skill of ['reading','writing','speaking']) recordPractice(rotate,{
+    id:skill+i,skill,unitId:'u',items:[{id:'q',correct:true}],unitSize:1,retry:true
+  },today);
+  today=nextDay(today,1);
+}
+console.log('  OK: returning to interrupted tasks, second drafts, and repeated four-skill rotations');

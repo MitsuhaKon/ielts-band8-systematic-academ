@@ -762,7 +762,7 @@
             const retry = review || state.recorded.has(sent.id);
             state.recorded.add(sent.id);
             App.recordPractice({
-              skill: 'sentence', unitId: sent.id, retry,
+              skill: 'sentence', unitId: sent.id, retry, review: Boolean(review),
               items: [{ id: sent.id, tag: '主干', correct: isCorrect }]
             });
           }
@@ -964,7 +964,7 @@
         if (!state.retried.has(item.id)) model.firstResults.set(item.id, item.correct);
         model.previous.add(item.id);
       });
-      if (App.recordPractice) App.recordPractice({ skill, unitId: unit.id, items, retry, seconds: state.seconds, unitSize: unit.questions.length });
+      if (App.recordPractice) App.recordPractice({ skill, unitId: unit.id, items, retry, review: Boolean(review), seconds: state.seconds, unitSize: unit.questions.length });
     }
     showResults();
     scrollToBlock('rx-result');
