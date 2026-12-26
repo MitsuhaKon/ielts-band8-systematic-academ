@@ -137,16 +137,58 @@
         {
           "speaker": "Advisor (Lisa)",
           "accent": "en-GB",
-          "en": "Let me check—yes, we have a tail-lift lorry in your district on Monday the 14th November. Once I email the invoice, we accept credit cards, direct debit, or bank transfer under booking reference F-R-E-9-9-2.",
-          "zh": "我查一下——有的，11月14日星期一我们在您那个片区正好有一辆带升降尾板的货车。我把账单发到您邮箱后，我们支持信用卡、自动扣款或银行转账，预约参考号是 F-R-E-9-9-2。",
-          "keySignal": "双考点连发（第6题 + 第8题）：1) 提货日期锁定 14th November；2) 预约号逐字母数字拼读 F-R-E-9-9-2（写作 FRE992），注意字母 E /iː/ 和 R /ɑː/ 的英式发音！支付方式（第7题）等客户下一句作出选择。"
+          "en": "Let me check. Yes, we can collect everything on Monday the 14th November. I'll put you down for the morning.",
+          "zh": "我查一下。可以，我们能在11月14日周一上门取货。我给您安排在上午。",
+          "keySignal": "顾问说的是取货日，注意与之前的封箱日区分。"
         },
         {
           "speaker": "Customer (David)",
           "accent": "en-US",
-          "en": "Credit cards add a two-percent surcharge, so I'll pay by bank transfer using reference F-R-E-9-9-2. By the way, a friend mentioned you last year, though wait—it was actually your radio advert this morning that prompted my call!",
-          "zh": "刷信用卡还要加收2%手续费，所以我用银行转账付款并备注参考号 F-R-E-9-9-2。顺便提一句，去年有朋友提过你们，噢不对——其实今天早上是听到你们的电台广告才提醒我打电话来的！",
-          "keySignal": "收尾连环双杀（第7题 + 第9题）：1) 拒绝 credit card，选定 bank transfer；2) 录音最后5秒绝不能摘耳机！从 friend 紧急改口为 though wait—it was actually your radio advert！"
+          "en": "That's ideal. How do I pay once I receive the invoice?",
+          "zh": "太好了。收到发票后怎么付款呢？",
+          "keySignal": "话题从取货日期转到了付款方式。"
+        },
+        {
+          "speaker": "Advisor (Lisa)",
+          "accent": "en-GB",
+          "en": "We accept credit cards, direct debit or bank transfer. Which would you prefer?",
+          "zh": "可以刷信用卡、直接扣款或银行转账。您想用哪一种？",
+          "keySignal": "三种方式都可以用，接着听客户选哪种。"
+        },
+        {
+          "speaker": "Customer (David)",
+          "accent": "en-US",
+          "en": "Credit cards add a two-percent surcharge, so I'll pay by bank transfer. What reference should I use?",
+          "zh": "信用卡要收百分之二的附加费，所以我用银行转账。备注写什么编号？",
+          "keySignal": "so 后接最终决定。客户接着询问付款备注中的编号。"
+        },
+        {
+          "speaker": "Advisor (Lisa)",
+          "accent": "en-GB",
+          "en": "Please use the booking reference F-R-E-9-9-2. Could you read that back to me?",
+          "zh": "请填写预约编号 F-R-E-9-9-2。可以请您复述一遍吗？",
+          "keySignal": "先记三个字母，再记三个数字，注意连续两个 9。"
+        },
+        {
+          "speaker": "Customer (David)",
+          "accent": "en-US",
+          "en": "That's F-R-E, double nine, two.",
+          "zh": "是 F-R-E，两个9，2。",
+          "keySignal": "double nine 表示两个连续的 9。"
+        },
+        {
+          "speaker": "Advisor (Lisa)",
+          "accent": "en-GB",
+          "en": "That's right. Before you go, what prompted you to call us today?",
+          "zh": "对了。挂电话之前，方便问问是什么让您今天打来电话的吗？",
+          "keySignal": "听清 today，关注今天打电话的直接原因。"
+        },
+        {
+          "speaker": "Customer (David)",
+          "accent": "en-US",
+          "en": "A friend mentioned you last year. Though wait, it was actually your radio advert this morning that prompted my call.",
+          "zh": "去年有个朋友提过你们。等一下，真正促使我打电话的是今天早上的电台广告。",
+          "keySignal": "last year 是第一次听说这家公司，this morning 才对应今天来电的原因。"
         }
       ],
       "questions": [
@@ -282,8 +324,9 @@
           "trapNote": "顾问一口气列举了 credit cards、direct debit、bank transfer 三种方式，紧接着大卫第一句词就是 Credit cards... 但他说的是信用卡有2%手续费所以不用！",
           "explanationZh": "顾问列出三种付款方式。David 提到过信用卡的附加费，接着明确说 I’ll pay by bank transfer。空格限两个词，直接填 bank transfer。",
           "evidenceTurns": [
-            19,
-            20
+            20,
+            21,
+            22
           ],
           "evidenceQuote": "I'll pay by bank transfer"
         },
@@ -302,8 +345,8 @@
           "trapNote": "字母数字混合编码陷阱：① 英音中字母 R /ɑː/ 容易被当成元音 A /eɪ/；② 连续两个相同数字 9-9 有时会被说成 double nine 或连读，务必数清总共6位（3字母+3数字）。",
           "explanationZh": "顾问和客户都拼读了 F-R-E-9-9-2。听写时先记三个字母，再核对末尾数字 9、9、2。本练习允许在代码各段之间加空格或连字符。",
           "evidenceTurns": [
-            19,
-            20
+            23,
+            24
           ],
           "evidenceQuote": "booking reference F-R-E-9-9-2"
         },
@@ -321,10 +364,11 @@
           "acceptedAnswers": [
             "an advertisement heard on the radio"
           ],
-          "trapNote": "录音最后一句话压哨反悔！大卫先说 a friend mentioned you last year（对应干扰项 A），紧接着用 though wait—it was actually... 改口成今天早上的电台广告！",
+          "trapNote": "朋友去年提到过这家公司，容易让人误选 A。听清 though wait 后的更正。",
           "explanationZh": "分清两件事发生的时间。去年朋友介绍过这家公司，今天早上的电台广告才促使 David 拨出电话。",
           "evidenceTurns": [
-            20
+            25,
+            26
           ],
           "evidenceQuote": "it was actually your radio advert this morning that prompted my call"
         }
@@ -474,15 +518,15 @@
         {
           "speaker": "Newcomer (Callum)",
           "accent": "en-AU",
-          "en": "Thirty-five pounds is a great deal! When I come in on Thursday evening, should I bring my previous hospital shoulder X-ray or a printed bank statement to confirm my local address?",
-          "zh": "35英镑太划算了！周四傍晚我过来的时候，应该带上之前在医院拍的肩部X光片，还是打印的银行账单来证明我的本地住址？",
+          "en": "That sounds good. When I come in for my appointment, should I bring my previous hospital shoulder X-ray or a printed bank statement to confirm my local address?",
+          "zh": "不错！我到诊所赴约的时候，应该带上之前在医院拍的肩部X光片，还是打印的银行账单来证明我的本地住址？",
           "keySignal": "证明材料二选一干扰设问（对应第9题）：客户主动抛出 X-ray 和 printed bank statement 两个选项，千万别抢答，听前台最后一句如何逐一排除并给出正确文件！"
         },
         {
           "speaker": "Receptionist (Claire)",
           "accent": "en-GB",
-          "en": "Hospital X-rays transfer electronically through our health network, and bank statements take weeks to show a new address, so please bring your signed tenancy agreement to reception instead. See you Thursday, Callum!",
-          "zh": "医院X光片可通过我们的医疗网络电子调档，而银行账单更新新地址要好几周时间，所以请改为携带您签好字的租房合同到前台核验即可。周四见，卡勒姆！",
+          "en": "Hospital X-rays transfer electronically through our health network, and bank statements take weeks to show a new address, so please bring your signed tenancy agreement to reception instead. See you then, Callum!",
+          "zh": "医院X光片可通过我们的医疗网络电子调档，而银行账单更新新地址要好几周时间，所以请改为携带您签好字的租房合同到前台核验即可。到时见，卡勒姆！",
           "keySignal": "尾句一锤定音（对应第9题）：排除电子传输的 X-ray 和改地址太慢的 bank statement，锁定本地住址证明材料 signed tenancy agreement（已签署的租房协议）！"
         }
       ],
@@ -631,7 +675,6 @@
           "trapNote": "50 是常规押金，15 是优惠金额，今天实付 35。题干已有英镑符号，空格内只填数字。",
           "explanationZh": "先说人话：雅思很喜欢考两位数以内的生活心算（而且常把容易听混的 50 和 15 放进同一道算术题里测试你的基本功！）。原价 50 英镑减去 15 英镑患者优惠，前台和客户最后都清清楚楚报出了最终实付额 35 pounds。",
           "evidenceTurns": [
-            18,
             19
           ],
           "evidenceQuote": "the deposit payable today down to 35 pounds"
@@ -1184,7 +1227,6 @@
           "trapNote": "1) 蓝图（blueprints）和排水图（drainage diagrams）是很容易拿到的（straightforward），不是瓶颈；2) 维护费用（maintenance）在后半句作为对比出现，别和建造成本混为一谈。",
           "explanationZh": "先说人话：题干里的 reluctant to share（不愿透露）精准同义替换了录音中 Liam 说的 fiercely secretive about disclosing（对披露……守口如瓶），后面紧跟的宾语 actual construction costs 就是答案。",
           "evidenceTurns": [
-            12,
             13
           ],
           "evidenceQuote": "fiercely secretive about disclosing actual construction costs"
@@ -1586,7 +1628,7 @@
           "accent": "en-US",
           "en": "Welcome, everyone, to our final interdisciplinary lecture in Behavioral Economics. Today we are asking an unconventional question: how did the biological erosion of human sleep merge with hyper-fast global supply chains to reshape modern consumer decision-making?",
           "zh": "欢迎各位来到本学期行为经济学跨学科公开课的最后一讲。今天我们要探讨一个非同寻常的问题：人类睡眠的生理侵蚀是如何与超高速全球供应链合流，进而重塑现代消费者决策行为的？",
-          "keySignal": "Band 8.5 跨学科总纲：以核心研究问题（how did A merge with B to reshape C）统领全文，上半场（1-9段）剖析睡眠演进与大脑认知疲劳偏差，下半场（10-18段）剖析现代物流提速如何收割深夜冲动消费！"
+          "keySignal": "听清 how did A merge with B to reshape C。前半部分谈睡眠，后半部分谈物流，两者都影响消费决策。"
         },
         {
           "speaker": "Prof. Marcus Vance",
@@ -1642,14 +1684,14 @@
           "accent": "en-US",
           "en": "Crucially, in our laboratory auctions, it was not uncommon for sleep-deprived participants to overlook predatory subscription clauses—nor can we claim that advanced quantitative degrees conferred any immunity, as fatigued finance analysts proved no less susceptible than average shoppers.",
           "zh": "至关重要的是，在我们的实验室竞拍实验中，睡眠剥夺受试者忽略掠夺性自动续费条款的情况屡见不鲜——我们同样无法声称高等数理学位能赋予任何免疫力，因为疲惫的金融分析师受骗中招的概率丝毫不亚于普通消费者。",
-          "keySignal": "Band 8.5 巅峰【三重否定句法陷阱】（对应第4题）：1) not uncommon = 非常普遍；2) nor... conferred any immunity = 高学历根本没有免疫力；3) no less susceptible than = 与普通消费者一样容易中招！听漏一个否定词意思就彻底反掉！"
+          "keySignal": "not uncommon 表示并不少见。nor 否定了学历提供保护的说法。no less susceptible than 表示受影响的程度不亚于另一组。"
         },
         {
           "speaker": "Prof. Marcus Vance",
           "accent": "en-US",
           "en": "Yet cognitive fatigue alone couldn't fuel midnight impulse booms while shipping remained slow and costly. Not until 1956, when standardized containerisation eliminated manual cargo unpacking at ports, did global consumer manufacturing become astonishingly cheap to transport.",
           "zh": "然而，如果货运依旧缓慢昂贵，单靠认知疲劳还不足以催生午夜冲动消费潮。直到1956年，标准化集装箱运输消除了港口人工拆箱装卸，全球消费品制造的跨国运输才变得惊人地低廉。",
-          "keySignal": "倒装句型重构 + 物流史核心词 3（对应第5题）：Not until 1956, when standardized containerisation... did global consumer manufacturing...！8.5分标志性 Not until 倒装结构，核心词 containerisation / containerization（集装箱化）！"
+          "keySignal": "将 Not until ... did ... 倒装句还原成通常语序，再注意 when 后的技术变革名称 containerisation。"
         },
         {
           "speaker": "Prof. Marcus Vance",
@@ -1698,7 +1740,7 @@
           "accent": "en-US",
           "en": "From a behavioral standpoint, why do neighbourhood micro-fulfillment hubs amplify irrational spending? By slashing delivery waits from three days down to under two hours, hyper-local fulfilment eliminates the traditional post-purchase cooling-off window when rested morning brains cancel regretful midnight orders.",
           "zh": "从行为经济学角度看，为什么社区微履约前置仓会放大非理性消费？因为将配送等待期从三天压缩到两小时以内，超本地极速履约彻底消灭了传统的“购后冷静窗口期”——否则睡醒恢复理智的清晨大脑本会取消昨晚后悔的午夜订单。",
-          "keySignal": "Band 8.5 终极逻辑闭环（对应第8题）：slashing delivery waits... down to under two hours -> eliminates the traditional post-purchase cooling-off window（消灭了原本能让清晨清醒大脑退单反悔的冷静期）！"
+          "keySignal": "跟住因果关系。等候时间缩短到两小时以内，购买者早上清醒后撤销订单的机会也随之减少。"
         },
         {
           "speaker": "Prof. Marcus Vance",
@@ -1778,7 +1820,7 @@
           "acceptedAnswers": [
             "they were just as vulnerable to overlooking hidden terms as ordinary shoppers"
           ],
-          "trapNote": "冲 8.5 分标志性的三重否定陷阱！原文连用 not uncommon（并不少见）+ nor... conferred any immunity（绝未赋予任何免疫力）+ no less susceptible than（丝毫不亚于），但凡漏听一个 no/nor 就会误选相反的选项 A！",
+          "trapNote": "容易把 no less susceptible than 听成 less susceptible than。前者表示受影响的程度不低于普通消费者，选项 A 则声称统计训练能保护参与者。",
           "explanationZh": "先说人话：先把教授绕口的三重否定翻译成大白话：① not uncommon = 经常发生；② nor... any immunity = 金融数学高材生在缺觉时也照样没有抵抗力；③ no less susceptible than average shoppers = 跟普通消费者一样容易踩进自动续费霸王条款的坑（完全等价于选项 B 的 just as vulnerable... as ordinary shoppers）！",
           "evidenceTurns": [
             9

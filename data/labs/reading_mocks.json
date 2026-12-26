@@ -820,7 +820,7 @@
           "answer": "NOT GIVEN",
           "locateParagraph": "E",
           "evidenceQuote": "Philosophical incompatibilism contends that strict neurobiological determinism undermines traditional retributive justice—the doctrine that offenders morally deserve punishment because they freely chose evil over good—urging legal systems to pivot instead toward forward-looking rehabilitation and public safety.",
-          "explanationZh": "【人话破题】抓题干中硬凑在一起的两个概念：`polychronic countries`（多向度时间国家）和 `formally abolished retributive criminal punishment`（已正式废除报应性刑罚），回 E 段核查。\n【逻辑比对】E 段前半部分只说哲学上的“不相容论”敦促（`urging`）法律体系从报应性司法转向矫治康复，并未说任何最高法院“已经正式废除”；后半部分讲霍尔的 `polychronic` 文化侧重人际关系优先于准点，**把这两件事强行拼贴成因果事实纯属无中生有**！\n【FALSE vs NOT GIVEN 进阶秘诀】注意剑桥 Band 7.5+ 最爱考这种“原文同段两个真实词汇混搭嫁接”的 `NOT GIVEN` 题——词都在原文里，但它们之间的事件关系原文根本没发生过！"
+          "explanationZh": "E 段前半部分的 urging 表示有人呼吁改革刑罚，并未报告法院已采取行动。后半部分的 polychronic 讨论人们如何看待守时。原文没有将这两点联系起来，也没有提供相反的法院裁决，因此选 NOT GIVEN。"
         },
         {
           "id": "read_04_q5",
@@ -1034,7 +1034,7 @@
           "answer": "FALSE",
           "locateParagraph": "D",
           "evidenceQuote": "As knowledge workers interact with corporate software suites, their historical correspondence, code repositories, and diagnostic judgments serve as uncompensated training data for proprietary foundation models.",
-          "explanationZh": "【人话破题】用 `knowledge workers`、`code` 和 `proprietary` 锁定 D 段第四句，紧盯核心定语修饰词！\n【一词定乾坤】题干说员工通常能拿到直接财务版税分红（`receive direct financial royalties`），而原文明确用了前缀否定词 **`uncompensated`（无偿的 / 未获补偿的）** 来修饰 `training data`！\n【避坑指南】冲击阅读 8.0-8.5 分的核心内功，就是对 `un- / in- / non- / devoid of` 等负向修饰词保持极高敏感度。有偿 vs 无偿直接对立，必判 `FALSE`。"
+          "explanationZh": "D 段用 uncompensated 修饰 training data，说明提供这些数据并未获得报酬。题干声称员工会直接获得版税，与原文冲突，故选 FALSE。"
         },
         {
           "id": "read_05_q4",
@@ -1248,7 +1248,7 @@
           "answer": "TRUE",
           "locateParagraph": "B",
           "evidenceQuote": "Their turning point hinged upon eight intricately engraved silver beakers—known locally as gunagi vessels—originally recovered from royal funerary contexts in the Kamtiri region of southern Iran and preserved in private and museum collections.",
-          "explanationZh": "【人话破题】用人名 `François Desset`、`eight` 和地名 `Kamtiri region` 定位 B 段最后两句。\n【8.5分学术同义替换】题干 `relied on` = 原文 `hinged upon`（系于/取决于）；`engraved silver vessels` = `intricately engraved silver beakers—known locally as gunagi vessels`；`originally been uncovered in royal burials` = `originally recovered from royal funerary contexts`（`funerary contexts` 即考古学中的“墓葬遗存/葬礼语境”）。\n【结论】每一处修饰均精准对应，判 `TRUE`。"
+          "explanationZh": "B 段中 hinged upon 对应 relied on，silver beakers 是题干中的 silver vessels。royal funerary contexts 与 royal burials 指向同一墓葬背景。数量和地域也吻合，故选 TRUE。"
         },
         {
           "id": "read_06_q3",

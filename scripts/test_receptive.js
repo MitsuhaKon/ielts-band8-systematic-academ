@@ -14,6 +14,7 @@ function auditQuestions() {
   for (const unit of [...passages, ...units]) {
     assert.ok(unit.questions.length > 0);
     const visible = [unit.title, ...unit.questions.flatMap(q => [q.prompt, ...q.options])].join('\n').toLowerCase();
+    let previousAnchor = 0;
     for (const q of unit.questions) {
       assert.ok(!ids.has(q.id), 'Duplicate ' + q.id);
       ids.add(q.id);
@@ -44,6 +45,9 @@ function auditQuestions() {
           if (i) assert.equal(n, turns[i - 1] + 1, 'Non-contiguous replay ' + q.id);
         });
         const clip = q.evidenceTurns.map(n => unit.transcript[n - 1].en);
+        const anchor = q.evidenceTurns.find(n => unit.transcript[n - 1].en.includes(q.evidenceQuote));
+        assert.ok(anchor > previousAnchor, 'Out-of-order answer ' + q.id);
+        previousAnchor = anchor;
         assert.ok(clip.some(turn => turn.includes(q.evidenceQuote)), 'Replay lacks evidence for ' + q.id);
         if (q.type === 'GAP') {
           const compact = text => text.toLowerCase().replace(/[\s-]/g, '');
@@ -56,3 +60,306 @@ function auditQuestions() {
 }
 
 auditQuestions();
+
+// Tiny event fixture for the project's HTML strings. It deliberately does not model layout or audio quality.
+function harness() {
+  class Element {
+    constructor(tag = 'main', attributes = '') {
+      this.tag = tag;
+      this.children = [];
+      this.attributes = {};
+      this.style = {};
+      this.classList = { toggle() {} };
+      for (const [, key, value] of attributes.matchAll(/([\w-]+)(?:="([^"]*)")?/g)) {
+        this.attributes[key] = (value || '').replaceAll('&#39;', "'").replaceAll('&quot;', '"')
+          .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+      }
+      this.value = this.attributes.value || '';
+      this.disabled = this.hasAttribute('disabled');
+    }
+    set innerHTML(html) {
+      this.raw = html;
+      this.children = [];
+      const stack = [this];
+      for (const [, closing, tag, attributes] of html.matchAll(/<(\/?)([\w-]+)\b([^>]*)>/g)) {
+        if (closing) {
+          assert.equal(stack.pop()?.tag, tag, 'Unbalanced HTML near ' + tag);
+        } else {
+          const child = new Element(tag, attributes);
+          stack.at(-1).children.push(child);
+          if (!/^(input|br|hr)$/.test(tag)) stack.push(child);
+        }
+      }
+      assert.equal(stack.length, 1, 'Unclosed tag');
+    }
+    hasAttribute(key) { return key in this.attributes; }
+    getAttribute(key) { return this.attributes[key] ?? null; }
+    setAttribute(key, value) { this.attributes[key] = value; }
+    addEventListener(name, handler) { this['on' + name] = handler; }
+    click() { if (!this.disabled) this.onclick({ currentTarget: this, target: this }); }
+    scrollIntoView() {}
+    getBoundingClientRect() { return { top: 0, bottom: 0 }; }
+    querySelector(selector) { return this.querySelectorAll(selector)[0]; }
+    querySelectorAll(selector) {
+      const found = [];
+      const tests = selector.split(/,\s*/).map(s => {
+        const [, attr, target] = s.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/) || [];
+        if (attr) return el => el.hasAttribute(attr) && (!target || el.getAttribute(attr) === target);
+        if (s.startsWith('#')) return el => el.attributes.id === s.slice(1);
+        if (s.startsWith('.')) return el => (el.attributes.class || '').split(/\s+/).includes(s.split('.').at(-1));
+        return el => el.tag === s;
+      });
+      function walk(node) {
+        for (const child of node.children) {
+          if (tests.some(test => test(child))) found.push(child);
+          walk(child);
+        }
+      }
+      walk(this);
+      return found;
+    }
+  }
+  const root = new Element();
+  const cleanups = [], calls = [], clips = [], messages = [];
+  const window = { speechSynthesis: {}, SpeechSynthesisUtterance() {}, confirm: () => true };
+  const document = { getElementById: id => root.querySelector('#' + id) };
+  const App = {
+    state: {},
+    registerCleanup: fn => cleanups.push(fn),
+    hasAttempt: () => false,
+    apiGet: async url => ({
+      '/api/labs/reading': { passages },
+      '/api/labs/listening': { units },
+      '/api/labs/sentence-surgery': { sentences }
+    })[url],
+    recordPractice: async payload => { calls.push(structuredClone(payload)); },
+    toast: message => messages.push(message),
+    stopSpeaking() {},
+    speakSequence(turns, opts) {
+      return {
+        play() {
+          clips.push(turns.map(turn => turn.en));
+          opts.onStateChange({ status: 'playing' });
+          for (let i = 0; i < turns.length; i++) {
+            opts.onSegmentStart(i);
+            if (!App.silent) opts.onSegmentEnd(i);
+          }
+          opts.onComplete();
+        },
+        stop() { opts.onStateChange({ status: 'stopped' }); }
+      };
+    }
+  };
+  window.App = App;
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../public/js/views_simulators.js'), 'utf8'),
+    { window, document, App, console, setInterval, clearInterval });
+  async function open(unit, reviewId) {
+    while (cleanups.length) cleanups.pop()();
+    const render = unit.paragraphs ? 'renderReading' : unit.transcript ? 'renderListening' : 'renderSentenceSurgery';
+    await window.Views[render](root, { unitId: unit.id, reviewId });
+  }
+  function pick(selector) {
+    const el = root.querySelector(selector);
+    assert.ok(el, 'Missing ' + selector);
+    return el;
+  }
+  function answer(q, value = q.answer) {
+    const prefix = q.id.startsWith('read_') ? 'cd' : 'ls';
+    if (q.type === 'GAP') {
+      const input = pick(`[data-${prefix}-gap="${q.id}"]`);
+      input.value = value;
+      input.oninput();
+    } else {
+      const action = prefix === 'cd' ? 'data-cd-choice' : 'data-ls-mcq';
+      const option = root.querySelectorAll(`[${action}="${q.id}"]`).find(el => el.getAttribute(`data-${prefix}-val`) === value);
+      assert.ok(option, 'Unselectable choice ' + q.id);
+      option.click();
+    }
+  }
+  return { window, App, root, calls, clips, messages, pick, answer, open };
+}
+
+async function exerciseFlows() {
+  const { window, App, root, calls, clips, pick, answer, open } = harness();
+  for (const unit of [...passages, ...units]) {
+    const listening = Boolean(unit.transcript);
+    const skill = listening ? 'listening' : 'reading';
+    await open(unit);
+    assert.equal(root.querySelectorAll('.cd-question-card').length, unit.questions.length);
+    assert.ok(!root.querySelector('#rx-result'));
+    assert.doesNotMatch(root.raw, /预估|8\.5\s*分|标准答案/);
+    const before = calls.length;
+    pick('[data-rx-submit]').click();
+    assert.equal(calls.length, before, 'Empty paper counted');
+    if (listening) {
+      assert.ok(!root.querySelector('#ls-transcript-pane'));
+      assert.ok(!root.raw.includes(unit.scenario), 'Scenario shown before listening');
+      assert.ok(!root.raw.includes(unit.transcript[0].en));
+      answer(unit.questions[0]);
+      pick('[data-rx-submit]').click();
+      assert.equal(calls.length, before, 'Unplayed paper counted');
+      pick('#ls-play-pause-btn').click();
+      assert.deepEqual(clips.at(-1), unit.transcript.map(t => t.en));
+    }
+    for (const q of unit.questions) answer(q);
+    const submit = pick('[data-rx-submit]');
+    submit.click();
+    submit.click();
+    assert.equal(calls.length, before + 1, 'Double submission counted');
+    const result = calls.at(-1);
+    assert.equal(result.skill, skill);
+    assert.equal(result.unitId, unit.id);
+    assert.equal(result.retry, false);
+    assert.deepEqual(result.items, unit.questions.map(q => ({ id: q.id, tag: q.type, correct: true })));
+    assert.ok(root.querySelector('#rx-result'));
+    assert.doesNotMatch(root.raw.match(/<section id="rx-result"[\s\S]*?<\/section>/)[0], /预估|Band [0-9]/);
+    for (const q of unit.questions) {
+      if (listening) {
+        pick(`[data-ls-evidence="${q.id}"]`).click();
+        assert.deepEqual(clips.at(-1), q.evidenceTurns.map(n => unit.transcript[n - 1].en));
+        pick(`[data-ls-locate="${q.id}"]`).click();
+        assert.ok(root.querySelector('.cd-evidence-hl'), 'Missing listening mark ' + q.id);
+      } else {
+        pick(`[data-cd-locate="${q.id}"]`).click();
+        pick('#cd-active-evidence-mark');
+        pick('#cd-back-question').click();
+      }
+    }
+    pick('[data-rx-reset]').click();
+    assert.equal(root.querySelectorAll('[aria-pressed="true"]').filter(b => b.hasAttribute('data-cd-choice') || b.hasAttribute('data-ls-mcq')).length, 0);
+    if (listening) {
+      assert.ok(!root.querySelector('#ls-transcript-pane'));
+      pick('#ls-play-pause-btn').click();
+    }
+    for (const q of unit.questions) answer(q, q.type === 'GAP' ? 'wrong' : q.options.find(o => o !== q.answer));
+    pick('[data-rx-submit]').click();
+    assert.equal(calls.at(-1).retry, true);
+    assert.ok(calls.at(-1).items.every(i => !i.correct), 'Incorrect answers passed');
+    assert.equal(root.querySelectorAll('.is-wrong').length, unit.questions.length);
+  }
+  console.log('Checked full papers, locked submissions, replays, evidence navigation and resets.');
+
+  for (const unit of [...passages, ...units]) {
+    for (const q of unit.questions) {
+      await open(unit, q.id);
+      assert.equal(root.querySelectorAll('.cd-question-card').length, 1);
+      assert.ok(root.raw.includes('单题重练'));
+      assert.ok(!root.querySelector('.rx-review'));
+      if (unit.transcript) {
+        assert.ok(!root.querySelector('#ls-transcript-pane'));
+        pick('#ls-play-pause-btn').click();
+        assert.deepEqual(clips.at(-1), q.evidenceTurns.map(n => unit.transcript[n - 1].en));
+      } else {
+        assert.ok(!root.querySelector('#cd-bilingual-btn'));
+        assert.ok(!root.querySelector('#cd-active-evidence-mark'));
+      }
+      const candidates = q.type === 'GAP' ? q.acceptedAnswers : q.options;
+      for (const [i, value] of candidates.entries()) {
+        if (i) {
+          pick('[data-rx-reset]').click();
+          if (unit.transcript) pick('#ls-play-pause-btn').click();
+        }
+        answer(q, q.type === 'GAP' ? ' ' + value.toUpperCase().replace(/ /g, '   ') + ' ' : value);
+        pick('[data-rx-submit]').click();
+        assert.equal(calls.at(-1).retry, true);
+        assert.deepEqual(calls.at(-1).items, [{ id: q.id, tag: q.type, correct: q.type === 'GAP' || value === q.answer }], q.id);
+      }
+    }
+  }
+  console.log('Checked all single-question reviews, alternative spellings and distractors.');
+
+  for (const [i, j, value] of [[1, 3, '-520'], [1, 3, '520 kg'], [1, 3, '5 20'], [1, 5, 'seed'],
+    [1, 6, '14th of November'], [1, 7, 'a bank transfer'], [1, 8, 'FRE992-'], [2, 8, '£35'],
+    [3, 2, 'rain water'], [4, 8, 'retrofit'], [5, 8, 'enzyme']]) {
+    const unit = units[i - 1], q = unit.questions[j - 1];
+    await open(unit, q.id);
+    pick('#ls-play-pause-btn').click();
+    answer(q, value);
+    pick('[data-rx-submit]').click();
+    assert.equal(calls.at(-1).items[0].correct, false, value);
+  }
+  await open(passages[0]);
+  answer(passages[0].questions[0], 'FALSE');
+  const before = calls.length;
+  window.confirm = () => false;
+  pick('#cd-submit-btn').click();
+  assert.equal(calls.length, before, 'Cancelled partial attempt counted');
+  window.confirm = () => true;
+  pick('#cd-submit-btn').click();
+  assert.equal(calls.at(-1).items.length, 1, 'Blank items credited');
+  assert.equal(calls.at(-1).items[0].id, passages[0].questions[0].id);
+  assert.equal(root.querySelectorAll('.cd-question-card').length, 1);
+  assert.ok(!root.raw.includes(passages[0].questions[1].evidenceQuote));
+  assert.ok(!root.querySelector('#cd-bilingual-btn'));
+  pick('#cd-redo-btn').click();
+  assert.equal(root.querySelectorAll('.cd-question-card').length, passages[0].questions.length - 1);
+  assert.ok(!root.querySelector('[data-cd-choice="read_01_q1"]'));
+  answer(passages[0].questions[1]);
+  pick('#cd-submit-btn').click();
+  assert.equal(calls.at(-1).items[0].id, passages[0].questions[1].id);
+  assert.equal(calls.at(-1).retry, false);
+  await open(units[0]);
+  pick('#ls-play-pause-btn').click();
+  answer(units[0].questions[0]);
+  pick('#ls-submit-btn').click();
+  assert.equal(root.querySelectorAll('[data-ls-turn]').length, units[0].questions[0].evidenceTurns.length);
+  assert.ok(!root.querySelector('#ls-turn-14'));
+  pick('#ls-reset-exam-btn').click();
+  assert.ok(!root.querySelector('#ls-transcript-pane'));
+  assert.equal(root.querySelectorAll('.cd-question-card').length, units[0].questions.length - 1);
+  pick('#ls-play-pause-btn').click();
+  answer(units[0].questions[1]);
+  pick('#ls-submit-btn').click();
+  assert.equal(calls.at(-1).items[0].id, units[0].questions[1].id);
+  App.hasAttempt = () => true;
+  await open(passages[0]);
+  answer(passages[0].questions[0]);
+  pick('#cd-submit-btn').click();
+  assert.equal(calls.at(-1).retry, true, 'Prior attempt forgotten after navigation');
+  App.hasAttempt = () => false;
+  const count = calls.length;
+  await open(passages[1]);
+  pick('#cd-bilingual-btn').click();
+  pick('#cd-bilingual-btn').click();
+  answer(passages[1].questions[0]);
+  pick('#cd-submit-btn').click();
+  assert.equal(calls.length, count, 'Translation-assisted attempt counted');
+  await open(units[1]);
+  answer(units[1].questions[0]);
+  App.silent = true;
+  pick('#ls-play-pause-btn').click();
+  pick('#ls-submit-btn').click();
+  assert.equal(calls.length, count, 'Silent or failed synthesis counted');
+  pick('#ls-study').click();
+  pick('#ls-submit-btn').click();
+  assert.equal(calls.length, count, 'Text-assisted attempt counted');
+  App.silent = false;
+  await open(units[0], 'missing-item');
+  assert.ok(!root.querySelector('[data-rx-submit]'));
+  console.log('Checked strict gaps, partial attempts, missing items and assisted study.');
+
+  for (const sentence of sentences) {
+    const old = calls.length;
+    await open(sentence, sentence.id);
+    assert.ok(!root.querySelector('#ss-toggle-all'));
+    const choice = pick(`[data-ss-opt="${sentence.checkQuestion.answerIndex}"]`);
+    choice.click();
+    choice.click();
+    assert.equal(calls.length, old + 1);
+    assert.equal(calls.at(-1).skill, 'sentence');
+    assert.equal(calls.at(-1).retry, true);
+    assert.deepEqual(calls.at(-1).items, [{ id: sentence.id, tag: '主干', correct: true }]);
+    pick('#ss-retry').click();
+    assert.ok(!root.querySelector('#ss-toggle-all'));
+  }
+  await open(sentences[0]);
+  const n = calls.length;
+  pick('#ss-toggle-all').click();
+  pick('[data-ss-opt="0"]').click();
+  assert.equal(calls.length, n, 'Assisted sentence counted');
+  console.log('Checked ' + sentences.length + ' sentence reviews.');
+}
+exerciseFlows().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
