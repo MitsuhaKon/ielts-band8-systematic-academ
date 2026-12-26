@@ -162,3 +162,55 @@
     padding: 5px;
   }
 }
+
+/* A small, text-readable plan for direction questions. */
+.rx-plan {
+  margin: 12px 0 0;
+  max-width: 470px;
+  font-size: 13px;
+}
+
+.rx-plan figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rx-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 8px 0;
+  padding: 6px;
+  background: var(--bg-surface-alt);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.rx-plan-grid > span, .rx-workspace .rx-plan-grid .option-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-align: center;
+  padding: 6px 3px;
+  font-size: 13px;
+}
+
+.rx-plan-grid > span { color: var(--text-secondary); }
+.rx-workspace .rx-plan-grid .option-card { font-weight: 650; }
+
+.rx-series {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  margin: -4px 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-series > * { min-width: 0; }
+.rx-series [aria-current="step"] { cursor: default; }

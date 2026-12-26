@@ -879,8 +879,13 @@
     const questions = unit?.questions?.filter(q => !params.reviewId || q.id === params.reviewId);
     if (!questions?.length) return missingReview(container);
 
+    const setId = unit.setId || units.find(u => u.setPart === 1)?.setId;
+    const series = setId ? units.filter(u => u.setId === setId).sort((a, b) => a.setPart - b.setPart) : [];
+    const resume = String(params.remaining) === '1' && !params.reviewId
+      ? questions.filter(q => !attempted(skill, unit.id, q.id)) : [];
     const model = {
       skill, units, unit, questions, allQuestions: questions, reading, review: Boolean(params.reviewId),
+      series, resume,
       firstResults: new Map((App.state?.userState?.learning?.attempts || [])
         .filter(row => row.skill === skill && row.unitId === unit.id)
         .map(row => [row.id, row.firstCorrect])),
@@ -899,12 +904,14 @@
   function newAttempt(model, previousRound) {
     // Keep omitted items blind and allow the learner to resume only those questions.
     model.questions = previousRound?.pending.length ? previousRound.pending : model.allQuestions;
+    if (!previousRound && model.resume.length) model.questions = model.resume;
     const { skill, unit, questions, review, previous } = model;
     const retried = new Set(questions.filter(q => review || previous.has(q.id) || attempted(skill, unit.id, q.id)).map(q => q.id));
     return {
       started: Date.now(), answers: Object.create(null), submitted: false, assisted: false,
       heard: new Set(), retried, pending: [],
-      label: review ? '单题重练' : retried.size === questions.length ? '重练' : retried.size ? '续练' : '首答'
+      label: review ? '单题重练' : retried.size === questions.length ? '重练'
+        : retried.size || questions.length < model.allQuestions.length ? '续练' : '首答'
     };
   }
 
@@ -963,13 +970,60 @@
     scrollToBlock('rx-result');
   }
 
+  function unitCount(model, unit) {
+    return unit.questions.filter(q => attempted(model.skill, unit.id, q.id) ||
+      (model.unit.id === unit.id && model.previous.has(q.id))).length;
+  }
+
+  function seriesNavigation(model) {
+    const { series, unit, reading, review } = model;
+    if (review || !series.length) return '';
+    const active = Boolean(unit.setId);
+    const first = series[0];
+    const part = reading ? '篇' : '部分';
+    const counts = series.map(u => unitCount(model, u));
+    const completed = counts.reduce((n, count) => n + count, 0);
+    const total = series.reduce((n, u) => n + u.questions.length, 0);
+    const resume = completed ? series.find((u, i) => counts[i] < u.questions.length) : null;
+    return `<nav class="rx-series no-lookup" aria-label="${esc(first.setTitle)}">
+      <div>
+        <strong>${esc(first.setTitle)} · 原创模拟</strong>
+        <p class="text-xs text-muted">${series.length} ${part} · 共 ${total} 题 · 按${part}提交${completed ? ' · 已练 ' + completed + ' 题' : ''}</p>
+      </div>
+      <div class="flex flex-wrap gap-xs">
+        ${active ? series.map((u, i) => `
+          <button type="button" class="btn btn-sm ${u === unit ? 'btn-primary' : 'btn-secondary'}"
+            data-rx-unit="${esc(u.id)}" ${u === unit ? 'aria-current="step"' : ''}>
+            第 ${u.setPart} ${part} · ${counts[i]}/${u.questions.length}
+          </button>`).join('') : `
+          <button type="button" class="btn btn-secondary btn-sm" data-rx-start data-rx-unit="${esc(first.id)}">从第一${part}开始</button>
+          ${resume ? `<button type="button" class="btn btn-primary btn-sm" data-rx-resume data-rx-unit="${esc(resume.id)}">继续第 ${resume.setPart} ${part}</button>` : ''}`}
+      </div>
+    </nav>`;
+  }
+
+  function nextPart(model, state) {
+    if (model.review || !model.unit.setId || state.pending.length) return '';
+    const next = model.series.find(u => u.setPart === model.unit.setPart + 1);
+    if (next) {
+      return `<button type="button" class="btn btn-primary btn-sm" data-rx-next data-rx-unit="${esc(next.id)}">继续第 ${next.setPart} ${model.reading ? '篇' : '部分'}</button>`;
+    }
+    const gap = model.series.find(u => u !== model.unit && unitCount(model, u) < u.questions.length);
+    if (gap) {
+      return `<button type="button" class="btn btn-primary btn-sm" data-rx-resume data-rx-unit="${esc(gap.id)}">补做第 ${gap.setPart} ${model.reading ? '篇' : '部分'}</button>`;
+    }
+    return '<button type="button" class="btn btn-primary btn-sm" data-rx-home>回到首页</button>';
+  }
+
   function picker(model, state) {
-    const { reading, units, unit, skill, review, questions, number } = model;
+    const { reading, units, unit, review, questions, number } = model;
     const title = reading ? '学术阅读' : '听力训练';
     const subtitle = reading
       ? '先读题，标出原文依据。提交后对照定位句和同义改写。'
       : '先盲听，再对照原文。语音由浏览器合成，实际音色取决于设备。';
-    const unitLabel = (u, i) => reading ? `Passage ${i + 1}` : `Part ${u.part} · 第 ${i + 1} 套`;
+    const unitLabel = (u, i) => u.setTitle
+      ? `${esc(u.setTitle)} · 第 ${u.setPart} ${reading ? '篇' : '部分'}`
+      : reading ? `Passage ${i + 1}` : `Part ${u.part} · 第 ${i + 1} 套`;
     return `<div class="page-header">
       <div>
         <div class="flex items-center gap-sm flex-wrap">
@@ -982,11 +1036,10 @@
       ${review
         ? '<button class="btn btn-secondary btn-sm" type="button" data-rx-home>返回首页</button>'
         : `<button class="btn btn-secondary btn-sm" type="button" id="${reading ? 'cd-toggle-cards-btn' : 'ls-toggle-selector'}" data-rx-picker aria-expanded="false">切换${reading ? '篇目' : '单元'} · ${units.length}</button>`}
-    </div>` + (review ? '' : `
+    </div>` + seriesNavigation(model) + (review ? '' : `
       <div class="sim-selector-grid mb-md no-lookup rx-picker" hidden>
         ${units.map((u, i) => {
-          const count = u.questions.filter(q => attempted(skill, u.id, q.id) ||
-            (unit.id === u.id && model.previous.has(q.id))).length;
+          const count = unitCount(model, u);
           return `<button type="button" class="sim-select-card${u.id === unit.id ? ' active' : ''}"
             data-rx-unit="${esc(u.id)}" ${reading ? 'data-read-pick' : 'data-ls-unit'}="${esc(u.id)}">
             <span class="flex items-center gap-xs flex-wrap">
@@ -1025,7 +1078,7 @@
         </div>` : ''}
       </div>
       <div class="flex flex-wrap gap-xs">
-        ${model.review ? '<button type="button" class="btn btn-primary btn-sm" data-rx-home>回首页继续复习</button>' : ''}
+        ${model.review ? '<button type="button" class="btn btn-primary btn-sm" data-rx-home>回首页继续复习</button>' : nextPart(model, state)}
         <button type="button" class="btn btn-secondary btn-sm" id="${model.reading ? 'cd-redo-btn' : 'ls-reset-exam-btn'}" data-rx-reset>${state.pending.length ? '继续余下 ' + state.pending.length + ' 题' : model.review ? '再练这题' : '重新练习'}</button>
       </div>
     </section>`;
@@ -1041,20 +1094,34 @@
         aria-label="第 ${number(q)} 题答案" placeholder="${reading ? '填写原文中的词' : '按题干要求填写'}"${disabled}>`;
     }
     const judgement = q.type === 'TFNG';
+    function optionButton(option, i, planCell = false) {
+      const selected = value === option;
+      const match = option.match(/^([A-F]|[ivx]+)\.\s+(.+)$/);
+      const label = match ? match[1] : String.fromCharCode(65 + i);
+      const body = match ? match[2] : option;
+      const style = state.submitted
+        ? (checkQuestionAnswer(q, option) ? ' correct' : selected ? ' wrong' : '')
+        : (selected ? ' selected' : '');
+      return `<button type="button" class="${judgement ? 'tfng-pill' : 'option-card'}${style}"${disabled}
+        ${reading ? 'data-cd-choice' : 'data-ls-mcq'}="${esc(q.id)}" data-${prefix}-val="${esc(option)}" aria-pressed="${selected}">
+        ${judgement || planCell ? esc(option) : `<span class="option-letter">${esc(label)}</span><span>${esc(body)}</span>`}
+      </button>`;
+    }
+    if (q.usesPlan && model.unit.plan) {
+      const plan = model.unit.plan;
+      return `<figure class="rx-plan no-lookup">
+        <figcaption><strong>${esc(plan.title)}</strong><span>上北下南，左西右东</span></figcaption>
+        <div class="rx-plan-grid">
+          ${plan.rows.flat().map(cell => {
+            const index = q.options.indexOf('Site ' + cell);
+            return index < 0 ? `<span>${esc(cell)}</span>` : optionButton(q.options[index], index, true);
+          }).join('')}
+        </div>
+        <p class="text-xs text-muted">${state.submitted ? '按方位对照原文路线。' : '在示意图上选择一个地点。'}</p>
+      </figure>`;
+    }
     return `<div class="${judgement ? 'tfng-group' : 'option-list mt-sm'} no-lookup">
-      ${q.options.map((option, i) => {
-        const selected = value === option;
-        const match = option.match(/^([A-F]|[ivx]+)\.\s+(.+)$/);
-        const label = match ? match[1] : String.fromCharCode(65 + i);
-        const body = match ? match[2] : option;
-        const style = state.submitted
-          ? (checkQuestionAnswer(q, option) ? ' correct' : selected ? ' wrong' : '')
-          : (selected ? ' selected' : '');
-        return `<button type="button" class="${judgement ? 'tfng-pill' : 'option-card'}${style}"${disabled}
-          ${reading ? 'data-cd-choice' : 'data-ls-mcq'}="${esc(q.id)}" data-${prefix}-val="${esc(option)}" aria-pressed="${selected}">
-          ${judgement ? esc(option) : `<span class="option-letter">${esc(label)}</span><span>${esc(body)}</span>`}
-        </button>`;
-      }).join('')}
+      ${q.options.map((option, i) => optionButton(option, i)).join('')}
     </div>`;
   }
 
@@ -1135,14 +1202,16 @@
         btn.setAttribute('aria-expanded', String(!list.hidden));
       };
     });
-    function changeUnit(id) {
+    function changeUnit(id, resume = false) {
       if (unit.id === id) return false;
       if (!state.submitted && answerCount(model, state) &&
           !window.confirm('切换后会清空这次尚未提交的答案。确定切换吗？')) return false;
-      App.navigate(model.skill, { unitId: id });
+      App.navigate(model.skill, resume ? { unitId: id, remaining: 1 } : { unitId: id });
       return true;
     }
-    all('[data-rx-unit]', btn => { btn.onclick = () => changeUnit(btn.getAttribute('data-rx-unit')); });
+    all('[data-rx-unit]', btn => {
+      btn.onclick = () => changeUnit(btn.getAttribute('data-rx-unit'), btn.hasAttribute('data-rx-resume'));
+    });
     all('#cd-passage-quick-select', sel => {
       sel.onchange = () => { if (!changeUnit(sel.value)) sel.value = unit.id; };
     });

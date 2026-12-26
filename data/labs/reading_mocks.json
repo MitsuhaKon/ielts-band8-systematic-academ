@@ -175,15 +175,15 @@
           "type": "MCQ",
           "prompt": "Why did a few early scholars suggest that the mechanism might have fallen onto the seabed centuries after the Roman shipwreck?",
           "options": [
-            "A. Chemical tests showed the wood casing came from eighteenth-century Europe.",
+            "A. Its intricate gearwork seemed far too advanced for the second century BCE.",
             "B. Divers discovered modern navigational tools scattered next to the statues.",
-            "C. Its intricate gearwork seemed far too advanced for the second century BCE.",
+            "C. Chemical tests showed the wood casing came from eighteenth-century Europe.",
             "D. Inscriptions on the outer plate referred to medieval cathedral clocks."
           ],
-          "answer": "C. Its intricate gearwork seemed far too advanced for the second century BCE.",
+          "answer": "A. Its intricate gearwork seemed far too advanced for the second century BCE.",
           "locateParagraph": "B",
           "evidenceQuote": "Radiocarbon and typographic dating of the wreck placed the artefact firmly in the second or early first century BCE, yet its intricate internal gearing rivalled the complexity of eighteenth-century European pendulum clocks.",
-          "explanationZh": "【人话破题】用题干关键词 `fallen onto the seabed centuries after` 定位到 B 段最后一句，再往前追索原因（为什么早期学者不敢相信它是古物？）。\n【同义替换与排雷】B 段指出它的年代在公元前2世纪左右，但内部精密齿轮却堪比18世纪欧洲摆钟，且当时学界认为古希腊缺乏这种实用冶金工艺，因此才有人误以为是后世掉下去的近代钟表——对应 `C`。`A` 偷换概念（18世纪摆钟是用来比喻复杂度的，不是木盒测年结果）；`B` 无中生有；`D` 把 F 段的后世大教堂钟表张冠李戴到了铭文内容上。"
+          "explanationZh": "B 段说齿轮结构复杂到足以媲美十八世纪的欧洲摆钟。少数学者因此怀疑它是后来掉入海中的近代装置。原文拿摆钟作比较，没有说外壳经检测属于十八世纪。"
         },
         {
           "id": "read_01_q8",
@@ -404,14 +404,14 @@
           "prompt": "Why does the writer mention mid-century Brutalist concrete blocks in Paragraph D?",
           "options": [
             "A. To argue that concrete buildings are structurally safer for heavy rooftop greenhouses.",
-            "B. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
+            "B. To show that concrete walls retain heat better than modern glass skyscrapers.",
             "C. To praise twentieth-century planners for lowering urban housing costs.",
-            "D. To show that concrete walls retain heat better than modern glass skyscrapers."
+            "D. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress."
           ],
-          "answer": "B. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
+          "answer": "D. To illustrate how harsh, nature-deprived architecture can trigger alienation and stress.",
           "locateParagraph": "D",
           "evidenceQuote": "Whereas imposing mid-century Brutalist concrete blocks often provoke feelings of alienation and vulnerability, and endless glass skyscrapers induce visual fatigue, buildings softened by living edible walls, sunlit atrium gardens, and legible green corridors restore depleted cognitive attention.",
-          "explanationZh": "【人话破题】用大写专有名词 `Brutalist` 锁定 D 段第三句，注意句首对比连词 `Whereas`（然而/反观）。\n【逻辑拆解】作者举“粗野主义混凝土建筑往往引发疏离感与脆弱感（`provoke feelings of alienation and vulnerability`）”，是为了与后半句“由可食绿墙、阳光中庭花园柔化的生态建筑能够修复认知注意力”做正反对比，说明缺乏自然元素的冷硬建筑会给人带来疏离与心理压力——对应 `B`。`A`、`C`、`D` 均属凭空捏造的物理或成本比较。"
+          "explanationZh": "D 段借 whereas 做对比。缺少绿意的大型混凝土建筑可能带来疏离感，而有植物的建筑有助于恢复注意力。这个例子讨论的是心理感受。"
         },
         {
           "id": "read_02_q8",
@@ -631,15 +631,15 @@
           "type": "MCQ",
           "prompt": "Why was the recruitment of herbivorous fish particularly important during the Great Barrier Reef loudspeaker trials?",
           "options": [
-            "A. Their loud vocalizations replaced the need for artificial underwater speakers.",
-            "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+            "A. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+            "B. Their loud vocalizations replaced the need for artificial underwater speakers.",
             "C. They released nitrogen compounds that encouraged competing plants to spread across the rubble.",
             "D. They drove away snapping shrimp that would otherwise damage fragile coral skeletons."
           ],
-          "answer": "B. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
+          "answer": "A. Their grazing cleared away suffocating algae so new coral polyps could attach to clean rock.",
           "locateParagraph": "D",
           "evidenceQuote": "Crucially, the returning community included high numbers of herbivorous grazers whose continuous feeding stripped away suffocating mats of turf algae, scrubbing the limestone seabed clean so newly arriving coral polyps could cement themselves firmly.",
-          "explanationZh": "D 段中 herbivorous grazers 对应题干的 herbivorous fish。先看动作 stripped away，再看结果 so newly arriving coral polyps could cement themselves firmly。鱼类清除了覆盖物，给珊瑚虫留出了附着的地方。C 把清除覆盖物说成促进它们生长，方向恰好相反。"
+          "explanationZh": "D 段把 herbivorous fish 称为 herbivorous grazers。它们不断啃食，清除了海床上的藻类，让新的珊瑚虫有地方附着。注意 stripped away 表示清除，促进藻类生长恰好说反了。"
         },
         {
           "id": "read_03_q8",
@@ -860,14 +860,14 @@
           "prompt": "According to Paragraph B, why do uneventful years often feel compressed when older adults look back on them?",
           "options": [
             "A. Aging causes the amygdala to remain permanently in a state of hyper-arousal.",
-            "B. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
+            "B. The basal ganglia completely stop measuring millisecond intervals after middle age.",
             "C. Older adults produce excessive bursts of dopamine during mundane household tasks.",
-            "D. The basal ganglia completely stop measuring millisecond intervals after middle age."
+            "D. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences."
           ],
-          "answer": "B. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
+          "answer": "D. Habitual daily routines generate far fewer distinct new memory landmarks than childhood experiences.",
           "locateParagraph": "B",
           "evidenceQuote": "By contrast, adults entrenched in predictable daily routines record far fewer novel memory landmarks than children, causing uneventful years to feel startlingly compressed in hindsight.",
-          "explanationZh": "【人话破题】用 `uneventful years` 和 `compressed` 秒锁 B 段最后一句。\n【同义替换与排雷】原文 `entrenched in predictable daily routines record far fewer novel memory landmarks than children`（深陷可预测的日常惯例，记录的新奇记忆地标远少于儿童）完美对应 `B` 项！`A` 张冠李戴（杏仁核高度唤起是危机时刻觉得时间变慢的原因，刚好反了）；`C` 和 `D` 均属违背原文生理机制的捏造选项。"
+          "explanationZh": "B 段指出日常生活越是重复，成年人形成的新记忆地标就越少。in hindsight 对应题干中的 look back，问的是事后回想时的感觉。"
         },
         {
           "id": "read_04_q8",
@@ -1332,13 +1332,13 @@
           "options": [
             "A. Private collectors have refused to let linguists photograph the Kamtiri silver beakers.",
             "B. The geometric signs represent musical tones rather than spoken human words.",
-            "C. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
-            "D. Later cuneiform archives never recorded any royal blessings in the Elamite language."
+            "C. Later cuneiform archives never recorded any royal blessings in the Elamite language.",
+            "D. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar."
           ],
-          "answer": "C. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
+          "answer": "D. Elamite has no proven related languages from which scholars can infer unknown vocabulary and grammar.",
           "locateParagraph": "F",
           "evidenceQuote": "The fundamental obstacle lies in the Elamite tongue itself: linguists classify Elamite as a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian.",
-          "explanationZh": "【人话破题】题干问“为什么读得出音，却依然很难全文翻译成现代散文？”，直接对位 F 段第三句的因果路标短语 **`The fundamental obstacle lies in...`（根本障碍在于……）**！\n【同义替换与排雷】原文明确解释：埃兰语是一种孤立语言（`language isolate`），与闪米特、印欧或苏美尔语均无已证实的亲缘关系（`no demonstrated genealogical kinship`），因此缺乏现存亲属语言的同源词典来推导生僻词汇与动词变位——即 `C` 项。`D` 与原文 `translate formulaic royal blessings known from later cuneiform Elamite archives` 直接相反；`A`、`B` 均属荒谬干扰项。"
+          "explanationZh": "F 段把埃兰语称为 language isolate，也就是尚无确证亲属语言的语言。知道怎么读仍不足以推断所有词义和语法，尤其缺少可供比对的同源词。"
         },
         {
           "id": "read_06_q9",
@@ -1365,6 +1365,818 @@
           "locateParagraph": "F",
           "evidenceQuote": "The fundamental obstacle lies in the Elamite tongue itself: linguists classify Elamite as a language isolate bearing no demonstrated genealogical kinship to Semitic, Indo-European, or even neighbouring Sumerian.",
           "explanationZh": "【人话破题】空格前有 `linguists classify Elamite as a ________`（语言学家将埃兰语归类为一种……），不定冠词 `a` 锁定单数可数名词短语。用 `linguists classify Elamite as a` 秒锁 F 段第三句。\n【原文对位】紧随 `as a` 之后的核心语言学术语正是 `language isolate`（孤立语言），2 个单词，原词直填，完美收官！"
+        }
+      ]
+    },
+    {
+      "id": "read_07",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 1,
+      "setSize": 3,
+      "title": "Who Gets to Borrow the Last Drill?",
+      "topic": "社区服务与公平分配",
+      "targetBand": 6.5,
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "recommendedMinutes": 20,
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "At a meeting about the future of Northbank's libraries, a resident stood up with a small electric drill. She had bought it to put up two shelves, a job that took her less time than the bus journey to the shop. In the four years since, it had occupied a kitchen cupboard. Other residents recognised the story. Before the evening was out, they had offered enough equipment to fill a small storeroom. The challenge for the library was to devise a way of lending these objects that would be as straightforward as borrowing a book.",
+          "zh": "在一场讨论北岸图书馆未来发展的会议上，一位居民拿着一把小电钻站了起来。她为了装两块搁板买下电钻，干活花的时间比乘公交去商店还短。之后四年，电钻一直占着厨房的橱柜。其他居民也有类似经历。那晚会议还没结束，大家愿意捐出的设备已经够装满一间小储藏室。图书馆的难题在于，如何让借用这些物件像借书一样简单。"
+        },
+        {
+          "label": "B",
+          "en": "The resemblance soon broke down. A reader who finds that a particular novel is out may happily go home with another. A tenant who has booked a van for Saturday to collect a wardrobe cannot necessarily postpone taking the old one apart. Timing mattered more than the organisers had anticipated. In a questionnaire circulated during the first month, a clear majority of borrowers said they would prefer a guaranteed date a fortnight away to a chance of getting the tool the following morning. The answers came exclusively from people who had already completed a loan.",
+          "zh": "这种相似很快就消失了。读者发现某本小说借出去了，或许乐意另选一本。租客却可能已经订了周六取衣柜的货车，没法推迟拆旧衣柜的时间。使用日期的重要性超出了组织者的预想。首月问卷显示，大多数借用者宁愿确定两周后能拿到工具，也不愿只得到次日上午可能拿到的机会。所有答卷者都已经成功借用过工具。"
+        },
+        {
+          "label": "C",
+          "en": "The staff opened online reservations four weeks in advance. Every Monday at nine, another week's supply went live. Within minutes, popular items had gone. The librarians initially took the speed of the response as a sign that the scheme was working. Then a care worker described trying to make a reservation between visits to clients. By the time she could look at her phone, the only items left were ones she had no use for. People who were free to check the site at nine had acquired an advantage that no rule explicitly granted them.",
+          "zh": "馆员把线上预订时间提前到四周。每周一九点，会再放出一周的可借名额。热门物品几分钟内就被订完。馆员起初觉得响应迅速说明计划进展顺利。后来一位护理员说，她只能在两次上门服务的间隙尝试预约。等她有空看手机，剩下的物品都用不上了。能在九点查看网站的人获得了一种优势，尽管没有哪条规定明文赋予他们这种优先权。"
+        },
+        {
+          "label": "D",
+          "en": "Northbank therefore tried a different arrangement at two of its branches. Instead of opening the whole stock for advance booking, each branch put a quarter of its tools aside for people who turned up in person. Staff fastened a yellow tag to each of these items. If several people wanted the same object at opening time, a draw settled the matter. Arriving an hour before the doors opened conferred no benefit. After that initial allocation, borrowers were served in order of arrival. A small notice at the entrance listed the items still available that day.",
+          "zh": "于是北岸在两家分馆试行另一种办法。每家分馆留出四分之一的工具给亲自到场的人，其余才供提前预约。馆员在留出的工具上系上黄色标签。开门时若有多人想借同一件物品，就抽签决定，提前一小时来等并无优势。首轮分配完成后，才按到场先后办理。入口处有一张小告示，列出当天还可借的物品。"
+        },
+        {
+          "label": "E",
+          "en": "To judge the effect of the change, the team counted households rather than transactions. One household borrowing six times would appear only once in the new figures. In the month before the trial, 86 households had borrowed equipment at the two branches combined. In the final month of the trial, the corresponding figure was 114. The number of loans, meanwhile, had barely moved. The same stock was reaching a wider circle of people, although the figures could not tell the team how many had gone away empty-handed.",
+          "zh": "为判断新办法的效果，团队统计了借用工具的家庭数。即使同一户借了六次，也只计一次。试行前一个月，两家分馆合计有86户家庭借用过工具。试行最后一个月，相应数字是114户。与此同时，借出总次数几乎没有变化。相同的库存惠及了更多家庭，但从这些数字看不出还有多少人空手而归。"
+        },
+        {
+          "label": "F",
+          "en": "An unnoticed expense also came to light. A drill might be returned on time and in perfect working order, yet be useless to the next person because a small attachment was missing. Staff were spending long periods searching for such parts. A volunteer suggested placing a photograph of the complete set inside each case. Borrowers could then spot gaps before leaving home to return a tool. The change cut the time spent at the returns desk, freeing staff to deal with enquiries from people who were unsure what to borrow.",
+          "zh": "一项容易被忽略的成本也浮出水面。电钻虽然按时归还、运转正常，但少了一个小配件，下一个人就可能用不了。馆员过去常花很长时间找配件。一位志愿者提议在每个箱子里放一张整套工具的照片。借用者出门还工具前就能发现缺了什么。这样一来，办理归还手续花的时间减少了，馆员便能腾出手来帮助不确定该借什么的人。"
+        },
+        {
+          "label": "G",
+          "en": "The trial left the service with a harder question. Putting tools aside for visitors helped some people who could not get online at the right moment. For others, particularly those travelling from outlying villages, a journey without a confirmed booking was a considerable gamble. Both branches kept the mixed system, but one now accepted advance requests by telephone throughout the week. Staff collected those requests and entered them in a weekly ballot, with no preference given to earlier calls. The intention was to retain the certainty of a reservation while loosening the connection between success and a person's working hours. Whether that combination would also attract people who had stopped trying to borrow remained to be seen.",
+          "zh": "试行也留下了一个更难的问题。现场留出工具，帮助了一些无法按时上网的人。但另一些人，尤其是从偏远村庄赶来的人，如果没有确定的预约，跑一趟可能白费力气。两家分馆都保留了混合制度，其中一家开始在一周内持续接受电话预订申请。馆员统一收集申请，每周抽签，打得早并不优先。这样既希望保留预约成功后的确定性，也想减少工作时间对申请成功率的影响。这样的组合能否吸引那些早已放弃尝试的人回来，仍待观察。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "kept for visitors",
+          "inPassage": "put a quarter of its tools aside",
+          "meaning": "put aside 在这里表示预留。"
+        },
+        {
+          "inQuestion": "a disputed item",
+          "inPassage": "several people wanted the same object",
+          "meaning": "同一件物品有多人争取。"
+        },
+        {
+          "inQuestion": "a similar volume of lending",
+          "inPassage": "The number of loans, meanwhile, had barely moved",
+          "meaning": "barely moved 表示总量几乎没有变化。"
+        },
+        {
+          "inQuestion": "apply at convenient times",
+          "inPassage": "accepted advance requests by telephone throughout the week",
+          "meaning": "一周内都受理，时间更灵活。"
+        },
+        {
+          "inQuestion": "without a booking",
+          "inPassage": "people who turned up in person",
+          "meaning": "此处对应直接到馆申请的访客。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_07_q1",
+          "type": "TFNG",
+          "prompt": "The original offer of equipment came from people attending a public meeting.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "A",
+          "evidenceQuote": "Other residents recognised the story. Before the evening was out, they had offered enough equipment to fill a small storeroom.",
+          "explanationZh": "开场有居民举起自家电钻，随后其他居民也愿意提供设备。they 的指代说明工具由参会居民提供。"
+        },
+        {
+          "id": "read_07_q2",
+          "type": "TFNG",
+          "prompt": "The first questionnaire included responses from people who had never managed to borrow a tool.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "B",
+          "evidenceQuote": "The answers came exclusively from people who had already completed a loan.",
+          "explanationZh": "exclusively 限定了全部答卷者都已借到过工具，和题干的 never managed to borrow 冲突。"
+        },
+        {
+          "id": "read_07_q3",
+          "type": "TFNG",
+          "prompt": "The care worker had asked her employer to change the timing of her visits.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "C",
+          "evidenceQuote": "Then a care worker described trying to make a reservation between visits to clients.",
+          "explanationZh": "原文只说明她利用上门服务的间隙预约。她有没有向雇主提过调整时间，文中没有提供证据。"
+        },
+        {
+          "id": "read_07_q4",
+          "type": "TFNG",
+          "prompt": "Under the trial, the first person in the queue was certain to get a disputed item when the doors opened.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "D",
+          "evidenceQuote": "If several people wanted the same object at opening time, a draw settled the matter. Arriving an hour before the doors opened conferred no benefit.",
+          "explanationZh": "注意 when the doors opened 这个时间限定。开门时有竞争就抽签，首轮分配后才按先来后到办理。"
+        },
+        {
+          "id": "read_07_q5",
+          "type": "GAP",
+          "prompt": "Each branch kept a ________ of its tools for visitors without a booking. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "quarter",
+          "acceptedAnswers": [
+            "quarter"
+          ],
+          "locateParagraph": "D",
+          "evidenceQuote": "each branch put a quarter of its tools aside for people who turned up in person",
+          "explanationZh": "put aside 对应 kept。原文给出的比例是 a quarter，题干已给冠词 a，只需填 quarter。"
+        },
+        {
+          "id": "read_07_q6",
+          "type": "GAP",
+          "prompt": "What did staff attach to tools reserved for walk-in borrowers? Include the colour. (TWO WORDS from the passage)",
+          "options": [],
+          "answer": "yellow tag",
+          "acceptedAnswers": [
+            "yellow tag"
+          ],
+          "locateParagraph": "D",
+          "evidenceQuote": "Staff fastened a yellow tag to each of these items.",
+          "explanationZh": "fastened 与 attach 对应。题目要求包含颜色且限两个词，写出 yellow tag。"
+        },
+        {
+          "id": "read_07_q7",
+          "type": "GAP",
+          "prompt": "The team chose to count distinct ________, so repeated loans by the same family were counted once. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "households",
+          "acceptedAnswers": [
+            "households"
+          ],
+          "locateParagraph": "E",
+          "evidenceQuote": "the team counted households rather than transactions",
+          "explanationZh": "rather than 前是实际采用的统计单位。一家借多次仍然只算一户。"
+        },
+        {
+          "id": "read_07_q8",
+          "type": "GAP",
+          "prompt": "How many families borrowed equipment across both branches in the last month of the trial? (ONE NUMBER ONLY)",
+          "options": [],
+          "answer": "114",
+          "acceptedAnswers": [
+            "114"
+          ],
+          "locateParagraph": "E",
+          "evidenceQuote": "In the final month of the trial, the corresponding figure was 114.",
+          "explanationZh": "先辨认月份。86 是试行开始前一个月的数据，114 才是试行最后一个月的合计数。"
+        },
+        {
+          "id": "read_07_q9",
+          "type": "GAP",
+          "prompt": "Inside the case, a ________ helped users check whether any parts were missing. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "photograph",
+          "acceptedAnswers": [
+            "photograph"
+          ],
+          "locateParagraph": "F",
+          "evidenceQuote": "A volunteer suggested placing a photograph of the complete set inside each case.",
+          "explanationZh": "用 inside each case 定位。箱内展示全套工具的照片，借用者可据此核对配件。"
+        },
+        {
+          "id": "read_07_q10",
+          "type": "MCQ",
+          "prompt": "Why does the writer compare a tenant with a reader in paragraph B?",
+          "options": [
+            "A. To explain why the first donations were unsuitable for lending.",
+            "B. To show that the library had underestimated demand for novels.",
+            "C. To suggest that some home improvements take very little time.",
+            "D. To illustrate why the date of a loan can be crucial to the borrower."
+          ],
+          "answer": "D. To illustrate why the date of a loan can be crucial to the borrower.",
+          "locateParagraph": "B",
+          "evidenceQuote": "A tenant who has booked a van for Saturday to collect a wardrobe cannot necessarily postpone taking the old one apart. Timing mattered more than the organisers had anticipated.",
+          "explanationZh": "读者可以临时换书，租客却已安排好货车。作者借这组对比突出使用日期的约束。C 提到用时短，混入了 A 段举电钻的故事。"
+        },
+        {
+          "id": "read_07_q11",
+          "type": "MCQ",
+          "prompt": "What did the librarians initially infer from the rapid take-up of reservations?",
+          "options": [
+            "A. It indicated that the system was serving its purpose.",
+            "B. It revealed a need for additional staff on Mondays.",
+            "C. It showed that reservations should open later in the day.",
+            "D. It confirmed that regular borrowers were reserving multiple items."
+          ],
+          "answer": "A. It indicated that the system was serving its purpose.",
+          "locateParagraph": "C",
+          "evidenceQuote": "The librarians initially took the speed of the response as a sign that the scheme was working.",
+          "explanationZh": "initially 限定最初的看法。馆员当时觉得预约迅速说明方案有效，后来才意识到时间不便可能让一些人难以参与。"
+        },
+        {
+          "id": "read_07_q12",
+          "type": "MCQ",
+          "prompt": "Which conclusion is justified by the figures reported in paragraph E?",
+          "options": [
+            "A. The number of unsuccessful visitors fell during the trial.",
+            "B. The branches lent out substantially more items each month.",
+            "C. A similar volume of lending was shared among more families.",
+            "D. The two branches experienced equally large increases in participation."
+          ],
+          "answer": "C. A similar volume of lending was shared among more families.",
+          "locateParagraph": "E",
+          "evidenceQuote": "The number of loans, meanwhile, had barely moved. The same stock was reaching a wider circle of people",
+          "explanationZh": "两个量要分开看。总借出次数变化不大，受益家庭数增多。没有统计空手而归的人数，也没有逐馆列出变化。"
+        },
+        {
+          "id": "read_07_q13",
+          "type": "MCQ",
+          "prompt": "What was the purpose of the revised telephone arrangement?",
+          "options": [
+            "A. To guarantee priority for residents of distant villages.",
+            "B. To let people apply at convenient times for a confirmed loan.",
+            "C. To allocate tools to callers in the order requests were received.",
+            "D. To replace both existing ways of obtaining equipment."
+          ],
+          "answer": "B. To let people apply at convenient times for a confirmed loan.",
+          "locateParagraph": "G",
+          "evidenceQuote": "The intention was to retain the certainty of a reservation while loosening the connection between success and a person's working hours.",
+          "explanationZh": "保留确认后的确定性，同时减少工作时间的影响。申请者可在一周内选择方便的时间来电，抽签只决定谁能成功，并不保证每个来电者都能借到。"
+        }
+      ]
+    },
+    {
+      "id": "read_08",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 2,
+      "setSize": 3,
+      "title": "The Last Ferry at Old Reach",
+      "topic": "地方史与口述档案",
+      "targetBand": 7,
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "recommendedMinutes": 20,
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "When Northbank Museum announced an exhibition about the Old Reach ferry, an argument broke out over the date of its final crossing. Two former passengers independently recalled travelling on the little boat in September 1976. A retired councillor was equally certain that the service had ceased in June. He had good reason to remember the occasion, having been photographed buying the ceremonial last ticket. To the museum's new curator, Lina Wood, the question seemed an easy one to settle. She would consult the records of the company that ran the ferry, establish which account was accurate and print the date beneath a large picture of the vessel. Finding the records proved easy. Deciding what they meant occupied her for the next six months.",
+          "zh": "北岸博物馆宣布要举办老河湾渡船展览时，人们争论起最后一次渡河的日期。两位老乘客分别回忆，自己在1976年9月还坐过那条小船。一名退休议员却同样肯定，渡船6月就停运了。他记得此事有充分理由，当时他买下仪式上最后一张船票的情景还被拍了下来。新任策展人莉娜·伍德原以为查阅运营公司的记录，核实说法，再将日期印在渡船照片下即可。档案很容易找到，解读档案却花了她之后整整六个月。"
+        },
+        {
+          "label": "B",
+          "en": "At first sight the company's accounts supported the councillor. The column for passenger receipts stopped abruptly on 28 June, the day a footbridge opened further downstream. But Wood noticed a puzzling entry on the opposite page. A payment to the boatman for the month of July appeared under the heading of maintenance. The same sum had been authorised in August and September. A note in the margin gave the name of a local engineering firm. Its factory stood on the east bank, nearly two kilometres from the new bridge. Had the boatman really spent three months repairing a craft for which the company apparently had no further use?",
+          "zh": "乍看之下，公司账目支持议员的说法。6月28日，下游人行桥开通，当天客票收入栏突然停止记账。但伍德在对页发现一笔费解的记录，7月付给船夫的钱竟然记在维修项下。8月和9月又批准了相同的金额。页边注记写着一家本地工程企业的名字，该企业的工厂在东岸，离新桥近两公里。船夫真的会花三个月修理一条公司似乎已经不再使用的船吗？"
+        },
+        {
+          "label": "C",
+          "en": "The answer came from the factory rather than the ferry company. Among the papers of a former personnel officer was an agreement to hire the vessel on weekday evenings until the end of September. The footbridge lengthened the walk home for employees finishing the late shift, and the firm was waiting for delivery of a minibus. In the meantime, it paid a fixed monthly fee for a crossing at ten past ten. Workers showed a factory pass instead of buying a ticket. This distinction explained the apparent contradiction. The councillor had witnessed the last crossing open to paying members of the public. The two passengers, both former factory workers, had remembered the continuation of a much narrower service.",
+          "zh": "答案来自工厂。一名原人事专员的文件里有份协议，约定在9月底之前每个工作日晚上租用渡船。走人行桥会增加晚班员工回家的路程，而公司订的小巴尚未交付。在这段时间，工厂按月支付固定费用，安排晚上十点十分的渡船。工人出示工厂通行证即可，不必买票。这样便解释了表面矛盾。议员见证了面向付费公众的最后一班船，两位曾经在工厂任职的乘客记住的则是后来服务对象有限的渡船。"
+        },
+        {
+          "label": "D",
+          "en": "Wood might have ended her investigation there. Instead, she wondered why the evening arrangement had disappeared from most accounts of the town. The museum's earlier oral history collection offered a clue. Its interviews had been conducted on Tuesday afternoons at a social club on the west bank. Membership was restricted to retired employees of the railway. The club attracted excellent storytellers, several of whom had commuted by ferry, but it was hardly the place to find people who had worked across the river in engineering. Even the questions on the interview sheet invited railway memories. The resulting silence about the factory reflected the way the collection had been assembled.",
+          "zh": "伍德本可就此结束调查，却又好奇为什么多数城镇记述都没有提到夜间渡船。博物馆较早的一批口述史提供了线索。采访安排在星期二下午，地点是西岸一家只允许铁路退休员工加入的社交俱乐部。那里有不少擅长讲故事的人，有些也曾乘渡船通勤，但很难找到在河对岸工程企业工作过的人。连采访表上的问题都在引导人们回忆铁路往事。档案里关于工厂的沉默，反映了当初征集资料的方式。"
+        },
+        {
+          "label": "E",
+          "en": "To widen the search, the museum sent volunteers to a Saturday street market with a folding table and a handful of photographs. An early attempt at interviewing visitors in pairs produced lively exchanges. It also produced a curious pattern. Within minutes the second speaker would begin to borrow details from the first, sometimes even adopting the same unusual turn of phrase. Volunteers therefore began inviting each visitor to make a brief recording alone before joining a group conversation. Both versions were kept. The first captured what a person brought to the encounter. The second showed how a recollection changed as other people questioned it or supplied a missing name.",
+          "zh": "为了扩大征集范围，博物馆派志愿者带着一张折叠桌和几张照片去了周六街市。最初他们尝试两人一起采访，谈话很生动，却也出现一个现象。短短几分钟，后发言的人就会借用先发言者的细节，有时甚至沿用同一个少见的说法。于是，志愿者请每位来访者先单独做一段简短录音，再参加集体讨论。两个版本都保存下来。第一个版本记录个人原本带来的记忆，第二个版本则呈现别人提出质疑或补充姓名后，这段记忆发生的变化。"
+        },
+        {
+          "label": "F",
+          "en": "In the finished exhibition, the photograph of the councillor hung beside a copy of the private agreement. Beneath them, a short caption gave two dates and specified precisely what ended on each. Visitors could also listen to extracts from the market interviews. Each extract was accompanied by a link to a longer recording, subject to the speaker's consent. Wood resisted a suggestion that the museum award a reliability score to each contributor. Someone might be mistaken about the year a particular shelter was built, she argued, yet recall in remarkable detail how the passengers arranged themselves inside it on a wet morning. A single rating would encourage visitors to accept or dismiss both claims together.",
+          "zh": "展览最终将议员的照片与私人协议副本并置。下方简短的说明列出两个日期，分别指出各自结束的服务。参观者还能收听街市采访节选。经讲述者同意，每段节选都附有较长录音的链接。有人建议给每名讲述者评定可靠性分数，伍德没有采纳。她认为，一个人也许记错了某座候船棚建成的年份，却能详尽回忆雨天早晨乘客如何在棚内站位。给这个人一个总分，会让参观者把两种说法一起接受或一起否定。"
+        },
+        {
+          "label": "G",
+          "en": "One loose end remains. Nobody has located the logbook that might identify the very last journey made under the factory agreement. On the wall beside the exit, the museum has left a space for it. The empty frame has prompted a steady trickle of letters, including several offering information about other boats. Wood reads them all, even though she no longer expects any one document to settle every question that brought the exhibition into being.",
+          "zh": "仍有一件事尚无答案。可能记载着工厂协议下最后一次实际航行的航行日志一直没有找到。博物馆在出口旁的墙上为它留了位置。这个空框陆续引来了不少来信，其中一些提供了其他船只的资料。伍德逐封阅读，虽然她已不再期待一份文件能解决促成此次展览的所有疑问。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "a financial puzzle",
+          "inPassage": "a puzzling entry on the opposite page",
+          "meaning": "令策展人费解的是一笔支出。"
+        },
+        {
+          "inQuestion": "distinctive wording",
+          "inPassage": "the same unusual turn of phrase",
+          "meaning": "有辨识度的说法。"
+        },
+        {
+          "inQuestion": "an interim solution",
+          "inPassage": "In the meantime",
+          "meaning": "在等待小巴交付的过渡期内。"
+        },
+        {
+          "inQuestion": "depended on",
+          "inPassage": "subject to the speaker's consent",
+          "meaning": "以讲述者同意为前提。"
+        },
+        {
+          "inQuestion": "an extended interview",
+          "inPassage": "a longer recording",
+          "meaning": "相对于展览节选，更完整的录音。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_08_q1",
+          "type": "HEADING",
+          "prompt": "Choose the best heading for paragraph A.",
+          "options": [
+            "i. A financial puzzle after ticket sales ended",
+            "ii. A change in the way witnesses were interviewed",
+            "iii. An unproductive search for company papers",
+            "iv. Two apparently incompatible memories",
+            "v. How the choice of participants shaped an earlier archive",
+            "vi. A proposal to reopen the crossing for local workers",
+            "vii. Different definitions of the same ending"
+          ],
+          "answer": "iv. Two apparently incompatible memories",
+          "locateParagraph": "A",
+          "evidenceQuote": "Two former passengers independently recalled travelling on the little boat in September 1976. A retired councillor was equally certain that the service had ceased in June.",
+          "explanationZh": "两组人都确信自己的回忆，却给出了不同的月份。A 段提出矛盾，C 段才解释矛盾。iii 还与 Finding the records proved easy 相冲突。"
+        },
+        {
+          "id": "read_08_q2",
+          "type": "HEADING",
+          "prompt": "Choose the best heading for paragraph B.",
+          "options": [
+            "i. A financial puzzle after ticket sales ended",
+            "ii. A change in the way witnesses were interviewed",
+            "iii. An unproductive search for company papers",
+            "iv. Two apparently incompatible memories",
+            "v. How the choice of participants shaped an earlier archive",
+            "vi. A proposal to reopen the crossing for local workers",
+            "vii. Different definitions of the same ending"
+          ],
+          "answer": "i. A financial puzzle after ticket sales ended",
+          "locateParagraph": "B",
+          "evidenceQuote": "The column for passenger receipts stopped abruptly on 28 June ... A payment to the boatman for the month of July appeared under the heading of maintenance.",
+          "explanationZh": "客票收入停止后，船夫却连续得到报酬。B 段的重点是这笔支出为何存在，末尾仍然以问题收束。"
+        },
+        {
+          "id": "read_08_q3",
+          "type": "HEADING",
+          "prompt": "Choose the best heading for paragraph C.",
+          "options": [
+            "i. A financial puzzle after ticket sales ended",
+            "ii. A change in the way witnesses were interviewed",
+            "iii. An unproductive search for company papers",
+            "iv. Two apparently incompatible memories",
+            "v. How the choice of participants shaped an earlier archive",
+            "vi. A proposal to reopen the crossing for local workers",
+            "vii. Different definitions of the same ending"
+          ],
+          "answer": "vii. Different definitions of the same ending",
+          "locateParagraph": "C",
+          "evidenceQuote": "The councillor had witnessed the last crossing open to paying members of the public. The two passengers, both former factory workers, had remembered the continuation of a much narrower service.",
+          "explanationZh": "公众客运的终点与工厂包船的终点不同，双方的记忆可以同时成立。vi 说的是重开服务的提议，原文描述的是实际执行过的协议。"
+        },
+        {
+          "id": "read_08_q4",
+          "type": "HEADING",
+          "prompt": "Choose the best heading for paragraph D.",
+          "options": [
+            "i. A financial puzzle after ticket sales ended",
+            "ii. A change in the way witnesses were interviewed",
+            "iii. An unproductive search for company papers",
+            "iv. Two apparently incompatible memories",
+            "v. How the choice of participants shaped an earlier archive",
+            "vi. A proposal to reopen the crossing for local workers",
+            "vii. Different definitions of the same ending"
+          ],
+          "answer": "v. How the choice of participants shaped an earlier archive",
+          "locateParagraph": "D",
+          "evidenceQuote": "Membership was restricted to retired employees of the railway. ... The resulting silence about the factory reflected the way the collection had been assembled.",
+          "explanationZh": "地点、会员限制和采访提纲共同决定了旧档案里出现谁的声音。这里在解释旧资料的偏向，还没讲新一轮如何改变访谈方式。"
+        },
+        {
+          "id": "read_08_q5",
+          "type": "HEADING",
+          "prompt": "Choose the best heading for paragraph E.",
+          "options": [
+            "i. A financial puzzle after ticket sales ended",
+            "ii. A change in the way witnesses were interviewed",
+            "iii. An unproductive search for company papers",
+            "iv. Two apparently incompatible memories",
+            "v. How the choice of participants shaped an earlier archive",
+            "vi. A proposal to reopen the crossing for local workers",
+            "vii. Different definitions of the same ending"
+          ],
+          "answer": "ii. A change in the way witnesses were interviewed",
+          "locateParagraph": "E",
+          "evidenceQuote": "Volunteers therefore began inviting each visitor to make a brief recording alone before joining a group conversation.",
+          "explanationZh": "本段从双人访谈容易相互影响，过渡到先独自录音再集体交谈的改进方法。判断标题要看 therefore 后解决问题的措施。"
+        },
+        {
+          "id": "read_08_q6",
+          "type": "MCQ",
+          "prompt": "Why did Wood originally expect to complete her task quickly?",
+          "options": [
+            "A. Both groups of witnesses agreed on the reason the ferry had closed.",
+            "B. She expected an official record to resolve the disagreement.",
+            "C. She already knew the identity of the photographer.",
+            "D. The exhibition was intended to cover just one month."
+          ],
+          "answer": "B. She expected an official record to resolve the disagreement.",
+          "locateParagraph": "A",
+          "evidenceQuote": "She would consult the records of the company that ran the ferry, establish which account was accurate and print the date",
+          "explanationZh": "她原计划从公司的记录中找出准确说法，再印出日期。照片的拍摄者是谁并没有影响这项计划。"
+        },
+        {
+          "id": "read_08_q7",
+          "type": "MCQ",
+          "prompt": "Why did the engineering firm hire the boat?",
+          "options": [
+            "A. The footbridge was closed to pedestrians at night.",
+            "B. The ferry operator intended to raise its fares.",
+            "C. The factory had just moved to the opposite bank.",
+            "D. It needed an interim solution for staff facing a longer walk."
+          ],
+          "answer": "D. It needed an interim solution for staff facing a longer walk.",
+          "locateParagraph": "C",
+          "evidenceQuote": "The footbridge lengthened the walk home for employees finishing the late shift, and the firm was waiting for delivery of a minibus.",
+          "explanationZh": "把 longer walk 和 waiting for delivery 合在一起理解。工厂需要过渡期的接送方案，文中没有说人行桥夜间封闭。"
+        },
+        {
+          "id": "read_08_q8",
+          "type": "MCQ",
+          "prompt": "What made the volunteers reconsider the interviews at the market?",
+          "options": [
+            "A. They heard one speaker repeat distinctive wording used by another.",
+            "B. They found that visitors refused to be recorded with a stranger.",
+            "C. They received accounts of boats unrelated to the exhibition.",
+            "D. They noticed that photographs distracted people from the questions."
+          ],
+          "answer": "A. They heard one speaker repeat distinctive wording used by another.",
+          "locateParagraph": "E",
+          "evidenceQuote": "the second speaker would begin to borrow details from the first, sometimes even adopting the same unusual turn of phrase",
+          "explanationZh": "unusual turn of phrase 对应 distinctive wording。C 的其他船只确实出现过，但那是在展览开放后的来信中。"
+        },
+        {
+          "id": "read_08_q9",
+          "type": "MCQ",
+          "prompt": "What concern did Wood have about rating individual contributors?",
+          "options": [
+            "A. It might discourage visitors from consulting company accounts.",
+            "B. It would require interviews to be repeated in a studio.",
+            "C. It might disguise differences in the accuracy of separate statements.",
+            "D. It would favour people who had made several recordings."
+          ],
+          "answer": "C. It might disguise differences in the accuracy of separate statements.",
+          "locateParagraph": "F",
+          "evidenceQuote": "Someone might be mistaken about the year a particular shelter was built ... yet recall in remarkable detail how the passengers arranged themselves inside it on a wet morning. A single rating would encourage visitors to accept or dismiss both claims together.",
+          "explanationZh": "同一个人可能记错年份，却准确记得候船细节。一个总分容易让听者把可信度不同的叙述等同起来。"
+        },
+        {
+          "id": "read_08_q10",
+          "type": "GAP",
+          "prompt": "The journeys funded by the engineering firm required employees to show a ________. (TWO WORDS from the passage)",
+          "options": [],
+          "answer": "factory pass",
+          "acceptedAnswers": [
+            "factory pass"
+          ],
+          "locateParagraph": "C",
+          "evidenceQuote": "Workers showed a factory pass instead of buying a ticket.",
+          "explanationZh": "工厂已按月交费，员工过河时出示通行证。注意题干已给出 a，保留 factory 和 pass 即可。"
+        },
+        {
+          "id": "read_08_q11",
+          "type": "GAP",
+          "prompt": "The museum set up its new interview station at a Saturday ________. (TWO WORDS from the passage)",
+          "options": [],
+          "answer": "street market",
+          "acceptedAnswers": [
+            "street market"
+          ],
+          "locateParagraph": "E",
+          "evidenceQuote": "the museum sent volunteers to a Saturday street market with a folding table",
+          "explanationZh": "用 Saturday 区分这次采访和星期二的旧采访。原文的完整地点名称是 street market。"
+        },
+        {
+          "id": "read_08_q12",
+          "type": "GAP",
+          "prompt": "Access to an extended interview depended on the individual speaker’s ________. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "consent",
+          "acceptedAnswers": [
+            "consent"
+          ],
+          "locateParagraph": "F",
+          "evidenceQuote": "Each extract was accompanied by a link to a longer recording, subject to the speaker's consent.",
+          "explanationZh": "subject to 在此表示以某项条件为前提。链接能否提供取决于讲述者的同意。"
+        },
+        {
+          "id": "read_08_q13",
+          "type": "GAP",
+          "prompt": "The missing document that might confirm the last trip was the ________. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "logbook",
+          "acceptedAnswers": [
+            "logbook"
+          ],
+          "locateParagraph": "G",
+          "evidenceQuote": "Nobody has located the logbook that might identify the very last journey made under the factory agreement.",
+          "explanationZh": "协议规定了服务期限，却不能直接说明最后一次实际航行。能解答这个问题的文件是日志。"
+        }
+      ]
+    },
+    {
+      "id": "read_09",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 3,
+      "setSize": 3,
+      "title": "A Map That Can Be Put Away",
+      "topic": "空间推理与研究设计",
+      "targetBand": 8,
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "recommendedMinutes": 20,
+      "paragraphs": [
+        {
+          "label": "A",
+          "en": "Designers of maps for pedestrians face an awkward choice about what to leave out. On a plan of a crowded district, a lane a walker might easily overlook can be made conspicuous by drawing it twice as wide as it really is. The resulting distortion is unlikely to trouble anyone trying to find the lane. But what of a visitor who uses the width of a road to judge whether it will be easy to cross? To say that a plan is accurate, or even that it is useful, is to leave open the question of what someone intends to do with it.",
+          "zh": "设计步行地图时，取舍信息颇为棘手。在拥挤街区的平面图上，将一条容易被忽略的小巷画成实际宽度的两倍，能使它更醒目。想找到小巷的人大概不会在意这种失真。但如果有人根据图上的道路宽度判断是否容易穿过马路，情况又会如何？仅仅说一张图准确或有用，仍没有回答使用者究竟要用它做什么。"
+        },
+        {
+          "label": "B",
+          "en": "This problem interested a group of design students at Northbank College, who were preparing a walking guide to a former industrial quarter. Their first proposal was to follow visitors around the district, noting where they stopped to consult the guide. A pilot outing exposed a difficulty. Several visitors stopped at the same junction, and the students assumed that a confusing arrangement of roads was to blame. Asked about the delay afterwards, most of the visitors said they had paused to admire a mural. The students abandoned the idea of treating every halt as evidence of uncertainty. They kept the junction in the study, however, and it became the starting point for a different investigation.",
+          "zh": "北岸学院的一组设计专业学生正为旧工业区制作步行指南，这个问题引起了他们的兴趣。最初的方案是跟随游客，记录他们在哪里停下来查看指南。试走时却遇到了难题。几位游客在同一路口停下，学生以为是路况复杂让人困惑。事后询问时，多数游客表示自己是停下来看壁画的。于是，学生放弃了把每一次停步都视作不确定的证据。不过，他们保留了这个路口，把它变成另一项调查的起点。"
+        },
+        {
+          "label": "C",
+          "en": "The new study used two plans that differed in just one respect. On the first, the distances along streets were drawn to scale. On the second, the students compressed long stretches of road on which a pedestrian had no decision to make, allocating the space saved to junctions. The order of the streets, the angles at which they met and the symbols for landmarks remained identical. Both plans were printed on the same size of card. Volunteers unfamiliar with the district were assigned to one of the two versions by drawing a coloured counter from a bag. Each volunteer walked alone from the junction to a former mill, carrying the card throughout the journey.",
+          "zh": "新研究使用两种只有一处设计差别的平面图。第一种按比例绘制街道距离。第二种把行人无需作出选择的漫长路段压缩，将省出的空间分配给路口。街道次序、相交角度和地标符号完全相同。两张图都印在同样大小的卡片上。对该区不熟悉的志愿者从袋中抽取彩色筹码，决定使用哪个版本。每人全程带着卡片，从路口独自走到一座旧磨坊。"
+        },
+        {
+          "label": "D",
+          "en": "Those with the altered plan generally arrived sooner. They were also less likely to turn down a side street in error, a finding that seemed to favour the students' intervention. Yet a second task produced almost the reverse result. At the mill, the volunteers surrendered their cards and were told that the route back was blocked. They had to choose between two alternative routes, both of which had appeared on the original plan. Asked to identify the shorter of the two before setting off, users of the conventional plan were more often correct. The advantage associated with the altered version appeared to depend on whether the task involved following a route or comparing distances from memory.",
+          "zh": "使用改绘版地图的人通常更快到达，也更少误入支路，似乎说明学生的改动有益。但第二项任务的结果几乎相反。志愿者在磨坊交回卡片，随后被告知原路无法通行。两条备选回程路线都在原图上出现过，志愿者必须二选一。出发前，使用常规比例图的人更常正确判断哪一条更短。改绘版是否有优势，似乎取决于任务是沿路线行走，还是凭记忆比较距离。"
+        },
+        {
+          "label": "E",
+          "en": "An objection arose when a student examined the times recorded at the mill. Because the slower walkers had carried their cards for longer, they had also had more opportunity to study them. Perhaps it was this extra exposure, rather than the preservation of scale, that explained their later success. The team recruited a fresh group and repeated the exercise. This time a small display on a hand-held device showed the plan only when a button was pressed. Each participant was allowed a total of ninety seconds of viewing time, distributed across the journey as they wished. Even among those who used their entire allowance, the difference on the return task persisted. The objection had lost some of its force, although nobody could be sure that every second of display time had been spent looking at the image.",
+          "zh": "一名学生检查磨坊的到达时间记录时提出质疑。走得慢的人持有卡片的时间更长，也有更多机会研究地图。也许后来的成功源于额外的看图机会，而非保留了距离比例。团队另招一批人重复实验。这一次，手持设备的小屏幕只有在按下按钮时才显示地图。每位参与者总共有九十秒看图时间，可自行分配到整段行程中。即使只比较用完全部时间的人，回程任务的差异仍然存在。原来的质疑因而有所减弱，不过没有人能够确定屏幕亮着的每一秒参与者都注视着图像。"
+        },
+        {
+          "label": "F",
+          "en": "A further complication emerged in interviews. Some walkers described the outward route as a sequence of actions, such as turning right after the bakery. Others described the relative positions of places, locating the mill in relation to the river and the old station. The second kind of description was more frequent among people who had used the conventional plan. It was tempting to conclude that the plan had taught them to think in this way. However, the interviews took place only after the volunteers had attempted the return task. Having just compared two routes, a participant might have adopted a way of speaking about space that had played no part in the original walk.",
+          "zh": "访谈又暴露了一个问题。有些人把去程描述成一连串动作，比如经过面包店后右转。另一些人描述地点间的相对位置，用河流和老车站来说明磨坊在哪里。常规地图使用者更常作第二类描述。人们很容易据此认为地图教会了他们这样思考。然而，访谈是在志愿者已经尝试过回程任务之后才进行的。刚刚比较过两条路线的人，可能临时采用了一种描述空间的方法，而去程步行时他们根本没有这样思考。"
+        },
+        {
+          "label": "G",
+          "en": "For the published guide, the students divided the available page between a diagram of the walk and a small inset drawn to scale. The diagram gave generous space to points where a choice had to be made. The inset enabled a reader contemplating a diversion to estimate how much walking it would entail. This compromise has yet to undergo the tests applied to the earlier designs. It also invites a new question. When readers switch between two representations of the same district, how much effort do they expend in matching one to the other? A gain in the clarity of each individual image might be offset by the demands of moving between them.",
+          "zh": "最终出版的指南把页面分给了一幅步行示意图和一张按比例绘制的小插图。示意图为需要作出选择的位置留出充足空间。考虑绕道的读者则可用插图估算步行距离。这种折中设计尚未接受前两种设计经历的测试。它还带来了新问题。读者在同一片街区的两种图示之间切换，需要花多少精力来对应图中的位置？单幅图变得更清晰所带来的好处，可能被两图切换的负担抵消。"
+        }
+      ],
+      "paraphraseTable": [
+        {
+          "inQuestion": "easier to spot",
+          "inPassage": "made conspicuous",
+          "meaning": "提高某个细节的可见性。"
+        },
+        {
+          "inQuestion": "an observable action",
+          "inPassage": "every halt",
+          "meaning": "本实验中观察到的行为是停步。"
+        },
+        {
+          "inQuestion": "without looking at a plan",
+          "inPassage": "surrendered their cards",
+          "meaning": "交回卡片后只能凭记忆比较。"
+        },
+        {
+          "inQuestion": "a less convincing explanation",
+          "inPassage": "The objection had lost some of its force",
+          "meaning": "原先的质疑有所减弱。"
+        },
+        {
+          "inQuestion": "cancel out",
+          "inPassage": "might be offset by",
+          "meaning": "一项收益可能被另一项负担抵消。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read_09_q1",
+          "type": "MCQ",
+          "prompt": "What did the pilot outing lead the students to question?",
+          "options": [
+            "A. Whether an observable action necessarily indicated a particular mental state.",
+            "B. Whether visitors would agree to be followed during a walk.",
+            "C. Whether an attractive landmark could make a road easier to find.",
+            "D. Whether the junction should be excluded from all further tests."
+          ],
+          "answer": "A. Whether an observable action necessarily indicated a particular mental state.",
+          "locateParagraph": "B",
+          "evidenceQuote": "most of the visitors said they had paused to admire a mural. The students abandoned the idea of treating every halt as evidence of uncertainty.",
+          "explanationZh": "可观察的动作是停步，学生推断的心理状态是迷惑。游客也可能在欣赏景物。D 与随后保留路口的做法不符。"
+        },
+        {
+          "id": "read_09_q2",
+          "type": "MCQ",
+          "prompt": "Which task favoured the users of the plan that preserved distances?",
+          "options": [
+            "A. Finding the former mill in the least time.",
+            "B. Recognising the junction without consulting the guide.",
+            "C. Identifying the shorter alternative without looking at a plan.",
+            "D. Retracing their outward journey along exactly the same streets."
+          ],
+          "answer": "C. Identifying the shorter alternative without looking at a plan.",
+          "locateParagraph": "D",
+          "evidenceQuote": "At the mill, the volunteers surrendered their cards ... Asked to identify the shorter of the two before setting off, users of the conventional plan were more often correct.",
+          "explanationZh": "surrendered their cards 说明受试者要凭记忆作答，conventional plan 指保留距离比例的那一版。比较回程距离时该组更占优势。"
+        },
+        {
+          "id": "read_09_q3",
+          "type": "MCQ",
+          "prompt": "Which interpretation of the second experiment is most consistent with paragraph E?",
+          "options": [
+            "A. Participants spent the same amount of time concentrating on each plan.",
+            "B. The conventional plan helped only those who used less than their allowance.",
+            "C. The method ensured that both groups consulted their plans equally often.",
+            "D. Differences in access time became a less convincing explanation of the result."
+          ],
+          "answer": "D. Differences in access time became a less convincing explanation of the result.",
+          "locateParagraph": "E",
+          "evidenceQuote": "Even among those who used their entire allowance, the difference on the return task persisted. The objection had lost some of its force",
+          "explanationZh": "用完同样时长的人之间仍有差异，所以看图机会长短的解释力度减弱。屏幕显示的总时间并不能说明注视时长或查看次数相同。"
+        },
+        {
+          "id": "read_09_q4",
+          "type": "MCQ",
+          "prompt": "What is the writer’s reservation about the published design?",
+          "options": [
+            "A. The smaller image may make it difficult to identify the destination.",
+            "B. The effort of relating the images may cancel out their individual advantages.",
+            "C. The route diagram may overstate the length of streets without junctions.",
+            "D. The earlier tests showed that walkers ignored any additional illustration."
+          ],
+          "answer": "B. The effort of relating the images may cancel out their individual advantages.",
+          "locateParagraph": "G",
+          "evidenceQuote": "A gain in the clarity of each individual image might be offset by the demands of moving between them.",
+          "explanationZh": "offset 表示抵消。作者担心把两幅图上的位置相互对应需要额外精力。这里提出的是尚待检验的问题。"
+        },
+        {
+          "id": "read_09_q5",
+          "type": "TFNG",
+          "prompt": "An adjustment that makes a lane easier to spot could mislead someone trying to assess the crossing.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "A",
+          "evidenceQuote": "a lane a walker might easily overlook can be made conspicuous by drawing it twice as wide as it really is. ... But what of a visitor who uses the width of a road to judge whether it will be easy to cross?",
+          "explanationZh": "图上把路画宽能提高可见性，但依赖图示宽度判断过街难度的人可能受到误导。题干的 could 保留了这种可能性。"
+        },
+        {
+          "id": "read_09_q6",
+          "type": "TFNG",
+          "prompt": "More than half of the people in the pilot group had visited the district before.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "NOT GIVEN",
+          "locateParagraph": "B",
+          "evidenceQuote": "A pilot outing exposed a difficulty. Several visitors stopped at the same junction",
+          "explanationZh": "B 段没有提供试走人员到访该区的历史或比例。C 段说明的是新研究对志愿者的要求，不能倒推试走组。"
+        },
+        {
+          "id": "read_09_q7",
+          "type": "TFNG",
+          "prompt": "Participants could choose the version of the plan that they preferred.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "C",
+          "evidenceQuote": "Volunteers unfamiliar with the district were assigned to one of the two versions by drawing a coloured counter from a bag.",
+          "explanationZh": "参与者抽取筹码决定版本，不能按照偏好自行挑选。"
+        },
+        {
+          "id": "read_09_q8",
+          "type": "TFNG",
+          "prompt": "In the repeat study, everyone had to distribute the available viewing time evenly over the walk.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "FALSE",
+          "locateParagraph": "E",
+          "evidenceQuote": "distributed across the journey as they wished",
+          "explanationZh": "总时长有上限，分配却由个人决定。evenly 这一限制与 as they wished 相冲突。"
+        },
+        {
+          "id": "read_09_q9",
+          "type": "TFNG",
+          "prompt": "The timing of the interviews makes it difficult to infer how the volunteers originally thought about the route.",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": "TRUE",
+          "locateParagraph": "F",
+          "evidenceQuote": "the interviews took place only after the volunteers had attempted the return task. ... a participant might have adopted a way of speaking about space that had played no part in the original walk.",
+          "explanationZh": "访谈在第二项任务之后。受访者此时使用的表达方式可能来自刚完成的路线比较，因而不能直接证明最初采用的思考方式。"
+        },
+        {
+          "id": "read_09_q10",
+          "type": "GAP",
+          "prompt": "A ________ attracted the attention of several walkers in the preliminary investigation. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "mural",
+          "acceptedAnswers": [
+            "mural"
+          ],
+          "locateParagraph": "B",
+          "evidenceQuote": "most of the visitors said they had paused to admire a mural",
+          "explanationZh": "preliminary investigation 指先前的试走。admire 的宾语说明吸引游客停步的是壁画。"
+        },
+        {
+          "id": "read_09_q11",
+          "type": "GAP",
+          "prompt": "The students kept the same ________ to show landmarks on both versions. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "symbols",
+          "acceptedAnswers": [
+            "symbols"
+          ],
+          "locateParagraph": "C",
+          "evidenceQuote": "the symbols for landmarks remained identical",
+          "explanationZh": "remained identical 对应 kept the same。题干问如何表示地标，保留原文复数形式。"
+        },
+        {
+          "id": "read_09_q12",
+          "type": "GAP",
+          "prompt": "On the electronic device, users had to press a ________ to see the image. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "button",
+          "acceptedAnswers": [
+            "button"
+          ],
+          "locateParagraph": "E",
+          "evidenceQuote": "showed the plan only when a button was pressed",
+          "explanationZh": "题干把原文被动语态改为主动语态。被按下的物件是 button。"
+        },
+        {
+          "id": "read_09_q13",
+          "type": "GAP",
+          "prompt": "In some descriptions, walkers placed the mill in relation to the river and the ________. (TWO WORDS from the passage)",
+          "options": [],
+          "answer": "old station",
+          "acceptedAnswers": [
+            "old station"
+          ],
+          "locateParagraph": "F",
+          "evidenceQuote": "locating the mill in relation to the river and the old station",
+          "explanationZh": "river 后的 and 引出第二个参照物。题干已经提供 the，答案由形容词和名词组成。"
+        },
+        {
+          "id": "read_09_q14",
+          "type": "GAP",
+          "prompt": "The published guide uses an ________ to help people estimate the length of a detour. (ONE WORD ONLY from the passage)",
+          "options": [],
+          "answer": "inset",
+          "acceptedAnswers": [
+            "inset"
+          ],
+          "locateParagraph": "G",
+          "evidenceQuote": "The inset enabled a reader contemplating a diversion to estimate how much walking it would entail.",
+          "explanationZh": "detour 与 diversion 都表示绕行。示意图突出决策点，按比例绘制的小插图才用于估计绕行距离。"
         }
       ]
     }
