@@ -144,7 +144,7 @@
           "sections": [
             {
               "heading": "1. 看清填写限制，预判空格需要什么",
-              "contentMarkdown": "**考试要求**　听力分四部分，每部分十题，正式录音只播放一次。问题涉及的信息按录音顺序出现。Part 1 是日常场景对话，Part 2 主要由一名讲者介绍日常事务。每组题都有自己的指令。读题时先确认要写原词、数字还是选项字母，下一组不一定沿用同一个限制。\n\n| 常见指令 | 符合形式的写法 | 需要留意 |\n| --- | --- | --- |\n| ONE WORD ONLY | lockers | 只写一个词，保留需要的词尾 |\n| ONE NUMBER ONLY | 150 | 题目已经印出的单位不重复填 |\n| ONE WORD AND/OR A NUMBER | October、15、15 October | 可用一个单词、一个数字或各一个 |\n| NO MORE THAN TWO WORDS | credit card、cash | 两词是上限，一词也允许 |\n\n连字符连接的规范复合词按一个词计算，例如 check-in。不能给 credit card 随意加连字符来规避限制。符合形式的答案还得与录音信息相符。\n\n**读题练习**　把 Weekend deposit: £ ____ 和 Refund deadline: ____ 放在一起。前者需要的是周末订金金额，后者可能要填日期。可以把 weekend 和 refund 圈起来。一旦听见价格，先辨明是常规价、订金还是退款。\n\n**语法只用于缩小范围**　Please bring your own ____ 中，own 后既可以接单数名词，也可以接复数或不可数名词。your own towel、your own towels 和 your own equipment 都能成立。最终要根据录音词形和完整语境决定。\n\n**把限制和语境放在一起**　假设听到 We provide towels. Please bring your own swimming cap. 题目写 Bring your own swimming ____，要求 ONE WORD ONLY，空内只写 cap。若题目改为 Bring your own ____，限制改为 NO MORE THAN TWO WORDS，swimming cap 就保留两个词。原话没变，空格两侧已经给出的内容变了。",
+              "contentMarkdown": "**考试要求**　听力分四部分，每部分十题，正式录音只播放一次。问题涉及的信息按录音顺序出现。Part 1 是日常场景对话，Part 2 主要由一名讲者介绍日常事务。每组题都有自己的指令。读题时先确认要写原词、数字还是选项字母，下一组不一定沿用同一个限制。\n\n| 常见指令 | 符合形式的写法 | 需要留意 |\n| --- | --- | --- |\n| ONE WORD ONLY | lockers | 只写一个词，保留需要的词尾 |\n| ONE NUMBER ONLY | 150 | 题目已经印出的单位不重复填 |\n| ONE WORD AND/OR A NUMBER | October、15、15 October | 可用一个单词、一个数字或各一个 |\n| NO MORE THAN TWO WORDS | credit card、cash | 两词是上限，一词也允许 |\n\n连字符连接的规范复合词按一个词计算，例如 check-in。不能给 credit card 随意加连字符来规避限制。符合形式的答案还得与录音信息相符。\n\n**读题练习**　把 Weekend deposit: £ `____` 和 Refund deadline: `____` 放在一起。前者需要的是周末订金金额，后者可能要填日期。可以把 weekend 和 refund 圈起来。一旦听见价格，先辨明是常规价、订金还是退款。\n\n**语法只用于缩小范围**　Please bring your own `____` 中，own 后既可以接单数名词，也可以接复数或不可数名词。your own towel、your own towels 和 your own equipment 都能成立。最终要根据录音词形和完整语境决定。\n\n**把限制和语境放在一起**　假设听到 We provide towels. Please bring your own swimming cap. 题目写 Bring your own swimming `____`，要求 ONE WORD ONLY，空内只写 cap。若题目改为 Bring your own `____`，限制改为 NO MORE THAN TWO WORDS，swimming cap 就保留两个词。原话没变，空格两侧已经给出的内容变了。",
               "examples": [
                 {
                   "en": "The usual deposit is two hundred pounds, but for weekend bookings it's only a hundred and fifty.",
@@ -176,7 +176,7 @@
             },
             {
               "heading": "3. 在地图上保留当前位置和面朝方向",
-              "contentMarkdown": "**先选参照系**　看到 north、to the east of 这类方位词时，先认图上的指北标志。听到 left 或 right 时，想象自己正沿路线前进。向北走时右边是东，转身向南走，右边变成西。地图上的固定方位和你自己的左右需要分别更新。\n\n| 表达 | 动作 | 易混之处 |\n| --- | --- | --- |\n| go past the library | 经过图书馆，继续走 | 到达图书馆还没有完成动作 |\n| just beyond the gate | 越过大门一点 | 与 just before 相对 |\n| opposite the bank | 在银行对面 | next to 表示在旁边 |\n| take the second turning on the right | 在右侧第二个岔口转弯 | 左边的岔口不计入 |\n| go back to reception | 回到接待处 | 从新起点继续定位 |\n\n**在纸上画一次**　画一条从南向北的路，南端是图书馆，向北过桥后，右边依次有两条小路。第二条小路上是药店，社区中心紧挨着它。先用手指按下面的口令走一次，再把图盖住重述。\n\nFrom the library, cross the bridge. Take the second turning on the right. The community centre is next to the pharmacy.\n\n**反向检验**　如果听成 Turn right just before the bridge，错误开始于哪一个动作？是过桥与否，而非左右。路线走丢时，听下一处能辨认的地标，尤其留心 returning to、back at 一类重新确定起点的表达。\n\n**和同伴互测**　甲画图并给路线，乙不看甲的图，边听边在空白纸上画转弯和地标。画完先对照第一个分歧点。若乙把药店画到中心对面，重听的是 next to 和 opposite；若整段路线左右相反，先回到双方约定的入口朝向。",
+              "contentMarkdown": "**先选参照系**　看到 north、to the east of 这类方位词时，先认图上的指北标志。听到 left 或 right 时，想象自己正沿路线前进。向北走时右边是东，转身向南走，右边变成西。地图上的固定方位和你自己的左右需要分别更新。\n\n| 表达 | 动作 | 易混之处 |\n| --- | --- | --- |\n| go past the library | 经过图书馆，继续走 | 到达图书馆还没有完成动作 |\n| just beyond the gate | 越过大门一点 | 与 just before 相对 |\n| opposite the bank | 在银行对面 | next to 表示在旁边 |\n| take the second turning on the right | 在右侧第二个岔口转弯 | 左边的岔口不计入 |\n| go back to reception | 回到接待处 | 从新起点继续定位 |\n\n**在纸上画一次**　画一条从南向北的路，南端是图书馆，向北过桥后，右边依次有两条小路。第二条小路上是药店，社区中心紧挨着它。先用手指按下面的口令走一次，再把图盖住重述。\n\nFrom the library, cross the bridge. Take the second turning on the right. The community centre is next to the pharmacy.\n\n**反向检验**　如果听成 Turn right just before the bridge，错误开始于哪一个动作？分歧从是否过桥这一步开始。路线走丢时，听下一处能辨认的地标，尤其留心 returning to、back at 一类重新确定起点的表达。\n\n**和同伴互测**　甲画图并给路线，乙不看甲的图，边听边在空白纸上画转弯和地标。画完先对照第一个分歧点。若乙把药店画到中心对面，重听的是 next to 和 opposite。若整段路线左右相反，先回到双方约定的入口朝向。",
               "examples": [
                 {
                   "en": "From the main entrance, walk past the lily pond to the T-junction. The café is directly ahead of you.",
@@ -344,7 +344,7 @@
             {
               "wrong": "摘要第一空在第四段，所以后面各空只从第五段起找。",
               "right": "先圈定摘要所概括的主题范围，逐空核对信息，必要时回读同一段或前一段。",
-              "why": "摘要可能按概念而非原文叙述次序重组内容。"
+              "why": "摘要可能按概念重组内容，改变原文的叙述次序。"
             }
           ],
           "quiz": [
@@ -436,7 +436,7 @@
             },
             {
               "heading": "3. 把摘要的每个空还原成一个具体问题",
-              "contentMarkdown": "**先看作答方式**　摘要填空有从原文选词的形式，也有从给定词表中选择的形式。前者要遵守字数和数字限制，保留原文中合适的词形。后者按指令提交相应选项。答案常集中在文章某一部分，但先后次序可能改变。\n\n**自编练习材料**\n\nThe builders lined the channel with waterproof mortar to reduce leakage. They later fitted a metal screen at the inlet to keep leaves out. The screen had to be cleaned every Friday.\n\n摘要要求每空用一个原词。\n\n- Leaves were kept out by a metal ____.\n- Cleaning took place each ____.\n- To prevent water loss, the builders applied a layer of ____.\n\n第一空要找阻挡树叶的物件，metal 已写在空前，因此填 screen。第二空要找时间，each 对应 every，填 Friday。第三空的 water loss 对应 leakage，证据在最前面一句，填 mortar。如果写 waterproof mortar，虽然意思相符，却超过本题规定的一个词。\n\n**为什么只看词性还不够**　screen 与 mortar 都是名词。只看词性，两者都有一定吸引力。把候选词放回去，再检查 keep leaves out 和 reduce leakage 这两个目的，就能把物件和材料区分开。\n\n**换一种题型**　假设给定选项为 A. screen、B. inlet、C. mortar，题目只允许填字母。第三空应填写 C。先读作答指令，再决定最终交的是单词还是字母。",
+              "contentMarkdown": "**先看作答方式**　摘要填空有从原文选词的形式，也有从给定词表中选择的形式。前者要遵守字数和数字限制，保留原文中合适的词形。后者按指令提交相应选项。答案常集中在文章某一部分，但先后次序可能改变。\n\n**自编练习材料**\n\nThe builders lined the channel with waterproof mortar to reduce leakage. They later fitted a metal screen at the inlet to keep leaves out. The screen had to be cleaned every Friday.\n\n摘要要求每空用一个原词。\n\n- Leaves were kept out by a metal `____`.\n- Cleaning took place each `____`.\n- To prevent water loss, the builders applied a layer of `____`.\n\n第一空要找阻挡树叶的物件，metal 已写在空前，因此填 screen。第二空要找时间，each 对应 every，填 Friday。第三空的 water loss 对应 leakage，证据在最前面一句，填 mortar。如果写 waterproof mortar，虽然意思相符，却超过本题规定的一个词。\n\n**为什么只看词性还不够**　screen 与 mortar 都是名词。只看词性，两者都有一定吸引力。把候选词放回去，再检查 keep leaves out 和 reduce leakage 这两个目的，就能把物件和材料区分开。\n\n**换一种题型**　假设给定选项为 A. screen、B. inlet、C. mortar，题目只允许填字母。第三空应填写 C。先读作答指令，再决定最终交的是单词还是字母。",
               "examples": [
                 {
                   "en": "A metal screen at the inlet stopped leaves from entering the channel.",
@@ -546,7 +546,7 @@
                 },
                 {
                   "en": "Overall, buses overtook cars as the most common means of travel to work, while cycling remained the least common option.",
-                  "zh": "总体来看，公交车超过小汽车，成为最常用的通勤方式；骑行始终是最少采用的方式。",
+                  "zh": "总体来看，公交车超过小汽车，成为最常用的通勤方式。骑行始终是最少采用的方式。",
                   "ttsText": "Overall, buses overtook cars as the most common means of travel to work, while cycling remained the least common option."
                 }
               ]
@@ -569,7 +569,7 @@
             },
             {
               "heading": "3. 流程图与地图怎样概括",
-              "contentMarkdown": "**流程图**　先找起点、终点和是否存在分支或循环。接着按功能把相邻步骤分组，再用顺序和条件说明组与组之间的联系。动作者不重要时可以用被动语态；自然发生的变化和设备自身的动作也可以用主动语态。\n\n自编图示描述一间图书馆的还书流程。读者放入书，设备扫描条码。能识别的书进入分类架，不能识别的书由馆员核查，再送去分类。最后所有图书归架。概述可写成下句。\n\nOverall, the process begins when a reader returns a book and ends when it is put back on the shelf. Items with unreadable barcodes require an extra manual check.\n\n这句同时交代全程和分支。The machine scans the barcode 与 The barcode is scanned 都能表达扫描动作，选哪句取决于你想让读者关注设备还是图书。\n\n**地图题**　先固定参照物，再看哪些设施保留、消失、改变用途或者新增。按区域分组时，确认图上是否标出北方。如果没有方向标志，可以用 on the left of the map 或 relative to the entrance 代替自行假定的方位。\n\n| 图中变化 | 可选表达 | 含义边界 |\n| --- | --- | --- |\n| 旧仓库原地改作餐厅 | was converted into a restaurant | 同一建筑改变用途 |\n| 仓库消失，原址出现餐厅 | was replaced by a restaurant | 不自行判断如何施工 |\n| 规划图显示拟建步道 | a footpath is planned | 不把计划写成已完成的工程 |\n\n**自测**　图中标明旧厂房拆除后在原址建公园，可用 was demolished to make way for。若图中只看得出厂房和公园先后出现在同一位置，选择 was replaced by 更稳妥。",
+              "contentMarkdown": "**流程图**　先找起点、终点和是否存在分支或循环。接着按功能把相邻步骤分组，再用顺序和条件说明组与组之间的联系。动作者不重要时可以用被动语态。自然发生的变化和设备自身的动作也可以用主动语态。\n\n自编图示描述一间图书馆的还书流程。读者放入书，设备扫描条码。能识别的书进入分类架，不能识别的书由馆员核查，再送去分类。最后所有图书归架。概述可写成下句。\n\nOverall, the process begins when a reader returns a book and ends when it is put back on the shelf. Items with unreadable barcodes require an extra manual check.\n\n这句同时交代全程和分支。The machine scans the barcode 与 The barcode is scanned 都能表达扫描动作，选哪句取决于你想让读者关注设备还是图书。\n\n**地图题**　先固定参照物，再看哪些设施保留、消失、改变用途或者新增。按区域分组时，确认图上是否标出北方。如果没有方向标志，可以用 on the left of the map 或 relative to the entrance 代替自行假定的方位。\n\n| 图中变化 | 可选表达 | 含义边界 |\n| --- | --- | --- |\n| 旧仓库原地改作餐厅 | was converted into a restaurant | 同一建筑改变用途 |\n| 仓库消失，原址出现餐厅 | was replaced by a restaurant | 不自行判断如何施工 |\n| 规划图显示拟建步道 | a footpath is planned | 不把计划写成已完成的工程 |\n\n**自测**　图中标明旧厂房拆除后在原址建公园，可用 was demolished to make way for。若图中只看得出厂房和公园先后出现在同一位置，选择 was replaced by 更稳妥。",
               "examples": [
                 {
                   "en": "Books with damaged barcodes are checked by a member of staff before they are sent for sorting.",
@@ -664,7 +664,7 @@
           "sections": [
             {
               "heading": "1. 从指令拆出要回答的问题",
-              "contentMarkdown": "**考试要求**　学术写作 Task 2 在给定观点、论证或问题的基础上展开讨论，至少 250 词。官方建议约用 40 分钟。整篇要用连续的文字、完整的句子组织论证，相关例子可以来自个人经验。评分关注有没有回应题目各个部分，观点是否清楚，理由是否充分。没有规定所有题目都用同样的段数、句数或论点数量。\n\n**审题时先抄下动作，再补上对象**　同一个话题换一条指令，正文要做的工作就会改变。下面以远程办公为例。\n\n| 指令 | 要完成的工作 | 容易遗漏 |\n| --- | --- | --- |\n| To what extent do you agree or disagree? | 说明赞成立场的程度，并解释理由 | 只介绍现象，没有表态 |\n| Discuss both views and give your own opinion. | 解释两种看法并给出自己的判断 | 仅反驳其中一方，没有说明其理由 |\n| Do the advantages outweigh the disadvantages? | 衡量利弊的相对重要性 | 罗列利弊后没有比较 |\n| What problems does this cause and how could they be addressed? | 指明问题并提出相应解决办法 | 把成因当成问题本身 |\n| Why is this happening? Is this a positive or negative development? | 说明原因，并评价影响 | 只在结尾补一句笼统评价 |\n\n**组织方法**　先把自己的回答压成一句话，检查能否在不看题目的情况下推断出它在回答什么。若要讨论双方，可以分别介绍两种观点的理由，最后比较适用条件；也可以围绕成本和便利性两个标准，在每段内直接比较。用哪一种取决于材料能否连得起来。\n\n**快速自查**　圈出自己的立场，给每个问题画一条指向正文的线。若某一问找不到对应的段落或句子，就在写作前补上它。",
+              "contentMarkdown": "**考试要求**　学术写作 Task 2 在给定观点、论证或问题的基础上展开讨论，至少 250 词。官方建议约用 40 分钟。整篇要用连续的文字、完整的句子组织论证，相关例子可以来自个人经验。评分关注有没有回应题目各个部分，观点是否清楚，理由是否充分。没有规定所有题目都用同样的段数、句数或论点数量。\n\n**审题时先抄下动作，再补上对象**　同一个话题换一条指令，正文要做的工作就会改变。下面以远程办公为例。\n\n| 指令 | 要完成的工作 | 容易遗漏 |\n| --- | --- | --- |\n| To what extent do you agree or disagree? | 说明赞成立场的程度，并解释理由 | 只介绍现象，没有表态 |\n| Discuss both views and give your own opinion. | 解释两种看法并给出自己的判断 | 仅反驳其中一方，没有说明其理由 |\n| Do the advantages outweigh the disadvantages? | 衡量利弊的相对重要性 | 罗列利弊后没有比较 |\n| What problems does this cause and how could they be addressed? | 指明问题并提出相应解决办法 | 把成因当成问题本身 |\n| Why is this happening? Is this a positive or negative development? | 说明原因，并评价影响 | 只在结尾补一句笼统评价 |\n\n**组织方法**　先把自己的回答压成一句话，检查能否在不看题目的情况下推断出它在回答什么。若要讨论双方，可以分别介绍两种观点的理由，最后比较适用条件。也可以围绕成本和便利性两个标准，在每段内直接比较。用哪一种取决于材料能否连得起来。\n\n**快速自查**　圈出自己的立场，给每个问题画一条指向正文的线。若某一问找不到对应的段落或句子，就在写作前补上它。",
               "examples": [
                 {
                   "en": "Working from home can save time on travel, but its benefits depend partly on whether employees have a quiet place to work.",
@@ -680,7 +680,7 @@
             },
             {
               "heading": "2. 让立场的范围和比较标准对得上题目",
-              "contentMarkdown": "**练习题**　Some people think cities should give priority to improving bus services rather than widening roads. To what extent do you agree or disagree?\n\n逐一确认指代。cities 限定城市环境，give priority to 表示资源使用的先后，widening roads 指拓宽道路。题目没有要求停止维修所有道路。若把正文写成“公路是不是有价值”，就漏掉了两种新增投资之间的选择。\n\n**从模糊立场走向可检验的主张**\n\n- 模糊表达　Public transport is very important in modern society.\n- 更具体的表达　I would give buses priority on busy commuter routes because additional services can carry more people without requiring more road space.\n- 条件补充　Where a narrow bridge prevents vehicles from passing safely, however, work on the road itself may be more urgent.\n\n第二句把空间限制作为比较标准，第三句说明何时会作不同选择。题目允许完全赞成、完全反对或有条件地赞成。需要避免的是开头提出一个标准，结尾却不作解释地换成另一个。\n\n**练习用到了哪个词？**\n\n| 若题目改成 | 需要重新考虑的内容 |\n| --- | --- |\n| all public transport should be free | 讨论所有公共交通的票价和资金来源 |\n| cities should spend more on buses | 讨论是否追加公交投入，不必擅自限定资金来自道路预算 |\n| buses are the only solution to congestion | 必须回应排他性，考虑其他措施是否也能起作用 |\n\n写提纲时，把每一项理由接到 because 后面读一遍。如果“因为公交很重要”只是把立场重复一遍，就再往下问：对谁重要，带来什么具体改变，和拓宽道路相比有什么不同？",
+              "contentMarkdown": "**练习题**　Some people think cities should give priority to improving bus services rather than widening roads. To what extent do you agree or disagree?\n\n逐一确认指代。cities 限定城市环境，give priority to 表示资源使用的先后，widening roads 指拓宽道路。题目没有要求停止维修所有道路。若只讨论“公路有无价值”，就漏掉了两种新增投资之间的选择。\n\n**从模糊立场走向可检验的主张**\n\n- 模糊表达　Public transport is very important in modern society.\n- 更具体的表达　I would give buses priority on busy commuter routes because additional services can carry more people without requiring more road space.\n- 条件补充　Where a narrow bridge prevents vehicles from passing safely, however, work on the road itself may be more urgent.\n\n第二句把空间限制作为比较标准，第三句说明何时会作不同选择。题目允许完全赞成、完全反对或有条件地赞成。需要避免的是开头提出一个标准，结尾却不作解释地换成另一个。\n\n**练习用到了哪个词？**\n\n| 若题目改成 | 需要重新考虑的内容 |\n| --- | --- |\n| all public transport should be free | 讨论所有公共交通的票价和资金来源 |\n| cities should spend more on buses | 讨论是否追加公交投入，不必擅自限定资金来自道路预算 |\n| buses are the only solution to congestion | 必须回应排他性，考虑其他措施是否也能起作用 |\n\n写提纲时，把每一项理由接到 because 后面读一遍。如果“因为公交很重要”只是把立场重复一遍，就再想想公交对谁重要、能带来什么改变，以及与拓宽道路相比有什么不同。",
               "examples": [
                 {
                   "en": "The proposal concerns the use of additional funding, so essential repairs could still go ahead.",
@@ -737,7 +737,7 @@
           "quiz": [
             {
               "qId": "s2_m3_l2_q1",
-              "question": "题目要求评价政府是否应优先投资铁路而非公路。哪个立场最直接回应比较关系？",
+              "question": "题目要求评价政府在铁路与公路之间应优先投资哪一项。哪个立场最直接回应比较关系？",
               "options": [
                 "铁路与公路的建设各有特点，也都需要政府定期维护。",
                 "大城市人口通常更多，小城镇的交通需求与之不同。",
@@ -829,7 +829,7 @@
             },
             {
               "heading": "3. 不熟悉话题时，从真实的接触说起",
-              "contentMarkdown": "如果你不熟悉某个话题，先说清自己了解多少。然后找一次相关的观察、实际用途或不常参与的原因。这样可以在不编造专业知识的情况下继续交流。\n\n**问题一**　Do you know much about wild birds?\n\nNot really. I see small birds outside my kitchen window most mornings, but I couldn’t tell you what they’re called.\n\n这段话直接回答 know much，后半句解释了接触和知识的区别。若问题改成 Do you often see birds?，就要先说 Most mornings, actually. 接着再说明自己叫不出名字。\n\n**问题二**　Would you like to try gardening?\n\nI’d like to grow herbs, but there isn’t much sunlight in my flat. I might start with a small pot on the kitchen windowsill.\n\n注意 I’d like to 与 I might 都保留了计划尚未实行的含义。若题目问的是过去经历，可改为 I tried growing mint last spring, but I forgot to water it. 只有在符合自己经历时才使用这句话。\n\n**听不清和不了解要分开处理**　确实没听清问题时可以说 Could you repeat the question, please? 如果已经听清，只是需要想一想，就从最有把握的部分说起。例如你很少看星星，但记得一次夜里的散步，就讲那一次。不要预先给每道题都安上同一个开头。\n\n**录音练习**　选一个话题，请同伴换着问频率、态度和经历。回放时只检查三件事：首句有没有答到问点，下一句有没有新增信息，时态有没有跟着问题改变。",
+              "contentMarkdown": "如果你不熟悉某个话题，先说清自己了解多少。然后找一次相关的观察、实际用途或不常参与的原因。这样可以在不编造专业知识的情况下继续交流。\n\n**问题一**　Do you know much about wild birds?\n\nNot really. I see small birds outside my kitchen window most mornings, but I couldn’t tell you what they’re called.\n\n这段话直接回答 know much，后半句解释了接触和知识的区别。若问题改成 Do you often see birds?，就要先说 Most mornings, actually. 接着再说明自己叫不出名字。\n\n**问题二**　Would you like to try gardening?\n\nI’d like to grow herbs, but there isn’t much sunlight in my flat. I might start with a small pot on the kitchen windowsill.\n\n注意 I’d like to 与 I might 都保留了计划尚未实行的含义。若题目问的是过去经历，可改为 I tried growing mint last spring, but I forgot to water it. 只有在符合自己经历时才使用这句话。\n\n**听不清和不了解要分开处理**　确实没听清问题时可以说 Could you repeat the question, please? 如果已经听清，只是需要想一想，就从最有把握的部分说起。例如你很少看星星，但记得一次夜里的散步，就讲那一次。不要预先给每道题都安上同一个开头。\n\n**录音练习**　选一个话题，请同伴换着问频率、态度和经历。回放时检查首句有没有答到问点，下一句有没有新增信息，时态有没有跟着问题改变。",
               "examples": [
                 {
                   "en": "I don't know much about birds, but a pair of them built a nest above our kitchen window last spring.",
@@ -924,7 +924,7 @@
           "sections": [
             {
               "heading": "1. 从题卡选择素材，不必为每题背一篇稿",
-              "contentMarkdown": "**考试安排**　口语 Part 2 会给出题卡和一分钟准备时间，可在纸上做笔记。接下来独立讲述，练习目标是能围绕指定题目持续说到两分钟。时间到时考官会叫停，也可能接着问一两个相关问题。这一部分连准备在内约 3 至 4 分钟。\n\n**先分清题目中心与提示点**　例题为 Describe a time when your plans changed unexpectedly. 可以借助下面几问梳理内容：原计划是什么，发生了什么变化，怎样重新安排，事后有何感受。题目中心是计划发生改变，光介绍一个很有趣的地点仍然不够。\n\n**准备素材时可以从八种记忆里挑选**\n\n| 记忆方向 | 先回忆一个可复述的片段 |\n| --- | --- |\n| 一位影响过你的人 | 对方在哪件事上改变了你的做法 |\n| 一次合作 | 谁注意到问题，谁做了调整 |\n| 一项新技能 | 练习时最容易在哪一步出错 |\n| 一次出行 | 原定路线和实际路线有什么差别 |\n| 一个常去的地点 | 你每次到那里通常做什么 |\n| 一件物品 | 怎样得到它，为什么仍在用 |\n| 一条建议 | 你接受前后有什么不同 |\n| 一部作品 | 哪个具体情节让你重新思考 |\n\n这些是帮助回忆的方向。真正抽到题卡时，应当根据关键词重新选材。例如描述一件你修好的物品，需要故障、处理过程和结果。如果你记得的只有一次旅行中去过的展厅，就换一个经历，免得花大力气解释无关内容。\n\n**选材小测**　出行时因积水折返、按时完成原计划的工作会议、经常散步的街区，哪一个最容易回应本课题卡？第一个已有原计划和突发变化，接下来只要补足决定和结果。",
+              "contentMarkdown": "**考试安排**　口语 Part 2 会给出题卡和一分钟准备时间，可在纸上做笔记。接下来独立讲述，练习目标是能围绕指定题目持续说到两分钟。时间到时考官会叫停，也可能接着问一两个相关问题。这一部分连准备在内约 3 至 4 分钟。\n\n**先分清题目中心与提示点**　例题为 Describe a time when your plans changed unexpectedly. 准备时回想原计划是什么，发生了什么变化，怎样重新安排，事后有何感受。题目中心是计划发生改变，光介绍一个很有趣的地点仍然不够。\n\n**准备素材时可以从八种记忆里挑选**\n\n| 记忆方向 | 先回忆一个可复述的片段 |\n| --- | --- |\n| 一位影响过你的人 | 对方在哪件事上改变了你的做法 |\n| 一次合作 | 谁注意到问题，谁做了调整 |\n| 一项新技能 | 练习时最容易在哪一步出错 |\n| 一次出行 | 原定路线和实际路线有什么差别 |\n| 一个常去的地点 | 你每次到那里通常做什么 |\n| 一件物品 | 怎样得到它，为什么仍在用 |\n| 一条建议 | 你接受前后有什么不同 |\n| 一部作品 | 哪个具体情节让你重新思考 |\n\n这些是帮助回忆的方向。真正抽到题卡时，应当根据关键词重新选材。例如描述一件你修好的物品，需要故障、处理过程和结果。如果你记得的只有一次旅行中去过的展厅，就换一个经历，免得花大力气解释无关内容。\n\n**选材小测**　出行时因积水折返、按时完成原计划的工作会议、经常散步的街区，哪一个最容易回应本课题卡？第一个已有原计划和突发变化，接下来只要补足决定和结果。",
               "examples": [
                 {
                   "en": "We had planned to walk along the river, but the path was flooded when we got there.",
