@@ -8,7 +8,7 @@
   };
   const skills = {
     reading: '阅读', listening: '听力', sentence: '长难句', lesson: '随堂题',
-    diagnostic: '摸底题', drill: '短练', writing: '写作', speaking: '口语', vocab: '词汇'
+    diagnostic: '摸底题', drill: '短练', application: '课堂表达', writing: '写作', speaking: '口语', vocab: '词汇'
   };
   const names = ['日', '一', '二', '三', '四', '五', '六'];
   const total = (rows, field) => rows.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);
@@ -26,7 +26,7 @@
     const events = log.events.filter(e => e.date >= dates[0].key && e.date <= today);
     const perDay = dates.map(d => {
       const list = events.filter(e => e.date === d.key);
-      return { ...d, count: total(list, 'total'), outputs: list.filter(e => e.skill === 'speaking' || e.skill === 'writing').length };
+      return { ...d, count: total(list, 'total'), outputs: list.filter(e => ['speaking','writing','application'].includes(e.skill)).length };
     });
     const queue = log.attempts.filter(row => row.due).sort((a, b) => a.due.localeCompare(b.due));
     const due = queue.filter(row => row.due <= today);
@@ -96,11 +96,11 @@
     }
     const core = nextCoreSkill(events, today, minutes);
     const coreOptions = {
-      listening: ['听力定位', '先盲听，再回到答案所在的语段找干扰信息。', 'list_', 6],
-      reading: ['阅读证据', '完成一篇练习，找出能证明答案的原句。', 'read_', 6],
+      listening: ['听力定位', '先盲听，再回到答案所在的语段找干扰信息。', 'list_', 10],
+      reading: ['阅读证据', '完成一篇练习，找出能证明答案的原句。', 'read_', 9],
       writing: ['写作二稿', '写一篇短文，针对一个反馈改写，再对照初稿。', 't2_', 10],
       speaking: ['口语复述', '限时回答一道题，回听后换种说法再讲一遍。', 'ts_', 15],
-      sentence: ['长句拆解', '先找主句谓语，再核对从句边界。', 'ss_', 25]
+      sentence: ['长句拆解', '先找主句谓语，再核对从句边界。', 'ss_', 28]
     };
     const [title, hint, prefix, n] = coreOptions[core];
     const unitId = nextUnit(events, core, prefix, n, today);

@@ -133,3 +133,17 @@
 .learn-dimension strong {font:600 20px var(--font-serif);color:var(--text-primary)}
 .learn-dimension small {color:var(--navy)}
 @media(max-width:760px) {.learn-dimensions {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.learn-minutes button,.learn-line,.learn-link,.learn-dimension {appearance:none;background:transparent;border:none;cursor:pointer;font-family:inherit}
+.learn-line,.learn-history {border-top:1px solid var(--border-color)}
+.learn-dimension {border:1px solid var(--border-color)}
+.learn-line:hover {background:var(--bg-surface-alt)}
+.learn-apply {scroll-margin-top:120px}
+.learn-apply .learn-task {font-size:16px;line-height:1.7;margin:12px 0 16px}
+.learn-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.learn-comparison>div {padding:16px;background:var(--bg-surface-alt);border-radius:8px;overflow-wrap:anywhere}
+.learn-comparison h4 {font-size:13px;color:var(--text-secondary);margin-bottom:5px}
+.learn-comparison p {font-family:var(--font-serif);font-size:18px;line-height:1.6;white-space:pre-line}
+.learn-criterion {display:flex;gap:9px;align-items:baseline;margin:7px 0;font-size:14px}
+.learn-apply textarea {resize:vertical;font-size:16px;min-height:100px}
+@media (max-width:640px){.learn-comparison{grid-template-columns:minmax(0,1fr)}}

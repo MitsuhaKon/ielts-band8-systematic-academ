@@ -3,7 +3,7 @@
 const { httpError } = require('./http_policy');
 
 const OBJECTIVE = new Set(['reading', 'listening', 'sentence', 'lesson', 'diagnostic', 'drill']);
-const OUTPUT = new Set(['writing', 'speaking']);
+const OUTPUT = new Set(['writing', 'speaking', 'application']);
 const INTERVALS = [1, 3, 7];
 const MAX_HISTORY = 400;
 const MAX_QUESTIONS = 1600;

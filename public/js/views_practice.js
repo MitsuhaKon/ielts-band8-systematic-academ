@@ -138,9 +138,9 @@
         ${activeSkills.map(([s,name]) => {
           const subset = events.filter(e => e.skill === s);
           const sum = k => subset.reduce((n,e) => n + (e[k] || 0), 0);
-          const output = ['writing', 'speaking'].includes(s);
+          const output = ['writing', 'speaking', 'application'].includes(s);
           const last = subset.at(-1);
-          const summary = output ? subset.length + ' 次练习 · ' + subset.filter(e => e.retry).length + ' 次再练'
+          const summary = s === 'application' ? subset.length + ' 次对照改写 · ' + sum('words') + ' 词' : output ? subset.length + ' 次练习 · ' + subset.filter(e => e.retry).length + ' 次再练'
             : s === 'vocab' ? '拼写与听写答对 ' + sum('hits') + ' / ' + sum('total')
             : '首答正确 ' + sum('firstHits') + ' / ' + sum('first') + ' · 共作答 ' + sum('total') + ' 题次';
           return `<div class="learn-history-row"><strong>${name}</strong><div>${esc(summary)}${last.focus ? '<small>' + esc(last.focus) + '</small>' : ''}</div>
@@ -153,7 +153,8 @@
     container.querySelector('[data-mix]').onclick = () => App.navigate('practice');
     container.querySelector('[data-fsrs]').onclick = () => App.navigate('vocab', { tab: 'fsrs', bookId: '_all' });
     container.querySelectorAll('[data-output]').forEach(btn => btn.onclick = () => {
-      const latest = outputs.filter(e => e.skill === btn.dataset.output).at(-1);
+      const latest = events.filter(e => e.skill === btn.dataset.output).at(-1);
+      if (latest.skill === 'application') return App.navigate('curriculum', { lessonId: latest.unitId, mode: 'apply' });
       App.navigate(latest.skill, { unitId: latest.unitId, tag: latest.tag });
     });
     const filter = container.querySelector('#learn-filter');

@@ -15,7 +15,7 @@
     sentence: { icon: '', label: '长难句拆解' },
     listening: { icon: '', label: '听力破局' },
     reading: { icon: '', label: '学术阅读' },
-    writing: { icon: '', label: '8分写作' },
+    writing: { icon: '', label: '写作表达' },
     speaking: { icon: '', label: '地道口语' },
     strategy: { icon: '', label: '考场策略' },
     mock: { icon: '', label: '全真冲刺' }
@@ -180,6 +180,88 @@
         if (String(id).startsWith('s' + stId + '_')) doneCount++;
       });
       return { done: Math.min(total, doneCount), total: total };
+    }
+
+    // Keep working text inside this view. Only the completion summary leaves the page.
+    const exercises = new Map();
+    function bindApplication(lesson) {
+      const task = lesson?.application;
+      const root = container.querySelector('#lesson-application');
+      if (!task || !root) return;
+      const id = lesson.lessonId;
+      const state = exercises.get(id) || { text: '', original: '', checked: [false, false], done: false };
+      exercises.set(id, state);
+      const words = text => text.match(/[a-z]+(?:['’-][a-z]+)*/gi) || [];
+      const normalized = text => words(text.toLowerCase()).join(' ');
+      function paint() {
+        const show = !!state.original;
+        root.innerHTML = `
+          <div class="learn-row"><h3>用英语试一次</h3><span>约 3 分钟 · 自查</span></div>
+          <p class="learn-task">${esc(task.goal)}</p>
+          ${show ? `<div class="learn-comparison">
+            <div><h4>我的初稿</h4><p lang="en">${esc(state.original)}</p></div>
+            <div><h4>一种写法</h4><p lang="en">${esc(task.model)}</p>
+              <button class="learn-link" type="button" data-listen>听参考表达</button></div>
+          </div>` : ''}
+          <label class="learn-note" for="apply-input">${show ? '把你想改进的一点用进第二稿，保留自己的表达。' : '先独立写一句，再看参考表达。'}</label>
+          <textarea class="input" id="apply-input" rows="3" lang="en" maxlength="1500" spellcheck="false" placeholder="Write your own version…" ${state.done ? 'readonly' : ''}></textarea>
+          ${show ? task.checks.map((check,i) => `<label class="learn-criterion"><input type="checkbox" data-criterion="${i}" ${state.checked[i] ? 'checked' : ''} ${state.done ? 'disabled' : ''}> ${esc(check)}</label>`).join('') : ''}
+          <p class="learn-note">文字仅在本次课程页面保留。完成后只记录练习次数和字数。</p>
+          <div class="learn-actions">
+            ${state.done ? '<strong>已完成本课表达练习</strong><button class="btn btn-secondary" data-reset-task type="button">再试一次</button>' :
+              '<button class="btn btn-primary" type="button" data-compare>' + (show ? '记录练习' : '对照范例') + '</button>'}
+            <span class="learn-note" aria-live="polite" data-status></span>
+          </div>`;
+        const input = root.querySelector('#apply-input');
+        input.value = state.text;
+        input.oninput = () => { state.text = input.value; };
+        const listen = root.querySelector('[data-listen]');
+        if (listen) listen.onclick = () => App.speak(task.model);
+        root.querySelectorAll('[data-criterion]').forEach(box => {
+          box.onchange = () => { state.checked[Number(box.dataset.criterion)] = box.checked; };
+        });
+        const reset = root.querySelector('[data-reset-task]');
+        if (reset) reset.onclick = () => { exercises.delete(id); bindApplication(lesson); };
+        const compare = root.querySelector('[data-compare]');
+        if (!compare) return;
+        const msg = root.querySelector('[data-status]');
+        compare.onclick = async () => {
+          const count = words(state.text).length;
+          if (count < 4) {
+            msg.textContent = '请写下一个有意义的英语短句。';
+            input.focus();
+            return;
+          }
+          if (!show) {
+            state.original = state.text.trim();
+            paint();
+            root.scrollIntoView({ block:'start' });
+            return;
+          }
+          if (state.checked.some(done => !done)) {
+            msg.textContent = '先按两条标准检查自己的表达。';
+            return;
+          }
+          if (normalized(state.original) === normalized(state.text)) {
+            msg.textContent = '请尝试另一种措辞或增加一个具体细节。';
+            input.focus();
+            return;
+          }
+          if (normalized(task.model) === normalized(state.text)) {
+            msg.textContent = '尝试用自己的例子或措辞，不直接复制范例。';
+            input.focus();
+            return;
+          }
+          compare.disabled = true;
+          const saved = await App.recordPractice({
+            skill: 'application', unitId: id, words: count,
+            tag: getSkillBadgeInfo(lesson.skill).label, retry: false
+          });
+          if (saved) { state.done = true; paint(); }
+          else compare.disabled = false;
+        };
+      }
+      paint();
     }
 
     async function selectStage(newStageId, targetLessonId) {
@@ -551,6 +633,7 @@
                   '<span class="badge badge-navy">' + sk.icon + ' ' + esc(sk.label) + '</span>' +
                   '<span class="badge badge-outline">建议学时 ' + esc(currentLesson.durationMinutes || 35) + ' 分钟</span>' +
                   (quizList.length ? '<span class="badge badge-gold">' + quizList.length + ' 道随堂检测</span>' : '') +
+                  (currentLesson.application ? '<button class="learn-link" type="button" data-jump-application>直接练表达 →</button>' : '') +
                 '</div>' +
               '</div>' +
               '<button type="button" id="manual-complete-lesson-btn" class="btn no-lookup ' + (lessonCompleted ? 'btn-emerald' : 'btn-secondary') + ' btn-sm">' +
@@ -570,6 +653,7 @@
               sectionsHtml +
               formulasHtml +
               pitfallsHtml +
+              (currentLesson.application ? '<section class="lesson-section-block learn-apply no-lookup" id="lesson-application"></section>' : '') +
               quizHtml +
             '</div>' +
 
@@ -594,8 +678,8 @@
       container.innerHTML =
         '<div class="page-header">' +
           '<div>' +
-            '<h1 class="page-title">六阶系统重塑课程 (Stage 0 → Stage 5)</h1>' +
-            '<p class="page-subtitle">先说人话讲透底层原理，再用真题级例句、避坑对比与随堂互动检测一步步推上雅思 8.0</p>' +
+            '<h1 class="page-title">六阶系统课程</h1>' +
+            '<p class="page-subtitle">每课从例句出发，自己写一次、改一次，再用随堂题检查理解。</p>' +
           '</div>' +
         '</div>' +
         '<div class="stage-tabs-strip">' + stageTabsHtml + '</div>' +
@@ -606,6 +690,10 @@
             '<div>' + readerHtml + '</div>' +
           '</div>' +
         '</div>';
+
+      bindApplication(currentLesson);
+      const practiceLink = container.querySelector('[data-jump-application]');
+      if (practiceLink) practiceLink.onclick = () => container.querySelector('#lesson-application')?.scrollIntoView({block:'start'});
 
       /* Bind Interactive Handlers */
       container.querySelectorAll('[data-select-stage]').forEach(function (btn) {
@@ -799,5 +887,6 @@
     }
 
     await selectStage(activeStageId, activeLessonId);
+    if (p.mode === 'apply') container.querySelector('#lesson-application')?.scrollIntoView({ block: 'start' });
   };
 })();
