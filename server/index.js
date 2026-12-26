@@ -11,6 +11,13 @@ const path = require('path');
 const crypto = require('crypto');
 const { URL } = require('url');
 
+const httpPolicy = require('./http_policy');
+const checkpoints = require('./checkpoints');
+const { updateBenchmarks } = require('./benchmarks');
+const sessions = require('./browser_session');
+const { normalizeLearning, recordPractice } = require('./learning');
+const { httpError } = httpPolicy;
+const scrypt = require('node:util').promisify(crypto.scrypt);
 const fsrs = require('./fsrs');
 const { analyzeWriting } = require('./writing_analyzer');
 
@@ -18,7 +25,6 @@ const PORT = Number(process.env.PORT) || 3080;
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const USER_STATE_PATH = path.join(DATA_DIR, 'user_state.json');
 const USERS_DIR = path.join(DATA_DIR, 'users');
 const GUESTS_DIR = path.join(USERS_DIR, 'guests');
 const ACCOUNTS_REGISTRY_PATH = path.join(USERS_DIR, '_accounts.json');
@@ -49,6 +55,10 @@ const CANONICAL_BOOK_META = {
 };
 
 const LAB_FILE_MAP = {
+  'practice-sets': {
+    file: 'data/practice_sets.json',
+    fallback: () => ({ sets: [] })
+  },
   diagnostic: {
     file: 'data/labs/diagnostic_test.json',
     fallback: () => ({ title: '雅思起点摸底诊断测试', questions: [], bandMapping: [] })
@@ -88,6 +98,7 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
@@ -561,39 +572,46 @@ function generateStemCandidates(cleanLower) {
 
 const userStateCache = new Map();
 let accountsRegistryMemory = null;
+const pendingLogins = new Set();
+
+// Bound the cache by size as well as profile count. Large histories remain on disk.
+const cacheLimit = 12 * 1024 * 1024;
+let cacheWeight = 0;
+function evictState(file) {
+  const previous = userStateCache.get(file);
+  if (previous) cacheWeight -= previous.bytes;
+  userStateCache.delete(file);
+}
+function rememberState(file, state, bytes) {
+  evictState(file);
+  if (bytes > cacheLimit) return;
+  userStateCache.set(file, { state, bytes });
+  cacheWeight += bytes;
+  while (userStateCache.size > 48 || cacheWeight > cacheLimit) evictState(userStateCache.keys().next().value);
+}
 
 function atomicWriteJson(targetPath, dataObj) {
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-  const serialized = JSON.stringify(dataObj, null, 2);
+  const serialized = JSON.stringify(dataObj);
   const tmpPath = `${targetPath}.tmp.${process.pid}.${Math.random().toString(36).slice(2, 7)}`;
   try {
-    fs.writeFileSync(tmpPath, serialized, 'utf8');
+    fs.writeFileSync(tmpPath, serialized, { encoding: 'utf8', mode: 0o600 });
     fs.renameSync(tmpPath, targetPath);
-  } catch (_) {
-    fs.writeFileSync(targetPath, serialized, 'utf8');
-    try {
-      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
-    } catch (__) {
-      /* ignore */
-    }
+    return Buffer.byteLength(serialized);
+  } finally {
+    fs.rmSync(tmpPath, { force: true });
   }
 }
 
 function getAccountsRegistry() {
   if (!accountsRegistryMemory) {
-    let loaded = null;
-    if (fs.existsSync(ACCOUNTS_REGISTRY_PATH)) {
-      try {
-        const raw = fs.readFileSync(ACCOUNTS_REGISTRY_PATH, 'utf8');
-        const clean = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
-        loaded = JSON.parse(clean);
-      } catch (_) {
-        loaded = null;
-      }
-    }
+    const loaded = fs.existsSync(ACCOUNTS_REGISTRY_PATH)
+      ? JSON.parse(fs.readFileSync(ACCOUNTS_REGISTRY_PATH, 'utf8').replace(/^\uFEFF/, ''))
+      : { users: {}, sessions: {} };
+    if (!loaded.users || typeof loaded.users !== 'object') throw new Error('Invalid profile registry');
     accountsRegistryMemory = {
-      users: (loaded && loaded.users && typeof loaded.users === 'object') ? loaded.users : {},
-      sessions: (loaded && loaded.sessions && typeof loaded.sessions === 'object') ? loaded.sessions : {}
+      users: Object.assign(Object.create(null), loaded.users),
+      sessions: Object.assign(Object.create(null), loaded.sessions)
     };
   }
   return accountsRegistryMemory;
@@ -610,11 +628,11 @@ function userKeyToStatePath(userKey) {
 }
 
 function resolveRequestUser(req) {
-  const token = String(req.headers['x-ielts-token'] || '').trim();
+  const token = sessions.readSession(req);
   if (token) {
     const reg = getAccountsRegistry();
-    const sess = reg.sessions[token];
-    if (sess && sess.userKey && reg.users[sess.userKey]) {
+    const sess = sessions.getSession(reg, token);
+    if (sess && reg.users[sess.userKey]) {
       const acc = reg.users[sess.userKey];
       return {
         authenticated: true,
@@ -643,7 +661,7 @@ function resolveRequestUser(req) {
     authenticated: false,
     isGuest: false,
     user: null,
-    storagePath: USER_STATE_PATH
+    storagePath: null
   };
 }
 
@@ -671,6 +689,9 @@ function createDefaultUserState() {
     updatedAt: new Date().toISOString(),
     selectedPlanId: 'plan_9m_steady',
     diagnosticResult: null,
+    diagnosticDraft: null,
+    checkpoints: {},
+    benchmarks: [],
     completedLessons: [],
     lessonQuizScores: {},
     vocabProgress: {},
@@ -682,6 +703,7 @@ function createDefaultUserState() {
     },
     studyDays: [],
     practiceHistory: [],
+    learning: normalizeLearning(),
     essayDrafts: {}
   };
 }
@@ -695,6 +717,9 @@ function normalizeUserState(raw) {
     updatedAt: raw.updatedAt || base.updatedAt,
     selectedPlanId: typeof raw.selectedPlanId === 'string' ? raw.selectedPlanId : base.selectedPlanId,
     diagnosticResult: raw.diagnosticResult || null,
+    diagnosticDraft: raw.diagnosticDraft || null,
+    checkpoints: raw.checkpoints || {},
+    benchmarks: Array.isArray(raw.benchmarks) ? raw.benchmarks : [],
     completedLessons: Array.isArray(raw.completedLessons) ? Array.from(new Set(raw.completedLessons)) : [],
     lessonQuizScores: (raw.lessonQuizScores && typeof raw.lessonQuizScores === 'object') ? raw.lessonQuizScores : {},
     vocabProgress: (raw.vocabProgress && typeof raw.vocabProgress === 'object') ? raw.vocabProgress : {},
@@ -709,6 +734,7 @@ function normalizeUserState(raw) {
     studyDays: Array.isArray(raw.studyDays)
       ? Array.from(new Set(raw.studyDays.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))))).sort()
       : [],
+    learning: normalizeLearning(raw.learning),
     practiceHistory: Array.isArray(raw.practiceHistory) ? raw.practiceHistory : [],
     essayDrafts: (raw.essayDrafts && typeof raw.essayDrafts === 'object') ? raw.essayDrafts : {}
   };
@@ -725,47 +751,34 @@ function attachStoragePath(stateObj, targetPath) {
 }
 
 function saveUserState(state, explicitPath) {
-  const targetPath = explicitPath || (state && state.__storagePath) || USER_STATE_PATH;
+  const targetPath = explicitPath || (state && state.__storagePath);
+  if (!targetPath) throw httpError(401, '档案无效，请刷新。');
   state.updatedAt = new Date().toISOString();
   attachStoragePath(state, targetPath);
-  userStateCache.set(targetPath, state);
-  atomicWriteJson(targetPath, state);
+  try {
+    const bytes = atomicWriteJson(targetPath, state);
+    rememberState(targetPath, state, bytes);
+  } catch (err) {
+    evictState(targetPath);
+    throw err;
+  }
 }
 
-function getUserState(storagePath = USER_STATE_PATH) {
-  let state = userStateCache.get(storagePath);
+function getUserState(storagePath) {
+  // No device/account header means a public, transient view with no private history.
+  if (!storagePath) return createDefaultUserState();
+  let state = userStateCache.get(storagePath)?.state;
   if (!state) {
-    let loaded = null;
-    if (fs.existsSync(storagePath)) {
-      try {
-        const raw = fs.readFileSync(storagePath, 'utf8');
-        const clean = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
-        loaded = JSON.parse(clean);
-      } catch (_) {
-        loaded = null;
-      }
-    }
-    state = attachStoragePath(normalizeUserState(loaded), storagePath);
-    userStateCache.set(storagePath, state);
-    if (!fs.existsSync(storagePath)) {
-      try {
-        saveUserState(state, storagePath);
-      } catch (_) {
-        // non-fatal
-      }
-    }
+    const raw = fs.existsSync(storagePath)
+      ? JSON.parse(fs.readFileSync(storagePath, 'utf8').replace(/^\uFEFF/, ''))
+      : null;
+    state = attachStoragePath(normalizeUserState(raw), storagePath);
+    rememberState(storagePath, state, Buffer.byteLength(JSON.stringify(state)));
   }
-
   const today = formatLocalDate();
-  if (!Array.isArray(state.dailyTasksByDate[today]) || state.dailyTasksByDate[today].length === 0) {
+  if (!Array.isArray(state.dailyTasksByDate[today]) || !state.dailyTasksByDate[today].length) {
     state.dailyTasksByDate[today] = createDefaultDailyTasks();
-    try {
-      saveUserState(state, storagePath);
-    } catch (_) {
-      // non-fatal
-    }
   }
-
   return state;
 }
 
@@ -776,7 +789,8 @@ function hasAnyStudyActivity(state) {
     (state.vocabProgress && Object.keys(state.vocabProgress).length > 0) ||
     (Array.isArray(state.starredWords) && state.starredWords.length > 0) ||
     (Array.isArray(state.mistakeWords) && state.mistakeWords.length > 0) ||
-    Boolean(state.diagnosticResult) ||
+    Boolean(state.diagnosticResult || state.diagnosticDraft) ||
+    (state.learning.events.length > 0 || state.benchmarks.length > 0) ||
     (Array.isArray(state.practiceHistory) && state.practiceHistory.length > 0) ||
     (state.essayDrafts && Object.keys(state.essayDrafts).length > 0)
   );
@@ -1088,52 +1102,9 @@ function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type'
+    'Cache-Control': 'no-store'
   });
   res.end(body);
-}
-
-function readJsonBody(req, maxBytes = 2 * 1024 * 1024) {
-  return new Promise((resolve, reject) => {
-    const chunks = [];
-    let total = 0;
-
-    req.on('data', chunk => {
-      total += chunk.length;
-      if (total > maxBytes) {
-        const err = new Error('Payload too large');
-        err.statusCode = 413;
-        req.destroy();
-        reject(err);
-        return;
-      }
-      chunks.push(chunk);
-    });
-
-    req.on('end', () => {
-      if (chunks.length === 0) {
-        resolve({});
-        return;
-      }
-      const raw = Buffer.concat(chunks).toString('utf8').trim();
-      if (!raw) {
-        resolve({});
-        return;
-      }
-      try {
-        resolve(JSON.parse(raw));
-      } catch (_) {
-        const err = new Error('Invalid JSON body');
-        err.statusCode = 400;
-        reject(err);
-      }
-    });
-
-    req.on('error', err => reject(err));
-  });
 }
 
 // ============================================================================
@@ -1145,20 +1116,25 @@ async function handleApiRequest(req, res, parsedUrl) {
   const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/';
   const query = parsedUrl.searchParams;
 
+  httpPolicy.checkRequest(req);
+  httpPolicy.checkRate(req, pathname);
   if (method === 'OPTIONS') {
-    res.writeHead(204, {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, X-IELTS-Token, X-IELTS-Guest-Id'
-    });
+    res.writeHead(204, { Allow: 'GET, POST, OPTIONS' });
     res.end();
     return;
   }
 
+  const requestBody = method === 'POST' ? await httpPolicy.readJsonBody(req,
+    pathname === '/api/auth/login' ? 1024 : pathname === '/api/user/progress' ? 256 * 1024 : undefined) : null;
   const reqUser = resolveRequestUser(req);
 
   // 0. Multi-User Auth Endpoints (/api/auth/me, /api/auth/login, /api/auth/logout)
   if (method === 'GET' && pathname === '/api/auth/me') {
+    if (reqUser.authenticated && req.headers['x-ielts-token'] && req.headers['x-ielts-migrate'] === '1') {
+      sessions.setBrowserSession(req, res, reqUser.token);
+    } else if (!reqUser.authenticated && req.headers.cookie) {
+      sessions.setBrowserSession(req, res);
+    }
     sendJson(res, 200, {
       ok: true,
       authenticated: reqUser.authenticated,
@@ -1168,8 +1144,13 @@ async function handleApiRequest(req, res, parsedUrl) {
     return;
   }
 
+  const expected = req.headers['x-ielts-profile'];
+  if (expected && expected !== (reqUser.authenticated ? 'u:' + encodeURIComponent(reqUser.user.userKey) : 'guest')) {
+    throw httpError(409, '学习档案已切换或会话已到期。请保留当前草稿，刷新后再继续。');
+  }
+
   if (method === 'POST' && pathname === '/api/auth/login') {
-    const body = await readJsonBody(req);
+    const body = requestBody;
     const displayName = String(body.nickname || '').trim().replace(/\s+/g, ' ');
     const passcode = String(body.passcode || '').trim();
 
@@ -1181,89 +1162,105 @@ async function handleApiRequest(req, res, parsedUrl) {
       sendJson(res, 400, { ok: false, error: '昵称仅支持中文、英文字母、数字、下划线或连字符。' });
       return;
     }
-    if (!passcode || passcode.length < 4 || passcode.length > 32) {
+    if (typeof body.passcode !== 'string' || !passcode || passcode.length < 4 || passcode.length > 32) {
       sendJson(res, 400, { ok: false, error: '请设置 4～32 位简易口令，用于保护和跨设备同步您的专属学习进度。' });
       return;
     }
 
     const userKey = displayName.toLowerCase();
     const reg = getAccountsRegistry();
-    const existingAcc = reg.users[userKey];
-    let isNewAccount = false;
+    if (pendingLogins.size >= 2 || pendingLogins.has(userKey)) {
+      throw httpError(429, '正在处理登录请求，请稍后再试。');
+    }
+    pendingLogins.add(userKey);
+    try {
+      const existingAcc = reg.users[userKey];
+      let isNewAccount = false;
 
-    if (!existingAcc) {
-      isNewAccount = true;
-      const salt = crypto.randomBytes(16).toString('hex');
-      const passHash = crypto.scryptSync(passcode, salt, 32).toString('hex');
-      const nowIso = new Date().toISOString();
-      reg.users[userKey] = {
-        userKey,
-        displayName,
-        salt,
-        passHash,
-        createdAt: nowIso,
-        lastLoginAt: nowIso
-      };
+      if (!existingAcc) {
+        if (passcode.length < 8) throw httpError(400, '新账号请使用 8～32 位口令。');
+        isNewAccount = true;
+        const salt = crypto.randomBytes(16).toString('hex');
+        const passHash = (await scrypt(passcode, salt, 32)).toString('hex');
+        const nowIso = new Date().toISOString();
+        reg.users[userKey] = {
+          userKey,
+          displayName,
+          salt,
+          passHash,
+          createdAt: nowIso,
+          lastLoginAt: nowIso
+        };
 
-      // Migrate current guest browser activity into the brand-new account seamlessly!
-      const newAccountPath = userKeyToStatePath(userKey);
-      if (reqUser.isGuest && fs.existsSync(reqUser.storagePath) && !fs.existsSync(newAccountPath)) {
-        const guestState = getUserState(reqUser.storagePath);
-        if (hasAnyStudyActivity(guestState)) {
-          const cloned = normalizeUserState(JSON.parse(JSON.stringify(guestState)));
-          saveUserState(cloned, newAccountPath);
+        // Migrate current guest browser activity into the brand-new account seamlessly!
+        const newAccountPath = userKeyToStatePath(userKey);
+        if (reqUser.isGuest && fs.existsSync(reqUser.storagePath) && !fs.existsSync(newAccountPath)) {
+          const guestState = getUserState(reqUser.storagePath);
+          if (hasAnyStudyActivity(guestState)) {
+            const cloned = normalizeUserState(JSON.parse(JSON.stringify(guestState)));
+            saveUserState(cloned, newAccountPath);
+          } else {
+            getUserState(newAccountPath);
+          }
         } else {
           getUserState(newAccountPath);
         }
       } else {
-        getUserState(newAccountPath);
+        const candidateBuf = await scrypt(passcode, existingAcc.salt, 32);
+        const storedBuf = Buffer.from(existingAcc.passHash, 'hex');
+        if (storedBuf.length !== candidateBuf.length || !crypto.timingSafeEqual(storedBuf, candidateBuf)) {
+          sendJson(res, 401, {
+            ok: false,
+            error: '无法登录，请检查昵称和口令。'
+          });
+          return;
+        }
+        existingAcc.lastLoginAt = new Date().toISOString();
       }
-    } else {
-      const candidateBuf = crypto.scryptSync(passcode, existingAcc.salt, 32);
-      const storedBuf = Buffer.from(existingAcc.passHash, 'hex');
-      if (storedBuf.length !== candidateBuf.length || !crypto.timingSafeEqual(storedBuf, candidateBuf)) {
-        sendJson(res, 401, {
-          ok: false,
-          error: `昵称「${existingAcc.displayName}」已被注册且口令不匹配！若是您本人请核对口令；若是新学习者请换一个昵称。`
-        });
-        return;
+
+      const browser = body.sessionMode === 'browser';
+      const token = sessions.issue(reg, userKey, browser ? reqUser.token : '');
+      try {
+        saveAccountsRegistry();
+      } catch (err) {
+        accountsRegistryMemory = null;
+        throw err;
       }
-      existingAcc.lastLoginAt = new Date().toISOString();
+
+      const acc = reg.users[userKey];
+      if (browser) sessions.setBrowserSession(req, res, token);
+      sendJson(res, 200, {
+        ok: true,
+        isNewAccount,
+        ...(!browser && { token }),
+        user: {
+          userKey: acc.userKey,
+          displayName: acc.displayName
+        }
+      });
+      return;
+    } finally {
+      pendingLogins.delete(userKey);
     }
-
-    const token = crypto.randomBytes(24).toString('hex');
-    reg.sessions[token] = {
-      userKey,
-      createdAt: new Date().toISOString()
-    };
-    saveAccountsRegistry();
-
-    const acc = reg.users[userKey];
-    sendJson(res, 200, {
-      ok: true,
-      isNewAccount,
-      token,
-      user: {
-        userKey: acc.userKey,
-        displayName: acc.displayName
-      }
-    });
-    return;
   }
 
   if (method === 'POST' && pathname === '/api/auth/logout') {
-    const token = String(req.headers['x-ielts-token'] || '').trim();
-    if (token) {
+    if (reqUser.token) {
       const reg = getAccountsRegistry();
-      if (reg.sessions[token]) {
-        delete reg.sessions[token];
-        saveAccountsRegistry();
-      }
+      sessions.forget(reg, reqUser.token);
+      saveAccountsRegistry();
     }
+    sessions.setBrowserSession(req, res);
     sendJson(res, 200, { ok: true });
     return;
   }
 
+  if (req.headers['x-ielts-token'] && !reqUser.authenticated) {
+    throw httpError(401, '登录已过期，请刷新后重新登录。');
+  }
+  if (method === 'POST' && !reqUser.storagePath && pathname !== '/api/writing/analyze') {
+    throw httpError(401, '请刷新页面并使用有效的学习档案。');
+  }
   const state = getUserState(reqUser.storagePath);
   const today = formatLocalDate();
   const nowMs = Date.now();
@@ -1563,7 +1560,21 @@ async function handleApiRequest(req, res, parsedUrl) {
     const requestedBookId = String(query.get('bookId') || defaultBookId).trim();
     const limit = Math.min(200, Math.max(1, parseInt(query.get('limit') || '30', 10) || 30));
 
-    const { book, items } = resolveVirtualOrRealBook(requestedBookId, state);
+    const contexts = loadJsonDynamic('data/vocab_contexts.json', () => ({}));
+    let { book, items } = resolveVirtualOrRealBook(requestedBookId, state);
+    if (requestedBookId === '_contexts') {
+      const { wordIndex } = ensureVocabIndex();
+      book = { id: '_contexts', title: '语境迁移精选' };
+      items = Object.keys(contexts).map(key => wordIndex.get(key)).filter(Boolean);
+    }
+    if (requestedBookId === '_all') {
+      // Custom notebook terms need their reviews even if absent from the books.
+      const { wordIndex } = ensureVocabIndex();
+      const custom = Object.entries(state.vocabProgress)
+        .filter(([word, rec]) => !wordIndex.has(word) && rec?.word)
+        .map(([word, rec]) => ({ word: rec.word, id: word, primaryBookId: rec.bookId }));
+      if (custom.length) items = items.concat(custom);
+    }
     if (!book) {
       sendJson(res, 200, {
         bookId: requestedBookId,
@@ -1577,86 +1588,60 @@ async function handleApiRequest(req, res, parsedUrl) {
     const starredSet = new Set(state.starredWords);
     const mistakeSet = new Set(state.mistakeWords);
 
-    const dueBucket = [];
-    const learningBucket = [];
-    const newBucket = [];
-
-    for (const item of items) {
-      if (!item || !item.word) continue;
-      const wLower = String(item.word).trim().toLowerCase();
-      const rec = getWordRecord(state, wLower);
-
-      if (fsrs.isDue(rec, nowMs)) {
-        dueBucket.push({ item, rec, dueTs: Date.parse(rec.nextReviewAt) || 0 });
-      } else if (rec.status === 'learning') {
-        learningBucket.push({ item, rec, nextTs: Date.parse(rec.nextReviewAt) || Infinity });
-      } else if (rec.status === 'new') {
-        newBucket.push({ item, rec });
-      }
-    }
-
-    dueBucket.sort((a, b) => a.dueTs - b.dueTs);
-    learningBucket.sort((a, b) => a.nextTs - b.nextTs);
-
-    const selected = [];
-    let newIncluded = 0;
-    let learningIncluded = 0;
-    let reviewIncluded = 0;
-
-    for (const entry of dueBucket) {
-      if (selected.length >= limit) break;
-      selected.push(entry);
-      if (entry.rec.status === 'learning') {
-        learningIncluded += 1;
-      } else {
-        reviewIncluded += 1;
-      }
-    }
-
-    for (const entry of learningBucket) {
-      if (selected.length >= limit) break;
-      selected.push(entry);
-      learningIncluded += 1;
-    }
-
-    for (const entry of newBucket) {
-      if (selected.length >= limit) break;
-      selected.push(entry);
-      newIncluded += 1;
-    }
-
-    const queue = selected.map(({ item }) =>
-      enrichVocabItem(item, book.id, state, starredSet, mistakeSet)
-    );
-
-    sendJson(res, 200, {
-      bookId: book.id,
-      bookTitle: book.title,
-      queue,
-      stats: {
-        dueTotal: dueBucket.length,
-        newIncluded,
-        learningIncluded,
-        reviewIncluded
-      }
+    const newLimit = query.has('newLimit')
+      ? Math.min(100, Math.max(0, parseInt(query.get('newLimit'), 10) || 0))
+      : null;
+    const allowExtra = (book.id === '_mistakes' || book.id === '_notebook') &&
+      query.get('drill') === '1';
+    const { cards, stats } = fsrs.buildReviewQueue(items, state.vocabProgress, {
+      nowMs, limit, newLimit, allowExtra
     });
+    const queue = cards.map(({ item, practiceOnly = false }) => {
+      const key = item.word.trim().toLowerCase();
+      return {
+        ...enrichVocabItem(item, book.id, state, starredSet, mistakeSet),
+        contexts: Object.hasOwn(contexts, key) ? contexts[key] : [],
+        practiceOnly
+      };
+    });
+
+    sendJson(res, 200, { bookId: book.id, bookTitle: book.title, queue, stats });
     return;
   }
 
   // 8. POST /api/vocab/review
   if (method === 'POST' && pathname === '/api/vocab/review') {
-    const body = await readJsonBody(req);
-    const rawWord = String(body.word || '').trim();
-    const bookId = body.bookId ? String(body.bookId).trim() : null;
-    const grade = String(body.grade || '').trim().toLowerCase();
+    const body = requestBody;
+    const rawWord = typeof body?.word === 'string' ? body.word.trim() : '';
+    const bookId = typeof body?.bookId === 'string' ? body.bookId.trim() : '';
+    const grade = typeof body?.grade === 'string' ? body.grade.trim().toLowerCase() : '';
 
-    if (!rawWord) {
-      sendJson(res, 400, { ok: false, error: 'Missing required field: word' });
+    if (!rawWord || rawWord.length > 256 || rawWord === '__proto__' ||
+        bookId.length > 80 || !['again', 'hard', 'good', 'easy'].includes(grade)) {
+      sendJson(res, 400, { ok: false, error: '请检查复习词条和反馈等级' });
       return;
     }
 
     const wordLower = rawWord.toLowerCase();
-    const existing = state.vocabProgress[wordLower] || null;
+    const existing = Object.hasOwn(state.vocabProgress, wordLower)
+      ? state.vocabProgress[wordLower] : null;
+    if (!existing && !ensureVocabIndex().wordIndex.has(wordLower) &&
+        !state.starredWords.includes(wordLower) && !state.mistakeWords.includes(wordLower)) {
+      sendJson(res, 400, { ok: false, error: '请先将词条加入词本' });
+      return;
+    }
+    // A retry, network replay or stale tab must not count as a spaced recall.
+    const stale = Object.hasOwn(body, 'lastReviewedAt') &&
+      body.lastReviewedAt !== (existing?.lastReviewedAt || null);
+    if (stale || Date.parse(existing?.nextReviewAt) > Date.now()) {
+      sendJson(res, 200, {
+        ok: true, applied: false, word: rawWord, record: existing,
+        intervalPreview: fsrs.previewIntervals(existing),
+        isStarred: state.starredWords.includes(wordLower),
+        isMistake: state.mistakeWords.includes(wordLower)
+      });
+      return;
+    }
 
     let reviewOut;
     try {
@@ -1687,6 +1672,7 @@ async function handleApiRequest(req, res, parsedUrl) {
 
     sendJson(res, 200, {
       ok: true,
+      applied: true,
       word: rawWord,
       record: savedRecord,
       intervalPreview: fsrs.previewIntervals(savedRecord),
@@ -1698,7 +1684,7 @@ async function handleApiRequest(req, res, parsedUrl) {
 
   // 9. POST /api/vocab/notebook
   if (method === 'POST' && pathname === '/api/vocab/notebook') {
-    const body = await readJsonBody(req);
+    const body = requestBody;
     const rawWord = String(body.word || '').trim();
     if (!rawWord) {
       sendJson(res, 400, { ok: false, error: 'Missing required field: word' });
@@ -1863,7 +1849,8 @@ async function handleApiRequest(req, res, parsedUrl) {
   // 11. GET /api/synonyms
   if (method === 'GET' && pathname === '/api/synonyms') {
     const groups = loadSynonymsGroups();
-    sendJson(res, 200, { groups });
+    const { contrastSets = [], wordPairs = [] } = loadJsonDynamic('data/paraphrase_drills.json', () => ({}));
+    sendJson(res, 200, { groups, contrastSets, wordPairs });
     return;
   }
 
@@ -1871,7 +1858,7 @@ async function handleApiRequest(req, res, parsedUrl) {
   const labMatch = pathname.match(/^\/api\/labs\/([^/]+)$/);
   if (method === 'GET' && labMatch) {
     const labName = decodeURIComponent(labMatch[1]).toLowerCase();
-    const spec = LAB_FILE_MAP[labName];
+    const spec = Object.hasOwn(LAB_FILE_MAP, labName) && LAB_FILE_MAP[labName];
     if (!spec) {
       sendJson(res, 404, { ok: false, error: `Unknown lab module: ${labName}` });
       return;
@@ -1896,7 +1883,7 @@ async function handleApiRequest(req, res, parsedUrl) {
 
   // 13. POST /api/writing/analyze
   if (method === 'POST' && pathname === '/api/writing/analyze') {
-    const body = await readJsonBody(req);
+    const body = requestBody;
     const taskType = body.taskType === 'task1' ? 'task1' : 'task2';
     const promptId = body.promptId ? String(body.promptId).trim() : null;
     const text = typeof body.text === 'string' ? body.text : '';
@@ -1914,11 +1901,18 @@ async function handleApiRequest(req, res, parsedUrl) {
       promptId,
       text,
       chinglishUpgrades,
+      writingStudio,
       awlWords
     });
 
-    if (promptId && text.trim()) {
+    const shouldSave = Boolean(reqUser.storagePath && body.preview !== true && text.trim());
+    if (promptId && shouldSave) {
+      const prevDraft = state.essayDrafts[promptId] || {};
+      if (!Object.hasOwn(state.essayDrafts, promptId) && Object.keys(state.essayDrafts).length >= 64) {
+        throw httpError(400, '草稿数已达上限，请先整理草稿。');
+      }
       state.essayDrafts[promptId] = {
+        firstDraft: typeof body.firstDraft === 'string' ? body.firstDraft : (prevDraft.firstDraft || ''),
         promptId,
         taskType,
         text,
@@ -1928,7 +1922,7 @@ async function handleApiRequest(req, res, parsedUrl) {
       };
     }
 
-    if (text.trim()) {
+    if (shouldSave) {
       markStudiedToday(state);
       saveUserState(state);
     }
@@ -1937,11 +1931,69 @@ async function handleApiRequest(req, res, parsedUrl) {
     return;
   }
 
+  if (pathname === '/api/user/benchmarks' && (method === 'GET' || method === 'POST')) {
+    if (method === 'POST') {
+      state.benchmarks = updateBenchmarks(state.benchmarks, requestBody, today);
+      saveUserState(state);
+    }
+    sendJson(res, 200, { records: state.benchmarks, today });
+    return;
+  }
+
+  if (pathname === '/api/user/checkpoints') {
+    if (method === 'GET') {
+      sendJson(res, 200, checkpoints.getCheckpoint(state, query.get('id')));
+      return;
+    }
+    if (method === 'POST') {
+      const { result, changed } = checkpoints.submitCheckpoint(state, requestBody, today);
+      if (changed) {
+        markStudiedToday(state);
+        saveUserState(state);
+      }
+      sendJson(res, 200, result);
+      return;
+    }
+  }
+
+  if (method === 'POST' && pathname === '/api/user/practice') {
+    if (requestBody.skill === 'checkpoint' &&
+        (!requestBody.retry || !Object.hasOwn(state.checkpoints, requestBody.unitId))) {
+      throw httpError(400, '请先完成初次测试。');
+    }
+    if (requestBody.action === 'diagnosticDraft') {
+      const answers = requestBody.answers;
+      if (!answers || Array.isArray(answers) || typeof answers !== 'object' ||
+          Object.entries(answers).some(([key, value]) => !/^\d{1,2}$/.test(key) || !Number.isInteger(value) || value < -1 || value > 8)) {
+        throw httpError(400, '摸底题答案格式无效。');
+      }
+      state.diagnosticDraft = Object.keys(answers).length ? answers : null;
+      saveUserState(state);
+      sendJson(res, 200, { ok: true, answers: state.diagnosticDraft });
+      return;
+    }
+    if (requestBody.action === 'minutes') {
+      if (![15, 30, 60].includes(requestBody.minutes)) throw httpError(400, '请选择学习时长。');
+      state.learning.minutes = requestBody.minutes;
+      saveUserState(state);
+    } else if (recordPractice(state.learning, requestBody, today)) {
+      markStudiedToday(state);
+      saveUserState(state);
+    }
+    sendJson(res, 200, { ok: true, today, learning: state.learning });
+    return;
+  }
+
   // 14. GET /api/user/state
   if (method === 'GET' && pathname === '/api/user/state') {
     const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
     const streakDays = computeStreakDays(state.studyDays);
-    const snapshot = { ...state };
+    if (query.get('view') === 'app') {
+      const { vocabProgress, wordBookHints, benchmarks, ...client } = state;
+      sendJson(res, 200, { ok: true, userState: client, today, todayTasks, streakDays });
+      return;
+    }
+    const { benchmarks, ...snapshot } = state;
     sendJson(res, 200, {
       ok: true,
       ...snapshot,
@@ -1955,7 +2007,7 @@ async function handleApiRequest(req, res, parsedUrl) {
 
   // 15. POST /api/user/progress
   if (method === 'POST' && pathname === '/api/user/progress') {
-    const body = await readJsonBody(req);
+    const body = requestBody;
     const action = String(body.action || '').trim();
 
     const VALID_ACTIONS = new Set([
@@ -1992,6 +2044,7 @@ async function handleApiRequest(req, res, parsedUrl) {
     } else if (action === 'saveDiagnostic') {
       const payload = (body.result && typeof body.result === 'object') ? body.result : body;
       const { action: _ignored, ...rest } = payload;
+      state.diagnosticDraft = null;
       state.diagnosticResult = {
         ...rest,
         completedAt: new Date().toISOString()
@@ -2024,6 +2077,7 @@ async function handleApiRequest(req, res, parsedUrl) {
         state.dailyTasksByDate[targetDate] = createDefaultDailyTasks();
       }
       const title = String(body.title || '').trim();
+      if (title && state.dailyTasksByDate[targetDate].length >= 30) throw httpError(400, '每日最多 30 项学习任务。');
       if (title) {
         state.dailyTasksByDate[targetDate].push({
           id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -2047,7 +2101,11 @@ async function handleApiRequest(req, res, parsedUrl) {
       const draftKey = String(body.promptId || 'free_practice').trim();
       const prevDraft = state.essayDrafts[draftKey] || {};
       const draftText = typeof body.text === 'string' ? body.text : (prevDraft.text || '');
+      if (!Object.hasOwn(state.essayDrafts, draftKey) && Object.keys(state.essayDrafts).length >= 64) {
+        throw httpError(400, '草稿数已达上限，请先整理草稿。');
+      }
       state.essayDrafts[draftKey] = {
+        firstDraft: typeof body.firstDraft === 'string' ? body.firstDraft : (prevDraft.firstDraft || ''),
         promptId: draftKey,
         taskType: body.taskType === 'task1' ? 'task1' : (body.taskType || prevDraft.taskType || 'task2'),
         text: draftText,
@@ -2084,9 +2142,11 @@ async function handleApiRequest(req, res, parsedUrl) {
     const todayTasks = state.dailyTasksByDate[today] || createDefaultDailyTasks();
     const streakDays = computeStreakDays(state.studyDays);
 
+    const { benchmarks, ...standard } = state;
+    const { vocabProgress, wordBookHints, ...client } = standard;
     sendJson(res, 200, {
       ok: true,
-      userState: state,
+      userState: query.get('view') === 'app' ? client : standard,
       todayTasks,
       streakDays
     });
@@ -2173,18 +2233,37 @@ function handleStaticRequest(req, res, parsedUrl) {
   const ext = path.extname(targetFile).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  res.writeHead(200, {
+  const headers = {
     'Content-Type': contentType,
     'Content-Length': stat.size,
-    'Cache-Control': 'no-cache'
-  });
+    'Cache-Control': ext === '.mp3' ? 'public, max-age=86400' : 'no-cache'
+  };
+  let range;
+  if (ext === '.mp3') {
+    headers['Accept-Ranges'] = 'bytes';
+    const bytes = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (bytes && (bytes[1] || bytes[2])) {
+      const start = bytes[1] ? Number(bytes[1]) : Math.max(0, stat.size - Number(bytes[2]));
+      const end = bytes[1] && bytes[2] ? Math.min(Number(bytes[2]), stat.size - 1) : stat.size - 1;
+      if (start > end || start >= stat.size) {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + stat.size });
+        res.end();
+        return;
+      }
+      range = { start, end };
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
+      headers['Content-Length'] = end - start + 1;
+    }
+  }
+  res.writeHead(range ? 206 : 200, headers);
 
   if (method === 'HEAD') {
     res.end();
     return;
   }
 
-  const stream = fs.createReadStream(targetFile);
+  const stream = fs.createReadStream(targetFile, range);
+  res.on('close', () => stream.destroy());
   stream.on('error', () => {
     if (!res.headersSent) {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -2200,8 +2279,8 @@ function handleStaticRequest(req, res, parsedUrl) {
 
 const server = http.createServer(async (req, res) => {
   try {
-    const hostHeader = req.headers.host || `127.0.0.1:${PORT}`;
-    const parsedUrl = new URL(req.url || '/', `http://${hostHeader}`);
+    httpPolicy.setHeaders(res);
+    const parsedUrl = new URL(req.url || '/', 'http://localhost');
 
     if (parsedUrl.pathname === '/api' || parsedUrl.pathname.startsWith('/api/')) {
       await handleApiRequest(req, res, parsedUrl);
@@ -2211,9 +2290,9 @@ const server = http.createServer(async (req, res) => {
   } catch (err) {
     const statusCode = err && err.statusCode ? err.statusCode : 500;
     if (!res.headersSent) {
+      if (statusCode === 429) res.setHeader('Retry-After', '60');
       sendJson(res, statusCode, {
-        ok: false,
-        error: err && err.message ? err.message : 'Internal Server Error'
+        ok: false, error: err.publicMessage || (statusCode === 500 ? '暂时无法处理请求，请稍后重试。' : '请求参数无效。')
       });
     } else {
       res.end();
@@ -2221,7 +2300,12 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-function startServer(port = PORT) {
+server.headersTimeout = 15000;
+server.requestTimeout = 30000;
+server.keepAliveTimeout = 5000;
+server.maxRequestsPerSocket = 200;
+
+function startServer(port = PORT, host = process.env.HOST || '127.0.0.1') {
   return new Promise((resolve, reject) => {
     const onError = err => {
       server.removeListener('listening', onListening);
@@ -2236,7 +2320,7 @@ function startServer(port = PORT) {
     };
     server.once('error', onError);
     server.once('listening', onListening);
-    server.listen(port);
+    server.listen(port, host);
   });
 }
 

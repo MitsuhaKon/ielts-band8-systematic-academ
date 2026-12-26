@@ -15,7 +15,7 @@
     sentence: { icon: '', label: '长难句拆解' },
     listening: { icon: '', label: '听力破局' },
     reading: { icon: '', label: '学术阅读' },
-    writing: { icon: '', label: '8分写作' },
+    writing: { icon: '', label: '写作表达' },
     speaking: { icon: '', label: '地道口语' },
     strategy: { icon: '', label: '考场策略' },
     mock: { icon: '', label: '全真冲刺' }
@@ -182,6 +182,89 @@
       return { done: Math.min(total, doneCount), total: total };
     }
 
+    // Keep working text inside this view. Only the completion summary leaves the page.
+    const exercises = new Map();
+    let listenFirst = false;
+    function bindApplication(lesson) {
+      const task = lesson?.application;
+      const root = container.querySelector('#lesson-application');
+      if (!task || !root) return;
+      const id = lesson.lessonId;
+      const state = exercises.get(id) || { text: '', original: '', checked: [false, false], done: false };
+      exercises.set(id, state);
+      const words = text => text.match(/[a-z]+(?:['’-][a-z]+)*/gi) || [];
+      const normalized = text => words(text.toLowerCase()).join(' ');
+      function paint() {
+        const show = !!state.original;
+        root.innerHTML = `
+          <div class="learn-row"><h3>用英语试一次</h3><span>约 3 分钟 · 自查</span></div>
+          <p class="learn-task">${esc(task.goal)}</p>
+          ${show ? `<div class="learn-comparison">
+            <div><h4>我的初稿</h4><p lang="en">${esc(state.original)}</p></div>
+            <div><h4>一种写法</h4><p lang="en">${esc(task.model)}</p>
+              <button class="learn-link" type="button" data-listen>听参考表达</button></div>
+          </div>` : ''}
+          <label class="learn-note" for="apply-input">${show ? '把你想改进的一点用进第二稿，保留自己的表达。' : '先独立写一句，再看参考表达。'}</label>
+          <textarea class="input" id="apply-input" rows="3" lang="en" maxlength="1500" spellcheck="false" placeholder="Write your own version…" ${state.done ? 'readonly' : ''}></textarea>
+          ${show ? task.checks.map((check,i) => `<label class="learn-criterion"><input type="checkbox" data-criterion="${i}" ${state.checked[i] ? 'checked' : ''} ${state.done ? 'disabled' : ''}> ${esc(check)}</label>`).join('') : ''}
+          <p class="learn-note">文字仅在本次课程页面保留。完成后只记录练习次数和字数。</p>
+          <div class="learn-actions">
+            ${state.done ? '<strong>已完成本课表达练习</strong><button class="btn btn-secondary" data-reset-task type="button">再试一次</button>' :
+              '<button class="btn btn-primary" type="button" data-compare>' + (show ? '记录练习' : '对照范例') + '</button>'}
+            <span class="learn-note" aria-live="polite" data-status></span>
+          </div>`;
+        const input = root.querySelector('#apply-input');
+        input.value = state.text;
+        input.oninput = () => { state.text = input.value; };
+        const listen = root.querySelector('[data-listen]');
+        if (listen) listen.onclick = () => App.speak(task.model);
+        root.querySelectorAll('[data-criterion]').forEach(box => {
+          box.onchange = () => { state.checked[Number(box.dataset.criterion)] = box.checked; };
+        });
+        const reset = root.querySelector('[data-reset-task]');
+        if (reset) reset.onclick = () => { exercises.delete(id); bindApplication(lesson); };
+        const compare = root.querySelector('[data-compare]');
+        if (!compare) return;
+        const msg = root.querySelector('[data-status]');
+        compare.onclick = async () => {
+          const count = words(state.text).length;
+          if (count < 4) {
+            msg.textContent = '请写下一个有意义的英语短句。';
+            input.focus();
+            return;
+          }
+          if (!show) {
+            state.original = state.text.trim();
+            paint();
+            root.scrollIntoView({ block:'start' });
+            return;
+          }
+          if (state.checked.some(done => !done)) {
+            msg.textContent = '先按两条标准检查自己的表达。';
+            return;
+          }
+          if (normalized(state.original) === normalized(state.text)) {
+            msg.textContent = '请尝试另一种措辞或增加一个具体细节。';
+            input.focus();
+            return;
+          }
+          if (normalized(task.model) === normalized(state.text)) {
+            msg.textContent = '尝试用自己的例子或措辞，不直接复制范例。';
+            input.focus();
+            return;
+          }
+          compare.disabled = true;
+          const saved = await App.recordPractice({
+            skill: 'application', unitId: id, words: count,
+            tag: getSkillBadgeInfo(lesson.skill).label, retry: false
+          });
+          if (saved) { state.done = true; paint(); }
+          else compare.disabled = false;
+        };
+      }
+      paint();
+    }
+
     async function selectStage(newStageId, targetLessonId) {
       App.stopSpeaking();
       activeStageId = Number(newStageId) || 0;
@@ -314,7 +397,7 @@
               '</div>' +
               (recBooks.length
                 ? '<div class="no-lookup">' +
-                    '<div class="text-xs font-bold text-muted mb-xs">本阶段配套必刷开源词书（点击直达）：</div>' +
+                    '<div class="text-xs font-bold text-muted mb-xs">本阶段配套词书</div>' +
                     '<div class="flex flex-wrap gap-xs">' +
                       recBooks.map(function (bid) {
                         return (
@@ -405,7 +488,8 @@
               '<div class="example-card">' +
                 '<div class="flex-between flex-wrap gap-sm mb-xs">' +
                   '<div class="example-en">' + esc(ex.en || '') + '</div>' +
-                  '<div class="flex items-center gap-xs no-lookup">' +
+                  '<div class="flex flex-wrap items-center gap-xs no-lookup">' +
+                    '<button class="btn btn-ghost btn-sm" type="button" data-reveal-example>显示例句</button>' +
                     '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="1">UK 英音朗读</button>' +
                     '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-US" data-rate="1">US 美音朗读</button>' +
                     '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="0.75" title="0.75倍慢速清晰跟读">慢速</button>' +
@@ -430,7 +514,7 @@
         // Key Formulas Block
         const formulasHtml = formulas.length
           ? '<div class="lesson-section-block">' +
-              '<h3 class="lesson-section-heading">核心提分公式与速记口诀</h3>' +
+              '<h3 class="lesson-section-heading">本课自查要点</h3>' +
               '<div class="formula-grid">' +
                 formulas.map(function (f) {
                   const text = typeof f === 'string' ? f : ((f.title ? f.title + '：' : '') + (f.formula || f.text || ''));
@@ -443,7 +527,7 @@
         // Common Pitfalls Side-by-Side Comparison
         const pitfallsHtml = pitfalls.length
           ? '<div class="lesson-section-block">' +
-              '<h3 class="lesson-section-heading">中国考生高频避坑指南（6分误区 vs 8分正解）</h3>' +
+              '<h3 class="lesson-section-heading">常见问题与改法</h3>' +
               pitfalls.map(function (pit) {
                 return (
                   '<div class="pitfall-card">' +
@@ -486,9 +570,9 @@
               (quizSubmitted
                 ? '<div class="callout ' + (quizScore === quizList.length ? 'callout-emerald' : 'callout-gold') + ' mb-md">' +
                     '<div class="callout-title">' +
-                      (quizScore === quizList.length ? '满分通关！您已彻底掌握本课核心精髓！' : '随堂检测完成：答对 ' + quizScore + ' / ' + quizList.length + ' 题') +
+                      (quizScore === quizList.length ? '这次全部答对了。试着合上讲义，用自己的话再解释一遍。' : '随堂检测完成：答对 ' + quizScore + ' / ' + quizList.length + ' 题') +
                     '</div>' +
-                    '<p class="text-sm">本课学习记录已自动打卡保存。请仔细阅读下方每道题的解析，确保零疑问后进入下一课！</p>' +
+                    '<p class="text-sm">答对至少三分之二会自动标记完课。错题会安排在次日复测。</p>' +
                   '</div>'
                 : '') +
 
@@ -519,7 +603,7 @@
                         }).join('') +
                       '</div>' +
                       (quizSubmitted && q.explanation
-                        ? '<div class="callout callout-info text-sm mt-sm"><strong>名师精析：</strong>' + esc(q.explanation) + '</div>'
+                        ? '<div class="callout callout-info text-sm mt-sm"><strong>解析　</strong>' + esc(q.explanation) + '</div>'
                         : '') +
                     '</div>' +
                   '</div>'
@@ -528,7 +612,7 @@
 
               '<div class="flex flex-wrap gap-sm no-lookup">' +
                 (!quizSubmitted
-                  ? '<button type="button" id="submit-lesson-quiz-btn" class="btn btn-primary">✓ 提交答案并完成本课打卡</button>'
+                  ? '<button type="button" id="submit-lesson-quiz-btn" class="btn btn-primary">提交并查看解析</button>'
                   : '<button type="button" id="retry-lesson-quiz-btn" class="btn btn-secondary btn-sm">重新作答随堂检测</button>') +
               '</div>' +
             '</div>'
@@ -551,6 +635,8 @@
                   '<span class="badge badge-navy">' + sk.icon + ' ' + esc(sk.label) + '</span>' +
                   '<span class="badge badge-outline">建议学时 ' + esc(currentLesson.durationMinutes || 35) + ' 分钟</span>' +
                   (quizList.length ? '<span class="badge badge-gold">' + quizList.length + ' 道随堂检测</span>' : '') +
+                  (ttsPayloadList.length ? '<button type="button" class="btn btn-secondary btn-sm" data-mask-examples>先听后看</button>' : '') +
+                  (currentLesson.application ? '<button class="learn-link" type="button" data-jump-application>直接练表达 →</button>' : '') +
                 '</div>' +
               '</div>' +
               '<button type="button" id="manual-complete-lesson-btn" class="btn no-lookup ' + (lessonCompleted ? 'btn-emerald' : 'btn-secondary') + ' btn-sm">' +
@@ -570,6 +656,7 @@
               sectionsHtml +
               formulasHtml +
               pitfallsHtml +
+              (currentLesson.application ? '<section class="lesson-section-block learn-apply no-lookup" id="lesson-application"></section>' : '') +
               quizHtml +
             '</div>' +
 
@@ -582,8 +669,8 @@
                 ? '<button type="button" class="btn btn-primary" id="next-lesson-btn">进入下一课：' +
                     esc((nextEntry.lesson.title || '').slice(0, 22)) + (nextEntry.lesson.title?.length > 22 ? '...' : '') + ' →</button>'
                 : (activeStageId < 5
-                    ? '<button type="button" class="btn btn-gold" id="next-stage-btn">本阶学完！进阶至 Stage ' + (activeStageId + 1) + ' →</button>'
-                    : '<button type="button" class="btn btn-emerald" id="go-reading-mock-btn">六阶全通关！前往机考模考舱 →</button>')) +
+                    ? '<button type="button" class="btn btn-gold" id="next-stage-btn">前往 Stage ' + (activeStageId + 1) + ' →</button>'
+                    : '<button type="button" class="btn btn-emerald" id="go-reading-mock-btn">前往阅读练习 →</button>')) +
             '</div>' +
           '</article>';
 
@@ -594,8 +681,8 @@
       container.innerHTML =
         '<div class="page-header">' +
           '<div>' +
-            '<h1 class="page-title">六阶系统重塑课程 (Stage 0 → Stage 5)</h1>' +
-            '<p class="page-subtitle">先说人话讲透底层原理，再用真题级例句、避坑对比与随堂互动检测一步步推上雅思 8.0</p>' +
+            '<h1 class="page-title">六阶系统课程</h1>' +
+            '<p class="page-subtitle">每课从例句出发，自己写一次、改一次，再用随堂题检查理解。</p>' +
           '</div>' +
         '</div>' +
         '<div class="stage-tabs-strip">' + stageTabsHtml + '</div>' +
@@ -606,6 +693,10 @@
             '<div>' + readerHtml + '</div>' +
           '</div>' +
         '</div>';
+
+      bindApplication(currentLesson);
+      const practiceLink = container.querySelector('[data-jump-application]');
+      if (practiceLink) practiceLink.onclick = () => container.querySelector('#lesson-application')?.scrollIntoView({block:'start'});
 
       /* Bind Interactive Handlers */
       container.querySelectorAll('[data-select-stage]').forEach(function (btn) {
@@ -640,6 +731,32 @@
           }
         });
       });
+
+      const mask = container.querySelector('[data-mask-examples]');
+      if (mask) {
+        const buttons = [...container.querySelectorAll('[data-reveal-example]')];
+        function reveal(button, show) {
+          const card = button.closest('.example-card');
+          card.querySelectorAll('.example-en, .example-zh').forEach(text => { text.hidden = !show; });
+          button.textContent = show ? '再听一次前隐藏' : '显示例句';
+          button.setAttribute('aria-expanded', String(show));
+          button.hidden = !listenFirst;
+        }
+        function syncExamples() {
+          mask.textContent = listenFirst ? '显示全部例句' : '先听后看';
+          mask.setAttribute('aria-pressed', String(listenFirst));
+          buttons.forEach(button => reveal(button, !listenFirst));
+        }
+        mask.onclick = () => {
+          listenFirst = !listenFirst;
+          syncExamples();
+          if (listenFirst) App.toast('例句已隐藏。先听一遍，试着复述，再展开核对。', 'info');
+        };
+        buttons.forEach(button => {
+          button.onclick = () => reveal(button, button.getAttribute('aria-expanded') !== 'true');
+        });
+        syncExamples();
+      }
 
       // Bilingual Example TTS Buttons
       container.querySelectorAll('[data-ex-tts]').forEach(function (btn) {
@@ -678,6 +795,8 @@
               App.toast('已打卡完成《' + (currentLesson.title || currentLid) + '》！', 'success');
             }
           } catch (err) {
+            if (alreadyDone) completedSet.add(String(currentLid));
+            else completedSet.delete(String(currentLid));
             App.toast(err.message || '保存课时进度失败', 'error');
           } finally {
             renderFullCurriculum(stageDetail, flatLessons);
@@ -716,16 +835,32 @@
             if (quizAnswers[qi] === resolveQuizCorrectIndex(q, opts)) score++;
           });
 
+          const passed = score * 3 >= quizList.length * 2;
+          const lessonId = currentLid;
+          const items = quizList.map((q, i) => ({
+            id: q.qId || q.id || (lessonId + '_q' + (i + 1)),
+            tag: currentLesson.skill || '随堂题',
+            correct: quizAnswers[i] === resolveQuizCorrectIndex(q, q.options || [])
+          }));
           quizSubmitted = true;
-          completedSet.add(String(currentLid));
+          if (passed) completedSet.add(String(lessonId));
           renderFullCurriculum(stageDetail, flatLessons);
 
           const quizSec = document.getElementById('lesson-quiz-section');
           if (quizSec) quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
           try {
+            const saved = await App.recordPractice({ skill: 'lesson', unitId: lessonId, items });
+            if (!saved) {
+              if (!App.isLessonCompleted(lessonId)) completedSet.delete(String(lessonId));
+              return;
+            }
+            if (!passed) {
+              App.toast('先看看错题解析，明天再测一次。', 'info');
+              return;
+            }
             await App.saveProgress('completeLesson', {
-              lessonId: currentLid,
+              lessonId,
               stageId: activeStageId,
               title: currentLesson.title || '',
               quizScore: score,
@@ -733,6 +868,7 @@
             });
             App.toast('随堂检测得分 ' + score + '/' + quizList.length + '，本课已自动打卡完成！', 'success');
           } catch (err) {
+            if (!App.isLessonCompleted(lessonId)) completedSet.delete(String(lessonId));
             App.toast(err.message || '保存测验进度失败', 'warning');
           }
         });
@@ -782,5 +918,6 @@
     }
 
     await selectStage(activeStageId, activeLessonId);
+    if (p.mode === 'apply') container.querySelector('#lesson-application')?.scrollIntoView({ block: 'start' });
   };
 })();

@@ -1,0 +1,1046 @@
+{
+  "sets": [
+    {
+      "id": "set_01",
+      "dimension": "grammar",
+      "tag": "主谓一致",
+      "rule": "先找到主语的中心词。of 后的名词通常不决定谓语的单复数。",
+      "tasks": [
+        {
+          "id": "set_01a",
+          "prompt": "The cost of train tickets ___ risen since May.",
+          "cue": "用 have 的正确形式完成现在完成时。",
+          "answers": [
+            "has"
+          ],
+          "why": "票价自五月以来上涨了。主语是 cost。"
+        },
+        {
+          "id": "set_01b",
+          "prompt": "The results of the survey ___ changed our plans.",
+          "cue": "用 have 的正确形式完成现在完成时。",
+          "answers": [
+            "have"
+          ],
+          "why": "调查结果改变了我们的计划。主语是 results。"
+        }
+      ]
+    },
+    {
+      "id": "set_02",
+      "dimension": "grammar",
+      "tag": "被动语态",
+      "rule": "动作落在主语身上时，用 be 的相应时态加过去分词。",
+      "tasks": [
+        {
+          "id": "set_02a",
+          "prompt": "The samples ___ twice before yesterday’s trial.",
+          "cue": "用 test 的一般过去时被动式。",
+          "answers": [
+            "were tested"
+          ],
+          "why": "样品在昨天的试验前经过了两次检测。samples 是复数。"
+        },
+        {
+          "id": "set_02b",
+          "prompt": "Each application ___ by two officers last year.",
+          "cue": "用 review 的一般过去时被动式。",
+          "answers": [
+            "was reviewed"
+          ],
+          "why": "去年每份申请都由两名工作人员审阅。each 后的中心词是单数。"
+        }
+      ]
+    },
+    {
+      "id": "set_03",
+      "dimension": "grammar",
+      "tag": "不可数名词",
+      "rule": "information 和 advice 作一般意义时不可数。需要计数时，可以用 piece 或具体单位。",
+      "tasks": [
+        {
+          "id": "set_03a",
+          "prompt": "The tutor gave me two ___ of advice.",
+          "cue": "两条建议。填 piece 的正确形式。",
+          "answers": [
+            "pieces"
+          ],
+          "why": "导师给了我两条建议。two 修饰的是量词。"
+        },
+        {
+          "id": "set_03b",
+          "prompt": "The information on both websites ___ out of date.",
+          "cue": "填 be 的一般现在时。",
+          "answers": [
+            "is"
+          ],
+          "why": "两个网站上的信息都过时了。websites 在介词短语里。"
+        }
+      ]
+    },
+    {
+      "id": "set_04",
+      "dimension": "grammar",
+      "tag": "动名词作宾语",
+      "rule": "avoid 和 consider 后接动词时，一般用 -ing 形式。先识别支配后面动作的词。",
+      "tasks": [
+        {
+          "id": "set_04a",
+          "prompt": "Commuters avoid ___ alone during rush hour.",
+          "cue": "填 travel 的适当形式。",
+          "answers": [
+            "travelling",
+            "traveling"
+          ],
+          "why": "通勤者避免在高峰时段独自出行。这里要用动名词，英美两种拼写都成立。"
+        },
+        {
+          "id": "set_04b",
+          "prompt": "The city is considering ___ the library on Sundays.",
+          "cue": "填 open 的适当形式。",
+          "answers": [
+            "opening"
+          ],
+          "why": "市政府在考虑周日开放图书馆。consider doing 表示考虑做某事。"
+        }
+      ]
+    },
+    {
+      "id": "set_05",
+      "dimension": "grammar",
+      "tag": "时间和时态",
+      "rule": "看时间范围是否已经结束。明确的过去时间用过去时，持续至今的状态常用现在完成时。",
+      "tasks": [
+        {
+          "id": "set_05a",
+          "prompt": "The number of applicants ___ by 12% last year.",
+          "cue": "填 rise 的适当形式。",
+          "answers": [
+            "rose"
+          ],
+          "why": "去年申请人数增加了 12%。last year 指已结束的年份。"
+        },
+        {
+          "id": "set_05b",
+          "prompt": "The vacancy rate ___ by half since January.",
+          "cue": "用 fall 的现在完成时。",
+          "answers": [
+            "has fallen"
+          ],
+          "why": "自一月以来空置率下降了一半。rate 是单数。"
+        }
+      ]
+    },
+    {
+      "id": "set_06",
+      "dimension": "grammar",
+      "tag": "让步结构",
+      "rule": "although 引导有主语和谓语的从句。despite 后可接名词短语或动名词。",
+      "tasks": [
+        {
+          "id": "set_06a",
+          "prompt": "___ the high cost, the project went ahead.",
+          "cue": "从 although 和 despite 中选一个。",
+          "answers": [
+            "despite"
+          ],
+          "why": "费用虽高，项目仍继续推进。the high cost 是名词短语。"
+        },
+        {
+          "id": "set_06b",
+          "prompt": "___ demand fell, the factory stayed open.",
+          "cue": "从 although 和 despite 中选一个。",
+          "answers": [
+            "although"
+          ],
+          "why": "尽管需求下降，工厂仍在运营。demand fell 是完整从句。"
+        }
+      ]
+    },
+    {
+      "id": "set_07",
+      "dimension": "grammar",
+      "tag": "非谓语修饰",
+      "rule": "先判断被修饰的名词是动作的发出者还是承受者。主动关系常用现在分词，被动关系常用过去分词。",
+      "tasks": [
+        {
+          "id": "set_07a",
+          "prompt": "Families ___ near the airport reported more noise.",
+          "cue": "填 live 的分词形式。",
+          "answers": [
+            "living"
+          ],
+          "why": "住在机场附近的家庭反映噪声更多。家庭主动居住。"
+        },
+        {
+          "id": "set_07b",
+          "prompt": "The data ___ in March show a different pattern.",
+          "cue": "填 collect 的分词形式。",
+          "answers": [
+            "collected"
+          ],
+          "why": "三月收集的数据呈现不同规律。数据是被收集的。"
+        }
+      ]
+    },
+    {
+      "id": "set_08",
+      "dimension": "grammar",
+      "tag": "条件与假设",
+      "rule": "与现在事实相反的假设，条件从句常用一般过去时，主句用 would 加动词原形。",
+      "tasks": [
+        {
+          "id": "set_08a",
+          "prompt": "If the rent ___ lower, we would move closer to work.",
+          "cue": "填 be 的适当形式。",
+          "answers": [
+            "were",
+            "was"
+          ],
+          "why": "假如租金更低，我们就搬到离工作地点近些的地方。正式书面语常用 were。"
+        },
+        {
+          "id": "set_08b",
+          "prompt": "If buses ran later, more people ___ them after work.",
+          "cue": "用 take，按 I would go 的结构表达“会搭乘”，限两个词。",
+          "answers": [
+            "would take"
+          ],
+          "why": "假如公交车收班更晚，就会有更多人下班后乘坐。"
+        }
+      ]
+    },
+    {
+      "id": "set_09",
+      "dimension": "vocabulary",
+      "tag": "因果搭配",
+      "rule": "contribute to 表示促成。to 是介词，可接名词或动名词，作用可能只是众多原因之一。",
+      "tasks": [
+        {
+          "id": "set_09a",
+          "prompt": "Poor insulation contributes ___ higher energy bills.",
+          "cue": "填一个介词。",
+          "answers": [
+            "to"
+          ],
+          "why": "隔热不良是能源账单增加的原因之一。"
+        },
+        {
+          "id": "set_09b",
+          "prompt": "Safer crossings could contribute to ___ the number of accidents.",
+          "cue": "填 reduce 的适当形式。",
+          "answers": [
+            "reducing"
+          ],
+          "why": "更安全的过街设施可能有助于减少事故。介词后接 reducing。"
+        }
+      ]
+    },
+    {
+      "id": "set_10",
+      "dimension": "vocabulary",
+      "tag": "数据变化",
+      "rule": "by 表示变化量，to 表示结果值。先读数字，再判断介词。",
+      "tasks": [
+        {
+          "id": "set_10a",
+          "prompt": "The fare rose from £4 ___ £6.",
+          "cue": "票价最终达到 6 英镑。填介词。",
+          "answers": [
+            "to"
+          ],
+          "why": "终点为 6 英镑，实际涨幅是 2 英镑。"
+        },
+        {
+          "id": "set_10b",
+          "prompt": "Attendance fell ___ 30, from 120 to 90.",
+          "cue": "填一个表示变化量的介词。",
+          "answers": [
+            "by"
+          ],
+          "why": "到场人数少了 30 人。90 才是最终人数。"
+        }
+      ]
+    },
+    {
+      "id": "set_11",
+      "dimension": "vocabulary",
+      "tag": "占比表达",
+      "rule": "account for 加占比，主谓一致由前面的主语决定。",
+      "tasks": [
+        {
+          "id": "set_11a",
+          "prompt": "Online sales account ___ a third of total revenue.",
+          "cue": "填一个介词。",
+          "answers": [
+            "for"
+          ],
+          "why": "网购销售额占全部收入的三分之一。"
+        },
+        {
+          "id": "set_11b",
+          "prompt": "In 2015, rail travel ___ for just 8% of trips.",
+          "cue": "用 account 的适当形式。",
+          "answers": [
+            "accounted"
+          ],
+          "why": "2015 年，火车出行只占出行总次数的 8%。"
+        }
+      ]
+    },
+    {
+      "id": "set_12",
+      "dimension": "vocabulary",
+      "tag": "学术搭配",
+      "rule": "描述研究时常用 conduct a study。报告结论时可用 draw a conclusion。重点记名词与动词的组合。",
+      "tasks": [
+        {
+          "id": "set_12a",
+          "prompt": "Researchers ___ a survey of 300 tenants last month.",
+          "cue": "用 conduct 的适当形式。",
+          "answers": [
+            "conducted"
+          ],
+          "why": "研究人员上个月对 300 名租户做了调查。"
+        },
+        {
+          "id": "set_12b",
+          "prompt": "It is too early to ___ a firm conclusion.",
+          "cue": "从 draw、do 和 make 中选一词，组成常用搭配。",
+          "answers": [
+            "draw"
+          ],
+          "why": "现在得出明确结论还为时过早。to 后用原形。"
+        }
+      ]
+    },
+    {
+      "id": "set_13",
+      "dimension": "vocabulary",
+      "tag": "获取与接触",
+      "rule": "access 作名词时常接 to，作动词时可直接接宾语。",
+      "tasks": [
+        {
+          "id": "set_13a",
+          "prompt": "Rural clinics need better access ___ specialist advice.",
+          "cue": "填一个介词。",
+          "answers": [
+            "to"
+          ],
+          "why": "农村诊所需要更便捷地获得专家意见。access 是名词。"
+        },
+        {
+          "id": "set_13b",
+          "prompt": "A student ___ the archive from home every week.",
+          "cue": "用 access 的一般现在时。",
+          "answers": [
+            "accesses"
+          ],
+          "why": "一名学生每周在家查阅档案。主语为第三人称单数，access 直接接宾语。"
+        }
+      ]
+    },
+    {
+      "id": "set_14",
+      "dimension": "vocabulary",
+      "tag": "程度副词",
+      "rule": "名词前常用形容词，动词后说明变化程度时常用副词。看被修饰的词。",
+      "tasks": [
+        {
+          "id": "set_14a",
+          "prompt": "There was a ___ increase in demand.",
+          "cue": "填 significance 对应的形容词。",
+          "answers": [
+            "significant"
+          ],
+          "why": "需求明显增加。increase 在此处是名词。"
+        },
+        {
+          "id": "set_14b",
+          "prompt": "Fuel use declined ___ after the upgrade.",
+          "cue": "用 substantial 的适当形式。",
+          "answers": [
+            "substantially"
+          ],
+          "why": "升级后燃料用量大幅下降。副词修饰 declined。"
+        }
+      ]
+    },
+    {
+      "id": "set_15",
+      "dimension": "vocabulary",
+      "tag": "影响与结果",
+      "rule": "affect 常作动词，effect 常作名词。留意前面的情态动词或冠词。",
+      "tasks": [
+        {
+          "id": "set_15a",
+          "prompt": "Noise can ___ a child’s concentration.",
+          "cue": "从 affect 和 effect 中选表示影响的词。",
+          "answers": [
+            "affect"
+          ],
+          "why": "噪音会影响孩子的专注力。can 后接动词原形。"
+        },
+        {
+          "id": "set_15b",
+          "prompt": "The new timetable had little ___ on punctuality.",
+          "cue": "从 affect 和 effect 中选一个。",
+          "answers": [
+            "effect"
+          ],
+          "why": "新时刻表对准点率影响很小。have an effect on 是常见搭配。"
+        }
+      ]
+    },
+    {
+      "id": "set_16",
+      "dimension": "vocabulary",
+      "tag": "可持续与可行",
+      "rule": "根据句法在名词和形容词之间转换。a viable plan 描述方案，the viability of a plan 讨论其可行性。",
+      "tasks": [
+        {
+          "id": "set_16a",
+          "prompt": "The council questioned the financial ___ of the proposal.",
+          "cue": "填 viable 的名词形式。",
+          "answers": [
+            "viability"
+          ],
+          "why": "议会质疑这个提案在财务上是否可行。"
+        },
+        {
+          "id": "set_16b",
+          "prompt": "The team is looking for a more ___ solution.",
+          "cue": "填 sustainability 对应的形容词。",
+          "answers": [
+            "sustainable"
+          ],
+          "why": "团队在寻找更可持续的解决方案。"
+        }
+      ]
+    },
+    {
+      "id": "set_17",
+      "dimension": "long_sentence",
+      "tag": "找主句谓语",
+      "rule": "先略过逗号之间的非限制性定语从句。找出主语后真正的动作。",
+      "tasks": [
+        {
+          "id": "set_17a",
+          "prompt": "The report, which covers six cities, challenges the old estimate.",
+          "cue": "抄写主句的谓语动词，限一个词。",
+          "answers": [
+            "challenges"
+          ],
+          "why": "报告质疑旧估算。covers 只说明报告涵盖哪些城市。"
+        },
+        {
+          "id": "set_17b",
+          "prompt": "The nurses, who worked through the winter, welcomed the change.",
+          "cue": "抄写主句的谓语动词，限一个词。",
+          "answers": [
+            "welcomed"
+          ],
+          "why": "护士们欢迎这项改变。worked 属于 who 从句。"
+        }
+      ]
+    },
+    {
+      "id": "set_18",
+      "dimension": "long_sentence",
+      "tag": "分词与谓语",
+      "rule": "名词后面的分词短语可以是后置定语。别看到过去式外形就把它当主句谓语。",
+      "tasks": [
+        {
+          "id": "set_18a",
+          "prompt": "The interviews recorded in July reveal a shift in public opinion.",
+          "cue": "抄写主句谓语动词，限一个词。",
+          "answers": [
+            "reveal"
+          ],
+          "why": "采访反映了民意变化。recorded in July 修饰 interviews。"
+        },
+        {
+          "id": "set_18b",
+          "prompt": "Students attending evening classes often balance work and study.",
+          "cue": "抄写主句谓语动词，限一个词。",
+          "answers": [
+            "balance"
+          ],
+          "why": "学生兼顾工作与学业。attending evening classes 说明是哪类学生。"
+        }
+      ]
+    },
+    {
+      "id": "set_19",
+      "dimension": "long_sentence",
+      "tag": "主语中心词",
+      "rule": "从谓语往左找谁在做这件事。of、in 等介词引出的修饰语往往会隔开主谓。",
+      "tasks": [
+        {
+          "id": "set_19a",
+          "prompt": "A shortage of qualified nurses in small towns has delayed the launch.",
+          "cue": "抄写主句主语的中心名词，限一个词。",
+          "answers": [
+            "shortage"
+          ],
+          "why": "造成延期的是人手短缺，nurses 和 towns 都在修饰语里。"
+        },
+        {
+          "id": "set_19b",
+          "prompt": "The effects of a brief reduction in traffic were surprisingly persistent.",
+          "cue": "抄写主句主语的中心名词，限一个词。",
+          "answers": [
+            "effects"
+          ],
+          "why": "持续存在的是影响，reduction 和 traffic 补充影响的来源。"
+        }
+      ]
+    },
+    {
+      "id": "set_20",
+      "dimension": "long_sentence",
+      "tag": "让步与重点",
+      "rule": "although、even though 引出让步背景。主句通常承载要强调的事实。",
+      "tasks": [
+        {
+          "id": "set_20a",
+          "prompt": "Although the trial cost less than expected, recruitment took twice as long.",
+          "cue": "抄写主句主语，限一个词。",
+          "answers": [
+            "recruitment"
+          ],
+          "why": "试验花费较低，但招募耗时加倍。重点在招募。"
+        },
+        {
+          "id": "set_20b",
+          "prompt": "Public support remained high even though prices rose sharply.",
+          "cue": "抄写主句的完整主语，限两个词。",
+          "answers": [
+            "public support"
+          ],
+          "why": "尽管价格大涨，公众支持率仍高。prices 是从句主语。"
+        }
+      ]
+    },
+    {
+      "id": "set_21",
+      "dimension": "long_sentence",
+      "tag": "代词回指",
+      "rule": "找代词之前在数和语义上都能搭配的名词，再代回原句检查。",
+      "tasks": [
+        {
+          "id": "set_21a",
+          "prompt": "The council lent schools several sensors so that teachers could install them indoors.",
+          "cue": "抄写 them 指代的中心名词，限一个词。",
+          "answers": [
+            "sensors"
+          ],
+          "why": "能被安装到室内的是传感器，排除学校和老师。"
+        },
+        {
+          "id": "set_21b",
+          "prompt": "Each seed was kept in a tray until it began to germinate.",
+          "cue": "抄写 it 指代的中心名词，限一个词。",
+          "answers": [
+            "seed"
+          ],
+          "why": "只有种子会发芽。离代词更近的 tray 不符合语义。"
+        }
+      ]
+    },
+    {
+      "id": "set_22",
+      "dimension": "long_sentence",
+      "tag": "从句作主语",
+      "rule": "句首的 whether 或 what 可以引导一个整体作主语。先找从句边界，再找主句谓语。",
+      "tasks": [
+        {
+          "id": "set_22a",
+          "prompt": "Whether the pilot can be extended depends on next year’s budget.",
+          "cue": "抄写主句谓语，限一个词。",
+          "answers": [
+            "depends"
+          ],
+          "why": "能否推广试点取决于明年的预算。can be extended 在主语从句内部。"
+        },
+        {
+          "id": "set_22b",
+          "prompt": "What workers value most varies across age groups.",
+          "cue": "抄写主句谓语，限一个词。",
+          "answers": [
+            "varies"
+          ],
+          "why": "员工最重视的事随年龄段而异。value 在 what 从句里。"
+        }
+      ]
+    },
+    {
+      "id": "set_23",
+      "dimension": "long_sentence",
+      "tag": "被动谓语组",
+      "rule": "被动结构里的助动词也属于谓语。定位主句后，保留完整的时态和语态。",
+      "tasks": [
+        {
+          "id": "set_23a",
+          "prompt": "The bridge that connects the two villages was repaired in May.",
+          "cue": "抄写主句的完整谓语，限两个词。",
+          "answers": [
+            "was repaired"
+          ],
+          "why": "主句说桥在五月修好了。connects 位于定语从句中。"
+        },
+        {
+          "id": "set_23b",
+          "prompt": "The files requested by the committee have been released to the public.",
+          "cue": "抄写主句的完整谓语，限三个词。",
+          "answers": [
+            "have been released"
+          ],
+          "why": "文件已经公开。requested by the committee 修饰 files。"
+        }
+      ]
+    },
+    {
+      "id": "set_24",
+      "dimension": "long_sentence",
+      "tag": "对比对象",
+      "rule": "whereas 或 while 可以连接两组相反数据。分清各自的主语与方向。",
+      "tasks": [
+        {
+          "id": "set_24a",
+          "prompt": "Whereas rail fares rose, the average cost of air travel fell by 8%.",
+          "cue": "从原文抄出价格下降的出行方式，限两个词。",
+          "answers": [
+            "air travel"
+          ],
+          "why": "铁路票价上涨，而航空出行的平均费用下降。"
+        },
+        {
+          "id": "set_24b",
+          "prompt": "The northern site lost visitors, while attendance at the southern site doubled.",
+          "cue": "从原文抄出客流上升的地点，限两个词，不带冠词。",
+          "answers": [
+            "southern site"
+          ],
+          "why": "南边的场地客流翻倍，北边的场地客流减少。"
+        }
+      ]
+    },
+    {
+      "id": "set_25",
+      "dimension": "paraphrase",
+      "tag": "原因和结果",
+      "rule": "A results in B 表示 A 导致 B。换到 B 作主语时用 B results from A，因果方向不变。",
+      "tasks": [
+        {
+          "id": "set_25a",
+          "prompt": "Poor drainage caused flooding. → Flooding resulted ___ poor drainage.",
+          "cue": "填介词，保持原意。",
+          "answers": [
+            "from"
+          ],
+          "why": "先说结果 flooding，后面跟原因 poor drainage。"
+        },
+        {
+          "id": "set_25b",
+          "prompt": "The delay was caused by fog. → Fog resulted ___ the delay.",
+          "cue": "填介词，保持原意。",
+          "answers": [
+            "in"
+          ],
+          "why": "先说原因 fog，后面跟结果 the delay。"
+        }
+      ]
+    },
+    {
+      "id": "set_26",
+      "dimension": "paraphrase",
+      "tag": "比较关系",
+      "rule": "比较对象对调时要翻转比较方向。不能把 more than 原样搬到另一边。",
+      "tasks": [
+        {
+          "id": "set_26a",
+          "prompt": "The bus takes longer than the train. → The train takes ___ time than the bus.",
+          "cue": "从 more 和 less 中选择。",
+          "answers": [
+            "less"
+          ],
+          "why": "公交更慢，换成火车作主语就要说耗时更少。"
+        },
+        {
+          "id": "set_26b",
+          "prompt": "Rent in May was below the April figure. → April’s rent was ___ than May’s.",
+          "cue": "用 high 或 low 的比较级。",
+          "answers": [
+            "higher"
+          ],
+          "why": "五月低于四月，因此四月高于五月。"
+        }
+      ]
+    },
+    {
+      "id": "set_27",
+      "dimension": "paraphrase",
+      "tag": "尽管与转折",
+      "rule": "although 从句转成 despite 结构时要改变后面的语法形式，意思保持不变。",
+      "tasks": [
+        {
+          "id": "set_27a",
+          "prompt": "Although it rained, the match went ahead. → Despite the ___, the match went ahead.",
+          "cue": "填 rainy 对应的名词。",
+          "answers": [
+            "rain"
+          ],
+          "why": "把 it rained 压缩成名词 rain。"
+        },
+        {
+          "id": "set_27b",
+          "prompt": "Although the route was longer, it was safer. → Despite ___ longer, the route was safer.",
+          "cue": "用 be 的适当形式。",
+          "answers": [
+            "being"
+          ],
+          "why": "两处逻辑主语都是路线，可以用 despite being。"
+        }
+      ]
+    },
+    {
+      "id": "set_28",
+      "dimension": "paraphrase",
+      "tag": "时间先后",
+      "rule": "改写 before 和 after 时，同时检查动作次序与句子主语。",
+      "tasks": [
+        {
+          "id": "set_28a",
+          "prompt": "The gates opened before the concert began. → The concert began ___ the gates opened.",
+          "cue": "从 before 和 after 中选。",
+          "answers": [
+            "after"
+          ],
+          "why": "先开门，再开演。改写从开演说起。"
+        },
+        {
+          "id": "set_28b",
+          "prompt": "Applications closed after interviews started. → Interviews started ___ applications closed.",
+          "cue": "从 before 和 after 中选。",
+          "answers": [
+            "before"
+          ],
+          "why": "先面试，后截止申请。两个动作不能颠倒。"
+        }
+      ]
+    },
+    {
+      "id": "set_29",
+      "dimension": "paraphrase",
+      "tag": "数量下限",
+      "rule": "at least 表示不小于，at most 表示不大于。两个边界都包含给出的数。",
+      "tasks": [
+        {
+          "id": "set_29a",
+          "prompt": "A pass requires at least 12 points. → A candidate needs no ___ than 12 points.",
+          "cue": "填 fewer 或 more。",
+          "answers": [
+            "fewer"
+          ],
+          "why": "12 分是下限。no fewer than 意为至少。"
+        },
+        {
+          "id": "set_29b",
+          "prompt": "Each team may enter at most three boats. → No ___ than three boats may be entered per team.",
+          "cue": "填 fewer 或 more。",
+          "answers": [
+            "more"
+          ],
+          "why": "每队最多三条船。三条仍符合要求。"
+        }
+      ]
+    },
+    {
+      "id": "set_30",
+      "dimension": "paraphrase",
+      "tag": "主动与被动",
+      "rule": "改成被动时把原宾语移到句首，保留原时态。by 后面是动作的执行者。",
+      "tasks": [
+        {
+          "id": "set_30a",
+          "prompt": "Inspectors checked the lifts. → The lifts ___ by inspectors.",
+          "cue": "用 be 动词和 check 的过去分词完成被动式。",
+          "answers": [
+            "were checked"
+          ],
+          "why": "原句为一般过去时。复数 lifts 搭配 were。"
+        },
+        {
+          "id": "set_30b",
+          "prompt": "The team has published the report. → The report ___ by the team.",
+          "cue": "用 publish 的被动式，保留时态。",
+          "answers": [
+            "has been published"
+          ],
+          "why": "现在完成时的被动式保留 has，再补上 been 和过去分词。"
+        }
+      ]
+    },
+    {
+      "id": "set_31",
+      "dimension": "paraphrase",
+      "tag": "谨慎表达",
+      "rule": "may 和 might 保留不确定性。把“有可能”改成“一定”会改变原意。",
+      "tasks": [
+        {
+          "id": "set_31a",
+          "prompt": "It is possible that demand will fall. → Demand ___ fall.",
+          "cue": "填 may 或 must，保留推测语气。",
+          "answers": [
+            "may"
+          ],
+          "why": "原句只说可能下降，must 会把推测说得过强。"
+        },
+        {
+          "id": "set_31b",
+          "prompt": "The treatment might help. → There is a ___ that the treatment will help.",
+          "cue": "填 possibility 或 certainty。",
+          "answers": [
+            "possibility"
+          ],
+          "why": "might 对应可能性，原文没有承诺治疗一定有效。"
+        }
+      ]
+    },
+    {
+      "id": "set_32",
+      "dimension": "paraphrase",
+      "tag": "词形换写",
+      "rule": "动词和副词的组合可以变成形容词和名词。检查词性和变化方向。",
+      "tasks": [
+        {
+          "id": "set_32a",
+          "prompt": "Exports grew rapidly. → There was rapid ___ in exports.",
+          "cue": "用 grow 的名词形式。",
+          "answers": [
+            "growth"
+          ],
+          "why": "grew 对应 growth，rapidly 对应 rapid。"
+        },
+        {
+          "id": "set_32b",
+          "prompt": "There was a gradual decline in sales. → Sales declined ___.",
+          "cue": "把 gradual 改为副词。",
+          "answers": [
+            "gradually"
+          ],
+          "why": "declined 需要副词说明下降速度。"
+        }
+      ]
+    },
+    {
+      "id": "set_33",
+      "dimension": "reading_logic",
+      "tag": "范围和对象",
+      "rule": "找题干与材料指向的群体。提到一部分人，不能自动扩展到整体。",
+      "tasks": [
+        {
+          "id": "set_33a",
+          "prompt": "Only visitors under 16 receive free admission on Mondays.",
+          "cue": "All visitors can enter free of charge on Mondays.",
+          "answers": [
+            "False"
+          ],
+          "why": "only 把免费对象限制在 16 岁以下，和所有人免费直接矛盾。"
+        },
+        {
+          "id": "set_33b",
+          "prompt": "All full-time staff can use the gym free of charge.",
+          "cue": "Part-time staff must pay to use the gym.",
+          "answers": [
+            "Not Given"
+          ],
+          "why": "材料只给出全职员工的规定，未说明兼职员工是否付费。"
+        }
+      ]
+    },
+    {
+      "id": "set_34",
+      "dimension": "reading_logic",
+      "tag": "比较基准",
+      "rule": "比较题需要两个对象和共同的指标。单独一个数据不足以推断排序。",
+      "tasks": [
+        {
+          "id": "set_34a",
+          "prompt": "In June, 420 people visited the museum. No attendance figures were released for May.",
+          "cue": "The museum received more visitors in June than in May.",
+          "answers": [
+            "Not Given"
+          ],
+          "why": "没有五月数据，不能比较。没有公布不等于五月人数更少。"
+        },
+        {
+          "id": "set_34b",
+          "prompt": "The east branch sold 240 tickets in July. The west branch sold 190 in the same month.",
+          "cue": "The west branch sold fewer tickets than the east branch in July.",
+          "answers": [
+            "True"
+          ],
+          "why": "比较的是同月的售票量，190 小于 240，方向一致。"
+        }
+      ]
+    },
+    {
+      "id": "set_35",
+      "dimension": "reading_logic",
+      "tag": "因果证据",
+      "rule": "同时发生只说明时间重合。要判断研究是否提供了因果证据，需看研究者实际说了什么。",
+      "tasks": [
+        {
+          "id": "set_35a",
+          "prompt": "Attendance rose after the café opened. The report said the reason for the rise remained unknown.",
+          "cue": "The report identified the café as the cause of the increase.",
+          "answers": [
+            "False"
+          ],
+          "why": "报告说原因仍然未知，与题干说的已经找到原因相矛盾。"
+        },
+        {
+          "id": "set_35b",
+          "prompt": "After bike lanes opened, more residents cycled to work.",
+          "cue": "Cheaper bicycles were responsible for the increase in cycling.",
+          "answers": [
+            "Not Given"
+          ],
+          "why": "材料未讨论自行车价格，无法证实或否定这一原因。"
+        }
+      ]
+    },
+    {
+      "id": "set_36",
+      "dimension": "reading_logic",
+      "tag": "时间边界",
+      "rule": "把时间短语换成日历上的起止点。别把公布计划的时间当成实际执行时间。",
+      "tasks": [
+        {
+          "id": "set_36a",
+          "prompt": "The ban was announced in 2018 and came into force two years later.",
+          "cue": "The ban took effect in 2020.",
+          "answers": [
+            "True"
+          ],
+          "why": "came into force 与 took effect 同义。2018 年之后两年是 2020 年。"
+        },
+        {
+          "id": "set_36b",
+          "prompt": "The lab was due to open in March, but its first day of operation was 2 May.",
+          "cue": "The lab began operating in March.",
+          "answers": [
+            "False"
+          ],
+          "why": "三月是原计划，五月二日才正式运行。"
+        }
+      ]
+    },
+    {
+      "id": "set_37",
+      "dimension": "reading_logic",
+      "tag": "可能与确定",
+      "rule": "注意题干问的是事实还是作者的态度。用原文中表达不确定或明确否定的词判断。",
+      "tasks": [
+        {
+          "id": "set_37a",
+          "prompt": "The researchers said that recovery was possible but far from certain.",
+          "cue": "The researchers were certain that recovery would take place.",
+          "answers": [
+            "False"
+          ],
+          "why": "far from certain 明确说明研究者并不确定。"
+        },
+        {
+          "id": "set_37b",
+          "prompt": "The committee described the estimate as provisional and said it could change.",
+          "cue": "The committee regarded the figure as subject to revision.",
+          "answers": [
+            "True"
+          ],
+          "why": "provisional 表示暂定，could change 对应可能修订。"
+        }
+      ]
+    },
+    {
+      "id": "set_38",
+      "dimension": "reading_logic",
+      "tag": "数量限定",
+      "rule": "先把 more than、at least 和 exactly 换成不等式或等式，再判断是否能推出精确数字。",
+      "tasks": [
+        {
+          "id": "set_38a",
+          "prompt": "At least 50 residents attended the meeting.",
+          "cue": "Exactly 50 residents attended the meeting.",
+          "answers": [
+            "Not Given"
+          ],
+          "why": "至少 50 包含 50 以及更大的数。无法推出恰好 50。"
+        },
+        {
+          "id": "set_38b",
+          "prompt": "Fewer than 20 applications were rejected.",
+          "cue": "The number of rejected applications was below 20.",
+          "answers": [
+            "True"
+          ],
+          "why": "fewer than 和 below 在此都表示严格小于 20。"
+        }
+      ]
+    },
+    {
+      "id": "set_39",
+      "dimension": "reading_logic",
+      "tag": "相对与绝对",
+      "rule": "百分比和人数不同。总量变动时，要用总量乘比例后再比较。",
+      "tasks": [
+        {
+          "id": "set_39a",
+          "prompt": "In May, 20% of 100 riders wore helmets. In June, 15% of 200 riders wore them.",
+          "cue": "More riders wore helmets in June than in May.",
+          "answers": [
+            "True"
+          ],
+          "why": "五月是 20 人，六月是 30 人。比例下降，实际人数却上升。"
+        },
+        {
+          "id": "set_39b",
+          "prompt": "In 2021, 60% of 100 staff worked remotely. In 2022, 50% of 120 staff did so.",
+          "cue": "The number of remote workers fell in 2022.",
+          "answers": [
+            "False"
+          ],
+          "why": "两年都是 60 人。下降的是比例，人数没有下降。"
+        }
+      ]
+    },
+    {
+      "id": "set_40",
+      "dimension": "reading_logic",
+      "tag": "必要和充分",
+      "rule": "must 规定必要条件，未必保证结果。留意名额限制以及是否明确承诺。",
+      "tasks": [
+        {
+          "id": "set_40a",
+          "prompt": "All applicants must submit a portfolio. Places are awarded to only half of those who do so.",
+          "cue": "Everyone who submits a portfolio is offered a place.",
+          "answers": [
+            "False"
+          ],
+          "why": "只有提交者的一半能入选。提交作品集不保证获得名额。"
+        },
+        {
+          "id": "set_40b",
+          "prompt": "Students must register online before attending the workshop.",
+          "cue": "There is a fee for registering online.",
+          "answers": [
+            "Not Given"
+          ],
+          "why": "材料只要求在线报名，是否收费没有说明。"
+        }
+      ]
+    }
+  ]
+}

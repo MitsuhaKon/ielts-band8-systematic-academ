@@ -73,23 +73,13 @@
     return gid;
   }
 
-  const savedAuthToken = safeStorageGet(STORAGE_KEYS.AUTH_TOKEN) || '';
-  let savedAuthUser = null;
-  try {
-    const rawUser = safeStorageGet(STORAGE_KEYS.AUTH_USER);
-    if (rawUser) savedAuthUser = JSON.parse(rawUser);
-  } catch (_) {
-    savedAuthUser = null;
-  }
   const browserGuestId = getOrCreateGuestId();
 
   function buildAuthHeaders(baseHeaders) {
     const headers = Object.assign({}, baseHeaders || {});
     headers['X-IELTS-Guest-Id'] = browserGuestId;
-    const tok = (window.App && window.App.state && window.App.state.authToken) || savedAuthToken || '';
-    if (tok) {
-      headers['X-IELTS-Token'] = tok;
-    }
+    const user = window.App?.state?.currentUser;
+    headers['X-IELTS-Profile'] = user ? 'u:' + encodeURIComponent(user.userKey) : 'guest';
     return headers;
   }
 
@@ -513,7 +503,7 @@
     // Stop any existing speech before initializing sequence
     stopSpeaking();
 
-    const speakerMap = {};
+    const speakerMap = Object.create(null);
     let speakerCounter = 0;
     const pitchVariations = [1.0, 0.92, 1.08, 0.96, 1.04];
 
@@ -529,6 +519,7 @@
       };
     }
 
+    if (Array.isArray(opts.speakerOrder)) opts.speakerOrder.forEach(getSpeakerProfile);
     const state = {
       playing: false,
       paused: false,
@@ -893,12 +884,42 @@
     if (errEl) errEl.textContent = String(mistakeCount);
   }
 
+  let syncSequence = 0;
+  let practiceQueue = Promise.resolve();
+  const sameQuestion = (row, skill, unit, id) => row.skill === skill &&
+    row.unitId === String(unit) && row.id === String(id);
+
+  function hasAttempt(skill, unitId, questionId) {
+    return (App.state.userState?.learning?.attempts || []).some(row => sameQuestion(row, skill, unitId, questionId));
+  }
+
+  function recordPractice(entry) {
+    const id = window.crypto?.randomUUID?.() || (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+    const owner = App.state.profileVersion;
+    const payload = { ...entry, id };
+    practiceQueue = practiceQueue.then(async () => {
+      if (App.state.profileVersion !== owner) return null;
+      const res = await apiPost('/api/user/practice', payload);
+      if (App.state.profileVersion !== owner) return null;
+      if (App.state.userState) App.state.userState.learning = res.learning;
+      return res.learning;
+    }).catch(err => {
+      toast('本次记录未同步：' + err.message, 'warning');
+      return null;
+    });
+    return practiceQueue;
+  }
+
   async function refreshOverview() {
+    const seq = ++syncSequence;
+    const owner = App.state.profileVersion;
+    await practiceQueue;
     try {
       const [ovRes, stateRes] = await Promise.all([
         apiGet('/api/overview'),
-        apiGet('/api/user/state').catch(function () { return null; })
+        apiGet('/api/user/state?view=app')
       ]);
+      if (seq !== syncSequence || owner !== App.state.profileVersion) return App.state.overview;
       if (ovRes) App.state.overview = ovRes;
       if (stateRes) {
         App.state.userState = extractUserState(stateRes);
@@ -915,7 +936,9 @@
 
   async function saveProgress(action, payload) {
     const body = Object.assign({ action: action }, payload || {});
-    const res = await apiPost('/api/user/progress', body);
+    const owner = App.state.profileVersion;
+    const res = await apiPost('/api/user/progress?view=app', body);
+    if (owner !== App.state.profileVersion) return res;
     const extracted = extractUserState(res);
     if (extracted && (res.userState || res.state || extracted.completedLessons || extracted.dailyTasks)) {
       App.state.userState = extracted;
@@ -1464,6 +1487,10 @@
     switch (viewId) {
       case 'dashboard':
         return { navId: 'dashboard', renderName: 'renderDashboard', params: p };
+      case 'checkpoints':
+        return { navId: 'checkpoints', renderName: 'renderCheckpoints', params: p };
+      case 'practice':
+        return { navId: 'practice', renderName: 'renderPractice', params: p };
       case 'diagnostic':
       case 'placement':
         return { navId: 'diagnostic', renderName: 'renderDiagnostic', params: p };
@@ -1545,8 +1572,9 @@
         '<div class="empty-state">' +
           '<h3>模块正在就绪 (' + escapeHtml(resolved.navId) + ')</h3>' +
           '<p class="mt-xs">视图渲染组件 <code>Views.' + escapeHtml(resolved.renderName) + '</code> 尚未加载，请刷新页面重试。</p>' +
-          '<button type="button" class="btn btn-primary mt-md" onclick="window.location.reload()">刷新重试</button>' +
+          '<button type="button" class="btn btn-primary mt-md" id="reload-missing-view">刷新重试</button>' +
         '</div>';
+      document.getElementById('reload-missing-view').onclick = () => window.location.reload();
       return;
     }
 
@@ -1732,26 +1760,29 @@
   }
 
   async function syncAuthSessionOnBoot() {
-    if (!App.state.authToken) {
-      App.state.currentUser = null;
-      updateAuthHeaderBadge();
-      return;
-    }
     try {
-      const me = await apiGet('/api/auth/me');
-      if (me && me.authenticated && me.user) {
-        App.state.currentUser = me.user;
-        safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(me.user));
-      } else {
-        App.state.authToken = '';
-        App.state.currentUser = null;
+      const legacy = safeStorageGet(STORAGE_KEYS.AUTH_TOKEN);
+      if (legacy) {
+        const migration = await fetch('/api/auth/me', {
+          headers: { 'X-IELTS-Token': legacy, 'X-IELTS-Migrate': '1' }
+        });
+        if (!migration.ok) throw new Error('请刷新后重试。');
         safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
-        safeStorageRemove(STORAGE_KEYS.AUTH_USER);
       }
+      safeStorageRemove(STORAGE_KEYS.AUTH_USER);
+      const me = await apiGet('/api/auth/me');
+      App.state.currentUser = me.authenticated ? me.user : null;
     } catch (_) {
-      /* keep local session if temporarily offline */
+      toast('暂时无法确认学习档案，请检查网络后刷新。', 'warning');
     }
     updateAuthHeaderBadge();
+  }
+
+  async function finishPendingWork() {
+    await practiceQueue;
+    if (App.beforeProfileChange && !await App.beforeProfileChange()) {
+      throw new Error('请先保存当前练习后再切换。');
+    }
   }
 
   function openAuthModal() {
@@ -1765,26 +1796,26 @@
           '<div class="flex-between flex-wrap gap-sm">' +
             '<div>' +
               '<div class="callout-title">当前已登录专属空间：' + escapeHtml(cur.displayName) + '</div>' +
-              '<p class="text-xs text-secondary">您的背词记忆曲线（' + mastered + ' 词）、完课记录（' + doneLessons + ' 课）、生词错词本与作文草稿均已独立加密隔离保存。在手机、Mac mini 或其他电脑输入相同昵称和口令即可实时同步。</p>' +
+              '<p class="text-xs text-secondary">您的背词记忆曲线（' + mastered + ' 词）、完课记录（' + doneLessons + ' 课）、生词错词本与作文草稿会按账号分开保存。在手机、Mac mini 或其他电脑输入相同昵称和口令即可实时同步。</p>' +
             '</div>' +
             '<button type="button" id="auth-logout-btn" class="btn btn-rose btn-sm">退出当前账号</button>' +
           '</div>' +
         '</div>'
       : '<div class="callout mb-md">' +
           '<div class="callout-title">一人一档 · 多用户进度隔离与多端同步</div>' +
-          '<p class="text-sm text-secondary">多人共用本平台时，输入您的<strong>学习昵称 + 4位以上简易口令</strong>即可进入独立空间，互不干扰。<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案，并继承当前浏览器的临时进度。<br/>• <strong>跨端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可接续学习。</p>' +
+          '<p class="text-sm text-secondary">多人共用本平台时，输入您的<strong>学习昵称和口令（新账号至少 8 位）</strong>即可进入独立空间，互不干扰。<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案，并继承当前浏览器的临时进度。<br/>• <strong>跨端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可接续学习。</p>' +
         '</div>';
 
     const formHtml =
       currentCardHtml +
-      '<form id="auth-login-form" autocomplete="off">' +
+      '<form id="auth-login-form">' +
         '<div class="mb-sm">' +
           '<label class="font-bold text-sm" for="auth-nickname-input">' + (cur ? '切换其他学习昵称' : '学习昵称') + '</label>' +
-          '<input id="auth-nickname-input" type="text" class="input mt-xs" maxlength="24" placeholder="例如：小明 / Leon / 王姐（支持中英文与数字）" required />' +
+          '<input id="auth-nickname-input" autocomplete="username" type="text" class="input mt-xs" maxlength="24" placeholder="例如：小明 / Leon / 王姐（支持中英文与数字）" required />' +
         '</div>' +
         '<div class="mb-md">' +
-          '<label class="font-bold text-sm" for="auth-passcode-input">简易专属口令（4～32 位）</label>' +
-          '<input id="auth-passcode-input" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入至少 4 位口令（防止他人误入您的进度）" required />' +
+          '<label class="font-bold text-sm" for="auth-passcode-input">口令（新账号 8～32 位，老账号可沿用原口令）</label>' +
+          '<input id="auth-passcode-input" autocomplete="current-password" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入专属口令" required />' +
         '</div>' +
         '<div id="auth-error-msg" class="callout callout-rose mb-md hidden" style="padding:10px 14px;font-size:13.5px;"></div>' +
         '<div class="flex gap-sm" style="justify-content:flex-end;">' +
@@ -1803,11 +1834,15 @@
       logoutBtn.onclick = async function () {
         logoutBtn.disabled = true;
         try {
+          await finishPendingWork();
           await apiPost('/api/auth/logout', {});
-        } catch (_) {
-          /* ignore */
+        } catch (e) {
+          logoutBtn.disabled = false;
+          toast(e.message || '退出失败，请稍后重试。', 'error');
+          return;
         }
-        App.state.authToken = '';
+        App.state.profileVersion++;
+        App.state.userState = App.state.overview = null;
         App.state.currentUser = null;
         safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
         safeStorageRemove(STORAGE_KEYS.AUTH_USER);
@@ -1835,7 +1870,7 @@
         const passcode = passInput ? passInput.value.trim() : '';
         if (!nickname || passcode.length < 4) {
           if (errBox) {
-            errBox.textContent = '请输入昵称，并设置至少 4 位口令。';
+            errBox.textContent = '请检查昵称和口令，新账号至少需要 8 位口令。';
             errBox.classList.remove('hidden');
           }
           return;
@@ -1845,11 +1880,16 @@
           submitBtn.textContent = '正在验证并加载档案...';
         }
         try {
-          const res = await apiPost('/api/auth/login', { nickname: nickname, passcode: passcode });
-          App.state.authToken = res.token || '';
-          App.state.currentUser = res.user || { displayName: nickname };
-          safeStorageSet(STORAGE_KEYS.AUTH_TOKEN, App.state.authToken);
-          safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(App.state.currentUser));
+          await finishPendingWork();
+          const res = await apiPost('/api/auth/login', { nickname, passcode, sessionMode: 'browser' });
+          const me = await apiGet('/api/auth/me');
+          if (!me.authenticated || me.user.userKey !== res.user.userKey) {
+            throw new Error('未能保存会话，请确认浏览器允许本站使用 Cookie。');
+          }
+          App.state.userState = App.state.overview = null;
+          App.state.profileVersion++;
+          App.state.currentUser = me.user;
+          passInput.value = '';
           updateAuthHeaderBadge();
           closeModal();
           await refreshOverview();
@@ -1881,8 +1921,8 @@
     state: {
       overview: null,
       userState: null,
-      authToken: savedAuthToken,
-      currentUser: savedAuthUser,
+      profileVersion: 0,
+      currentUser: null,
       guestId: browserGuestId,
       accent: savedAccent,
       theme: savedTheme,
@@ -1900,6 +1940,9 @@
     lookupWord: lookupWord,
     closeWordPopover: closeWordPopover,
     toggleNotebookWord: toggleNotebookWord,
+    beforeProfileChange: null,
+    recordPractice,
+    hasAttempt,
     saveProgress: saveProgress,
     refreshOverview: refreshOverview,
     openAuthModal: openAuthModal,
@@ -1918,8 +1961,8 @@
     initShellBindings();
     updateAuthHeaderBadge();
     await syncAuthSessionOnBoot();
-    await refreshOverview();
     const initial = parseHash(window.location.hash);
+    if (!['dashboard','practice'].includes(initial.viewId)) await refreshOverview();
     await navigate(initial.viewId, initial.params, true);
   });
 })();

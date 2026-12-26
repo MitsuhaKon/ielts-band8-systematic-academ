@@ -25,11 +25,11 @@
   };
 
   const TIER_META = {
-    A2_HighSchool: { code: 'A2', label: 'A2 · 高中核心唤醒级', bandHint: '对应 4.0–5.0 地基' },
-    B1_CET4: { code: 'B1', label: 'B1 · 四级语法桥梁级', bandHint: '对应 5.0–5.5 进阶' },
-    B2_IELTS6: { code: 'B2', label: 'B2 · 雅思 6.0–6.5 破冰级', bandHint: '对应主流合格线' },
-    C1_IELTS7: { code: 'C1', label: 'C1 · 雅思 7.0–7.5 高分级', bandHint: '对应名校学术线' },
-    C2_IELTS8: { code: 'C2', label: 'C2 · 雅思 8.0+ 大师登顶级', bandHint: '对应高阶同义替换与长难句' }
+    A2_HighSchool: { code: '第 1 组', label: '基础表达', bandHint: '日常语境' },
+    B1_CET4: { code: '第 2 组', label: '句法与搭配', bandHint: '连接分句' },
+    B2_IELTS6: { code: '第 3 组', label: '基础学术表达', bandHint: '理解改写' },
+    C1_IELTS7: { code: '第 4 组', label: '学术论证', bandHint: '抓住限定条件' },
+    C2_IELTS8: { code: '第 5 组', label: '复杂推理', bandHint: '区分证据和推断' }
   };
 
   const DEFAULT_DAILY_TASKS = [
@@ -183,18 +183,6 @@
     const vocabStats = ov.vocabStats || ovStats || summary || {};
 
     const roadmap = (curriculumRes && (curriculumRes.roadmap || curriculumRes)) || ov.roadmap || {};
-    const blueprint =
-      ov.scoreBlueprint ||
-      roadmap.scoreBlueprint || {
-        overall: 8.0,
-        listening: 8.5,
-        reading: 8.5,
-        writing: 7.5,
-        speaking: 7.5,
-        rationale:
-          '雅思总分采取 0.25 进位制：四科均分达 7.75 即官方进位为 8.0！中国成年考生最稳健路径是：客观输入项听力与阅读锤炼至 8.5–9.0，主观输出项写作与口语稳扎稳打冲 7.0–7.5。'
-      };
-
     // Extract KPI numbers defensively
     const masteredVocab =
       Number(
@@ -282,26 +270,8 @@
       ? us.mistakeWords.length
       : Number(ovStats.mistakeCount ?? ov.mistakesCount ?? summary.mistakesCount ?? 0);
 
-    const diagResult = us.diagnosticResult || us.diagnostic || null;
-    const lastLesson = us.lastLesson || ov.lastLesson || null;
     let dailyTasks = resolveDailyTasks(ov, us);
     const repositories = Array.isArray(sourcesData.repositories) ? sourcesData.repositories : [];
-
-    // Recommended starting stage
-    const recommendedStageId =
-      lastLesson && lastLesson.stageId !== undefined
-        ? lastLesson.stageId
-        : diagResult && diagResult.recommendedStage !== undefined
-        ? diagResult.recommendedStage
-        : 0;
-
-    const continueBtnText = lastLesson && lastLesson.title
-      ? '继续学习：' + lastLesson.title.slice(0, 18) + (lastLesson.title.length > 18 ? '...' : '')
-      : '开始 Stage ' + recommendedStageId + ' 系统课程';
-
-    const diagBtnText = diagResult
-      ? ('入学定级报告（预估 ' + (diagResult.estimatedBand || '6.0') + ' 分）')
-      : '30 题入学摸底定级';
 
     function renderChecklistItemsHtml() {
       if (!dailyTasks.length) {
@@ -323,68 +293,8 @@
     const doneTasksCount = dailyTasks.filter(function (t) { return t.done; }).length;
 
     container.innerHTML =
-      /* 1. Editorial Hero + Integrated Band 8.0 Score Blueprint Matrix */
-      '<section class="editorial-hero">' +
-        '<div class="editorial-hero-left">' +
-          '<div>' +
-            '<div class="editorial-eyebrow">' +
-              '<span class="editorial-eyebrow-dot" aria-hidden="true"></span>' +
-              '<span>高中英语起点 · 六阶系统重塑体系</span>' +
-            '</div>' +
-            '<h1 class="editorial-title">从零唤醒英语地基，循序进阶雅思 8.0</h1>' +
-            '<p class="editorial-desc">' +
-              '摒弃晦涩语法黑话与万能套话模板。以「直白讲透底层逻辑 → 剑桥学术语料输入 → 四科机考闭环实训」为主线，整合 13 本开源分级词库（' +
-              formatNumber(totalUniqueWords) + ' 独立词条 / ' + formatNumber(totalEntriesAcrossBooks) + ' 精校词项），稳步建立学术英语能力。' +
-            '</p>' +
-          '</div>' +
-          '<div>' +
-            '<div class="editorial-actions no-lookup">' +
-              '<button type="button" id="hero-continue-btn" class="btn btn-primary btn-lg">' + esc(continueBtnText) + '</button>' +
-              '<button type="button" id="hero-diag-btn" class="btn btn-secondary btn-lg">' + esc(diagBtnText) + '</button>' +
-              '<button type="button" id="hero-fsrs-btn" class="btn btn-secondary btn-lg">今日 FSRS 单词记忆</button>' +
-            '</div>' +
-            '<div class="editorial-lookup-strip no-lookup">' +
-              '<span>全站任意英文<strong>双击即查</strong>，点击体验：</span>' +
-              '<button type="button" id="demo-lookup-btn" class="lookup-demo-word">pivotal</button>' +
-              '<button type="button" class="lookup-demo-word" data-demo-word="ameliorate">ameliorate</button>' +
-              '<button type="button" class="lookup-demo-word" data-demo-word="ubiquitous">ubiquitous</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="editorial-score-panel">' +
-          '<div class="score-panel-top">' +
-            '<div class="score-panel-overall">' +
-              '<span class="score-panel-big">' + Number(blueprint.overall || 8.0).toFixed(1) + '</span>' +
-              '<span class="score-panel-label">目标总分 Target Band</span>' +
-            '</div>' +
-            '<span class="badge badge-outline">均分 7.75 进位 8.0</span>' +
-          '</div>' +
-          '<div class="score-matrix-2x2 no-lookup">' +
-            '<button type="button" class="score-matrix-item" data-nav="listening" title="前往听力精听舱">' +
-              '<span class="score-matrix-skill">听力 Listening</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.listening || 8.5).toFixed(1) + '</span>' +
-            '</button>' +
-            '<button type="button" class="score-matrix-item" data-nav="reading" title="前往阅读机考舱">' +
-              '<span class="score-matrix-skill">阅读 Reading</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.reading || 8.5).toFixed(1) + '</span>' +
-            '</button>' +
-            '<button type="button" class="score-matrix-item" data-nav="writing" title="前往写作工坊">' +
-              '<span class="score-matrix-skill">写作 Writing</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.writing || 7.5).toFixed(1) + '</span>' +
-            '</button>' +
-            '<button type="button" class="score-matrix-item" data-nav="speaking" title="前往口语模考舱">' +
-              '<span class="score-matrix-skill">口语 Speaking</span>' +
-              '<span class="score-matrix-val">' + Number(blueprint.speaking || 7.5).toFixed(1) + '</span>' +
-            '</button>' +
-          '</div>' +
-          '<div class="score-panel-note">' +
-            '成年学习者高容错配分策略：客观输入项（听/读）冲刺 8.5 奠定基本盘，主观输出项（写/说）稳扎 7.0–7.5 即可总分进位 8.0。' +
-          '</div>' +
-        '</div>' +
-      '</section>' +
-
-      /* 2. 4 Clean Metric Tiles (Zero Rainbow Left Stripes) */
+      '<div class="no-lookup" id="learn-desk"></div>' +
+      '<details class="learn-fold"><summary>词库与课程统计</summary>' +
       '<section class="grid-4 mb-lg">' +
         '<div class="stat-card">' +
           '<div class="stat-label"><span>词汇掌握进度</span><span class="badge badge-outline">13 本词库</span></div>' +
@@ -423,12 +333,13 @@
         '</div>' +
       '</section>' +
 
-      /* 3. Two-Column Section: Today's Checklist + Direct Skill Studios */
+      '</details>' +
+      '<details class="learn-fold"><summary>自选任务与专项入口</summary>' +
       '<section class="grid-2 mb-lg">' +
         /* Today's Actionable Checklist */
         '<div class="card">' +
           '<div class="card-header">' +
-            '<h2 class="card-title">今日学习清单</h2>' +
+            '<h2 class="card-title">自选学习清单</h2>' +
             '<span id="daily-task-counter" class="badge badge-emerald">已完成 ' + doneTasksCount + ' / ' + dailyTasks.length + '</span>' +
           '</div>' +
           '<div class="card-body">' +
@@ -446,7 +357,7 @@
         '<div class="card">' +
           '<div class="card-header">' +
             '<h2 class="card-title">核心专项与模考训练舱</h2>' +
-            '<span class="badge badge-outline">全真机考交互</span>' +
+            '<span class="badge badge-outline">专项模拟</span>' +
           '</div>' +
           '<div class="card-body">' +
             '<div class="skill-quick-grid no-lookup">' +
@@ -455,15 +366,15 @@
                 '<span class="skill-quick-desc">一键剥离主谓宾主干与多重嵌套从句，打通阅读速度与高分句法。</span>' +
               '</button>' +
               '<button type="button" class="skill-quick-tile" data-nav="reading">' +
-                '<div class="skill-quick-head"><span>阅读真题机考舱</span><span class="text-muted text-xs">双栏同屏</span></div>' +
-                '<span class="skill-quick-desc">1:1 还原机考分屏高亮、倒计时判分、原文证据定位与同义替换复盘。</span>' +
+                '<div class="skill-quick-head"><span>阅读模拟练习</span><span class="text-muted text-xs">双栏同屏</span></div>' +
+                '<span class="skill-quick-desc">分屏阅读、原文证据定位与同义替换复盘。</span>' +
               '</button>' +
               '<button type="button" class="skill-quick-tile" data-nav="listening">' +
                 '<div class="skill-quick-head"><span>听力精听模考舱</span><span class="text-muted text-xs">Part 1–4</span></div>' +
                 '<span class="skill-quick-desc">多角色英美澳音色变速播报、王陆干扰项陷阱提示与盲听逐句跟读。</span>' +
               '</button>' +
               '<button type="button" class="skill-quick-tile" data-nav="writing-speaking">' +
-                '<div class="skill-quick-head"><span>写作批改与口语舱</span><span class="text-muted text-xs">四维评分</span></div>' +
+                '<div class="skill-quick-head"><span>写作批改与口语舱</span><span class="text-muted text-xs">对照练习</span></div>' +
                 '<span class="skill-quick-desc">图表/议论文四维诊断与中式表达升格；8 大成年人串题母题与录音自检。</span>' +
               '</button>' +
             '</div>' +
@@ -477,12 +388,12 @@
         '</div>' +
       '</section>' +
 
-      /* 4. Stage 0 -> Stage 5 Mastery Roadmap Cards */
+      '</details>' +
       '<section class="card mb-lg">' +
         '<div class="card-header">' +
           '<div>' +
-            '<h2 class="card-title">六阶通关路线图 (Stage 0 → Stage 5)</h2>' +
-            '<p class="text-xs text-muted mt-xs">从 48 国际音标连读与高中 3500 词唤醒起步，逐阶攻克长难句、剑桥同义替换、学术名物化写作与考前冲刺</p>' +
+            '<h2 class="card-title">六阶课程路线</h2>' +
+            '<p class="text-xs text-muted mt-xs">选择起点，完成课后表达任务。阶段目标只用于规划，不代表当前考试成绩。</p>' +
           '</div>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-nav="curriculum">进入课程目录</button>' +
         '</div>' +
@@ -490,7 +401,7 @@
           '<div class="grid-3">' +
             stages.map(function (st) {
               const sid = st.stageId;
-              const seqCode = 'STAGE 0' + sid;
+              const seqCode = 'STAGE ' + sid;
               const stLessons = Array.isArray(st.lessons)
                 ? st.lessons
                 : Array.isArray(st.modules)
@@ -594,45 +505,7 @@
         '</div>' +
       '</section>';
 
-    /* Bind Dashboard Events */
-    const continueBtn = document.getElementById('hero-continue-btn');
-    if (continueBtn) {
-      continueBtn.addEventListener('click', function () {
-        if (lastLesson && lastLesson.lessonId) {
-          App.navigate('curriculum', { stageId: lastLesson.stageId ?? 0, lessonId: lastLesson.lessonId });
-        } else {
-          App.navigate('curriculum', { stageId: recommendedStageId });
-        }
-      });
-    }
-
-    const diagBtn = document.getElementById('hero-diag-btn');
-    if (diagBtn) {
-      diagBtn.addEventListener('click', function () {
-        App.navigate('diagnostic');
-      });
-    }
-
-    const fsrsBtn = document.getElementById('hero-fsrs-btn');
-    if (fsrsBtn) {
-      fsrsBtn.addEventListener('click', function () {
-        App.navigate('vocab', { tab: 'fsrs' });
-      });
-    }
-
-    const demoLookupBtn = document.getElementById('demo-lookup-btn');
-    if (demoLookupBtn) {
-      demoLookupBtn.addEventListener('click', function () {
-        App.lookupWord('pivotal', demoLookupBtn);
-      });
-    }
-
-    container.querySelectorAll('[data-demo-word]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const w = btn.getAttribute('data-demo-word');
-        if (w) App.lookupWord(w, btn);
-      });
-    });
+    window.LearningDesk.mountDesk(container.querySelector('#learn-desk'), stages);
 
     container.querySelectorAll('[data-nav]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -785,736 +658,573 @@
     return 'B1_CET4';
   }
 
-  function evaluateBandMapping(score, total, bandMapping, tierStats) {
-    const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-    const mappings = Array.isArray(bandMapping) ? bandMapping : [];
-
-    for (let i = 0; i < mappings.length; i++) {
-      const m = mappings[i] || {};
-      let minS = m.minScore ?? m.min;
-      let maxS = m.maxScore ?? m.max;
-
-      if (minS === undefined && Array.isArray(m.scoreRange) && m.scoreRange.length >= 2) {
-        minS = Number(m.scoreRange[0]);
-        maxS = Number(m.scoreRange[1]);
-      } else if (minS === undefined && typeof m.scoreRange === 'string') {
-        const parts = m.scoreRange.match(/(\d+)\s*[-~–to]+\s*(\d+)/i);
-        if (parts) {
-          minS = Number(parts[1]);
-          maxS = Number(parts[2]);
-        }
+  // Drafts and historical results use the original option indices. Only the
+  // order on screen changes. The round is derived from the preceding report
+  // so the same in-progress paper reopens with the same labels.
+  function displayOrders(questions, round) {
+    let seed = (Math.imul(round, 2654435761) + 137) >>> 0;
+    function shuffle(values) {
+      for (let i = values.length - 1; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = Math.floor(seed / 4294967296 * (i + 1));
+        [values[i], values[j]] = [values[j], values[i]];
       }
-
-      if (typeof minS === 'number' && typeof maxS === 'number') {
-        if (score >= minS && score <= maxS) {
-          return formatMappingResult(m, score, total, pct, tierStats);
-        }
-      } else if (typeof m.minPercent === 'number' && typeof m.maxPercent === 'number') {
-        if (pct >= m.minPercent && pct <= m.maxPercent) {
-          return formatMappingResult(m, score, total, pct, tierStats);
-        }
+      return values;
+    }
+    const positions = shuffle(questions.map((_, i) => i % 4));
+    return questions.map((q, i) => {
+      const order = q.options.map((_, k) => k);
+      if (!round) return order; // Past papers predate the display shuffle.
+      shuffle(order);
+      if (order.length === 4) {
+        const at = order.indexOf(q.correctIndex);
+        const target = positions[i];
+        [order[at], order[target]] = [order[target], order[at]];
       }
-    }
-
-    // Fallback percentage-based academic placement
-    let fallback = null;
-    if (pct < 38) {
-      fallback = {
-        estimatedBand: '4.0 – 4.5',
-        recommendedStage: 0,
-        recommendedPlan: 'plan_12m_solid',
-        prescription:
-          '您的英语地基处于沉睡状态（高中词汇与基础句型存在较多断层）。好消息是这完全符合多年未碰英语的正常规律！请直接从 Stage 0（唤醒与地基重塑期）起步，花4周把48个国际音标连读、五大句型骨架和《高中核心唤醒词库》吃透，切勿盲目刷剑桥真题。'
-      };
-    } else if (pct < 58) {
-      fallback = {
-        estimatedBand: '5.0 – 5.5',
-        recommendedStage: 1,
-        recommendedPlan: 'plan_9m_steady',
-        prescription:
-          '您保留了不错的高中基础词感，但在长难句嵌套从句拆解与四六级学术词伙上开始出现瓶颈。建议快速浏览 Stage 0 连读规则后，重点从 Stage 1（桥梁进阶期）切入，每天在「长难句手术室」精拆3句真题长难句并同步推进四六级核心词书。'
-      };
-    } else if (pct < 76) {
-      fallback = {
-        estimatedBand: '6.0 – 6.5',
-        recommendedStage: 2,
-        recommendedPlan: 'plan_9m_steady',
-        prescription:
-          '您已具备扎实的词汇与语法底子（相当于大学四六级良好水平），但在 C1/C2 学术同义替换识别和严谨逻辑判断上仍有失分。建议从 Stage 2（雅思破冰与规则精通期）起步，掌握平行阅读法、零脑补 T/F/NG 法则与大小作文 PEEL 标准骨架，稳冲 7.0+。'
-      };
-    } else {
-      fallback = {
-        estimatedBand: '7.0+',
-        recommendedStage: 3,
-        recommendedPlan: 'plan_6m_intensive',
-        prescription:
-          '太棒了！您的英语底子非常优秀，A2–B2 基础题几乎零失误。您冲击总分 8.0 的核心胜负手在于：C1/C2 高阶同义替换敏感度、阅读极难 NG 刀锋辨析以及写作「名物化 + 学术降调 Hedging」升格。建议直接从 Stage 3 高分突破期切入，全力向 8.0–8.5 登顶！'
-      };
-    }
-    return Object.assign({ score: score, total: total, percentage: pct, tierBreakdown: tierStats }, fallback);
+      return order;
+    });
   }
 
-  function formatMappingResult(m, score, total, pct, tierStats) {
-    let recStage = m.recommendedStage ?? m.startStage ?? m.stage ?? 0;
-    if (typeof recStage === 'string') {
-      const matchNum = recStage.match(/\d+/);
-      recStage = matchNum ? Number(matchNum[0]) : 0;
+  function restoreChoices(questions, answers) {
+    const choices = {};
+    for (const q of questions) {
+      const value = answers?.[q.idx] ?? answers?.[q.id];
+      if (Number.isInteger(value) && value >= -1 && value < q.options.length) choices[q.idx] = value;
     }
+    return choices;
+  }
+
+  function placementAdvice(score, mappings) {
+    const item = mappings.find(m => score >= m.minScore && score <= m.maxScore);
     return {
-      score: score,
-      total: total,
-      percentage: pct,
-      estimatedBand: String(m.estimatedBand || m.band || m.currentBand || '5.5'),
-      recommendedStage: Number(recStage) || 0,
-      recommendedPlan: m.recommendedPlan || m.planId || 'plan_9m_steady',
-      prescription:
-        m.prescription ||
-        m.advice ||
-        m.description ||
-        m.summary ||
-        '建议按照推荐起始阶段循序渐进完成课程与配套开源词书训练，稳扎稳打冲击总分 8.0。',
-      tierBreakdown: tierStats
+      recommendedStage: item?.recommendedStage ?? 0,
+      // saveDiagnostic treats recommendedPlanId as an instruction to change
+      // the active plan. Recommendations must never perform that action.
+      recommendedPlan: item?.recommendedPlanId || '',
+      prescription: item?.diagnosisZh || '选择一项需要巩固的能力，换一道题再练。'
     };
   }
 
-  window.Views.renderDiagnostic = async function (container, params) {
+  function gradePlacement(questions, choices, mappings, round) {
+    const dimensions = {};
+    const tierBreakdown = {};
+    let score = 0;
+    let skipped = 0;
+    for (const q of questions) {
+      const correct = choices[q.idx] === q.correctIndex;
+      if (choices[q.idx] === -1) skipped++;
+      if (correct) score++;
+      for (const group of [dimensions[q.dimension] ||= { correct: 0, total: 0 },
+        tierBreakdown[q.tier] ||= { correct: 0, total: 0 }]) {
+        group.total++;
+        if (correct) group.correct++;
+      }
+    }
+    return {
+      round, score, total: questions.length, skipped,
+      percentage: Math.round(100 * score / questions.length),
+      answers: { ...choices }, dimensions, tierBreakdown, ...placementAdvice(score, mappings)
+    };
+  }
+
+  function loadPlacementReport(raw, questions, mappings) {
+    if (!raw || !questions.length) return null;
+    const answers = restoreChoices(questions, raw.answers);
+    const round = Number.isSafeInteger(raw.round) && raw.round > 0 ? raw.round : 0;
+    const total = Number(raw.total) || questions.length;
+    const score = raw.score == null || String(raw.score).trim() === '' ? NaN : Number(raw.score);
+    const graded = Object.keys(answers).length === questions.length
+      ? gradePlacement(questions, answers, mappings, round) : null;
+    // Never replay free-form, obsolete score predictions from old profiles.
+    if (graded && total === questions.length && (raw.score == null || score === graded.score)) return graded;
+    if (!Number.isInteger(score) || score < 0 || !Number.isInteger(total) || score > total) return null;
+    const advice = total === questions.length ? placementAdvice(score, mappings) : {
+      recommendedStage: 0, recommendedPlan: '', prescription: '这份旧卷的题数不同。完成新版摸底后再选择课程起点。'
+    };
+    const dimensions = {};
+    if (total === questions.length) {
+      for (const name of Object.keys(window.LearningPlan.dimensions)) {
+        const row = raw.dimensions?.[name];
+        if (Number.isInteger(row?.correct) && row.correct >= 0 && row.correct <= row.total &&
+            row.total === questions.filter(q => q.dimension === name).length) {
+          dimensions[name] = { correct: row.correct, total: row.total };
+        }
+      }
+    }
+    return { round, score, total, dimensions, percentage: Math.round(100 * score / total), ...advice };
+  }
+
+  // Mirror only unacknowledged choices in this tab. The per-profile queue
+  // outlives a single render so that leaving mid-request cannot lose a click.
+  const placementPending = new Map();
+  let placementWrites = Promise.resolve();
+  function serialPlacementWrite(work) {
+    const request = placementWrites.then(work);
+    placementWrites = request.catch(() => false);
+    return request;
+  }
+
+  function rememberPlacement(key, value) {
+    if (value) placementPending.set(key, value);
+    else placementPending.delete(key);
+    try {
+      if (value) window.sessionStorage.setItem(key, JSON.stringify(value));
+      else window.sessionStorage.removeItem(key);
+    } catch (_) { /* In-memory recovery is available when storage is blocked. */ }
+  }
+
+  function pendingPlacement(key) {
+    if (placementPending.has(key)) return placementPending.get(key);
+    try { return JSON.parse(window.sessionStorage.getItem(key)); } catch (_) { return null; }
+  }
+
+  window.Views.renderDiagnostic = async function (container, params = {}) {
     const esc = App.escapeHtml;
-    let activeTab = (params && params.tab === 'plans') ? 'plans' : 'test';
-
-    container.innerHTML =
-      '<div class="initial-loading">' +
-        '<div class="loading-spinner"></div>' +
-        '<p class="text-muted mt-sm">正在加载五阶自适应入学摸底题库与冲8规划表...</p>' +
-      '</div>';
-
-    const [diagRes, currRes] = await Promise.all([
-      App.apiGet('/api/labs/diagnostic').catch(function () { return null; }),
-      App.apiGet('/api/curriculum').catch(function () { return null; })
-    ]);
-
-    const diagData = (diagRes && (diagRes.lab || diagRes)) || {};
-    const rawQuestions = Array.isArray(diagData.questions) ? diagData.questions : [];
-    const bandMapping = Array.isArray(diagData.bandMapping) ? diagData.bandMapping : [];
-
-    const roadmap = (currRes && (currRes.roadmap || currRes)) || {};
-    const studyPlans =
-      Array.isArray(roadmap.studyPlans) && roadmap.studyPlans.length
-        ? roadmap.studyPlans
-        : FALLBACK_PLANS;
-
-    // Normalize questions cleanly
-    const questions = rawQuestions.map(function (q, idx) {
-      const opts = Array.isArray(q.options || q.choices) ? (q.options || q.choices) : [];
-      return {
-        idx: idx,
-        id: q.id || q.qId || ('diag_q_' + (idx + 1)),
-        tier: normalizeTierKey(q.tier || q.level || q.difficulty),
-        skill: q.skill || q.category || q.type || '综合测评',
-        passage: q.passage || q.context || q.readingText || '',
-        question: q.question || q.prompt || q.stem || '',
-        options: opts.map(normalizeOptionText),
-        correctIndex: resolveCorrectIndex(q, opts),
-        explanation: q.explanation || q.explanationZh || q.analysis || ''
-      };
+    const Plan = window.LearningPlan;
+    const owner = App.state.profileVersion;
+    const identity = App.state.currentUser ? 'member:' + App.state.currentUser.userKey : 'guest:' + App.state.guestId;
+    const key = 'ielts:placement:pending:' + identity;
+    let disposed = false;
+    let dirty = false;
+    let submitting = false;
+    let selecting = false;
+    let revision = 0;
+    const current = () => !disposed && owner === App.state.profileVersion;
+    App.registerCleanup(() => {
+      disposed = true;
+      window.removeEventListener('beforeunload', warnUnsaved);
+      if (App.beforeProfileChange === finishPlacement) App.beforeProfileChange = null;
     });
 
-    const us = App.state.userState || (App.state.overview && App.state.overview.userState) || {};
-    let savedReport = us.diagnosticResult || us.diagnostic || null;
-    let selectedPlanId = us.selectedPlanId || us.activePlanId || us.studyPlanId || 'plan_9m_steady';
+    container.innerHTML = '<div class="initial-loading">正在准备摸底练习…</div>';
+    const [diagnostic, curriculum] = await Promise.all([
+      App.apiGet('/api/labs/diagnostic').catch(() => null),
+      App.apiGet('/api/curriculum').catch(() => null),
+      placementWrites
+    ]);
+    if (!current()) return;
+    const data = diagnostic?.lab || diagnostic || {};
+    const mappings = Array.isArray(data.bandMapping) ? data.bandMapping : [];
+    const questions = (data.questions || []).map((q, idx) => ({
+      id: q.id, idx, dimension: q.dimension, tier: normalizeTierKey(q.tier), question: q.question,
+      options: q.options.map(normalizeOptionText), correctIndex: resolveCorrectIndex(q, q.options),
+      explanation: q.explanationZh || q.explanation
+    }));
+    const plans = (curriculum?.roadmap || curriculum)?.studyPlans || [];
+    const user = App.state.userState || {};
+    let report = loadPlacementReport(user.diagnosticResult, questions, mappings);
+    let activePlan = user.selectedPlanId || App.state.overview?.userSummary?.selectedPlanId || '';
+    let previewPlan = activePlan;
+    let tab = params.tab === 'plans' ? 'plans' : 'test';
+    let notice = '';
+    let draftStatus = '';
+    const local = pendingPlacement(key);
+    const stamp = user.diagnosticResult?.completedAt || '';
+    const cached = restoreChoices(questions, local?.answers);
+    const alreadySubmitted = report?.answers && questions.every(q => cached[q.idx] === report.answers[q.idx]);
+    // A server-side save may have completed during a reload. Only dismiss the
+    // pending copy if that exact paper has since been graded.
+    const unsent = Object.keys(cached).length && !(local.stamp !== stamp && alreadySubmitted);
+    const answers = { ...restoreChoices(questions, user.diagnosticDraft), ...(unsent ? cached : {}) };
+    const answered = () => Object.keys(answers).length;
+    const firstEmpty = () => questions.findIndex(q => answers[q.idx] === undefined);
+    let cursor = Math.max(0, firstEmpty());
+    let taking = !report || answered() > 0;
+    let viewAll = false;
+    let wrongOnly = false;
+    let round = (report?.round || 0) + 1;
+    let order = displayOrders(questions, round);
+    if (local && !unsent && alreadySubmitted) rememberPlacement(key, null);
+    if (unsent && answered()) {
+      dirty = true;
+      draftStatus = '已恢复此标签页未同步的作答。请重试保存。';
+    } else if (answered()) draftStatus = '已恢复上次作答。';
 
-    // Exam interactive state
-    let isTakingExam = !savedReport;
-    let viewAllMode = false;
-    let currentQIdx = 0;
-    const userAnswers = {}; // idx -> chosenOptionIndex
-    let latestSubmission = savedReport;
-    let reviewOnlyWrong = false;
-
-    function renderView() {
-      container.innerHTML =
-        '<div class="page-header">' +
-          '<div>' +
-            '<h1 class="page-title">入学摸底定级与冲 8.0 作息规划</h1>' +
-            '<p class="page-subtitle">精准定位 A2(高中) → C2(雅思8.0) 五阶真实能力断层，匹配最适合你的起始课程与每日时间表</p>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="tabs-bar no-lookup">' +
-          '<button type="button" class="tab-btn ' + (activeTab === 'test' ? 'active' : '') + '" data-diag-tab="test">' +
-            '30题五阶自适应摸底测试' +
-          '</button>' +
-          '<button type="button" class="tab-btn ' + (activeTab === 'plans' ? 'active' : '') + '" data-diag-tab="plans">' +
-            '6 / 9 / 12 个月专属冲8作息规划' +
-          '</button>' +
-        '</div>' +
-
-        '<div id="diag-tab-panel"></div>';
-
-      container.querySelectorAll('[data-diag-tab]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeTab = btn.getAttribute('data-diag-tab');
-          renderView();
-        });
-      });
-
-      const panel = document.getElementById('diag-tab-panel');
-      if (activeTab === 'test') {
-        renderTestTab(panel);
-      } else {
-        renderPlansTab(panel);
+    function warnUnsaved(event) {
+      if (dirty || submitting) {
+        event.preventDefault();
+        event.returnValue = '';
       }
     }
 
-    function renderReportBannerHtml(rep) {
-      if (!rep) return '';
-      const tierKeys = ['A2_HighSchool', 'B1_CET4', 'B2_IELTS6', 'C1_IELTS7', 'C2_IELTS8'];
-      const breakdown = rep.tierBreakdown || {};
+    async function finishPlacement() {
+      if (dirty && !submitting) syncDraft();
+      await placementWrites;
+      return !dirty && !submitting && !selecting;
+    }
+    window.addEventListener('beforeunload', warnUnsaved);
+    App.beforeProfileChange = finishPlacement;
 
-      const barsHtml = tierKeys.map(function (tk) {
-        const meta = TIER_META[tk];
-        const st = breakdown[tk] || { correct: 0, total: 0, percent: 0 };
-        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : (st.percent || 0);
-        const fillClass = pct >= 75 ? 'emerald' : pct >= 50 ? '' : 'gold';
-        return (
-          '<div class="tier-bar-row">' +
-            '<div class="text-sm font-bold">' + esc(meta.label) + '</div>' +
-            '<div class="progress-track" style="height:11px;">' +
-              '<div class="progress-fill ' + fillClass + '" style="width:' + pct + '%"></div>' +
-            '</div>' +
-            '<div class="text-xs text-secondary" style="text-align:right;">' +
-              '<strong>' + (st.correct ?? 0) + '/' + (st.total ?? 0) + '</strong> (' + pct + '%)' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
-
-      return (
-        '<div class="card mb-lg">' +
-          '<div class="card-header" style="background:var(--navy-soft);">' +
-            '<div class="flex items-center gap-sm">' +
-              '<span class="badge badge-navy">最新诊断报告</span>' +
-              '<h2 class="card-title">您的五阶英语能力画像与冲 8.0 处方</h2>' +
-            '</div>' +
-            '<button type="button" id="retake-diag-btn" class="btn btn-secondary btn-sm">重新开始完整测试</button>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<div class="grid-3 mb-md">' +
-              '<div class="stat-card stat-indigo">' +
-                '<div class="stat-label">摸底卷总得分</div>' +
-                '<div class="stat-value">' + esc(rep.score ?? 0) + ' <span class="text-sm text-muted">/ ' + esc(rep.total ?? questions.length) + '</span></div>' +
-                '<div class="stat-meta">总正确率 ' + esc(rep.percentage ?? 0) + '%</div>' +
-              '</div>' +
-              '<div class="stat-card stat-gold">' +
-                '<div class="stat-label">当前预估雅思起点水平</div>' +
-                '<div class="stat-value" style="color:var(--gold);">Band ' + esc(rep.estimatedBand || '5.5') + '</div>' +
-                '<div class="stat-meta">目标终点：Overall Band 8.0</div>' +
-              '</div>' +
-              '<div class="stat-card stat-emerald">' +
-                '<div class="stat-label">强烈推荐起始阶段</div>' +
-                '<div class="stat-value" style="color:var(--emerald);">Stage ' + esc(rep.recommendedStage ?? 0) + '</div>' +
-                '<div class="stat-meta">' +
-                  '<button type="button" id="jump-rec-stage-btn" class="btn btn-emerald btn-sm">进入 Stage ' + esc(rep.recommendedStage ?? 0) + ' 课程 →</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="grid-2">' +
-              '<div class="card" style="background:var(--bg-surface-alt);">' +
-                '<div class="card-body">' +
-                  '<h3 style="font-size:15px;" class="mb-sm">五阶难度梯度能力拆解 (A2 → C2)</h3>' +
-                  barsHtml +
-                '</div>' +
-              '</div>' +
-              '<div class="callout callout-gold" style="display:flex;flex-direction:column;justify-content:space-between;">' +
-                '<div>' +
-                  '<div class="callout-title">个性化冲 8.0 诊断处方</div>' +
-                  '<p class="text-sm">' + esc(rep.prescription || '') + '</p>' +
-                '</div>' +
-                '<div class="flex flex-wrap gap-sm mt-md">' +
-                  '<button type="button" id="go-study-plans-btn" class="btn btn-primary btn-sm">匹配专属每日作息方案 →</button>' +
-                  '<button type="button" id="go-rec-vocab-btn" class="btn btn-secondary btn-sm">前往对应阶段开源词书</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
+    function setSyncState(message, failed = false) {
+      draftStatus = message;
+      if (!current()) return;
+      const status = container.querySelector('[data-draft-state]');
+      if (status) status.textContent = message;
+      const retry = container.querySelector('[data-retry-draft]');
+      if (retry) retry.hidden = !failed;
     }
 
-    function renderTestTab(panel) {
-      if (!questions.length) {
-        panel.innerHTML =
-          '<div class="empty-state">' +
-            '<h3>摸底测试题库正在准备中</h3>' +
-            '<p class="mt-xs">请稍后刷新页面，或先前往「6/9/12个月专属冲8作息规划」选项卡选择您的学习计划。</p>' +
-          '</div>';
-        return;
-      }
-
-      // If user has a report and isn't actively retaking
-      if (!isTakingExam && latestSubmission) {
-        let reviewHtml = '';
-        if (Object.keys(userAnswers).length > 0) {
-          const filteredQs = questions.filter(function (q) {
-            if (!reviewOnlyWrong) return true;
-            return userAnswers[q.idx] !== q.correctIndex;
-          });
-
-          reviewHtml =
-            '<div class="card">' +
-              '<div class="card-header">' +
-                '<h3 class="card-title">逐题答案与名师中文精析 (' + filteredQs.length + ' 题)</h3>' +
-                '<div class="pill-group no-lookup">' +
-                  '<button type="button" class="pill-btn ' + (!reviewOnlyWrong ? 'active' : '') + '" data-review-filter="all">全部题目</button>' +
-                  '<button type="button" class="pill-btn ' + (reviewOnlyWrong ? 'active' : '') + '" data-review-filter="wrong">仅看错题/未答</button>' +
-                '</div>' +
-              '</div>' +
-              '<div class="card-body">' +
-                (filteredQs.length === 0
-                  ? '<div class="callout callout-emerald">太厉害了！您在本次测试中全部答对，没有任何错题！</div>'
-                  : filteredQs.map(function (q) {
-                      const chosen = userAnswers[q.idx];
-                      const isRight = chosen === q.correctIndex;
-                      const tMeta = TIER_META[q.tier] || TIER_META.B1_CET4;
-                      return (
-                        '<div class="card mb-md" style="border-color:' + (isRight ? 'var(--emerald-border)' : 'var(--rose-border)') + ';">' +
-                          '<div class="card-body">' +
-                            '<div class="flex-between flex-wrap gap-xs mb-sm">' +
-                              '<div class="flex items-center gap-xs">' +
-                                '<span class="badge ' + (isRight ? 'badge-emerald' : 'badge-rose') + '">' +
-                                  (isRight ? '✓ 回答正确' : '✕ 回答有误') + ' · 第 ' + (q.idx + 1) + ' 题' +
-                                '</span>' +
-                                '<span class="badge badge-navy">' + esc(tMeta.label) + '</span>' +
-                                (q.skill ? '<span class="badge badge-outline">' + esc(q.skill) + '</span>' : '') +
-                              '</div>' +
-                            '</div>' +
-                            (q.passage
-                              ? '<div class="callout callout-info mb-sm font-serif text-sm">' + esc(q.passage) + '</div>'
-                              : '') +
-                            '<p class="font-bold mb-sm">' + esc(q.question) + '</p>' +
-                            '<div class="option-list mb-sm">' +
-                              q.options.map(function (optText, oi) {
-                                const letter = String.fromCharCode(65 + oi);
-                                const cls =
-                                  oi === q.correctIndex
-                                    ? 'correct'
-                                    : oi === chosen
-                                    ? 'wrong'
-                                    : '';
-                                return (
-                                  '<div class="option-card ' + cls + '" style="cursor:default;padding:9px 13px;">' +
-                                    '<span class="option-letter">' + letter + '</span>' +
-                                    '<span class="text-sm">' + esc(optText) +
-                                      (oi === q.correctIndex ? ' <strong>（正确答案）</strong>' : '') +
-                                      (oi === chosen && oi !== q.correctIndex ? ' （您的选择）' : '') +
-                                    '</span>' +
-                                  '</div>'
-                                );
-                              }).join('') +
-                            '</div>' +
-                            (q.explanation
-                              ? '<div class="callout callout-gold text-sm"><strong>解析：</strong>' + esc(q.explanation) + '</div>'
-                              : '') +
-                          '</div>' +
-                        '</div>'
-                      );
-                    }).join('')) +
-              '</div>' +
-            '</div>';
-        }
-
-        panel.innerHTML = renderReportBannerHtml(latestSubmission) + reviewHtml;
-        bindReportButtons(panel, latestSubmission);
-        return;
-      }
-
-      // Active Interactive Exam UI
-      const answeredCount = Object.keys(userAnswers).length;
-      const pctDone = Math.round((answeredCount / questions.length) * 100);
-      const curQ = questions[currentQIdx] || questions[0];
-      const curTierMeta = TIER_META[curQ.tier] || TIER_META.B1_CET4;
-
-      function renderSingleQuestionCard(q) {
-        const tm = TIER_META[q.tier] || TIER_META.B1_CET4;
-        const chosen = userAnswers[q.idx];
-        return (
-          '<div class="card mb-md" id="diag-q-card-' + q.idx + '">' +
-            '<div class="card-header">' +
-              '<div class="flex items-center gap-xs flex-wrap">' +
-                '<span class="badge badge-navy">第 ' + (q.idx + 1) + ' / ' + questions.length + ' 题</span>' +
-                '<span class="badge badge-gold">' + esc(tm.label) + '</span>' +
-                (q.skill ? '<span class="badge badge-outline">' + esc(q.skill) + '</span>' : '') +
-              '</div>' +
-              '<span class="text-xs text-muted">' + esc(tm.bandHint) + '</span>' +
-            '</div>' +
-            '<div class="card-body">' +
-              (q.passage
-                ? '<div class="callout callout-info mb-md">' +
-                    '<div class="text-xs font-bold text-muted mb-xs">阅读微语境 / 背景短文（支持双击查词，建议测试时凭真实语感作答）：</div>' +
-                    '<div class="font-serif">' + esc(q.passage) + '</div>' +
-                  '</div>'
-                : '') +
-              '<h3 style="font-size:17px;line-height:1.55;" class="mb-md">' + esc(q.question) + '</h3>' +
-              '<div class="option-list no-lookup">' +
-                q.options.map(function (optText, oi) {
-                  const letter = String.fromCharCode(65 + oi);
-                  const isSel = chosen === oi;
-                  return (
-                    '<button type="button" class="option-card ' + (isSel ? 'selected' : '') + '" data-q-idx="' + q.idx + '" data-opt-idx="' + oi + '">' +
-                      '<span class="option-letter">' + letter + '</span>' +
-                      '<span style="flex:1;">' + esc(optText) + '</span>' +
-                    '</button>'
-                  );
-                }).join('') +
-              '</div>' +
-            '</div>' +
-            (!viewAllMode
-              ? '<div class="card-footer no-lookup">' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="prev-q-btn" ' + (q.idx === 0 ? 'disabled' : '') + '>← 上一题</button>' +
-                  '<span class="text-xs text-muted">提示：拿不准的题请凭第一直觉选择，切勿百度查词以保证定级准确</span>' +
-                  (q.idx < questions.length - 1
-                    ? '<button type="button" class="btn btn-primary btn-sm" id="next-q-btn">下一题 →</button>'
-                    : '<button type="button" class="btn btn-emerald btn-sm" id="finish-q-btn">✓ 完成并交卷</button>') +
-                '</div>'
-              : '') +
-          '</div>'
-        );
-      }
-
-      panel.innerHTML =
-        (savedReport
-          ? '<div class="callout callout-info mb-md flex-between flex-wrap gap-sm">' +
-              '<span>您有一份历史摸底记录（预估 Band ' + esc(savedReport.estimatedBand) + ' · 推荐 Stage ' + esc(savedReport.recommendedStage) + '）。正在进行新一轮摸底测试。</span>' +
-              '<button type="button" id="cancel-retake-btn" class="btn btn-secondary btn-sm">返回查看上次报告</button>' +
-            '</div>'
-          : '') +
-
-        '<div class="diag-layout">' +
-          /* Left Question Workspace */
-          '<div>' +
-            '<div class="card mb-md">' +
-              '<div class="card-body" style="padding:14px 20px;">' +
-                '<div class="flex-between flex-wrap gap-sm mb-xs">' +
-                  '<span class="text-sm font-bold">作答进度：已答 ' + answeredCount + ' / ' + questions.length + ' 题 (' + pctDone + '%)</span>' +
-                  '<button type="button" id="toggle-exam-mode-btn" class="btn btn-ghost btn-sm no-lookup">' +
-                    (viewAllMode ? '切换为逐题专注模式' : '切换为全卷一览模式') +
-                  '</button>' +
-                '</div>' +
-                '<div class="progress-track"><div class="progress-fill" style="width:' + pctDone + '%"></div></div>' +
-              '</div>' +
-            '</div>' +
-
-            (viewAllMode
-              ? questions.map(renderSingleQuestionCard).join('')
-              : renderSingleQuestionCard(curQ)) +
-          '</div>' +
-
-          /* Right Question Navigator Card */
-          '<div class="card no-lookup" style="position:sticky;top:82px;">' +
-            '<div class="card-header">' +
-              '<h3 class="card-title" style="font-size:14.8px;">题号导航盘</h3>' +
-              '<span class="badge badge-outline">' + answeredCount + '/' + questions.length + '</span>' +
-            '</div>' +
-            '<div class="card-body">' +
-              '<div class="q-nav-grid mb-md">' +
-                questions.map(function (q) {
-                  const isAns = userAnswers[q.idx] !== undefined;
-                  const isCur = !viewAllMode && q.idx === currentQIdx;
-                  return (
-                    '<button type="button" class="q-nav-dot ' + (isCur ? 'current' : isAns ? 'answered' : '') + '" data-jump-q="' + q.idx + '">' +
-                      (q.idx + 1) +
-                    '</button>'
-                  );
-                }).join('') +
-              '</div>' +
-              '<div class="text-xs text-muted mb-md">' +
-                '当前梯度：<strong>' + esc(curTierMeta.code) + '</strong>（全卷覆盖 A2 高中 → C2 雅思8分 5个梯度）' +
-              '</div>' +
-              '<button type="button" id="submit-diag-btn" class="btn btn-emerald" style="width:100%;">' +
-                '交卷并生成冲8诊断报告' +
-              '</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-
-      // Bind Exam Controls
-      const cancelRetakeBtn = document.getElementById('cancel-retake-btn');
-      if (cancelRetakeBtn) {
-        cancelRetakeBtn.onclick = function () {
-          isTakingExam = false;
-          renderTestTab(panel);
-        };
-      }
-
-      const modeBtn = document.getElementById('toggle-exam-mode-btn');
-      if (modeBtn) {
-        modeBtn.onclick = function () {
-          viewAllMode = !viewAllMode;
-          renderTestTab(panel);
-        };
-      }
-
-      panel.querySelectorAll('[data-opt-idx]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const qi = Number(btn.getAttribute('data-q-idx'));
-          const oi = Number(btn.getAttribute('data-opt-idx'));
-          userAnswers[qi] = oi;
-          if (!viewAllMode && qi < questions.length - 1) {
-            // Brief visual highlight then advance smoothly
-            currentQIdx = qi + 1;
-          }
-          renderTestTab(panel);
-        });
-      });
-
-      panel.querySelectorAll('[data-jump-q]').forEach(function (dot) {
-        dot.addEventListener('click', function () {
-          const qi = Number(dot.getAttribute('data-jump-q'));
-          currentQIdx = qi;
-          if (viewAllMode) {
-            const el = document.getElementById('diag-q-card-' + qi);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            renderTestTab(panel);
-          }
-        });
-      });
-
-      const prevBtn = document.getElementById('prev-q-btn');
-      const nextBtn = document.getElementById('next-q-btn');
-      const finishBtn = document.getElementById('finish-q-btn');
-      const submitBtn = document.getElementById('submit-diag-btn');
-
-      if (prevBtn) {
-        prevBtn.onclick = function () {
-          if (currentQIdx > 0) {
-            currentQIdx--;
-            renderTestTab(panel);
-          }
-        };
-      }
-      if (nextBtn) {
-        nextBtn.onclick = function () {
-          if (currentQIdx < questions.length - 1) {
-            currentQIdx++;
-            renderTestTab(panel);
-          }
-        };
-      }
-
-      async function handleDiagnosticSubmit() {
-        const answeredN = Object.keys(userAnswers).length;
-        if (answeredN === 0) {
-          App.toast('请至少作答部分题目后再交卷诊断', 'warning');
-          return;
-        }
-
-        let score = 0;
-        const tierStats = {
-          A2_HighSchool: { correct: 0, total: 0, percent: 0 },
-          B1_CET4: { correct: 0, total: 0, percent: 0 },
-          B2_IELTS6: { correct: 0, total: 0, percent: 0 },
-          C1_IELTS7: { correct: 0, total: 0, percent: 0 },
-          C2_IELTS8: { correct: 0, total: 0, percent: 0 }
-        };
-
-        questions.forEach(function (q) {
-          const bucket = tierStats[q.tier] || (tierStats[q.tier] = { correct: 0, total: 0, percent: 0 });
-          bucket.total++;
-          if (userAnswers[q.idx] === q.correctIndex) {
-            score++;
-            bucket.correct++;
-          }
-        });
-
-        Object.keys(tierStats).forEach(function (k) {
-          const b = tierStats[k];
-          b.percent = b.total > 0 ? Math.round((b.correct / b.total) * 100) : 0;
-        });
-
-        const resultObj = evaluateBandMapping(score, questions.length, bandMapping, tierStats);
-        resultObj.completedAt = new Date().toISOString();
-
-        latestSubmission = resultObj;
-        savedReport = resultObj;
-        isTakingExam = false;
-        reviewOnlyWrong = false;
-
+    function syncDraft() {
+      const serial = ++revision;
+      const copy = { ...answers };
+      dirty = true;
+      rememberPlacement(key, { stamp: App.state.userState?.diagnosticResult?.completedAt || '', answers: copy });
+      setSyncState('正在保存…');
+      return serialPlacementWrite(async () => {
+        if (owner !== App.state.profileVersion || serial !== revision) return false;
         try {
-          await App.saveProgress('saveDiagnostic', {
-            diagnosticResult: resultObj,
-            score: resultObj.score,
-            total: resultObj.total,
-            percentage: resultObj.percentage,
-            estimatedBand: resultObj.estimatedBand,
-            recommendedStage: resultObj.recommendedStage,
-            tierBreakdown: resultObj.tierBreakdown,
-            prescription: resultObj.prescription
-          });
-          App.toast('摸底诊断完成！已为您生成专属冲 8.0 起点方案', 'success');
-        } catch (err) {
-          App.toast('诊断已完成（本地保存提示：' + err.message + '）', 'warning');
+          await App.apiPost('/api/user/practice', { action: 'diagnosticDraft', answers: copy });
+          if (owner !== App.state.profileVersion || serial !== revision) return false;
+          if (App.state.userState) App.state.userState.diagnosticDraft = copy;
+          dirty = false;
+          rememberPlacement(key, null);
+          setSyncState('作答已保存');
+          return true;
+        } catch (_) {
+          if (serial === revision) setSyncState('作答尚未同步，请重试保存。', true);
+          return false;
         }
-
-        window.scrollTo(0, 0);
-        renderTestTab(panel);
-      }
-
-      if (finishBtn) finishBtn.onclick = handleDiagnosticSubmit;
-      if (submitBtn) submitBtn.onclick = handleDiagnosticSubmit;
-    }
-
-    function bindReportButtons(panel, rep) {
-      const retakeBtn = document.getElementById('retake-diag-btn');
-      if (retakeBtn) {
-        retakeBtn.onclick = function () {
-          Object.keys(userAnswers).forEach(function (k) { delete userAnswers[k]; });
-          currentQIdx = 0;
-          isTakingExam = true;
-          renderTestTab(panel);
-        };
-      }
-
-      const jumpStageBtn = document.getElementById('jump-rec-stage-btn');
-      if (jumpStageBtn) {
-        jumpStageBtn.onclick = function () {
-          App.navigate('curriculum', { stageId: rep.recommendedStage ?? 0 });
-        };
-      }
-
-      const goPlansBtn = document.getElementById('go-study-plans-btn');
-      if (goPlansBtn) {
-        goPlansBtn.onclick = function () {
-          if (rep.recommendedPlan) selectedPlanId = rep.recommendedPlan;
-          activeTab = 'plans';
-          renderView();
-        };
-      }
-
-      const goVocabBtn = document.getElementById('go-rec-vocab-btn');
-      if (goVocabBtn) {
-        const stageToBook = {
-          0: 'stage0_highschool',
-          1: 'stage1_cet4',
-          2: 'stage2_ielts_bible',
-          3: 'stage3_reading_538',
-          4: 'stage4_ielts_real_high',
-          5: 'stage3_wanglu_corpus'
-        };
-        goVocabBtn.onclick = function () {
-          App.navigate('vocab', { bookId: stageToBook[rep.recommendedStage] || 'stage0_highschool' });
-        };
-      }
-
-      panel.querySelectorAll('[data-review-filter]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          reviewOnlyWrong = btn.getAttribute('data-review-filter') === 'wrong';
-          renderTestTab(panel);
-        });
       });
     }
 
-    /* Tab 2: 6 / 9 / 12 Months Study Plans */
-    function renderPlansTab(panel) {
-      const currentPlan =
-        studyPlans.find(function (p) { return p.planId === selectedPlanId; }) ||
-        studyPlans[0];
+    function syncLabel() {
+      return `<div class="placement-sync" role="status">
+        <span data-draft-state>${esc(draftStatus)}</span>
+        <button class="learn-link" data-retry-draft ${dirty && draftStatus !== '正在保存…' ? '' : 'hidden'}>重试保存</button>
+      </div>`;
+    }
 
-      panel.innerHTML =
-        '<div class="grid-3 mb-lg">' +
-          studyPlans.map(function (plan) {
-            const isSelected = plan.planId === currentPlan.planId;
-            return (
-              '<div class="card" style="border-width:2px;border-color:' + (isSelected ? 'var(--navy)' : 'var(--border-color)') + ';">' +
-                '<div class="card-body" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:14px;">' +
-                  '<div>' +
-                    '<div class="flex-between mb-xs">' +
-                      '<span class="badge ' + (isSelected ? 'badge-emerald' : 'badge-navy') + '">' +
-                        (isSelected ? '✓ 当前激活方案' : (plan.totalWeeks + ' 周通关计划')) +
-                      '</span>' +
-                      '<span class="text-xs text-muted">共 ' + esc(plan.totalWeeks) + ' 周</span>' +
-                    '</div>' +
-                    '<h3 style="font-size:16.5px;" class="mb-xs">' + esc(plan.name) + '</h3>' +
-                    '<p class="text-sm text-secondary">' + esc(plan.targetUser || '') + '</p>' +
-                  '</div>' +
-                  '<button type="button" class="btn ' + (isSelected ? 'btn-emerald' : 'btn-primary') + ' btn-sm no-lookup" data-select-plan="' + esc(plan.planId) + '">' +
-                    (isSelected ? '✓ 已设为我的专属冲8方案' : '启用此作息方案') +
-                  '</button>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join('') +
-        '</div>' +
+    function renderOptions(q, indices, selected, reveal) {
+      return indices.map((index, position) => {
+        const chosen = selected === index;
+        const correct = reveal && index === q.correctIndex;
+        const cls = correct ? ' correct' : chosen ? (reveal ? ' wrong' : ' selected') : '';
+        const note = correct ? (chosen ? '已选，正确' : '正确答案') : reveal && chosen ? '你的选择' : '';
+        const body = `<span class="option-letter">${String.fromCharCode(65 + position)}</span>
+          <span>${esc(q.options[index])} ${note ? '<small>（' + note + '）</small>' : ''}</span>`;
+        return reveal ? `<div class="option-card${cls}">${body}</div>` :
+          `<button class="option-card${cls}" data-q-idx="${q.idx}" data-opt-idx="${index}" aria-pressed="${chosen}">${body}</button>`;
+      }).join('');
+    }
 
-        /* Detailed Phase-by-Phase Daily Time-Slot Schedule Table */
-        '<div class="card">' +
-          '<div class="card-header">' +
-            '<div>' +
-              '<h2 class="card-title">' + esc(currentPlan.name) + ' — 分阶段每日作息执行表</h2>' +
-              '<p class="text-xs text-muted mt-xs">适合人群：' + esc(currentPlan.targetUser || '') + '</p>' +
-            '</div>' +
-            '<button type="button" class="btn btn-gold btn-sm no-lookup" id="plan-start-course-btn">立即按此方案开始上课 →</button>' +
-          '</div>' +
-          '<div class="card-body">' +
-            (Array.isArray(currentPlan.weeklySchedule)
-              ? currentPlan.weeklySchedule.map(function (phaseObj) {
-                  const routines = Array.isArray(phaseObj.dailyRoutine) ? phaseObj.dailyRoutine : [];
-                  return (
-                    '<div class="mb-lg">' +
-                      '<h3 style="font-size:15.8px;color:var(--navy);" class="mb-sm">' + esc(phaseObj.phase || '') + '</h3>' +
-                      '<div class="table-responsive" style="border:1px solid var(--border-color);border-radius:var(--radius-md);">' +
-                        '<table class="data-table">' +
-                          '<thead>' +
-                            '<tr>' +
-                              '<th style="width:210px;">每日黄金时段</th>' +
-                              '<th>核心执行动作与量化指标</th>' +
-                            '</tr>' +
-                          '</thead>' +
-                          '<tbody>' +
-                            routines.map(function (r) {
-                              return (
-                                '<tr>' +
-                                  '<td><span class="badge badge-gold">' + esc(r.slot || '') + '</span></td>' +
-                                  '<td>' + esc(r.task || '') + '</td>' +
-                                '</tr>'
-                              );
-                            }).join('') +
-                          '</tbody>' +
-                        '</table>' +
-                      '</div>' +
-                    '</div>'
-                  );
-                }).join('')
-              : '<div class="text-muted">暂无阶段日程数据</div>') +
-          '</div>' +
-        '</div>';
+    function renderQuestion(q) {
+      const selected = answers[q.idx];
+      const meta = TIER_META[q.tier];
+      return `<section class="card mb-md placement-question" tabindex="-1" id="diag-q-card-${q.idx}">
+        <div class="card-header">
+          <strong>第 ${q.idx + 1} / ${questions.length} 题</strong>
+          <span class="text-xs text-muted">${esc(meta.label)} · ${esc(Plan.dimensions[q.dimension])}</span>
+        </div>
+        <div class="card-body">
+          <div class="placement-prompt">${App.renderMarkdown(q.question)}</div>
+          <div class="option-list">${renderOptions(q, order[q.idx], selected, false)}</div>
+          <button class="btn btn-ghost btn-sm mt-sm" data-q-idx="${q.idx}" data-opt-idx="-1" aria-pressed="${selected === -1}">
+            ${selected === -1 ? '已标记暂时不会' : '暂时不会，交卷后复习'}
+          </button>
+        </div>
+        ${viewAll ? '' : `<div class="card-footer">
+          <button class="btn btn-secondary" id="prev-q-btn" ${cursor ? '' : 'disabled'}>上一题</button>
+          ${cursor + 1 < questions.length ? '<button class="btn btn-secondary" id="next-q-btn">下一题</button>' :
+            '<button class="btn btn-primary" id="finish-q-btn">提交摸底</button>'}
+        </div>`}
+      </section>`;
+    }
 
-      panel.querySelectorAll('[data-select-plan]').forEach(function (btn) {
-        btn.addEventListener('click', async function () {
-          const pid = btn.getAttribute('data-select-plan');
-          selectedPlanId = pid;
-          renderPlansTab(panel);
-          try {
-            await App.saveProgress('selectPlan', {
-              planId: pid,
-              selectedPlanId: pid
-            });
-            App.toast('已为您激活并保存专属冲 8.0 作息方案！', 'success');
-          } catch (err) {
-            App.toast(err.message || '保存方案失败', 'error');
+    function renderExam() {
+      const count = answered();
+      const unknown = Object.values(answers).filter(value => value === -1).length;
+      return `${report ? `<div class="callout callout-info placement-row mb-md">
+          <span>上次答对 ${report.score} / ${report.total} 题。返回报告会保留本轮作答。</span>
+          <button class="btn btn-secondary btn-sm" id="cancel-retake-btn">查看上次报告</button>
+        </div>` : ''}
+        <div class="placement-row mb-sm">
+          <div><strong>已填 ${count} / ${questions.length} 题</strong>　<span class="text-xs text-muted">其中 ${unknown} 题暂时不会</span></div>
+          <button class="btn btn-secondary btn-sm" id="toggle-exam-mode-btn">${viewAll ? '逐题作答' : '查看全卷'}</button>
+        </div>
+        <progress class="placement-progress" aria-label="答题进度" value="${count}" max="${questions.length}"></progress>
+        <div class="diag-layout no-lookup">
+          <div>${viewAll ? questions.map(renderQuestion).join('') : renderQuestion(questions[cursor])}</div>
+          <aside class="card card-body placement-index">
+            <h2 class="card-title">题号导航</h2>
+            <div class="q-nav-grid mt-sm">${questions.map(q => {
+              const picked = answers[q.idx];
+              const current = cursor === q.idx && !viewAll;
+              const status = picked === -1 ? '暂时不会' : picked === undefined ? '未答' : '已作答';
+              return `<button class="q-nav-dot${current ? ' current' : picked === -1 ? ' unclear' : picked === undefined ? '' : ' answered'}"
+                data-jump-q="${q.idx}" aria-label="第 ${q.idx + 1} 题，${status}" aria-current="${current}">${q.idx + 1}</button>`;
+            }).join('')}</div>
+            <p class="text-xs text-muted mt-sm">选项可修改。标记“暂时不会”按未答对计，交卷后可在复测清单练习。</p>
+            ${syncLabel()}
+            <button class="btn btn-primary" id="submit-diag-btn">提交并查看建议</button>
+          </aside>
+        </div>`;
+    }
+
+    function renderReport() {
+      const focus = Plan.weakest(report);
+      const labels = Plan.dimensions;
+      const plansReady = plans.some(p => p.planId === report.recommendedPlan);
+      const indices = displayOrders(questions, report.round);
+      const review = report.answers && questions.filter(q => !wrongOnly || report.answers[q.idx] !== q.correctIndex);
+      return `<section class="card card-body">
+        <div class="placement-row">
+          <div>
+            <h2 class="card-title">最近一次摸底</h2>
+            <p class="placement-score">${report.score}<span> / ${report.total} 题答对 · ${report.percentage}%</span></p>
+            ${report.skipped ? '<p class="text-xs text-muted">其中 ' + report.skipped + ' 题标记为暂时不会。</p>' : ''}
+          </div>
+          <button class="btn btn-secondary" id="retake-diag-btn">${answered() ? '继续未交卷的摸底' : '再做一次'}</button>
+        </div>
+        ${answered() ? syncLabel() : ''}
+        <div class="learn-dimensions">
+          ${Object.entries(labels).map(([key, name]) => {
+            const row = report.dimensions[key];
+            return `<button class="learn-dimension" data-dimension="${key}">
+              <span>${esc(name)}</span>
+              <strong>${row ? row.correct + ' / ' + row.total : '—'}</strong>
+              <small>${focus === key ? '建议先练' : '换题练习'}</small>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="callout callout-info">
+          <h3>建议从 Stage ${report.recommendedStage} 开始</h3>
+          <p>${esc(report.prescription)}</p>
+          <div class="placement-row mt-sm">
+            <button class="btn btn-primary btn-sm" id="jump-rec-stage-btn">进入建议课程</button>
+            <button class="btn btn-secondary btn-sm" id="go-rec-vocab-btn">练习对应词书</button>
+            ${plansReady ? '<button class="btn btn-secondary btn-sm" id="go-study-plans-btn">预览推荐计划</button>' : ''}
+          </div>
+        </div>
+        ${report.tierBreakdown ? `<details class="mt-md"><summary>按题组查看表现</summary>
+          ${Object.entries(report.tierBreakdown).map(([tier, row]) => `
+            <div class="tier-bar-row">
+              <span>${esc(TIER_META[tier]?.label || '综合练习')}</span>
+              <progress class="placement-progress" aria-label="答对数" value="${row.correct}" max="${row.total}"></progress>
+              <span>${row.correct} / ${row.total}</span>
+            </div>`).join('')}
+        </details>` : ''}
+        ${!report.round ? '<p class="text-xs text-muted mt-sm">旧报告保留原成绩。部分题目文字已校订，选项仍按原位置对应。</p>' : ''}
+      </section>
+      ${review ? `<section class="mt-md">
+        <div class="placement-row mb-sm">
+          <h2 class="card-title">逐题复盘 · ${review.length} 题</h2>
+          <div class="pill-group">
+            <button class="pill-btn${wrongOnly ? '' : ' active'}" data-review-filter="all">全部</button>
+            <button class="pill-btn${wrongOnly ? ' active' : ''}" data-review-filter="wrong">错题与暂时不会</button>
+          </div>
+        </div>
+        ${review.length ? review.map(q => {
+          const choice = report.answers[q.idx];
+          const right = choice === q.correctIndex;
+          return `<details class="card card-body mb-sm placement-review" ${!right ? 'open' : ''}>
+            <summary>第 ${q.idx + 1} 题 · ${esc(labels[q.dimension])} · ${choice === -1 ? '暂时不会' : right ? '答对' : '答错'}</summary>
+            <div class="placement-prompt mt-sm">${App.renderMarkdown(q.question)}</div>
+            <div class="option-list">${renderOptions(q, indices[q.idx], choice, true)}</div>
+            <p class="callout callout-gold mt-sm">${esc(q.explanation)}</p>
+          </details>`;
+        }).join('') : '<p>这一卷没有错题。可以选一个维度，用新的材料验证。</p>'}
+      </section>` : '<p class="mt-sm">旧报告没有可核对的完整选项记录。保留已有总分，重做后可查看逐题复盘。</p>'}`;
+    }
+
+    function renderPlans() {
+      if (!plans.length) return '<p class="callout">计划数据尚未加载。<button class="learn-link" data-reload>重新加载</button></p>';
+      const selected = plans.find(p => p.planId === activePlan);
+      const preview = plans.find(p => p.planId === previewPlan) || selected || plans[0];
+      return `<p class="text-sm text-secondary mb-md">${selected ? '当前使用 ' + esc(selected.name) : '尚未选择长期计划'}。预览不改变计划。首页的每日练习时长可单独调整。</p>
+        <div class="grid-3 mb-md">
+          ${plans.map(plan => {
+            const active = activePlan === plan.planId;
+            const viewing = preview.planId === plan.planId;
+            return `<section class="card card-body placement-plan${active ? ' is-active' : ''}">
+              <div class="placement-row">
+                <span class="text-xs text-muted">${esc(plan.totalWeeks)} 周练习计划</span>
+                ${active ? '<span class="badge badge-emerald">当前使用</span>' : ''}
+                ${report?.recommendedPlan === plan.planId ? '<span class="badge badge-navy">摸底推荐</span>' : ''}
+              </div>
+              <h2 class="card-title">${esc(plan.name)}</h2>
+              <p class="text-sm text-secondary">${esc(plan.targetUser || '')}</p>
+              <div class="placement-row">
+                <button class="btn btn-secondary btn-sm" data-preview-plan="${esc(plan.planId)}" aria-pressed="${viewing}">${viewing ? '正在预览' : '查看安排'}</button>
+                ${active ? '' : '<button class="btn btn-primary btn-sm" data-select-plan="' + esc(plan.planId) + '">选择此计划</button>'}
+              </div>
+            </section>`;
+          }).join('')}
+        </div>
+        <section id="placement-schedule" class="card card-body" tabindex="-1">
+          <h2 class="card-title">${esc(preview.name)} · 每周安排</h2>
+          ${(preview.weeklySchedule || []).map(phase => `<section class="placement-phase">
+            <h3>${esc(phase.phase)}</h3>
+            ${(phase.dailyRoutine || []).map(row => `<div class="placement-slot"><span>${esc(row.slot)}</span><p>${esc(row.task)}</p></div>`).join('')}
+          </section>`).join('')}
+          <button class="btn btn-secondary mt-md" id="plan-start-course-btn">进入 Stage ${report?.recommendedStage ?? 0} 课程</button>
+        </section>`;
+    }
+
+    async function submit() {
+      const missing = firstEmpty();
+      if (missing >= 0) {
+        cursor = missing;
+        viewAll = false;
+        notice = '还有 ' + (questions.length - answered()) + ' 题未填。不会的题可以标记为暂时不会。';
+        paint();
+        container.querySelector('.placement-question')?.focus();
+        return;
+      }
+      const result = gradePlacement(questions, answers, mappings, round);
+      const items = questions.map(q => ({
+        id: q.id, tag: q.dimension, dimension: q.dimension, correct: answers[q.idx] === q.correctIndex
+      }));
+      submitting = true;
+      notice = '正在保存摸底结果…';
+      paint();
+      try {
+        const outcome = await serialPlacementWrite(async () => {
+          if (owner !== App.state.profileVersion) return;
+          // saveDiagnostic includes every answer, even when a previous
+          // autosave was interrupted. It also clears the stored draft.
+          const saved = await App.saveProgress('saveDiagnostic', { result });
+          if (!saved || owner !== App.state.profileVersion) return;
+          dirty = false;
+          rememberPlacement(key, null);
+          if (App.state.userState) {
+            App.state.userState.diagnosticDraft = null;
+            if (!App.state.userState.diagnosticResult?.completedAt) App.state.userState.diagnosticResult = result;
           }
+          const log = await App.recordPractice({ skill: 'diagnostic', unitId: 'placement', items }).catch(() => null);
+          return { synced: Boolean(log) };
         });
-      });
-
-      const startCourseBtn = document.getElementById('plan-start-course-btn');
-      if (startCourseBtn) {
-        startCourseBtn.onclick = function () {
-          const recStage = savedReport ? (savedReport.recommendedStage ?? 0) : 0;
-          App.navigate('curriculum', { stageId: recStage });
-        };
+        if (!current()) return;
+        if (!outcome) throw new Error('placement not saved');
+        report = result;
+        round++;
+        order = displayOrders(questions, round);
+        Object.keys(answers).forEach(k => delete answers[k]);
+        cursor = 0;
+        taking = false;
+        wrongOnly = false;
+        viewAll = false;
+        draftStatus = '';
+        notice = outcome.synced ? '' : '摸底报告已保存，练习记录暂未同步。请先在下方查看错题。';
+        window.scrollTo(0, 0);
+      } catch (_) {
+        notice = '摸底报告未能保存。作答已保留，请重试提交。';
+      } finally {
+        submitting = false;
+        if (current()) paint();
       }
     }
 
-    renderView();
+    async function choosePlan(id) {
+      if (selecting || activePlan === id || !plans.some(p => p.planId === id)) return;
+      selecting = true;
+      notice = '正在保存计划…';
+      paint();
+      try {
+        const saved = await serialPlacementWrite(() =>
+          owner === App.state.profileVersion && App.saveProgress('selectPlan', { planId: id }));
+        if (!current()) return;
+        if (!saved || (saved.userState?.selectedPlanId && saved.userState.selectedPlanId !== id)) {
+          throw new Error('plan not saved');
+        }
+        activePlan = previewPlan = id;
+        notice = '已保存所选计划。';
+      } catch (_) {
+        notice = '计划未能保存。仍在使用原计划，请重试。';
+      } finally {
+        selecting = false;
+        if (current()) paint();
+      }
+    }
+
+    function paint() {
+      if (!current()) return;
+      const plansTab = tab === 'plans';
+      container.innerHTML = `<div class="placement">
+        <header class="page-header">
+          <div><h1 class="page-title">英语基础摸底与学习规划</h1>
+            <p class="page-subtitle">30 道题，每项能力 6 题。结果用于选择课程起点，不预测雅思成绩。</p>
+          </div>
+        </header>
+        <div class="tabs-bar no-lookup">
+          <button class="tab-btn${plansTab ? '' : ' active'}" data-diag-tab="test">五项基础摸底</button>
+          <button class="tab-btn${plansTab ? ' active' : ''}" data-diag-tab="plans">长期练习计划</button>
+        </div>
+        <p class="placement-notice" role="status">${esc(notice)}</p>
+        ${plansTab ? renderPlans() : questions.length ? (taking ? renderExam() : renderReport()) :
+          '<p class="callout">摸底题暂时不可用。<button class="learn-link" data-reload>重新加载</button></p>'}
+      </div>`;
+      if (submitting || selecting) {
+        container.querySelectorAll('button').forEach(btn => { btn.disabled = true; });
+        return;
+      }
+      function click(selector, handler) {
+        container.querySelectorAll(selector).forEach(btn => {
+          btn.onclick = () => {
+            if (current() && !submitting && !selecting) return handler(btn);
+          };
+        });
+      }
+      click('[data-diag-tab]', btn => { tab = btn.dataset.diagTab; notice = ''; paint(); });
+      click('[data-reload]', () => App.navigate('diagnostic', { tab }));
+      click('[data-retry-draft]', syncDraft);
+      click('[data-opt-idx]', btn => {
+        const idx = Number(btn.dataset.qIdx);
+        answers[idx] = Number(btn.dataset.optIdx);
+        syncDraft();
+        notice = '';
+        if (!viewAll) cursor = Math.min(idx + 1, questions.length - 1);
+        paint();
+        if (!viewAll) {
+          const active = container.querySelector('.placement-question');
+          active?.focus({ preventScroll: true });
+          if (active?.getBoundingClientRect?.().top < 68) active.scrollIntoView({ block: 'start' });
+        } else {
+          const selected = Array.from(container.querySelectorAll('[data-opt-idx]'))
+            .find(el => el.dataset.qIdx === btn.dataset.qIdx && el.dataset.optIdx === btn.dataset.optIdx);
+          selected?.focus({ preventScroll: true });
+        }
+      });
+      const changeQuestion = index => {
+        cursor = Math.max(0, Math.min(questions.length - 1, index));
+        paint();
+        container.querySelector('#diag-q-card-' + cursor)?.focus();
+      };
+      click('[data-jump-q]', btn => changeQuestion(Number(btn.dataset.jumpQ)));
+      click('#toggle-exam-mode-btn', () => { viewAll = !viewAll; changeQuestion(cursor); });
+      click('#prev-q-btn', () => changeQuestion(cursor - 1));
+      click('#next-q-btn', () => changeQuestion(cursor + 1));
+      click('#submit-diag-btn', submit);
+      click('#finish-q-btn', submit);
+      click('#cancel-retake-btn', () => { taking = false; notice = ''; paint(); });
+      click('#retake-diag-btn', () => {
+        taking = true;
+        cursor = Math.max(0, firstEmpty());
+        notice = '';
+        paint();
+      });
+      click('[data-review-filter]', btn => { wrongOnly = btn.dataset.reviewFilter === 'wrong'; paint(); });
+      click('[data-dimension]', btn => App.navigate('practice', { dimension: btn.dataset.dimension }));
+      click('#jump-rec-stage-btn', () => App.navigate('curriculum', { stageId: report.recommendedStage }));
+      click('#go-rec-vocab-btn', () => {
+        const stage = (curriculum?.roadmap?.stages || []).find(s => s.stageId === report.recommendedStage);
+        const books = ['stage0_highschool', 'stage1_cet4', 'stage2_ielts_bible', 'stage3_reading_538', 'stage4_ielts_real_high'];
+        App.navigate('vocab', { tab: 'fsrs', bookId: stage?.recommendedBooks?.[0] || books[report.recommendedStage] });
+      });
+      click('#go-study-plans-btn', () => {
+        previewPlan = report.recommendedPlan;
+        tab = 'plans';
+        notice = '';
+        paint();
+      });
+      click('[data-preview-plan]', btn => {
+        previewPlan = btn.dataset.previewPlan;
+        notice = '';
+        paint();
+        container.querySelector('#placement-schedule')?.focus();
+      });
+      click('[data-select-plan]', btn => choosePlan(btn.dataset.selectPlan));
+      click('#plan-start-course-btn', () => App.navigate('curriculum', { stageId: report?.recommendedStage ?? 0 }));
+    }
+    paint();
   };
 })();

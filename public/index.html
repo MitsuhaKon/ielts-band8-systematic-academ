@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>雅思 8.0 研习院 — IELTS 8.0 Academic Studio</title>
-  <link rel="stylesheet" href="/css/styles.css?v=20261225m" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261227r" />
+  <link rel="stylesheet" href="/css/learning.css?v=20261227r" />
+  <link rel="stylesheet" href="/css/benchmarks.css?v=20261227r" />
+  <link rel="stylesheet" href="/css/placement.css?v=20261227r" />
+  <link rel="stylesheet" href="/css/receptive.css?v=20261227r" />
+  <link rel="stylesheet" href="/css/productive.css?v=20261227r" />
+  <link rel="stylesheet" href="/css/recall.css?v=20261227r" />
 </head>
 <body>
   <div id="app-shell" class="app-shell">
@@ -52,6 +58,31 @@
           </span>
         </button>
 
+        <button type="button" class="nav-item" data-view="practice">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M9 12.5l2 2 4-5"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">短练与复测</span>
+            <span class="nav-caption">新语境练习 · 错题回顾</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="checkpoints">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <path d="M7 2v4m10-4v4M3 9h18M8 15l3 3 5-6"/>
+            </svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">每周小测</span>
+            <span class="nav-caption">独立新题 · 首答对照</span>
+          </span>
+        </button>
+
         <button type="button" class="nav-item" data-view="diagnostic">
           <span class="nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -61,7 +92,7 @@
           </span>
           <span class="nav-text">
             <span class="nav-title">入学摸底与规划</span>
-            <span class="nav-caption">30 题定级与作息方案</span>
+            <span class="nav-caption">30 题摸底与作息方案</span>
           </span>
         </button>
 
@@ -107,7 +138,7 @@
           </span>
         </button>
 
-        <div class="nav-group-label">四科全真模考舱</div>
+        <div class="nav-group-label">四科专项训练</div>
 
         <button type="button" class="nav-item" data-view="reading">
           <span class="nav-icon" aria-hidden="true">
@@ -117,7 +148,7 @@
             </svg>
           </span>
           <span class="nav-text">
-            <span class="nav-title">阅读真题机考舱</span>
+            <span class="nav-title">阅读模拟练习</span>
             <span class="nav-caption">双栏分屏 · 证据定位</span>
           </span>
         </button>
@@ -145,7 +176,7 @@
           </span>
           <span class="nav-text">
             <span class="nav-title">写作工坊与口语舱</span>
-            <span class="nav-caption">四维批改 · 串题录音室</span>
+            <span class="nav-caption">改稿对照 · 录音复述</span>
           </span>
         </button>
       </nav>
@@ -325,10 +356,15 @@
   <div id="toast-container" class="toast-container no-lookup" aria-live="polite"></div>
 
   <!-- Core & View Scripts (100% Local Offline) -->
-  <script src="/js/app.js?v=20261225m"></script>
-  <script src="/js/views_dashboard.js?v=20261225m"></script>
-  <script src="/js/views_curriculum.js?v=20261225m"></script>
-  <script src="/js/views_vocab.js?v=20261225m"></script>
-  <script src="/js/views_simulators.js?v=20261225m"></script>
+  <script src="/js/app.js?v=20261227r"></script>
+  <script src="/js/learning_plan.js?v=20261227r"></script>
+  <script src="/js/views_practice.js?v=20261227r"></script>
+  <script src="/js/benchmarks.js?v=20261227r"></script>
+  <script src="/js/views_checkpoints.js?v=20261227r"></script>
+  <script src="/js/views_dashboard.js?v=20261227r"></script>
+  <script src="/js/views_curriculum.js?v=20261227r"></script>
+  <script src="/js/views_vocab.js?v=20261227r"></script>
+  <script src="/js/listening_audio.js?v=20261227r"></script>
+  <script src="/js/views_simulators.js?v=20261227r"></script>
 </body>
 </html>

@@ -1,0 +1,223 @@
+/* Scoped to the writing and speaking studio. */
+.productive {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.productive :is(.card, .card-body, .card-header, .prod-actions, .prod-round, details, fieldset, section) {
+  min-width: 0;
+}
+.productive :is(.btn, .pill-btn, .tab-btn, .badge) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.productive [hidden] { display: none !important; }
+.productive summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.productive summary::marker { color: var(--text-muted); }
+.productive :is(.prod-report, .prod-models, .prod-round) {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.productive :is(.prod-report, .prod-models, .prod-round, .prod-oral) {
+  scroll-margin-top: 86px;
+}
+.productive :is(.prod-report, .prod-models, .prod-round) p {
+  margin: 5px 0 9px;
+}
+.productive [lang="en"] {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.productive .prod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.productive #wr-essay-textarea { min-height: 310px; }
+.productive #wr-analyze-btn { width: 100%; }
+.productive #wr-timer-digits,
+.productive #sp-timer-display {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.productive #sp-timer-display { font-size: 30px; }
+.productive #wr-timer-digits.urgent { color: var(--rose); }
+.productive #wr-model-details > .card-body { padding: 12px 0 0; }
+.productive #wr-model-details > .card-header { padding: 8px 0; }
+.productive .prod-review {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+}
+.productive .prod-review details + details,
+.productive .prod-question {
+  border-top: 1px solid var(--border-color);
+  margin-top: 9px;
+  padding-top: 6px;
+}
+.productive .prod-review blockquote {
+  margin: 5px 0 9px;
+  padding: 7px 11px;
+  border-inline-start: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+.productive .prod-metrics {
+  display: grid;
+  gap: 3px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 8px;
+  padding: 0;
+  font-size: 12px;
+}
+.productive .prod-metrics li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.productive .prod-first,
+.productive .prod-diff {
+  max-height: 22rem;
+  overflow: auto;
+  white-space: pre-line;
+}
+.productive .prod-diff section + section {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-strong);
+}
+.productive .prod-diff ins,
+.productive .prod-diff del {
+  padding: 1px 0;
+  text-decoration: none;
+}
+.productive .prod-diff del { background: var(--rose-soft); }
+.productive .prod-diff ins { background: var(--emerald-soft); }
+.productive .prod-pickers,
+.productive .prod-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+.productive .prod-pickers > * { min-width: 0; }
+.productive .prod-pickers label,
+.productive .cue-card-sheet label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.productive .cue-card-sheet h2 {
+  margin: 12px 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.productive .cue-card-sheet ul {
+  margin: 0 0 10px;
+  padding-inline-start: 20px;
+}
+.productive .prod-round .prod-actions { margin-block: 10px; }
+.productive .sim-chart-box .table-responsive { overflow-x: auto; }
+.productive .sim-chart-box svg { max-width: 100%; }
+.productive .prod-prompt:not(:empty) {
+  margin-block: 8px;
+  padding: 9px 12px;
+  background-color: var(--navy-soft);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+.productive .prod-oral textarea { min-height: 84px; }
+.productive .prod-round fieldset {
+  border: 0;
+  padding: 0;
+  margin: 8px 0;
+}
+.productive .prod-round legend { font-weight: 600; }
+.productive .prod-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.productive .prod-choice:has(:checked) {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+}
+.productive .prod-choice input { flex-shrink: 0; }
+.productive .prod-prompt { color: var(--navy); }
+.productive .prod-playback {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.productive .prod-playback audio {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+}
+.productive .prod-rewrite {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.productive .prod-rewrite .prod-source {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+.productive .prod-rewrite blockquote {
+  margin-block: 8px 12px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--border-strong);
+}
+.productive .prod-rewrite blockquote[lang="en"] {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.productive .prod-rewrite :is(.prod-split p, .prod-source details p) {
+  margin-top: 8px;
+  white-space: pre-line;
+}
+.productive #wr-short-result { scroll-margin-top: 86px; }
+.productive #wr-short-clock { font-variant-numeric: tabular-nums; }
+.productive #wr-short-text { min-height: 145px; }
+.productive #wr-short-hint { min-height: 1.6em; }
+@media (max-width: 1050px) {
+  .productive .writing-workspace, .productive .prod-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .productive :is(.prod-pickers, .prod-metrics, .map-compare-grid, .band-compare-grid, .process-flow-grid, .grid-2) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .productive .card-body, .productive .cue-card-sheet { padding: 13px; }
+  .productive .card-header { padding: 12px 13px; }
+  .productive .map-zone-cell { padding: 4px; }
+  .productive .map-zone-cell > .flex-between { flex-wrap: wrap; }
+  .productive :is(.select, textarea) { font-size: 16px; }
+  .productive :is(.btn, .pill-btn, .tts-btn, summary) { min-height: 38px; }
+  .productive .prod-review { padding: 9px; }
+  .productive .tabs-bar { flex-wrap: wrap; }
+  .productive .tab-btn { padding: 8px; }
+  .productive .card-header > .flex { flex-wrap: wrap; }
+  .productive .prod-oral.is-busy .prod-round { grid-row: 1; }
+  .productive .prod-oral.is-busy .prod-privacy { font-size: 11px; }
+  .productive .sim-chart-box { padding: 8px; }
+}
