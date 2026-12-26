@@ -8,6 +8,7 @@
 const DAY_MS = 86400000;
 const FIFTEEN_MIN_MS = 15 * 60 * 1000;
 const VALID_GRADES = new Set(['again', 'hard', 'good', 'easy']);
+const MAX_INTERVAL_DAYS = 365;
 
 function round2(num) {
   return Math.round(num * 100) / 100;
@@ -29,6 +30,7 @@ function createDefaultRecord() {
     difficulty: 5.0,
     reps: 0,
     lapses: 0,
+    firstReviewedAt: null,
     lastReviewedAt: null,
     nextReviewAt: null,
     lastGrade: null
@@ -63,6 +65,7 @@ function normalizeRecord(existingRecord) {
     lapses: typeof existingRecord.lapses === 'number' && Number.isFinite(existingRecord.lapses)
       ? existingRecord.lapses
       : def.lapses,
+    firstReviewedAt: existingRecord.firstReviewedAt || null,
     lastReviewedAt: existingRecord.lastReviewedAt || null,
     nextReviewAt: existingRecord.nextReviewAt || null,
     lastGrade: existingRecord.lastGrade || null
@@ -87,7 +90,7 @@ function reviewCard(existingRecord, grade, now = new Date()) {
 
   const base = normalizeRecord(existingRecord);
   const prevInterval = Math.max(0, base.intervalDays);
-  const ef = base.easeFactor;
+  const ef = Math.max(1.3, Math.min(3.2, base.easeFactor));
   const diff = base.difficulty;
 
   let status = base.status;
@@ -146,6 +149,10 @@ function reviewCard(existingRecord, grade, now = new Date()) {
     shouldAddMistake = false;
   }
 
+  if (intervalDays > MAX_INTERVAL_DAYS) {
+    intervalDays = MAX_INTERVAL_DAYS;
+    nextReviewMs = nowMs + intervalDays * DAY_MS;
+  }
   const stability = normalizedGrade === 'again'
     ? round2(Math.max(0.1, base.stability > 0 ? base.stability * 0.35 : 0.1))
     : round2(Math.max(intervalDays, base.stability));
@@ -158,6 +165,7 @@ function reviewCard(existingRecord, grade, now = new Date()) {
     difficulty,
     reps,
     lapses,
+    firstReviewedAt: base.firstReviewedAt || base.lastReviewedAt || new Date(nowMs).toISOString(),
     lastReviewedAt: new Date(nowMs).toISOString(),
     nextReviewAt: new Date(nextReviewMs).toISOString(),
     lastGrade: normalizedGrade
@@ -178,6 +186,60 @@ function isDue(record, nowMs = Date.now()) {
   }
   const dueTs = Date.parse(record.nextReviewAt);
   return Number.isFinite(dueTs) && dueTs <= nowMs;
+}
+
+/**
+ * Limits new cards across books, not just in one request. Review times and
+ * midnight use the same server clock as the rest of the study calendar.
+ * Optional notebook drills never advance a future review.
+ */
+function buildReviewQueue(items, progress, { limit, newLimit = null, allowExtra = false, nowMs = Date.now() }) {
+  const dayStart = new Date(nowMs).setHours(0, 0, 0, 0);
+  let introducedToday = 0;
+  for (const rec of Object.values(progress)) {
+    const first = rec && Date.parse(rec.firstReviewedAt);
+    if (first >= dayStart && first <= nowMs) introducedToday++;
+  }
+  const allowance = newLimit == null ? limit : Math.max(0, newLimit - introducedToday);
+  const seen = new Set();
+  const due = [];
+  const fresh = [];
+  const extra = [];
+  let unseenTotal = 0;
+  let next = Infinity;
+  for (const item of items) {
+    const word = String(item?.word || '').trim().toLowerCase();
+    if (!word || seen.has(word)) continue;
+    seen.add(word);
+    const record = Object.hasOwn(progress, word) ? progress[word] : null;
+    if (!record || !record.status || record.status === 'new') {
+      unseenTotal++;
+      if (fresh.length < Math.min(limit, allowance)) fresh.push({ item });
+      continue;
+    }
+    const dueAt = Date.parse(record.nextReviewAt);
+    if (!Number.isFinite(dueAt) || dueAt <= nowMs) {
+      due.push({ item, dueAt: dueAt || 0, learning: record.status === 'learning' });
+    } else {
+      next = Math.min(next, dueAt);
+      if (allowExtra && extra.length < limit) extra.push({ item, practiceOnly: true });
+    }
+  }
+  due.sort((a, b) => a.dueAt - b.dueAt);
+  const dueIncluded = Math.min(limit, due.length);
+  const learningIncluded = due.slice(0, dueIncluded).filter(entry => entry.learning).length;
+  const newIncluded = Math.min(fresh.length, limit - dueIncluded);
+  const cards = [...due.slice(0, limit), ...fresh.slice(0, newIncluded)];
+  cards.push(...extra.slice(0, limit - cards.length));
+  return {
+    cards,
+    stats: {
+      dueTotal: due.length, learningIncluded, reviewIncluded: dueIncluded - learningIncluded,
+      newIncluded, unseenTotal, introducedToday, newLimit,
+      practiceIncluded: cards.length - dueIncluded - newIncluded,
+      nextReviewAt: Number.isFinite(next) ? new Date(next).toISOString() : null
+    }
+  };
 }
 
 /**
@@ -221,6 +283,7 @@ module.exports = {
   createDefaultRecord,
   normalizeRecord,
   reviewCard,
+  buildReviewQueue,
   isDue,
   formatIntervalLabel,
   previewIntervals

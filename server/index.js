@@ -1577,86 +1577,56 @@ async function handleApiRequest(req, res, parsedUrl) {
     const starredSet = new Set(state.starredWords);
     const mistakeSet = new Set(state.mistakeWords);
 
-    const dueBucket = [];
-    const learningBucket = [];
-    const newBucket = [];
-
-    for (const item of items) {
-      if (!item || !item.word) continue;
-      const wLower = String(item.word).trim().toLowerCase();
-      const rec = getWordRecord(state, wLower);
-
-      if (fsrs.isDue(rec, nowMs)) {
-        dueBucket.push({ item, rec, dueTs: Date.parse(rec.nextReviewAt) || 0 });
-      } else if (rec.status === 'learning') {
-        learningBucket.push({ item, rec, nextTs: Date.parse(rec.nextReviewAt) || Infinity });
-      } else if (rec.status === 'new') {
-        newBucket.push({ item, rec });
-      }
-    }
-
-    dueBucket.sort((a, b) => a.dueTs - b.dueTs);
-    learningBucket.sort((a, b) => a.nextTs - b.nextTs);
-
-    const selected = [];
-    let newIncluded = 0;
-    let learningIncluded = 0;
-    let reviewIncluded = 0;
-
-    for (const entry of dueBucket) {
-      if (selected.length >= limit) break;
-      selected.push(entry);
-      if (entry.rec.status === 'learning') {
-        learningIncluded += 1;
-      } else {
-        reviewIncluded += 1;
-      }
-    }
-
-    for (const entry of learningBucket) {
-      if (selected.length >= limit) break;
-      selected.push(entry);
-      learningIncluded += 1;
-    }
-
-    for (const entry of newBucket) {
-      if (selected.length >= limit) break;
-      selected.push(entry);
-      newIncluded += 1;
-    }
-
-    const queue = selected.map(({ item }) =>
-      enrichVocabItem(item, book.id, state, starredSet, mistakeSet)
-    );
-
-    sendJson(res, 200, {
-      bookId: book.id,
-      bookTitle: book.title,
-      queue,
-      stats: {
-        dueTotal: dueBucket.length,
-        newIncluded,
-        learningIncluded,
-        reviewIncluded
-      }
+    const newLimit = query.has('newLimit')
+      ? Math.min(100, Math.max(0, parseInt(query.get('newLimit'), 10) || 0))
+      : null;
+    const allowExtra = (book.id === '_mistakes' || book.id === '_notebook') &&
+      query.get('drill') === '1';
+    const { cards, stats } = fsrs.buildReviewQueue(items, state.vocabProgress, {
+      nowMs, limit, newLimit, allowExtra
     });
+    const queue = cards.map(({ item, practiceOnly = false }) => ({
+      ...enrichVocabItem(item, book.id, state, starredSet, mistakeSet),
+      practiceOnly
+    }));
+
+    sendJson(res, 200, { bookId: book.id, bookTitle: book.title, queue, stats });
     return;
   }
 
   // 8. POST /api/vocab/review
   if (method === 'POST' && pathname === '/api/vocab/review') {
     const body = await readJsonBody(req);
-    const rawWord = String(body.word || '').trim();
-    const bookId = body.bookId ? String(body.bookId).trim() : null;
-    const grade = String(body.grade || '').trim().toLowerCase();
+    const rawWord = typeof body?.word === 'string' ? body.word.trim() : '';
+    const bookId = typeof body?.bookId === 'string' ? body.bookId.trim() : '';
+    const grade = typeof body?.grade === 'string' ? body.grade.trim().toLowerCase() : '';
 
-    if (!rawWord) {
-      sendJson(res, 400, { ok: false, error: 'Missing required field: word' });
+    if (!rawWord || rawWord.length > 256 || rawWord === '__proto__' ||
+        bookId.length > 80 || !['again', 'hard', 'good', 'easy'].includes(grade)) {
+      sendJson(res, 400, { ok: false, error: '请检查复习词条和反馈等级' });
       return;
     }
 
     const wordLower = rawWord.toLowerCase();
-    const existing = state.vocabProgress[wordLower] || null;
+    const existing = Object.hasOwn(state.vocabProgress, wordLower)
+      ? state.vocabProgress[wordLower] : null;
+    if (!existing && !ensureVocabIndex().wordIndex.has(wordLower) &&
+        !state.starredWords.includes(wordLower) && !state.mistakeWords.includes(wordLower)) {
+      sendJson(res, 400, { ok: false, error: '请先将词条加入词本' });
+      return;
+    }
+    // A retry, network replay or stale tab must not count as a spaced recall.
+    const stale = Object.hasOwn(body, 'lastReviewedAt') &&
+      body.lastReviewedAt !== (existing?.lastReviewedAt || null);
+    if (stale || Date.parse(existing?.nextReviewAt) > Date.now()) {
+      sendJson(res, 200, {
+        ok: true, applied: false, word: rawWord, record: existing,
+        intervalPreview: fsrs.previewIntervals(existing),
+        isStarred: state.starredWords.includes(wordLower),
+        isMistake: state.mistakeWords.includes(wordLower)
+      });
+      return;
+    }
 
     let reviewOut;
     try {
@@ -1687,6 +1657,7 @@ async function handleApiRequest(req, res, parsedUrl) {
 
     sendJson(res, 200, {
       ok: true,
+      applied: true,
       word: rawWord,
       record: savedRecord,
       intervalPreview: fsrs.previewIntervals(savedRecord),
