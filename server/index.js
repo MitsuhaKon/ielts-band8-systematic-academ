@@ -97,6 +97,7 @@ const MIME_TYPES = {
   '.gif': 'image/gif',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
@@ -2202,18 +2203,37 @@ function handleStaticRequest(req, res, parsedUrl) {
   const ext = path.extname(targetFile).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  res.writeHead(200, {
+  const headers = {
     'Content-Type': contentType,
     'Content-Length': stat.size,
-    'Cache-Control': 'no-cache'
-  });
+    'Cache-Control': ext === '.mp3' ? 'public, max-age=86400' : 'no-cache'
+  };
+  let range;
+  if (ext === '.mp3') {
+    headers['Accept-Ranges'] = 'bytes';
+    const bytes = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (bytes && (bytes[1] || bytes[2])) {
+      const start = bytes[1] ? Number(bytes[1]) : Math.max(0, stat.size - Number(bytes[2]));
+      const end = bytes[1] && bytes[2] ? Math.min(Number(bytes[2]), stat.size - 1) : stat.size - 1;
+      if (start > end || start >= stat.size) {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + stat.size });
+        res.end();
+        return;
+      }
+      range = { start, end };
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
+      headers['Content-Length'] = end - start + 1;
+    }
+  }
+  res.writeHead(range ? 206 : 200, headers);
 
   if (method === 'HEAD') {
     res.end();
     return;
   }
 
-  const stream = fs.createReadStream(targetFile);
+  const stream = fs.createReadStream(targetFile, range);
+  res.on('close', () => stream.destroy());
   stream.on('error', () => {
     if (!res.headersSent) {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

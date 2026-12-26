@@ -1020,7 +1020,9 @@
     const title = reading ? '学术阅读' : '听力训练';
     const subtitle = reading
       ? '先读题，标出原文依据。提交后对照定位句和同义改写。'
-      : '先盲听，再对照原文。语音由浏览器合成，实际音色取决于设备。';
+      : unit.transcript?.every(t => t.audio)
+        ? '先盲听，再对照原文。本单元附带 AI 合成的英式英语配音，可逐段重播。'
+        : '先盲听，再对照原文。语音由浏览器合成，实际音色取决于设备。';
     const unitLabel = (u, i) => u.setTitle
       ? `${esc(u.setTitle)} · 第 ${u.setPart} ${reading ? '篇' : '部分'}`
       : reading ? `Passage ${i + 1}` : `Part ${u.part} · 第 ${i + 1} 套`;
@@ -1044,6 +1046,7 @@
             data-rx-unit="${esc(u.id)}" ${reading ? 'data-read-pick' : 'data-ls-unit'}="${esc(u.id)}">
             <span class="flex items-center gap-xs flex-wrap">
               <span class="badge badge-navy">${unitLabel(u, i)}</span>
+              ${u.transcript?.every(t => t.audio) ? '<span class="badge badge-outline">内置音频</span>' : ''}
               <span class="text-xs text-muted">${count ? `已练 ${count}/${u.questions.length} 题` : `${u.questions.length} 题`}</span>
             </span>
             <span class="font-bold text-sm">${esc(u.title)}</span>
@@ -1496,7 +1499,10 @@
     const first = review ? questions[0].evidenceTurns[0] : 1;
     const last = review ? questions[0].evidenceTurns.at(-1) : transcript.length;
     const byId = id => document.getElementById(id);
-    const speechAvailable = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+    const hasDeviceVoice = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+    const hasRecording = Boolean(window.Audio && window.recordedSequence && transcript.every(t => t.audio));
+    let useRecording = hasRecording;
+    const speechAvailable = hasRecording || hasDeviceVoice;
     let state;
     let controller;
     let rate = 1;
@@ -1562,7 +1568,18 @@
       let completed = 0;
       // A bounded slice stops even a failed voice from advancing into an unrelated question.
       const clip = transcript.slice(start - 1, finish);
-      controller = App.speakSequence(clip, {
+      const playSequence = useRecording ? window.recordedSequence : App.speakSequence;
+      controller = playSequence(clip, {
+        onFailure() {
+          if (model.isDisposed()) return;
+          if (hasDeviceVoice) {
+            useRecording = false;
+            if (byId('ls-source')) byId('ls-source').value = 'device';
+            App.toast('内置音频未能播放，已切到设备语音，请再点播放。', 'warning');
+          } else {
+            App.toast('音频加载失败，请检查网络后再试，或使用文字精读。', 'warning');
+          }
+        },
         rate, autoPlay: false,
         speakerOrder: [...new Set(transcript.map(turn => turn.speaker))],
         onSegmentStart(i) {
@@ -1606,6 +1623,9 @@
             aria-label="选择播放语段"${first === last || !speechAvailable ? ' disabled' : ''}>
         </div>
         <div class="flex flex-wrap items-center gap-xs">
+          ${hasRecording && hasDeviceVoice ? '<select aria-label="听力音源" id="ls-source"><option value="recorded"' +
+            (useRecording ? ' selected' : '') + '>内置配音</option><option value="device"' +
+            (useRecording ? '' : ' selected') + '>设备朗读</option></select>' : ''}
           <span class="text-xs">语速</span>
           ${[0.8, 1, 1.25, 1.5].map(speed => `<button class="btn btn-sm ${rate === speed ? 'btn-secondary' : 'btn-ghost'}"
             type="button" data-ls-rate="${speed}" aria-pressed="${rate === speed}">${speed}×</button>`).join('')}
@@ -1614,6 +1634,11 @@
     }
 
     function bindPlayer() {
+      if (byId('ls-source')) byId('ls-source').onchange = event => {
+        stop();
+        useRecording = event.target.value === 'recorded';
+        syncPlayer();
+      };
       byId('ls-play-pause-btn').onclick = () => {
         if (state.playing === 'playing') controller.pause();
         else if (state.playing === 'paused') controller.resume();

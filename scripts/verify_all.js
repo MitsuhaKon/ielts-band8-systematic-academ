@@ -177,6 +177,17 @@ async function main() {
 
     assert(htmlRes.headers['x-content-type-options'] === 'nosniff', 'Static page response headers');
     assert(htmlRes.headers['content-security-policy'].includes("script-src 'self'"), 'Script policy');
+    const audio = listening.units.flatMap(unit => unit.transcript.map(t => t.audio).filter(Boolean));
+    assert(audio.length === 32 && new Set(audio).size === audio.length, 'Recorded turns must be distinct');
+    for (const url of audio) {
+      const head = await httpRequest(testPort, 'HEAD', url);
+      assert(head.status === 200 && head.headers['content-type'] === 'audio/mpeg' &&
+        Number(head.headers['content-length']) > 20000, 'Missing recorded segment ' + url);
+    }
+    const excerpt = await httpRequest(testPort, 'GET', audio[0], null, { Range: 'bytes=0-99' });
+    assert(excerpt.status === 206 && Number(excerpt.headers['content-length']) === 100, 'Partial audio playback');
+    console.log('  OK: 32 built-in audio segments and byte-range playback');
+
     const endpoints = [
       '/api/overview',
       '/api/sources',

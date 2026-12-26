@@ -2313,119 +2313,135 @@
           ]
         ]
       },
-      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。 本单元配有已逐段核对的 AI 合成英语语音。",
       "transcript": [
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "Hello, everyone. Before you set off on your own, let me give you a few pointers about Signal Yard. If you're wondering where the rest of our group is, this is it. We keep the first tour of the day small.",
           "zh": "大家好。在各位自行参观之前，我先给大家介绍一下信号场。如果你们好奇其他团员在哪儿，人已经全到齐了。我们每天第一场导览都控制人数。",
-          "keySignal": "开场介绍团体规模，留意接着解释原因的句子。"
+          "keySignal": "开场介绍团体规模，留意接着解释原因的句子。",
+          "audio": "/audio/northbank/08-01.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "It's nothing to do with the size of the buildings. The main hall alone will take a hundred people. And we've plenty of guides. It's simply that people on earlier visits said they wanted more time to ask questions. Fewer people means everybody gets a chance.",
           "zh": "这和建筑的大小无关。光是大厅就能容纳一百人，我们导览员也够。只是以前的来访者说想多些时间提问。团体小一些，每个人都有机会。",
-          "keySignal": "先排除空间与人手，再给出来访者的反馈。"
+          "keySignal": "先排除空间与人手，再给出来访者的反馈。",
+          "audio": "/audio/northbank/08-02.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "The railway used this yard for more than fifty years. There were plans to turn it into apartments when the railway left. Instead, a group of local residents persuaded the council to let them try something rather different.",
           "zh": "铁路公司使用这个场地超过五十年。铁路公司撤离时，有人计划在这里建住宅。后来一群居民说服市议会，让他们试一种不同的做法。",
-          "keySignal": "there were plans 表示设想，instead 引出实际发展。"
+          "keySignal": "there were plans 表示设想，instead 引出实际发展。",
+          "audio": "/audio/northbank/08-03.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "We now rent out most of the old workshops to small businesses. That brings in enough money to keep the gates open. Twice a month, though, we hold a public event like today's, when the emphasis is on sharing skills.",
           "zh": "我们现在把大多数老车间租给小企业，租金足够维持开放。每月两次，我们也举办像今天这样的公众活动，重点在于分享技能。",
-          "keySignal": "留意两个不同概念，日常收入来源和活动当天的目的。"
+          "keySignal": "留意两个不同概念，日常收入来源和活动当天的目的。",
+          "audio": "/audio/northbank/08-04.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "If you'd like to take part in any of the practical sessions, there's no need to sign up in advance. Just collect a wristband at the information stand. It's free, and you can use it for as many sessions as you like.",
           "zh": "如果想参加动手实践活动，不必提前报名，只需到问讯处领取腕带。腕带免费，可用于参加任意多场活动。",
-          "keySignal": "collect 的宾语表示入场需要领取的物品。"
+          "keySignal": "collect 的宾语表示入场需要领取的物品。",
+          "audio": "/audio/northbank/08-05.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
-          "en": "Now, about finding your way round. Have a look at the little plan you've been given. North is at the top. We're at the main gate, right in the middle of the southern boundary, facing the clock tower. You can see the river steps beyond it.",
-          "zh": "现在说说怎么走。请看手中的小平面图，上面是北方。我们位于南边界正中的大门，面向钟楼。再往前可以看到通向河边的台阶。",
-          "keySignal": "先在图中找到南门和中央钟楼，面向钟楼时左西右东。"
+          "en": "Now, about finding your way round. Have a look at the plan you've been given. North is at the top. We're at the main gate, right in the middle of the southern boundary, facing the clock tower. You can see the river steps beyond it.",
+          "zh": "现在说说怎么走。请看手中的平面图，上面是北方。我们位于南边界正中的大门，面向钟楼。再往前可以看到通向河边的台阶。",
+          "keySignal": "先在图中找到南门和中央钟楼，面向钟楼时左西右东。",
+          "audio": "/audio/northbank/08-06.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "The first place some of you will want is the luggage store. It used to be on our left, but the room there gets rather damp. Turn right as soon as you come through this gate. Follow the fence to the corner and you'll find the store there, before the old wall begins.",
           "zh": "有些人首先会想找行李寄存处。它以前在我们左边，但那个房间有些潮。刚进大门就右转，沿围栏走到角落，老墙开始之前就是寄存处。",
-          "keySignal": "used to 表明旧址。现在入园后右转，沿南边界走到底。"
+          "keySignal": "used to 表明旧址。现在入园后右转，沿南边界走到底。",
+          "audio": "/audio/northbank/08-07.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "For the repair clinic, start again at the gate. Go straight past the clock tower towards the river. When you get to the steps, don't go down them. Turn right and carry on until you reach the building at the far end. That's where the volunteers can help you mend things.",
           "zh": "去维修服务点要重新从大门出发。直行经过钟楼，向河边走。到台阶不要下去，右转继续走到尽头的建筑。志愿者会在那里帮你们修东西。",
-          "keySignal": "穿过中央后到达最北端。面朝北右转就是向东。"
+          "keySignal": "穿过中央后到达最北端。面朝北右转就是向东。",
+          "audio": "/audio/northbank/08-08.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "Directly across the yard from the clinic, on the other side of the steps, we're running a costume exchange. It's in the corner nearest the river, just north of the fruit trees. You can try things on there, too.",
           "zh": "维修服务点对面的场地、台阶的另一侧，正在举办戏服交换活动。它位于靠近河流的角落，在果树正北边。你们也可以在那里试穿。",
-          "keySignal": "other side of the steps 表示隔着台阶，north of the fruit trees 是第二条定位依据。"
+          "keySignal": "other side of the steps 表示隔着台阶，north of the fruit trees 是第二条定位依据。",
+          "audio": "/audio/northbank/08-09.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "The remaining corner, between the fruit trees and the main gate, is where our regular tenants have put out samples of their work. You can look around, but please don't take anything away without checking with the maker.",
           "zh": "余下那个角落在果树和大门之间，常驻租户在那里展示作品样品。大家可以参观，但拿走任何东西前请先问制作者。",
-          "keySignal": "最后一个角落展示作品，不承担前面三个服务点的功能。"
+          "keySignal": "最后一个角落展示作品，不承担前面三个服务点的功能。",
+          "audio": "/audio/northbank/08-10.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "A few details about this afternoon. At one o'clock there's a short session on keeping household items in good order. Please bring a small torch. Some of the numbers we'll be looking for are tucked away on the underside of things, and the print can be very faint.",
           "zh": "再讲讲下午的安排。一点钟有场简短的家居物品保养课，请带小手电筒。我们要找的一些编号藏在物品底部，字迹可能很淡。",
-          "keySignal": "underside 和 faint 解释了为什么需要补充照明。"
+          "keySignal": "underside 和 faint 解释了为什么需要补充照明。",
+          "audio": "/audio/northbank/08-11.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "The next session takes place in the main hall. We've usually got rows of seats in there. Today, the chairs are arranged in circles so that everyone can see what the person opposite is doing. You'll be following one another's movements.",
           "zh": "下一场在大厅里举行。平常那里座位成排摆放，今天椅子摆成了几个圈，方便大家看见对面的人在做什么。你们要模仿彼此的动作。",
-          "keySignal": "通常布置和今天的布置不同，听 today 后面的信息。"
+          "keySignal": "通常布置和今天的布置不同，听 today 后面的信息。",
+          "audio": "/audio/northbank/08-12.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "If you need a quiet spot between activities, you're very welcome to use the reading room. The door looks as if it's locked. Give it a firm push. It's the only door in the building that sticks.",
           "zh": "如果活动间隙想找个安静地方，欢迎使用阅览室。门看起来像锁了，稍微用力推一下就行。楼里只有这扇门会卡住。",
-          "keySignal": "looks as if 表示表面印象，门实际可以推开。"
+          "keySignal": "looks as if 表示表面印象，门实际可以推开。",
+          "audio": "/audio/northbank/08-13.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "For anyone joining the walk along the river later, we've had to change the meeting point. There'll be a delivery outside the main gate. Please wait by the fountain, which is just outside the yard, across the road from the entrance.",
           "zh": "稍后参加沿河步行的各位请注意，集合地点有变。大门外有货物送达，请到场地外面、入口马路对面的喷泉旁等候。",
-          "keySignal": "旧点位有送货安排，要听 please wait by 给出的新地点。"
+          "keySignal": "旧点位有送货安排，要听 please wait by 给出的新地点。",
+          "audio": "/audio/northbank/08-14.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
-          "en": "One last thing. When you leave, do tell us how you got on. We put a survey on our website last year but hardly anyone filled it in. We tried a comments book too, and it kept disappearing under piles of leaflets.",
+          "en": "One last thing. When you leave, do tell us how you got on. We put a survey on our website last year but hardly anyone filled it in. We tried a comments book too, but it kept disappearing under piles of leaflets.",
           "zh": "最后还有一件事。离开前请告诉我们今天体验如何。去年我们在网站做过调查，几乎没人填写；也试过留言簿，却老被一堆传单盖住。",
-          "keySignal": "两个过去效果不佳的方式都可能成为干扰。"
+          "keySignal": "两个过去效果不佳的方式都可能成为干扰。",
+          "audio": "/audio/northbank/08-15.mp3"
         },
         {
           "speaker": "Host (Sam)",
           "accent": "en-GB",
           "en": "This time, take one of the coloured cards beside the exit. Write down just one thing you'd change and drop it in the box on your way out. We read every one of them at our Monday meeting. Enjoy your visit.",
           "zh": "这次请拿一张出口旁的彩色卡片，写下一件你想改进的事情，离开时投入箱内。周一开会时我们会逐张阅读。祝大家参观愉快。",
-          "keySignal": "this time 指向现在真正采用的反馈方式。"
+          "keySignal": "this time 指向现在真正采用的反馈方式。",
+          "audio": "/audio/northbank/08-16.mp3"
         }
       ],
       "questions": [
@@ -3036,119 +3052,135 @@
       "title": "把无字绘本改编成广播剧 (From Picture Book to Radio Play)",
       "scenario": "一位编剧回顾改编实验，说明如何用声音表现人物、地点与时间，以及试听意见怎样改变了最终剪辑。",
       "targetBand": 8,
-      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。 本单元配有已逐段核对的 AI 合成英语语音。",
       "transcript": [
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "Last term, my students were asked to make a twelve-minute radio play from a picture book with no words in it. The book was called The Return. If you've read it, you'll know that the pictures give away very little at first.",
           "zh": "上学期，我让学生把一本没有文字的绘本改编成十二分钟的广播剧。这本书叫《归来》。读过的人会知道，开头的画面透露的信息很少。",
-          "keySignal": "先确定任务的方向，从静态图像转换成听觉叙事。"
+          "keySignal": "先确定任务的方向，从静态图像转换成听觉叙事。",
+          "audio": "/audio/northbank/10-01.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "We see a woman step off a train in a small seaside town. She wears a coat much like everybody else's. What makes it possible to pick her out, even in a crowd, is the blue suitcase she carries throughout the story.",
           "zh": "我们看见一名女子在一个海滨小镇下了火车。她的外套跟大家穿的差不多。即使在人群中也能认出她，靠的是她在整个故事里一直提着的蓝色手提箱。",
-          "keySignal": "先排除外套，再听能辨认人物的物件及其颜色。"
+          "keySignal": "先排除外套，再听能辨认人物的物件及其颜色。",
+          "audio": "/audio/northbank/10-02.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "A second visual clue tells us where she is heading. Right on the horizon is a lighthouse. With each turn of the page it gets a little bigger. By the time she reaches the harbour, it fills almost half the picture.",
           "zh": "第二个视觉线索告诉我们她走向哪里。地平线上有座灯塔。每翻过一页，它就大一点。她到达港口时，灯塔已占了将近半幅画。",
-          "keySignal": "it gets a little bigger 的主语是地平线上的建筑物。"
+          "keySignal": "it gets a little bigger 的主语是地平线上的建筑物。",
+          "audio": "/audio/northbank/10-03.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "The obvious solution, you might think, was to have a narrator tell us all this. We tried it. A student wrote a beautifully economical description of each picture. Even so, there was a cost.",
           "zh": "也许你会觉得，请一位讲述者把这些都说出来最简单。我们试过了。一名学生很精练地描述了每一幅画。即便如此，这样做还是有代价的。",
-          "keySignal": "economical 在这里表示简洁。接着听 even so 后的代价。"
+          "keySignal": "economical 在这里表示简洁。接着听 even so 后的代价。",
+          "audio": "/audio/northbank/10-04.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "When an unseen voice told listeners what to notice, it took away the pleasure of working things out for themselves. That was precisely what had drawn us to the book. So we decided to do without a narrator, though we did keep a few lines of dialogue.",
           "zh": "画外音告诉听众该注意什么，听众就失去了自己推断的乐趣，而那正是这本书吸引我们的地方。因此我们决定不用旁白，不过保留了少量对白。",
-          "keySignal": "旁白削弱了推理空间。最后的让步说明对白仍然存在。"
+          "keySignal": "旁白削弱了推理空间。最后的让步说明对白仍然存在。",
+          "audio": "/audio/northbank/10-05.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "Consider the problem of identifying the woman. We couldn't reproduce the colour of her luggage, but we could give it a distinctive sound. The obvious candidate was the rattle of its wheels. Unfortunately, in the station scene, half the passengers seemed to have bags on wheels.",
           "zh": "先看怎样辨认这名女子。我们没法表现行李的颜色，却可以赋予它独特的声音。最容易想到的是轮子的咔嗒声。可惜在车站那场戏里，似乎有一半的乘客都拖着带轮子的箱包。",
-          "keySignal": "车轮声常见，难以区分不同乘客。"
+          "keySignal": "车轮声常见，难以区分不同乘客。",
+          "audio": "/audio/northbank/10-06.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "What we eventually used was a loose buckle. Each time she put the case down, the metal struck the side twice in quick succession. We established that pattern early on, then used it only at points where the audience might lose track of her.",
           "zh": "最后我们用的是一只松动的搭扣。每次她放下箱子，金属搭扣都会迅速敲击箱侧两次。我们在开头就建立这种模式，以后只在听众可能跟丢人物的地方使用。",
-          "keySignal": "eventually 提示最后采用的办法。注意发声部件与发声动作。"
+          "keySignal": "eventually 提示最后采用的办法。注意发声部件与发声动作。",
+          "audio": "/audio/northbank/10-07.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
-          "en": "Location was a different matter. We made several recordings at a working harbour. The temptation was to lay them all on top of one another, so that the audience would hear everything a person standing on the quay might hear.",
-          "zh": "地点的处理则不同。我们在一个正在运营的港口录了几段声音。很容易想到把它们叠在一起，让听众听到站在码头上的人可能听到的一切。",
-          "keySignal": "temptation 表示一开始很想尝试的做法。"
+          "en": "Location was a different matter. We made several recordings at a working harbour. The temptation was to lay them all on top of one another.",
+          "zh": "地点的处理则不同。我们在一个正在运营的港口录了几段声音。很容易想到把它们全部叠在一起。",
+          "keySignal": "temptation 表示一开始很想尝试的做法。",
+          "audio": "/audio/northbank/10-08.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "That produced a perfectly convincing harbour, but nobody could tell whether the woman was getting any closer to it. We stripped the recording back to a single bell on a buoy. It was almost inaudible at the station and grew clearer at each stop on her walk.",
           "zh": "那样的港口听起来很真实，但没人能判断这名女子是否正在靠近。我们精简到只保留浮标上的一口钟。在车站时钟声几乎听不见，之后她每停一次，声音就清晰一些。",
-          "keySignal": "地点真实感和移动方向是两个问题。逐步增强的钟声表现后者。"
+          "keySignal": "地点真实感和移动方向是两个问题。逐步增强的钟声表现后者。",
+          "audio": "/audio/northbank/10-09.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "We also needed a way of suggesting a change in the surface under her feet. The station platform was paved. The old pier at the end of her walk was made of timber. In the studio, we built a short section of the pier out of spare floorboards.",
           "zh": "还得表现她脚下地面的变化。站台铺了石板，步行终点的老栈桥由木材建成。我们在录音室用剩下的地板木条搭了一小段栈桥。",
-          "keySignal": "题目若问录音室实际使用的材料，要听最后一句。"
+          "keySignal": "题目若问录音室实际使用的材料，要听最后一句。",
+          "audio": "/audio/northbank/10-10.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "For a flashback to the woman's childhood, we first tried making all the voices sound distant. Listeners simply thought the people speaking had walked away from the microphone. It was the language that finally gave us a way into the past.",
           "zh": "为了闪回女子的童年，我们起初让所有人的声音都显得遥远。听众只以为说话的人走离了麦克风。最后帮我们引入过去的是语言。",
-          "keySignal": "distant 产生了空间上的误读。接下来听语言如何提供时间线索。"
+          "keySignal": "distant 产生了空间上的误读。接下来听语言如何提供时间线索。",
+          "audio": "/audio/northbank/10-11.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
-          "en": "A child asks her father where to buy a ticket, and he replies, 'At the ticket office, where else?' Earlier in the play, we'd heard an announcement that the ticket office had closed for good and all sales had moved online.",
+          "en": "A child asks her father where to buy a ticket — 'At the ticket office, where else?' Earlier in the play, we'd heard an announcement that the ticket office had closed for good and all sales moved online.",
           "zh": "一个孩子问父亲去哪里买票，父亲回答：“当然是去售票处，还能去哪儿？”而在剧中更早的时候，听众已经从广播得知售票处永久关闭，所有售票都改到网上。",
-          "keySignal": "同一个地点在现在已经关闭，在童年回忆中仍可使用。"
+          "keySignal": "同一个地点在现在已经关闭，在童年回忆中仍可使用。",
+          "audio": "/audio/northbank/10-12.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "Would this be enough? For our first test, we invited people who knew the book well. They followed the play without difficulty and could even identify the exact page on which the flashback began. The students were delighted. I was less confident.",
           "zh": "这就够了吗？第一次试听时，我们请来了很熟悉原书的人。他们毫不费力地跟上了剧情，甚至能指出闪回开始于书中的哪一页。学生很高兴，我却没那么有把握。",
-          "keySignal": "讲者和学生对同一结果看法不同。"
+          "keySignal": "讲者和学生对同一结果看法不同。",
+          "audio": "/audio/northbank/10-13.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
-          "en": "The more familiar you are with a story, the harder it is to say what you learnt from a recording and what you supplied from memory. So we played it to a second group who'd never seen the pictures. Several of them missed the shift in time altogether.",
+          "en": "The more familiar you are with a story, the harder it is to say what you learnt from a recording and what you supplied from memory. So we played it to a second group who had never seen the pictures. Several of them missed the shift in time altogether.",
           "zh": "越熟悉故事，越难分清什么是从录音中听到的，什么是靠记忆补上的。于是我们又请一组从未看过图画的人试听，其中几人完全没察觉时间变化。",
-          "keySignal": "第二组用于排除对原书的熟悉程度这一因素。"
+          "keySignal": "第二组用于排除对原书的熟悉程度这一因素。",
+          "audio": "/audio/northbank/10-14.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "For the final version, we gave the woman a reason to recall the earlier journey. She opens her case on the pier and takes out a bundle of postcards. We hear her read a message on the back of one of them, including the date, before the child's voice comes in.",
           "zh": "在最终版本里，我们给了女子一个回忆往日旅途的理由。她在栈桥上打开箱子，取出一捆明信片。听众先听到她读出其中一张背面的留言和日期，随后才听见孩子的声音。",
-          "keySignal": "先听容器中的物品，再听提供时间坐标的日期。"
+          "keySignal": "先听容器中的物品，再听提供时间坐标的日期。",
+          "audio": "/audio/northbank/10-15.mp3"
         },
         {
           "speaker": "Lecturer (Ruth Keane)",
           "accent": "en-GB",
           "en": "One final alteration involved taking something out. We'd originally filled every second of the transition with the sounds of the harbour. In the finished play, just before the child speaks, there are three seconds of silence. That brief absence of sound did as much to separate the two scenes as anything we'd put in.",
           "zh": "最后一处修改反而需要删掉一些东西。起初我们用港口声填满了整个过渡段。成片中，孩子开口之前有三秒钟的寂静。短暂的无声对分隔两个场景的作用不亚于我们添加的任何声音。",
-          "keySignal": "taking something out 引出删减，absence of sound 复述了关键词。"
+          "keySignal": "taking something out 引出删减，absence of sound 复述了关键词。",
+          "audio": "/audio/northbank/10-16.mp3"
         }
       ],
       "questions": [
