@@ -2273,7 +2273,8 @@
        SUB-TAB 3: 王陆语料库变速听写舱 (Wang Lu Variable-Speed Dictation Lab)
        ====================================================================== */
     async function renderDictationSubTab() {
-      const books = await ensureCatalog(false);
+      const books = state.catalogBooks;
+      const currentTab = tabVersion;
 
       const presetBooks = [
         { id: 'stage3_wanglu_corpus', label: '王陆语料库核心拼写' },
@@ -2292,9 +2293,9 @@
       ].join('');
 
       subviewEl.innerHTML = `
-        <div class="callout callout-gold mb-md">
-          <strong>王陆语料库冲 8.5 听写训练法：</strong>
-          先用 <code>1.0x 常速</code> 将横向正确率刷至 90% 以上，再切换 <strong><code>1.25x 实战提速</code> / <code>1.5x 魔鬼冲8倍速</code></strong> 锻炼“零思考肌肉反射拼写”。所有拼错词将<strong>自动收入错词本</strong>供反复二刷！
+        <div class="callout callout-info mb-md">
+          <strong>先听常速，再核对词尾和拼写。</strong>
+          看过首字母或听过慢速后拼对的词，记作辅助练习。整句听写忽略常见标点，保留缩写中的撇号。
         </div>
 
         <div class="card mb-md no-lookup">
@@ -2310,10 +2311,11 @@
 
             <div class="flex-between flex-wrap gap-sm">
               <div class="flex gap-sm flex-wrap flex-center">
-                <select id="dict-book-select" class="select" style="max-width:290px;">
+                <select id="dict-book-select" class="select" aria-label="听写词书" style="max-width:290px;">
                   ${bookOptionsHtml}
                 </select>
-                <select id="dict-size-select" class="select" style="width:115px;">
+                <select id="dict-size-select" class="select" aria-label="听写词数" style="width:115px;">
+                  <option value="5" ${state.dictBatchSize === 5 ? 'selected' : ''}>5 词/轮</option>
                   <option value="15" ${state.dictBatchSize === 15 ? 'selected' : ''}>15 词/轮</option>
                   <option value="25" ${state.dictBatchSize === 25 ? 'selected' : ''}>25 词/轮</option>
                   <option value="50" ${state.dictBatchSize === 50 ? 'selected' : ''}>50 词/轮</option>
@@ -2330,7 +2332,7 @@
                 <div class="pill-group" id="dict-speed-group">
                   <button type="button" class="pill-btn ${state.dictSpeed === 1.0 ? 'active' : ''}" data-speed="1">1.0x 常速</button>
                   <button type="button" class="pill-btn ${state.dictSpeed === 1.25 ? 'active' : ''}" data-speed="1.25">1.25x 实战提速</button>
-                  <button type="button" class="pill-btn ${state.dictSpeed === 1.5 ? 'active' : ''}" data-speed="1.5">1.5x 魔鬼冲8</button>
+                  <button type="button" class="pill-btn ${state.dictSpeed === 1.5 ? 'active' : ''}" data-speed="1.5">1.5x 加速</button>
                 </div>
 
                 <label class="flex gap-xs flex-center" style="font-size:13px;cursor:pointer;">
@@ -2352,13 +2354,11 @@
       subviewEl.querySelector('#dict-preset-pills')?.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-preset-book]');
         if (!btn) return;
-        state.dictBookId = btn.dataset.presetBook;
-        renderDictationSubTab();
+        switchTab('dictation', { bookId: btn.dataset.presetBook });
       });
 
       subviewEl.querySelector('#dict-book-select')?.addEventListener('change', (e) => {
-        state.dictBookId = e.target.value;
-        renderDictationSubTab();
+        switchTab('dictation', { bookId: e.target.value });
       });
 
       subviewEl.querySelector('#dict-size-select')?.addEventListener('change', (e) => {
@@ -2390,7 +2390,11 @@
 
       subviewEl.querySelector('#dict-hint-chk')?.addEventListener('change', (e) => {
         state.dictShowHint = e.target.checked;
+        if (dictPhase !== 'typing' || !dictDeck[dictIdx]) return;
+        hintUsed ||= state.dictShowHint;
+        const draft = workspaceEl.querySelector('#dictation-input')?.value || '';
         renderDictationStage(false);
+        workspaceEl.querySelector('#dictation-input').value = draft;
       });
 
       let dictDeck = [];
@@ -2399,6 +2403,11 @@
       let lastTyped = '';
       let lastCorrect = false;
       let correctCount = 0;
+      let assistedCount = 0;
+      let hintUsed = false;
+      let drill = false;
+      let roundId = 0;
+      const dictResults = [];
       let streak = 0;
       let maxStreak = 0;
       const sessionMistakes = [];
@@ -2406,13 +2415,18 @@
       function playCurrentDictWord(overrideRate) {
         const item = dictDeck[dictIdx];
         if (!item) return;
-        speakText(item.word, {
+        speakText(answerForms(item.word)[0], {
           accent: state.dictAccent,
           rate: overrideRate || state.dictSpeed
         });
       }
 
       async function startDictationRound(customDeck = null) {
+        const request = ++roundId;
+        const current = () => request === roundId && currentTab === tabVersion;
+        App.stopSpeaking?.();
+        dictDeck = [];
+        drill = Boolean(customDeck?.length) || state.dictBookId === '_mistakes';
         workspaceEl.innerHTML = `<div class="card"><div class="card-body flex-center" style="padding:48px;"><div class="loading-spinner"></div></div></div>`;
         try {
           if (Array.isArray(customDeck) && customDeck.length) {
@@ -2420,17 +2434,27 @@
           } else {
             // Fetch a wide pool and sample randomly so repeated rounds don't always repeat the exact same first 15 words
             const bookMeta = books.find((b) => b.id === state.dictBookId);
+            const total = bookMeta?.wordCount || (state.dictBookId === '_mistakes' ? getMistakeSet().size : getStarredSet().size);
             const poolPageSize = Math.max(state.dictBatchSize * 3, 90);
-            let randomPage = 1;
-            if (bookMeta && bookMeta.wordCount > poolPageSize) {
-              const maxPage = Math.max(1, Math.floor(bookMeta.wordCount / poolPageSize));
-              randomPage = Math.floor(Math.random() * maxPage) + 1;
+            const maxPage = Math.max(1, Math.ceil(total / poolPageSize));
+            const randomPage = Math.floor(Math.random() * maxPage) + 1;
+            const loadPool = async page => {
+              const res = await App.apiGet(
+                `/api/vocab/book/${encodeURIComponent(state.dictBookId)}?page=${page}&pageSize=${poolPageSize}`
+              );
+              return res.items || [];
+            };
+            const unique = new Map();
+            const addEntries = items => items.forEach(entry => {
+              if (entry.word) unique.set(variantKey(answerForms(entry.word)[0]), entry);
+            });
+            addEntries(await loadPool(randomPage));
+            if (!current()) return;
+            if (maxPage > 1 && unique.size < state.dictBatchSize) {
+              addEntries(await loadPool(randomPage % maxPage + 1));
+              if (!current()) return;
             }
-            const res = await App.apiGet(
-              `/api/vocab/book/${encodeURIComponent(state.dictBookId)}?page=${randomPage}&pageSize=${poolPageSize}`
-            );
-            const rawArr = Array.isArray(res) ? res : res.items || res.words || [];
-            let pool = rawArr.map((r) => normalizeWordEntry(r, state.dictBookId)).filter((w) => w.word);
+            const pool = [...unique.values()].map(r => normalizeWordEntry(r, state.dictBookId));
 
             if (state.dictShuffle) {
               for (let i = pool.length - 1; i > 0; i--) {
@@ -2446,18 +2470,22 @@
           lastTyped = '';
           lastCorrect = false;
           correctCount = 0;
+          assistedCount = 0;
+          hintUsed = state.dictShowHint;
+          dictResults.length = 0;
           streak = 0;
           maxStreak = 0;
           sessionMistakes.length = 0;
 
           renderDictationStage(true);
         } catch (err) {
+          if (!current()) return;
           workspaceEl.innerHTML = `<div class="callout callout-rose">加载听写语料失败：${esc(err.message || err)}</div>`;
         }
       }
 
       function renderDictationStage(autoPlay = false) {
-        if (!workspaceEl) return;
+        if (currentTab !== tabVersion) return;
 
         if (!dictDeck.length) {
           workspaceEl.innerHTML = `
@@ -2472,42 +2500,29 @@
         }
 
         const answeredSoFar = dictIdx + (dictPhase === 'checked' ? 1 : 0);
-        const liveAcc = answeredSoFar > 0 ? Math.round((correctCount / answeredSoFar) * 100) : 100;
+        const liveAcc = answeredSoFar > 0 ? Math.round((correctCount / answeredSoFar) * 100) : null;
 
         // Round Finished View
         if (dictIdx >= dictDeck.length) {
           const finalAcc = Math.round((correctCount / dictDeck.length) * 100);
-          if (window.App && typeof App.saveProgress === 'function') {
-            App.saveProgress('savePracticeResult', {
-              module: 'vocab-dictation',
-              itemId: state.dictBookId,
-              score: correctCount,
-              total: dictDeck.length,
-              accuracy: finalAcc,
-              speed: state.dictSpeed
-            });
-          }
+          dictPhase = 'report';
 
           workspaceEl.innerHTML = `
             <div class="dictation-panel" style="text-align:center;">
-              <div style="font-size:42px;margin-bottom:8px;">${finalAcc >= 90 ? '' : ''}</div>
               <h2 style="font-size:22px;margin-bottom:6px;">
-                本轮语料库听写完成 · 正确率 <span style="color:${finalAcc >= 90 ? 'var(--emerald)' : 'var(--gold)'};">${finalAcc}%</span> (${correctCount} / ${dictDeck.length})
+                ${drill ? '错词重听' : '本组听写'} · 独立写对 <span style="color:var(--navy);">${correctCount} / ${dictDeck.length}</span>（${finalAcc}%）
               </h2>
               <p style="color:var(--text-secondary);margin-bottom:18px;">
-                ${
-                  finalAcc >= 90
-                    ? `达到王陆语料库 90% 通关线！建议尝试将倍速提升至 ${state.dictSpeed < 1.5 ? (state.dictSpeed === 1 ? '1.25x' : '1.5x') : '1.5x 乱序'} 继续冲刺听力 8.5！`
-                    : '距离王陆语料库 90% 达标线还有一点点距离，所有错词已自动收入错词本，立即点击下方「仅听写本轮错词」消灭盲区！'
-                }
+                辅助写对 ${assistedCount} 个，未写对 ${sessionMistakes.length} 个。
+                ${assistedCount || sessionMistakes.length ? '先用慢速分辨词尾，再用常速关掉提示重听。' : '换个口音再听一组，留意同一个音在不同口音中的变化。'}
               </p>
 
               ${renderMistakesBoardHtml(true)}
 
               <div class="flex-center gap-sm flex-wrap mt-lg no-lookup">
                 ${
-                  sessionMistakes.length
-                    ? `<button type="button" class="btn btn-rose" id="dict-retry-mistakes-btn">仅用本轮 ${sessionMistakes.length} 个错词立即重听</button>`
+                  sessionMistakes.length || assistedCount
+                    ? `<button type="button" class="btn btn-secondary" id="dict-retry-mistakes-btn">重听难点 ${sessionMistakes.length + assistedCount} 词</button>`
                     : ''
                 }
                 <button type="button" class="btn btn-primary" id="dict-next-round-btn">抽取下一组新词</button>
@@ -2517,7 +2532,9 @@
 
           bindMistakeReplayButtons(workspaceEl);
           workspaceEl.querySelector('#dict-retry-mistakes-btn')?.addEventListener('click', () => {
-            startDictationRound(sessionMistakes.map((m) => m.item));
+            state.dictShowHint = false;
+            subviewEl.querySelector('#dict-hint-chk').checked = false;
+            startDictationRound(dictResults.filter(r => !r.independent).map(r => r.card).reverse());
           });
           workspaceEl.querySelector('#dict-next-round-btn')?.addEventListener('click', () => startDictationRound());
           renderTopSummary();
@@ -2525,8 +2542,9 @@
         }
 
         const item = dictDeck[dictIdx];
+        const spokenForm = answerForms(item.word)[0];
         const hintHtml = state.dictShowHint
-          ? `<div class="badge badge-gold mt-sm">提示：${item.pos ? `${esc(item.pos)} · ` : ''}首字母 "${esc(item.word.slice(0, 1))}" · 共 ${item.word.length} 个字符</div>`
+          ? `<div class="badge badge-gold mt-sm">提示：${item.pos ? `${esc(item.pos)} · ` : ''}首字母 "${esc(spokenForm.slice(0, 1))}" · 共 ${spokenForm.length} 个字符</div>`
           : '';
 
         workspaceEl.innerHTML = `
@@ -2559,7 +2577,9 @@
                   id="dictation-input"
                   class="dictation-input no-lookup"
                   value="${esc(dictPhase === 'checked' ? lastTyped : '')}"
-                  placeholder="${dictPhase === 'typing' ? '听音输入英文拼写，按 Enter 提交核对...' : ''}"
+                  placeholder="${dictPhase === 'typing' ? '听音输入英文拼写' : ''}"
+                  aria-label="听写答案"
+                  maxlength="256" autocorrect="off" enterkeyhint="done"
                   spellcheck="false"
                   autocapitalize="off"
                   autocomplete="off"
@@ -2581,16 +2601,16 @@
                     <div class="mt-lg" style="border-top:1px solid var(--border-color);padding-top:18px;">
                       <div class="flex-between flex-wrap gap-xs mb-sm">
                         <span style="font-size:16px;font-weight:800;color:${lastCorrect ? 'var(--emerald)' : 'var(--rose)'};">
-                          ${lastCorrect ? '拼写完全正确！零失误！' : '拼写有出入（已自动加入错词本）'}
+                          ${lastCorrect ? (hintUsed ? '辅助写对' : '独立写对') : '和目标词形不同'}
                         </span>
-                        <span class="badge badge-outline">标准拼写：<strong>${esc(item.word)}</strong></span>
+                        <span>词书写法 <strong>${esc(item.word)}</strong></span>
                       </div>
 
                       <div class="mb-sm" style="font-size:12.5px;color:var(--text-muted);text-align:center;">
                         逐字母可视化比对（<span class="diff-ok">绿色=正确</span> · <span class="diff-err">红划线=误拼</span> · <span class="diff-miss">黄虚线=漏字母</span>）：
                       </div>
                       <div class="dictation-diff-box mb-md">
-                        ${buildCharDiffHtml(lastTyped, item.word)}
+                        ${buildCharDiffHtml(normalizeSpelling(lastTyped), normalizeSpelling(lastCorrect ? lastTyped : spokenForm))}
                       </div>
 
                       <div class="card" style="background:var(--bg-surface-alt);">
@@ -2624,8 +2644,8 @@
               <div class="card-body">
                 <div class="grid-2 mb-md" style="gap:10px;">
                   <div class="stat-card" style="padding:12px;">
-                    <div class="stat-value" style="font-size:22px;color:${liveAcc >= 90 ? 'var(--emerald)' : 'var(--gold)'};">${liveAcc}%</div>
-                    <div class="stat-label">实时正确率 (目标≥90%)</div>
+                    <div class="stat-value" style="font-size:22px;color:var(--navy);">${liveAcc === null ? '—' : liveAcc + '%'}</div>
+                    <div class="stat-label">独立写对占比</div>
                   </div>
                   <div class="stat-card" style="padding:12px;">
                     <div class="stat-value" style="font-size:22px;">${streak} <small style="font-size:12px;color:var(--text-muted);">最高${maxStreak}</small></div>
@@ -2649,6 +2669,7 @@
           inputEl?.focus();
         });
         workspaceEl.querySelector('#dict-slow-btn')?.addEventListener('click', () => {
+          if (dictPhase === 'typing') hintUsed = true;
           playCurrentDictWord(0.8);
           inputEl?.focus();
         });
@@ -2662,12 +2683,10 @@
         workspaceEl.querySelector('#dict-form')?.addEventListener('submit', (e) => {
           e.preventDefault();
           if (dictPhase === 'typing') {
-            evaluateDictationInput(inputEl ? inputEl.value : '');
+            if (inputEl?.value.trim()) evaluateDictationInput(inputEl.value);
+            else inputEl?.focus();
           } else {
-            dictIdx++;
-            dictPhase = 'typing';
-            lastTyped = '';
-            renderDictationStage(true);
+            nextDictationWord();
           }
         });
 
@@ -2678,29 +2697,46 @@
         }
       }
 
-      async function evaluateDictationInput(rawVal) {
+      function nextDictationWord() {
+        if (dictPhase !== 'checked') return;
+        dictIdx++;
+        dictPhase = 'typing';
+        hintUsed = state.dictShowHint;
+        lastTyped = '';
+        renderDictationStage(true);
+      }
+
+      function evaluateDictationInput(rawVal) {
         const item = dictDeck[dictIdx];
-        if (!item) return;
+        if (!item || dictPhase !== 'typing' || currentTab !== tabVersion) return;
         lastTyped = String(rawVal || '').trim();
-        const normTyped = lastTyped.replace(/\s+/g, ' ').toLowerCase();
-        const normTarget = item.word.trim().replace(/\s+/g, ' ').toLowerCase();
-
-        lastCorrect = normTyped === normTarget;
+        const check = checkSpelling(lastTyped, item.word, hintUsed);
+        lastCorrect = check.correct;
         dictPhase = 'checked';
+        dictResults.push({ card: item, tag: '听音拼写', independent: check.independent, retry: drill });
 
-        if (lastCorrect) {
+        if (check.independent) {
           correctCount++;
           streak++;
           if (streak > maxStreak) maxStreak = streak;
         } else {
           streak = 0;
-          sessionMistakes.push({
-            item,
-            typed: lastTyped || '(未拼出)'
-          });
-          updateNotebookWord(item.word, 'mistake', 'add', item.bookId || state.dictBookId).then(() => {
-            renderTopSummary();
-          });
+          if (check.correct) {
+            assistedCount++;
+          } else {
+            sessionMistakes.push({ item, typed: lastTyped || '(未拼出)' });
+            App.toggleNotebookWord(item.word, 'mistake', 'add', item.bookId || state.dictBookId)
+              .then(() => { if (currentTab === tabVersion) renderTopSummary(); })
+              .catch(() => App.toast('本次错词没有保存到错词本，可以在本轮结束时重听。', 'warning'));
+          }
+        }
+        if (dictIdx === dictDeck.length - 1) {
+          if (App.recordPractice) reportWordRound(state.dictBookId, dictResults);
+          else App.saveProgress?.('savePracticeResult', {
+            module: 'vocab-dictation', itemId: state.dictBookId,
+            score: correctCount, total: dictDeck.length,
+            accuracy: Math.round((correctCount / dictDeck.length) * 100), speed: state.dictSpeed
+          }).catch(() => App.toast('本组听写成绩未保存', 'warning'));
         }
 
         renderDictationStage(false);
@@ -2709,12 +2745,12 @@
 
       function renderMistakesBoardHtml(isFinal) {
         if (!sessionMistakes.length) {
-          return `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:14px 0;">目前本轮零错词，继续保持！</div>`;
+          return `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:14px 0;">${dictResults.length ? `已独立写对 ${correctCount} 个，辅助写对 ${assistedCount} 个。` : '提交第一题后，这里会显示写错的词。'}</div>`;
         }
         return `
           <div style="text-align:left;">
             <div style="font-size:13px;font-weight:700;color:var(--rose);margin-bottom:8px;">
-              本轮错词记录 (${sessionMistakes.length} 词 · 已自动同步至错词本)：
+              本轮错词记录 (${sessionMistakes.length} 词)
             </div>
             <div style="display:flex;flex-direction:column;gap:7px;max-height:${isFinal ? '260px' : '300px'};overflow-y:auto;">
               ${sessionMistakes
@@ -2747,18 +2783,13 @@
       }
 
       function handleDictKeydown(e) {
+        if (e.repeat || e.isComposing || e.defaultPrevented || currentTab !== tabVersion || !dictDeck[dictIdx]) return;
         if (e.key === 'F2') {
           e.preventDefault();
           playCurrentDictWord();
-        } else if (e.code === 'Enter' && dictPhase === 'checked') {
-          const activeTag = document.activeElement && document.activeElement.tagName.toLowerCase();
-          if (activeTag !== 'button') {
-            e.preventDefault();
-            dictIdx++;
-            dictPhase = 'typing';
-            lastTyped = '';
-            renderDictationStage(true);
-          }
+        } else if (e.key === 'Enter' && dictPhase === 'checked' && e.target.id === 'dictation-input') {
+          e.preventDefault();
+          nextDictationWord();
         }
       }
 
