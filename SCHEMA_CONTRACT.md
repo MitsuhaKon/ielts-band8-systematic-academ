@@ -230,7 +230,7 @@
 
 1. **`data/labs/diagnostic_test.json`**：
    - 包含 `questions` 数组（共 30~32 题，覆盖 5 个梯度：`A2_HighSchool`, `B1_CET4`, `B2_IELTS6`, `C1_IELTS7`, `C2_IELTS8`，涵盖词汇辨析、核心语法、长难句逻辑、微型学术阅读、同义替换识别）。
-   - 包含 `bandMapping` 数组：根据得分自动映射推荐起始 Stage（Stage 0 / Stage 1 / Stage 2 / Stage 3）和专属学习方案。
+   - 包含 `bandMapping` 数组：按完整卷得分推荐课程起点与练习方案，不折算雅思成绩。
 
 2. **`data/labs/sentence_surgery.json`**：
    - 包含 `sentences` 数组（至少 25~30 句精选自雅思阅读C1-C2长难句与8分写作句型）：
@@ -298,5 +298,24 @@
 - `GET /api/vocab/lookup?word=xxx`：全局划词秒查接口（跨 13 本 GitHub 开源词库 + 同义替换库聚合查询音标、释义、短语、例句、同义升格词！）。
 - `GET /api/synonyms`：返回 `data/synonyms_master.json`。
 - `GET /api/labs/:labName`：`labName` 支持 `diagnostic`, `sentence-surgery`, `reading`, `listening`, `writing`, `speaking`。
-- `POST /api/writing/analyze`：本地雅思 8.0 四维智能写作诊断引擎！输入 `{ taskType: "task1"|"task2", promptId, text }`，返回字数、段落结构评估、连接词丰富度与机械过渡词警告、AWL学术词汇占比、句长多样性与复合句识别、Chinglish低分词实时替换清单、四维预估分数（TR, CC, LR, GRA & Overall Band）。
-- `GET /api/user/state` & `POST /api/user/progress`：持久化保存摸底测试结果、已完成课时、练习得分、作文草稿箱、错词本/生词本、每日打卡日历到 `data/user_state.json`。
+- `POST /api/writing/analyze` 检查字数、题目相关线索、篇章结构、重复、拼写和语法线索。输入 `{ taskType, promptId, text, firstDraft?, preview? }`。每份文本不超过 30000 个字符。`preview: true` 不改写用户草稿。返回的 `assessment` 包含原句、修改动作和规则边界。原 `scores` 字段为兼容保留，不能作为真实预测。
+- `GET /api/user/state` 返回当前学习者的档案，`?view=app` 用精简视图，去掉词卡全量记录与词书映射。单词汇总从 `/api/overview` 的 `stats` 获取。
+- `POST /api/user/progress` 继续接收课程、计划、摸底、任务与草稿等动作。学习者档案保存在 `data/users/` 下。访客只在本设备的浏览器身份下继续使用。历史单人存档 `data/user_state.json` 不纳入公开读取、构建或验收。
+
+## 5. 短练、复测和学习记录
+
+- `data/practice_sets.json` 的 `sets[]` 含 `id, dimension, tag, rule, tasks`。每组两题，分别为 `a` 和 `b`，记录 `id, prompt, cue, answers[], why`。共五个维度，与摸底题 `dimension` 对应。通过 `GET /api/labs/practice-sets` 读取。
+- 课程每课新增 `application`，含 `goal, model, checks[2]`。应用任务的英文草稿仅留在当前视图，练习记录不发送这些句子。
+- `POST /api/user/practice` 接收 `{ id, skill, unitId, items?, tag?, retry?, review?, seconds?, words?, focus?, batch?, unitSize? }`。客观题 `items[]` 使用 `{ id, tag, correct, dimension? }`，一次最多 100 道不重复的题。短练的 `batch` 表示三对题的组号，支持当天从未完成的问题继续。`retry` 表示重做，`review` 表示错题专项复习。词汇由词卡系统单独调度。
+- 同一接口支持 `{action:"minutes",minutes:15|30|60}` 和 `{action:"diagnosticDraft",answers}`。前者仅选择每日练习量，不替换长期计划。后者的答案索引对应原始选项，-1 表示暂时不会。正式交卷后清除草稿。
+- 学习档案 `learning` 保存 `minutes`、最近 400 条 `events` 和最多 1600 条题目记录 `attempts`。按科目、单元和题号标识同一道题。记录首次独立作答、最近一次答错日期和下次复测日。首次答错后隔天复测，连续通过后间隔 3 天和 7 天。到期答错会重新排期，同日重复做对不提前晋级。日历以服务所在时区为准。
+- `data/checkpoints.json` 包含八套独立小测 `forms[]`，每套含六题。`GET /api/user/checkpoints` 列出测验和个人首次结果；用 `?id=A` 等选择试卷。提交前仅返回题面。`POST /api/user/checkpoints` 以 `{id,answers,seconds}` 提交，按选项原文或填空答案判定，`?` 表示暂时不会。重复提交只返回原结果，复测不改首答。
+- 完整作文的初稿与当前稿分别为 `essayDrafts[promptId].firstDraft` 和 `.text`。口语只保存练习维度、时长和自评摘要，不发送录音。口语话题的 `unitId` 加 `tag` 可用于回到同一部分和问题。
+
+## 6. 词汇和专项材料增量
+
+- `data/vocab_contexts.json` 按词条索引两道原创语境练习，字段为 `en, zh, note`。首条可带 `use: {task,example}` 用于造句自查。
+- `/api/vocab/review-queue` 支持 `newLimit`（跨词书的每日新词上限）、`drill=1`（允许额外练习）和词书 `_contexts`。响应记录 `contexts`、`practiceOnly` 和 `stats.introducedToday / nextReviewAt` 等信息。提交复习可带 `lastReviewedAt`，`applied:false` 表示本次没有更新日程。每张卡用 `firstReviewedAt` 标记首次学习。
+- `data/paraphrase_drills.json` 的 `contrastSets` 和 `wordPairs` 由 `GET /api/synonyms` 和原有 `groups` 一起返回。独立文件不会被旧的词组构建脚本重写。
+- 阅读、听力可用 `unitId` 和 `reviewId` 直接定位一道题，`remaining=1` 继续未做部分。听力题的 `evidenceTurns` 按 1 起算。内置音频在 `transcript[].audio` 指向站内 MP3，未设置时使用设备语音。听写与辅助阅读不覆盖盲听成绩。
+- 阅读与听力的 `setId, setTitle, setPart` 表示可连续练习的原创卷。口语练习和写作改写分别支持 `mode=transfer` 和 `mode=rewrite`。
