@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const { URL } = require('url');
 
 const httpPolicy = require('./http_policy');
+const { normalizeLearning, recordPractice } = require('./learning');
 const { httpError } = httpPolicy;
 const scrypt = require('node:util').promisify(crypto.scrypt);
 const fsrs = require('./fsrs');
@@ -681,6 +682,7 @@ function createDefaultUserState() {
     },
     studyDays: [],
     practiceHistory: [],
+    learning: normalizeLearning(),
     essayDrafts: {}
   };
 }
@@ -708,6 +710,7 @@ function normalizeUserState(raw) {
     studyDays: Array.isArray(raw.studyDays)
       ? Array.from(new Set(raw.studyDays.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))))).sort()
       : [],
+    learning: normalizeLearning(raw.learning),
     practiceHistory: Array.isArray(raw.practiceHistory) ? raw.practiceHistory : [],
     essayDrafts: (raw.essayDrafts && typeof raw.essayDrafts === 'object') ? raw.essayDrafts : {}
   };
@@ -763,6 +766,7 @@ function hasAnyStudyActivity(state) {
     (Array.isArray(state.starredWords) && state.starredWords.length > 0) ||
     (Array.isArray(state.mistakeWords) && state.mistakeWords.length > 0) ||
     Boolean(state.diagnosticResult) ||
+    state.learning.events.length > 0 ||
     (Array.isArray(state.practiceHistory) && state.practiceHistory.length > 0) ||
     (state.essayDrafts && Object.keys(state.essayDrafts).length > 0)
   );
@@ -1910,6 +1914,19 @@ async function handleApiRequest(req, res, parsedUrl) {
     }
 
     sendJson(res, 200, diagnostic);
+    return;
+  }
+
+  if (method === 'POST' && pathname === '/api/user/practice') {
+    if (requestBody.action === 'minutes') {
+      if (![15, 30, 60].includes(requestBody.minutes)) throw httpError(400, '请选择学习时长。');
+      state.learning.minutes = requestBody.minutes;
+      saveUserState(state);
+    } else if (recordPractice(state.learning, requestBody, today)) {
+      markStudiedToday(state);
+      saveUserState(state);
+    }
+    sendJson(res, 200, { ok: true, today, learning: state.learning });
     return;
   }
 

@@ -245,6 +245,16 @@ async function main() {
     assert(!empty.json.essayDrafts.t2_01 && !empty.json.completedLessons.length, 'Public reads have no profile');
     assert(empty.headers['cache-control'] === 'no-store', 'Private response cache policy');
     const auth = { 'X-IELTS-Token': userA.json.token };
+    const turn = { skill: 'reading', unitId: 'read_01', id: 'record-1', items: [{ id: 'read_01_q1', tag: 'TFNG', correct: false }] };
+    for (let i = 0; i < 2; i++) {
+      const posted = await httpRequest(testPort, 'POST', '/api/user/practice', turn, auth);
+      assert(posted.status === 200 && posted.json.learning.events.length === 1, 'Idempotent submission');
+    }
+    const prefs = await httpRequest(testPort, 'POST', '/api/user/practice', { action: 'minutes', minutes: 15 }, auth);
+    const profileA = await httpRequest(testPort, 'GET', '/api/user/state', null, auth);
+    const profileB = await httpRequest(testPort, 'GET', '/api/user/state', null, { 'X-IELTS-Token': userB.json.token });
+    assert(prefs.json.learning.minutes === 15 && profileA.json.learning.attempts[0].due, 'Schedule persisted');
+    assert(!profileB.json.learning.attempts.length && profileB.json.learning.minutes === 30, 'Review and time preferences isolated');
     const loggedOut = await httpRequest(testPort, 'POST', '/api/auth/logout', {}, auth);
     assert(loggedOut.status === 200, 'Logout');
     const me = await httpRequest(testPort, 'GET', '/api/auth/me', null, auth);

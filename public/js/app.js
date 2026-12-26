@@ -893,12 +893,42 @@
     if (errEl) errEl.textContent = String(mistakeCount);
   }
 
+  let syncSequence = 0;
+  let practiceQueue = Promise.resolve();
+  const sameQuestion = (row, skill, unit, id) => row.skill === skill &&
+    row.unitId === String(unit) && row.id === String(id);
+
+  function hasAttempt(skill, unitId, questionId) {
+    return (App.state.userState?.learning?.attempts || []).some(row => sameQuestion(row, skill, unitId, questionId));
+  }
+
+  function recordPractice(entry) {
+    const id = window.crypto?.randomUUID?.() || (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+    const owner = App.state.authToken;
+    const payload = { ...entry, id };
+    practiceQueue = practiceQueue.then(async () => {
+      if (App.state.authToken !== owner) return null;
+      const res = await apiPost('/api/user/practice', payload);
+      if (App.state.authToken !== owner) return null;
+      if (App.state.userState) App.state.userState.learning = res.learning;
+      return res.learning;
+    }).catch(err => {
+      toast('本次记录未同步：' + err.message, 'warning');
+      return null;
+    });
+    return practiceQueue;
+  }
+
   async function refreshOverview() {
+    const seq = ++syncSequence;
+    const owner = App.state.authToken;
+    await practiceQueue;
     try {
       const [ovRes, stateRes] = await Promise.all([
         apiGet('/api/overview'),
         apiGet('/api/user/state').catch(function () { return null; })
       ]);
+      if (seq !== syncSequence || owner !== App.state.authToken) return App.state.overview;
       if (ovRes) App.state.overview = ovRes;
       if (stateRes) {
         App.state.userState = extractUserState(stateRes);
@@ -915,7 +945,9 @@
 
   async function saveProgress(action, payload) {
     const body = Object.assign({ action: action }, payload || {});
+    const owner = App.state.authToken;
     const res = await apiPost('/api/user/progress', body);
+    if (owner !== App.state.authToken) return res;
     const extracted = extractUserState(res);
     if (extracted && (res.userState || res.state || extracted.completedLessons || extracted.dailyTasks)) {
       App.state.userState = extracted;
@@ -1745,6 +1777,7 @@
         safeStorageSet(STORAGE_KEYS.AUTH_USER, JSON.stringify(me.user));
       } else {
         App.state.authToken = '';
+        App.state.userState = App.state.overview = null;
         App.state.currentUser = null;
         safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
         safeStorageRemove(STORAGE_KEYS.AUTH_USER);
@@ -1809,6 +1842,7 @@
           /* ignore */
         }
         App.state.authToken = '';
+        App.state.userState = App.state.overview = null;
         App.state.currentUser = null;
         safeStorageRemove(STORAGE_KEYS.AUTH_TOKEN);
         safeStorageRemove(STORAGE_KEYS.AUTH_USER);
@@ -1847,6 +1881,7 @@
         }
         try {
           const res = await apiPost('/api/auth/login', { nickname: nickname, passcode: passcode });
+          App.state.userState = App.state.overview = null;
           App.state.authToken = res.token || '';
           App.state.currentUser = res.user || { displayName: nickname };
           safeStorageSet(STORAGE_KEYS.AUTH_TOKEN, App.state.authToken);
@@ -1901,6 +1936,8 @@
     lookupWord: lookupWord,
     closeWordPopover: closeWordPopover,
     toggleNotebookWord: toggleNotebookWord,
+    recordPractice,
+    hasAttempt,
     saveProgress: saveProgress,
     refreshOverview: refreshOverview,
     openAuthModal: openAuthModal,
