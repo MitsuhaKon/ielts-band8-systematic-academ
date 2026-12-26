@@ -425,3 +425,139 @@ test('denied and delayed permission, hidden tabs and interrupted recordings rele
     assert.equal(page.urls.size, 0);
   }
 });
+
+test('all 48 model essays meet the length target and match their teaching labels', () => {
+  for (const prompt of writing.task1Prompts.concat(writing.task2Prompts)) {
+    const chart = !!prompt.chartData;
+    const models = Object.values(prompt.modelEssays);
+    assert.deepEqual(models.map(m => m.score), chart ? [6, 7.5, 8.5] : [6, 7, 8.5]);
+    for (const model of models) {
+      const words = model.text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g);
+      assert.ok(words.length >= (chart ? 150 : 250), prompt.id + ' ' + model.score);
+      assert.ok(model.critiqueZh && !/满分|必拿|稳拿|考官/.test(model.critiqueZh));
+    }
+    const sample = review(models[2].text, prompt.id);
+    assert.equal(sample.accuracyWarnings.length, 0, prompt.id);
+    assert.ok(models[0].text.includes(prompt.revisionExercise.source));
+    for (const field of ['goal', 'check', 'example', 'why']) assert.ok(prompt.revisionExercise[field].length > 6);
+    assert.equal(prompt.revisionExercise.score, undefined);
+    if (!chart) {
+      for (const name of ['trNote', 'ccNote', 'lrNote', 'graNote']) assert.ok(models[2][name]);
+    }
+  }
+  for (const item of writing.chinglishUpgrades) {
+    assert.ok(item.replacements.length && item.band8Example && item.explanation);
+    assert.doesNotMatch(item.explanation, /考官|满分|提分|8\.0/);
+  }
+  assert.ok(review('In my opinion, a lack of time can be a problem.').upgradeSuggestions
+    .some(s => s.ruleLowBand === 'lack of' && s.explanation.includes('名词')));
+  assert.ok(!review('The proportion of older people is rising.').accuracyWarnings.some(w => w.type === 'agreement'));
+});
+
+test('the short writing drill is separate from the essay, gates the annotated answer and records only a self-review', async () => {
+  const page = await studio({ unitId: 't2_01', mode: 'rewrite' }, { drafts: { t2_01: { text: 'Unfinished personal essay.' } } });
+  const exercise = writing.task2Prompts[0].revisionExercise;
+  assert.ok(unescape(page.document.innerHTML).includes(exercise.source));
+  assert.ok(!unescape(page.document.innerHTML).includes(exercise.example));
+  const field = page.get('#wr-short-text');
+  for (const invalid of ['', exercise.source, exercise.example, 'training and work '.repeat(10)]) {
+    field.fire('input', invalid);
+    page.click('wr-short-compare');
+    assert.ok(!unescape(page.document.innerHTML).includes(exercise.why));
+  }
+  field.fire('input', eligible);
+  page.tick(240);
+  assert.equal(page.get('#wr-short-clock').textContent, '00:00');
+  page.click('wr-short-compare');
+  assert.ok(unescape(page.document.innerHTML).includes(exercise.example));
+  assert.equal(page.records.length, 0);
+  page.get('[data-wr-rate="again"]').fire('click');
+  assert.equal(page.records[0].tag, 'Task 2 · 改写');
+  assert.equal(page.records[0].retry, false);
+  page.click('wr-short-again');
+  assert.ok(!unescape(page.document.innerHTML).includes(exercise.why));
+  page.get('#wr-short-text').fire('input', revision);
+  page.click('wr-short-compare');
+  page.get('[data-wr-rate="yes"]').fire('click');
+  assert.equal(page.records.length, 2);
+  assert.equal(page.records[1].retry, true);
+  assert.ok(!JSON.stringify(page.records).includes('nurses'));
+  page.get('[data-wr-mode="full"]').fire('click');
+  assert.equal(page.get('#wr-essay-textarea').value, 'Unfinished personal essay.');
+  assert.equal(page.saves.length + page.requests.length, 0);
+  page.cleanup();
+});
+
+test('short writing keeps independent scratch work and pauses the clock when changing questions', async () => {
+  const page = await studio({ unitId: 't1_06', tag: 'Task 1 · 改写' });
+  assert.ok(page.document.innerHTML.includes('查看原始数值和单位'));
+  page.get('#wr-short-text').fire('input', 'Keep this detail.');
+  page.tick(20);
+  page.get('#wr-prompt-select').fire('change', 't1_04');
+  page.tick(25);
+  assert.equal(page.get('#wr-short-text').value, '');
+  assert.ok(page.document.innerHTML.includes('闭环循环流程'));
+  page.get('#wr-prompt-select').fire('change', 't1_06');
+  assert.equal(page.get('#wr-short-text').value, 'Keep this detail.');
+  assert.ok(page.document.innerHTML.includes('03:40'));
+  page.cleanup();
+});
+
+test('all 15 transfer pairs use distinct live prompts, hold back B and show the example only after self-review', async () => {
+  for (const [index, topic] of speaking.topicSets.entries()) {
+    const second = speaking.topicSets.find(t => t.id === topic.transfer.targetId);
+    assert.ok(second && second.id !== topic.id);
+    const params = index % 2 ? { mode: 'transfer' } : { tag: 'Part 2 · 迁移' };
+    const page = await studio({ unitId: topic.id, ...params });
+    assert.ok(unescape(page.document.innerHTML).includes(topic.part2.cueCardPrompt));
+    assert.ok(!unescape(page.document.innerHTML).includes(second.part2.cueCardPrompt));
+    assert.ok(!page.document.querySelector('#sp-start-prep-btn'));
+    page.get('#sp-p2-scratchpad').fire('input', 'private scratchpad');
+    page.click('sp-start-speak-btn');
+    page.tick(45);
+    page.get('#sp-observation').fire('input', 'private detail');
+    page.click('sp-save-review');
+    assert.ok(unescape(page.document.innerHTML).includes(second.part2.cueCardPrompt));
+    assert.equal(page.get('#sp-p2-scratchpad').value, '');
+    assert.ok(!unescape(page.document.innerHTML).includes(topic.transfer.first));
+    page.click('sp-start-speak-btn');
+    page.tick(45);
+    page.get('[name="sp-rating"]').fire('change');
+    page.get('#sp-observation').fire('input', 'private detail');
+    page.click('sp-save-review');
+    assert.equal(page.records.length, 1, 'B needs a different observation');
+    page.get('#sp-observation').fire('input', 'another private detail');
+    page.click('sp-save-review');
+    assert.ok(unescape(page.document.innerHTML).includes(topic.transfer.why));
+    assert.equal(page.records.length, 2);
+    assert.equal(page.records[0].seconds, 45);
+    assert.equal(page.records[1].unitId, topic.id);
+    assert.equal(page.records[1].tag, 'Part 2 · 迁移');
+    assert.equal(page.records[1].retry, true);
+    assert.ok(!JSON.stringify(page.records).includes('private'));
+    assert.equal(page.requests.length + page.saves.length, 0);
+    page.click('sp-reset');
+    assert.ok(unescape(page.document.innerHTML).includes(topic.part2.cueCardPrompt));
+    page.cleanup();
+  }
+});
+
+test('transfer review reuses the local recorder and releases both takes on a new pair', async () => {
+  const mic = microphone();
+  const page = await studio({ unitId: 'ts_01', mode: 'transfer' }, mic);
+  for (const i of [0, 1]) {
+    await page.click('sp-rec-start-btn');
+    page.tick(45);
+    await Promise.resolve();
+    assert.equal(page.urls.size, i + 1);
+    assert.equal(mic.active(), 0);
+    if (i) page.get('[name="sp-rating"]').fire('change');
+    page.get('#sp-observation').fire('input', 'local detail ' + i);
+    page.get('[data-sp-audio="' + i + '"]').fire('ended');
+    page.click('sp-save-review');
+  }
+  page.click('sp-next');
+  assert.equal(page.urls.size, 0);
+  assert.ok(unescape(page.document.innerHTML).includes(speaking.topicSets[1].part2.cueCardPrompt));
+  page.cleanup();
+});

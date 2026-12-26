@@ -584,6 +584,7 @@ function buildMergedChinglishRules(dynamicRules) {
     if (!ruleMap.has(key) || preferOverride) {
       ruleMap.set(key, {
         lowBand: cleanPattern,
+        fromStudio: preferOverride,
         replacements: Array.from(new Set(replacements)).slice(0, 5),
         explanation,
         category
@@ -933,9 +934,9 @@ function reviewDraft({ writingStudio, task, promptId, rawText, sentences, wordCo
     const issue = flag('accuracy', '检查这一处表达', warning.message, warning.suggestion, warning.matchedText);
     issue.rewrite = warning.rewrite;
   }
-  if (!isChart) {
+  if (!isChart && !sample) {
     const broadClaim = sentences.find((sentence, idx) => {
-      if (!/\b(?:very|really|important|good|bad|better|beneficial|harmful|useful|huge|terrible|serious problem|great impact)\b/i.test(sentence)) return false;
+      if (!/\b(?:is|are|was|were|be|seem|seems|become|becomes)\s+(?:(?:very|really|extremely|highly)\s+)?(?:important|good|bad|better|beneficial|harmful|useful|huge|terrible|a serious problem)\b/i.test(sentence)) return false;
       return extractWords(sentence).length <= 18 &&
         !/\b(?:because|since|for example|for instance|such as|when|if|by|so that|which|as a result|therefore)\b/i.test(sentence + ' ' + (sentences[idx + 1] || ''));
     });
@@ -1082,7 +1083,7 @@ function analyzeWriting({
           length: match[0].length,
           ruleLowBand: rule.lowBand,
           replacements: rule.replacements,
-          explanation: '结合原句核对含义、搭配与语法。下列选项只供改写练习，原表达也可能合适。',
+          explanation: rule.fromStudio ? rule.explanation : '结合原句核对含义、搭配与语法。下列选项只供改写练习，原表达也可能合适。',
           category: rule.category
         });
       }
@@ -1267,6 +1268,8 @@ function analyzeWriting({
   ];
   for (const [type, pattern, message, suggestion] of localChecks) {
     const found = rawText.match(pattern);
+    if (found && type === 'agreement' &&
+        /\b(?:of|for|by|with|among|to)\s+(?:[a-z-]+\s+){0,4}$/i.test(rawText.slice(0, found.index))) continue;
     if (found) accuracyWarnings.push({ type, severity: 'high', matchedText: found[0], message, suggestion });
   }
 

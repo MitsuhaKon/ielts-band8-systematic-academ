@@ -2496,17 +2496,17 @@
       raw.forEach(function (it) { pushEssay(it); });
     } else if (raw && typeof raw === 'object') {
       const keyOrder = [
-        ['band6', 6.0, '6.0分 基础参照版'],
-        ['band60', 6.0, '6.0分 基础参照版'],
-        ['basic', 6.0, '6.0分 基础参照版'],
-        ['band7', 7.0, '7.0分 进阶版'],
-        ['band70', 7.0, '7.0分 进阶版'],
-        ['band75', 7.5, '7.5分 稳健高分版'],
-        ['intermediate', 7.5, '7.5分 稳健高分版'],
-        ['band8', 8.0, '8.0分 示例'],
-        ['band80', 8.0, '8.0分 示例'],
-        ['band85', 8.5, '8.5分 示例'],
-        ['advanced', 8.5, '8.5分 示例']
+        ['band6', 6.0, '基础稿 · 6.0'],
+        ['band60', 6.0, '基础稿 · 6.0'],
+        ['basic', 6.0, '基础稿 · 6.0'],
+        ['band7', 7.0, '对照稿 · 7.0'],
+        ['band70', 7.0, '对照稿 · 7.0'],
+        ['band75', 7.5, '对照稿 · 7.5'],
+        ['intermediate', 7.5, '对照稿 · 7.5'],
+        ['band8', 8.0, '进阶稿 · 8.0'],
+        ['band80', 8.0, '进阶稿 · 8.0'],
+        ['band85', 8.5, '进阶稿 · 8.5'],
+        ['advanced', 8.5, '进阶稿 · 8.5']
       ];
       const usedKeys = new Set();
       keyOrder.forEach(function (entry) {
@@ -2663,6 +2663,7 @@
         ${buildAnnotatedEssayHtml(state.resultText, diag.upgradeSuggestions)}
         ${diag.upgradeSuggestions.map((u, i) => `<div class="prod-review">
           <strong>${esc(u.matchedText)}</strong>
+          <p class="text-xs text-secondary">${esc(u.explanation)}</p>
           <div class="prod-actions">${u.replacements.map(rep =>
             '<button class="btn btn-secondary btn-sm" data-wr-apply-up="' + i + '" data-wr-rep="' + esc(rep) + '"' +
             (stale ? ' disabled' : '') + '>' + esc(rep) + '</button>').join('')}</div>
@@ -2685,6 +2686,7 @@
     let saveSerial = Promise.resolve();
     let draftDirty = false;
     const localDrafts = new Map();
+    const rewrites = new Map();
     const creditedDrafts = new Set();
     const session = App.state.authToken;
 
@@ -2729,6 +2731,7 @@
     }
 
     function clearWritingTimers() {
+      for (const draft of rewrites.values()) draft.runningAt = null;
       if (writingTimerId) clearInterval(writingTimerId);
       writingTimerId = null;
       if (draftDirty) persistDraftNow(false);
@@ -2775,13 +2778,15 @@
       : (Array.isArray(speakingRaw && speakingRaw.samples) ? speakingRaw.samples : []);
 
     const initialTopic = topicSets.findIndex(t => t.id === p.unitId);
-    const initialMainTab = p.tab === 'speaking' || initialTopic >= 0 ? 'speaking' : 'writing';
+    const transferRequested = p.mode === 'transfer' || p.tag === 'Part 2 · 迁移';
+    const initialMainTab = p.tab === 'speaking' || initialTopic >= 0 || transferRequested ? 'speaking' : 'writing';
     const initialTaskType = task1Prompts.some(t => t.id === p.unitId) || p.taskType === 'task1' ? 'task1' : 'task2';
 
     const state = {
       mainTab: initialMainTab,
 
       /* Writing State */
+      rewrite: p.mode === 'rewrite' || /改写$/.test(p.tag || ''),
       taskType: (initialTaskType === 'task1' && !task1Prompts.length && task2Prompts.length) ? 'task2' : initialTaskType,
       promptId: p.unitId || p.promptId || '',
       essayText: '',
@@ -2794,7 +2799,7 @@
       compareSideBySide: false,
 
       /* Speaking State */
-      spSubTab: initialTopic >= 0 ? 'simulator' : p.subTab || 'simulator', // 'anchors' | 'simulator' | 'samples'
+      spSubTab: transferRequested ? 'transfer' : initialTopic >= 0 ? 'simulator' : p.subTab || 'simulator',
       selectedAnchorIdx: 0,
       anchorShowZh: true,
       selectedTopicIdx: Math.max(0, initialTopic),
@@ -2968,6 +2973,145 @@
       return '';
     }
 
+    function rewriteState(prompt) {
+      if (!rewrites.has(prompt.id)) {
+        rewrites.set(prompt.id, {
+          text: '', attempts: [], phase: 'write',
+          remaining: 240, runningAt: null, decision: ''
+        });
+      }
+      return rewrites.get(prompt.id);
+    }
+
+    function renderRewrite(prompt) {
+      const exercise = prompt.revisionExercise;
+      const draft = rewriteState(prompt);
+      const reviewing = draft.phase !== 'write';
+      const done = draft.phase === 'done';
+      return `<article class="card prod-rewrite">
+        <header class="card-header">
+          <h2 class="card-title">${reviewing ? '核对你的改写' : '把原句改成一小段'}</h2>
+          ${reviewing ? '<span class="badge badge-outline">自评练习</span>' :
+            '<span class="text-sm">建议用时 <strong id="wr-short-clock" role="timer">' + formatMMSS(draft.remaining) + '</strong></span>'}
+        </header>
+        <div class="card-body">
+          <div class="prod-source">
+            <p class="text-xs text-secondary">待改原句 · 摘自本题基础教学稿</p>
+            <blockquote lang="en">${esc(exercise.source)}</blockquote>
+            <p><strong>改写目标</strong>　${esc(exercise.goal)}</p>
+            <details><summary>查看题目${prompt.chartData ? '与图表' : ''}</summary>
+              <p lang="en">${esc(prompt.promptEn)}</p>
+              ${prompt.chartData ? renderTask1ChartVisual(prompt.chartData, prompt) : ''}
+            </details>
+          </div>
+          ${reviewing ? `
+            <section class="prod-split" id="wr-short-result" tabindex="-1">
+              <div>
+                <h3>你的改写</h3><p lang="en">${esc(draft.text)}</p>
+                ${draft.attempts.length > (done ? 1 : 0) ? '<details><summary>回看第一次尝试</summary><p lang="en">' +
+                  esc(draft.attempts[0]) + '</p></details>' : ''}
+              </div>
+              <div>
+                <h3>一种参考写法</h3><p lang="en">${esc(exercise.example)}</p>
+                <p class="text-sm text-secondary">${esc(exercise.why)}</p>
+              </div>
+            </section>
+            <div class="prod-review">
+              <p>${esc(exercise.check)}</p>
+              <p class="text-xs text-muted">按这条标准自评。参考段落另行编写，没有分数标签，不必和它用相同的词。</p>
+              <div class="prod-actions mt-sm">
+                ${done ? `<strong>${esc(draft.decision)}</strong>
+                  <button class="btn btn-secondary" id="wr-short-again">合上示例再写</button>
+                  <button class="btn btn-primary" data-wr-mode="full">写本题全文</button>` :
+                `<button class="btn btn-primary" data-wr-rate="yes">我做到了</button>
+                  <button class="btn btn-secondary" data-wr-rate="again">还要再练</button>`}
+              </div>
+            </div>` : `
+            <label for="wr-short-text">用自己的话写两三句英文</label>
+            <textarea class="textarea mt-xs" id="wr-short-text" maxlength="1500" lang="en" spellcheck="false"
+              placeholder="${draft.attempts.length ? 'Try another way to explain your point…' : 'Start writing here…'}">${esc(draft.text)}</textarea>
+            <div class="flex-between flex-wrap gap-sm">
+              <span class="text-sm" id="wr-short-count">${countEnglishWords(draft.text)} 词</span>
+              <button class="btn btn-primary" id="wr-short-compare">看注释与对照</button>
+            </div>
+            <p role="status" id="wr-short-hint" class="text-xs text-muted mt-xs">开始输入后计时，时间到仍可继续。短练内容只留在当前页面，全文草稿不受影响。</p>`}
+        </div>
+      </article>`;
+    }
+
+    function bindRewrite(prompt) {
+      const draft = rewriteState(prompt);
+      const exercise = prompt.revisionExercise;
+      const input = container.querySelector('#wr-short-text');
+      const hint = container.querySelector('#wr-short-hint');
+      const clock = container.querySelector('#wr-short-clock');
+      const count = container.querySelector('#wr-short-count');
+      function startClock() {
+        if (draft.runningAt !== null || !draft.remaining) return;
+        draft.runningAt = Date.now();
+        const duration = draft.remaining;
+        writingTimerId = setInterval(() => {
+          draft.remaining = Math.max(0, duration - Math.floor((Date.now() - draft.runningAt) / 1000));
+          clock.textContent = formatMMSS(draft.remaining);
+          if (!draft.remaining) {
+            clearInterval(writingTimerId);
+            writingTimerId = null;
+            draft.runningAt = null;
+            hint.textContent = '建议时间已到，可以继续完成段落，再查看对照。';
+          }
+        }, 500);
+      }
+      if (input) {
+        input.addEventListener('input', () => {
+          draft.text = input.value;
+          count.textContent = countEnglishWords(draft.text) + ' 词';
+          hint.textContent = '短练只保留在当前页面。先写完自己的段落，再看参考写法。';
+          startClock();
+        });
+        container.querySelector('#wr-short-compare').addEventListener('click', () => {
+          const key = writingKey(draft.text);
+          const originalWords = new Set(writingKey(exercise.source).split(' '));
+          const words = key.split(' ');
+          const edits = new Set(words.filter(w => !originalWords.has(w)));
+          if (countEnglishWords(draft.text) < 12 || edits.size < 2 || new Set(words).size < 7) {
+            hint.textContent = '先写满 12 个英文单词。不要只抄原句，试着加一个具体细节。';
+            return;
+          }
+          const copied = [exercise.example, prompt.promptEn, ...Object.values(prompt.modelEssays).map(m => m.text)]
+            .some(model => writingKey(model).includes(key));
+          if (copied || draft.attempts.some(text => writingKey(text) === key)) {
+            hint.textContent = '试着换个例子或角度，写一段自己的话再来对照。';
+            return;
+          }
+          draft.runningAt = null;
+          clearWritingTimers();
+          draft.phase = 'compare';
+          renderStudioFull();
+          container.querySelector('#wr-short-result').focus();
+        });
+      }
+      container.querySelectorAll('[data-wr-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (draft.phase !== 'compare') return;
+          const retry = draft.attempts.length > 0;
+          draft.attempts.push(draft.text);
+          draft.phase = 'done';
+          draft.decision = btn.dataset.wrRate === 'yes' ? '自评已做到' : '自评还要再练';
+          if (App.recordPractice) App.recordPractice({
+            skill: 'writing', unitId: prompt.id, tag: (state.taskType === 'task1' ? 'Task 1' : 'Task 2') + ' · 改写',
+            words: countEnglishWords(draft.text), retry, focus: (draft.decision + ' · ' + exercise.check).slice(0, 50)
+          });
+          renderStudioFull();
+        });
+      });
+      const again = container.querySelector('#wr-short-again');
+      if (again) again.addEventListener('click', () => {
+        Object.assign(draft, { text: '', phase: 'write', remaining: 240, runningAt: null });
+        renderStudioFull();
+        container.querySelector('#wr-short-text').focus();
+      });
+    }
+
     function renderWritingTabHtml() {
       const promptList = getActivePromptList();
       const curPrompt = promptList.find(function (x) { return x.id === state.promptId; }) || promptList[0] || null;
@@ -2991,7 +3135,12 @@
       const band6Model = models[0] || null;
       const band85Model = models[models.length - 1] || null;
 
-      return (
+      const hasExercise = curPrompt && curPrompt.revisionExercise;
+      const common = (
+        (hasExercise ? `<div class="tabs-bar no-lookup">
+          <button class="tab-btn${!state.rewrite ? ' active' : ''}" data-wr-mode="full" aria-pressed="${!state.rewrite}">全文写作</button>
+          <button class="tab-btn${state.rewrite ? ' active' : ''}" data-wr-mode="rewrite" aria-pressed="${state.rewrite}">4 分钟段落改写</button>
+        </div>` : '') +
         /* Sub-mode Switch & Chinglish Handbook Trigger */
         '<div class="flex-between flex-wrap gap-sm mb-md no-lookup">' +
           '<div class="pill-group">' +
@@ -3011,7 +3160,7 @@
         (promptList.length
           ? '<div class="card mb-md no-lookup">' +
               '<div class="card-body" style="padding:14px 18px;">' +
-                '<label class="text-xs font-bold text-muted" for="wr-prompt-select">选择写作题目，切换后自动加载该题草稿</label>' +
+                '<label class="text-xs font-bold text-muted" for="wr-prompt-select">选择写作题目</label>' +
                 '<select id="wr-prompt-select" class="select mt-xs">' +
                   promptList.map(function (pr, idx) {
                     const tag = pr.chartType || pr.questionType || pr.category || pr.topic || '';
@@ -3023,8 +3172,11 @@
                 '</select>' +
               '</div>' +
             '</div>'
-          : '<div class="callout callout-info mb-md">题库暂时不可用，可以自由写作并检查表达。</div>') +
+          : '<div class="callout callout-info mb-md">题库暂时不可用，可以自由写作并检查表达。</div>')
+      );
+      if (state.rewrite && hasExercise) return common + renderRewrite(curPrompt);
 
+      return common + (
         /* 2-Column Writing Studio Workspace */
         '<div class="writing-workspace">' +
 
@@ -3089,10 +3241,10 @@
               ? '<details id="wr-model-details" class="card card-body"' + (state.modelOpen ? ' open' : '') + '>' +
                   '<summary>同题范文与点评</summary>' +
                   '<div class="card-header">' +
-                    '<p class="text-xs text-secondary">建议先独立作答。档次为教材示例标注。</p>' +
+                    '<p class="text-xs text-secondary">这些是项目编写或改编的教学稿，分档供对照写法，未经官方评分。基础稿包含刻意保留的待改表达。</p>' +
                     (models.length >= 2
                       ? '<button type="button" class="btn btn-secondary btn-sm no-lookup" id="wr-compare-mode-btn">' +
-                          (state.compareSideBySide ? '切回单篇精读标签' : '6.0 vs 8.5 同屏并排对比') +
+                          (state.compareSideBySide ? '切回单篇精读标签' : '基础稿与进阶稿并排对比') +
                         '</button>'
                       : '') +
                   '</div>' +
@@ -3302,6 +3454,52 @@
       </section>`;
     }
 
+    const TRANSFER_RATINGS = { yes: '清楚回应新题', partial: '有联系但不够具体', again: '还在复述原题' };
+
+    function newTransfer(topic) {
+      const pair = topic.transfer;
+      const next = pair && topicSets.find(t => t.id === pair.targetId);
+      if (!next || !topic.part2 || !next.part2) return null;
+      const cards = [topic, next].map((t, idx) => ({
+        key: 'transfer-' + idx, part: 2, title: t.part2.cueCardPrompt, zh: t.part2.cueCardPromptZh,
+        bullets: t.part2.bulletPoints.slice(-1), label: idx ? 'B · 换话题' : 'A · 起始题', duration: 45
+      }));
+      return { ...newOral(cards[0]), pair, cards };
+    }
+
+    function renderTransferReview(playback) {
+      const { rounds, stage, rating, observation, change, pair, cards } = oral;
+      const retry = rounds.length === 2;
+      const take = rounds.at(-1);
+      if (stage === 'done') return `
+        <h3>迁移自评 · ${esc(TRANSFER_RATINGS[rating])}</h3>
+        ${playback}
+        <div class="prod-review"><p>A　${esc(observation)}</p><p>B　${esc(change)}</p></div>
+        <details class="prod-review">
+          <summary>看一个换角度的例子</summary>
+          <p><strong>A</strong>　<span lang="en">${esc(pair.first)}</span></p>
+          <p><strong>B</strong>　<span lang="en">${esc(pair.second)}</span></p>
+          <p>${esc(pair.why)}</p>
+        </details>
+        <div class="prod-actions"><button class="btn btn-primary" id="sp-next">练下一组</button>
+          <button class="btn btn-secondary" id="sp-reset">重练这组</button></div>`;
+      return `<h3>${retry ? 'B 回答了新的问题吗？' : '从 A 选出一个真实细节'}</h3>
+        ${playback}
+        <p id="sp-replay-help" class="text-xs text-secondary">${take.url ?
+          '请先回听刚才的回答。' : '没有录音，先凭记忆复述刚才的原话。'}</p>
+        ${retry ? `<div class="prod-review"><p>A · ${esc(cards[0].title)}</p><p>${esc(observation)}</p></div>
+          <fieldset><legend>哪种描述最接近第二次回答？</legend>
+          ${Object.entries(TRANSFER_RATINGS).map(([id, title]) => `<label class="prod-choice">
+            <input type="radio" name="sp-rating" value="${id}" ${rating === id ? 'checked' : ''}> ${title}
+          </label>`).join('')}</fieldset>` : ''}
+        <label for="sp-observation">${retry ? 'B 里新加了什么，或还缺少什么？' : '记一个人物、动作或画面。下一题会换角度。'}</label>
+        <textarea class="textarea mt-xs" id="sp-observation" maxlength="240">${esc(retry ? change : observation)}</textarea>
+        <div class="prod-actions">
+          <button id="sp-save-review" class="btn btn-primary">${retry ? '完成迁移自评' : '揭开 B 题'}</button>
+          <button id="sp-redo" class="btn btn-secondary">重答这一题</button>
+        </div>`;
+    }
+
     function renderOralReview() {
       const { rounds, stage, focus, rating, observation, change } = oral;
       const retry = rounds.length === 2;
@@ -3315,6 +3513,10 @@
           ${attempt.url ? '<audio aria-label="' + (i ? '第二遍' : '首答') + '回放" controls preload="metadata" data-sp-audio="' +
             i + '" src="' + esc(attempt.url) + '"></audio>' : ''}
         </div>`).join('');
+      if (active.seconds < 3) return playback +
+        '<p>这次不足 3 秒。请至少说完一句再复盘，这次不会记为练习。</p>' +
+        '<button id="sp-redo" class="btn btn-secondary">重答这一遍</button>';
+      if (oral.pair) return renderTransferReview(playback);
       if (stage === 'done') return `
         <h3>复盘完成 · ${esc(goal.title)} · ${esc(RATINGS[rating])}</h3>
         ${playback}
@@ -3322,10 +3524,6 @@
         <p>${rating === 'yes' ? '换一道题，用同样的方法再说一遍。' : esc(goal.action)}</p>
         <div class="prod-actions"><button class="btn btn-primary" id="sp-next">练下一题</button>
           <button class="btn btn-secondary" id="sp-reset">清除本轮并重练</button></div>`;
-
-      if (active.seconds < 3) return playback +
-        '<p>这次不足 3 秒。请至少说完一句再复盘，这次不会记为练习。</p>' +
-        '<button id="sp-redo" class="btn btn-secondary">重答这一遍</button>';
 
       return `<h3>${retry ? '比较两遍' : '回听首答，选一处改进'}</h3>
         ${playback}
@@ -3360,9 +3558,10 @@
       if (!tasks.length) return '<p>暂无可练习的题目。</p>';
       if (!oral) {
         const requested = initialTopic === state.selectedTopicIdx && tasks.find(t => t.label === p.tag);
-        oral = newOral(requested || tasks.find(t => t.part === 2) || tasks[0]);
+        oral = state.spSubTab === 'transfer' ? newTransfer(topic) : newOral(requested || tasks.find(t => t.part === 2) || tasks[0]);
+        if (!oral) return '<p>暂时没有可用的配对题，请先进入限时口语练习。</p>';
       }
-      const { task, stage, rounds, focus, remaining, recorder } = oral;
+      const { task, stage, rounds, focus, remaining, recorder, pair } = oral;
       const retry = rounds.length === 1;
       const recordingAvailable = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
       const busy = ['requesting', 'speaking', 'saving', 'prep'].includes(stage);
@@ -3373,15 +3572,15 @@
       };
       return `<section class="card prod-oral${busy ? ' is-busy' : ''}">
         <div class="card-header prod-pickers">
-          <div><label for="sp-topic-select">话题</label>
+          <div><label for="sp-topic-select">${pair ? '起始话题' : '话题'}</label>
             <select id="sp-topic-select" class="select">
               ${topicSets.map((t, i) => '<option value="' + i + '"' + (i === state.selectedTopicIdx ? ' selected' : '') +
                 '>' + (i + 1) + '. ' + esc(t.title || t.topic) + '</option>').join('')}
             </select></div>
-          <div><label for="sp-item-select">题目</label>
+          ${pair ? '<p class="text-sm">两道 Part 2 题，各练 45 秒。选一个真实细节，再试着换个角度讲。</p>' : `<div><label for="sp-item-select">题目</label>
             <select id="sp-item-select" class="select">
               ${tasks.map(t => '<option value="' + t.key + '"' + (t.key === task.key ? ' selected' : '') + '>' + esc(t.label) + '</option>').join('')}
-            </select></div>
+            </select></div>`}
         </div>
         <div class="card-body prod-split">
           <section class="cue-card-sheet">
@@ -3404,14 +3603,18 @@
             </div>
             ${oral.notice ? '<p role="status" class="callout callout-gold">' + esc(oral.notice) + '</p>' : ''}
             ${stage === 'review' || stage === 'done' ? renderOralReview() : `
-              ${retry ? '<div class="prod-review"><h3>这遍练' + esc(ORAL_FOCUS[focus].title) +
+              ${pair ? (retry ?
+                '<div class="prod-review"><h3>换一个角度</h3><p>A 的细节　' + esc(oral.observation) +
+                '</p><p>' + esc(pair.goal) + '</p><p>只保留相关的内容。如果不合适，可以换一段真实经历。</p></div>' :
+                '<h3>先答 A，再看 B</h3><p>选一件小事，直接回答题目最后一问。答完才会出现另一道题。</p>') :
+                retry ? '<div class="prod-review"><h3>这遍练' + esc(ORAL_FOCUS[focus].title) +
                 '</h3><p>首答　' + esc(oral.observation) + '</p><p>' + esc(ORAL_FOCUS[focus].action) + '</p></div>' :
                 '<h3>先独立回答，再听一遍</h3><p>说完后选一个具体问题，带着目标再答一次。</p>'}
               ${ready ? `
-                <p class="text-sm">${task.part === 2 ? '可以先准备 1 分钟。准备结束后自动进入 2 分钟纯计时，也可以直接开口。' :
+                <p class="text-sm">${task.part === 2 && !pair ? '可以先准备 1 分钟。准备结束后自动进入 2 分钟纯计时，也可以直接开口。' :
                    '本页练习限时 ' + task.duration + ' 秒，可提前结束。'}</p>
                 <div class="prod-actions">
-                  ${task.part === 2 && stage !== 'prep' ? '<button class="btn btn-secondary" id="sp-start-prep-btn">准备 1 分钟</button>' : ''}
+                  ${task.part === 2 && !pair && stage !== 'prep' ? '<button class="btn btn-secondary" id="sp-start-prep-btn">准备 1 分钟</button>' : ''}
                   ${recordingAvailable ? '<button class="btn btn-primary" id="sp-rec-start-btn">录音并计时</button>' : ''}
                   <button class="btn ${recordingAvailable ? 'btn-secondary' : 'btn-primary'}" id="sp-start-speak-btn">只计时，不录音</button>
                   ${stage === 'prep' ? '<button class="btn btn-ghost" id="sp-stop-timer-btn">取消准备</button>' : ''}
@@ -3424,7 +3627,7 @@
             <p class="text-xs text-muted prod-privacy">录音和笔记只留在当前页面，换题或离开即清除。自评后只记录题号、时长和所选练习目标。没有自动判分。</p>
           </section>
         </div>
-      </section>${!busy ? renderOralModels(tasks) : ''}`;
+      </section>${!busy && !pair ? renderOralModels(tasks) : ''}`;
     }
 
     function renderSpeakingTabHtml() {
@@ -3434,8 +3637,8 @@
         if (!storyAnchors.length) {
           bodyHtml =
             '<div class="empty-state">' +
-              '<h3>8大成年人万能串题母题库正在加载中</h3>' +
-              '<p class="mt-xs">口语数据文件写入完成后刷新即可查看全部 8 个高分串题故事。</p>' +
+              '<h3>故事素材暂时不可用</h3>' +
+              '<p class="mt-xs">请稍后重试。</p>' +
             '</div>';
         } else {
           const safeIdx = Math.min(Math.max(0, state.selectedAnchorIdx), storyAnchors.length - 1);
@@ -3497,12 +3700,12 @@
 
               '<div class="card-body">' +
                 (personaZh
-                  ? '<div class="callout callout-info mb-md"><strong>核心人设与真实感立意：</strong>' + esc(personaZh) + '</div>'
+                  ? '<div class="callout callout-info mb-md"><strong>如何选材：</strong>' + esc(personaZh) + '</div>'
                   : '') +
 
                 (cueCards.length
                   ? '<div class="mb-md no-lookup">' +
-                      '<div class="text-xs font-bold text-muted mb-xs">一鱼多吃 · 点击下方题卡标签可定位对应嫁接改口技巧：</div>' +
+                      '<div class="text-xs font-bold text-muted mb-xs">先选一道题，再到下方查看对应的改写角度。</div>' +
                       '<div class="flex flex-wrap gap-xs">' +
                         cueCards.map(function (cc, ccIdx) {
                           const lbl = typeof cc === 'string' ? cc : (cc.topic || cc.title || cc.cueCard || '');
@@ -3547,9 +3750,10 @@
                 /* Adaptation Guide */
                 (adaptRaw && ((Array.isArray(adaptRaw) && adaptRaw.length) || typeof adaptRaw === 'string' || typeof adaptRaw === 'object')
                   ? '<div id="sp-adapt-guide-section" class="mt-md">' +
-                      '<h3 class="text-sm font-bold mb-xs">跨题嫁接指南（遇到不同题卡怎么改开头和结尾？）</h3>' +
+                      '<h3 class="text-sm font-bold mb-xs">用同一经历回答不同问题</h3>' +
                       (typeof adaptRaw === 'string'
-                        ? '<div class="callout callout-gold text-sm" style="white-space:pre-line;">' + esc(adaptRaw) + '</div>'
+                        ? '<div class="text-sm">' + adaptRaw.split('\n').map((line, i) =>
+                            '<div class="prod-review" id="sp-adapt-item-' + i + '">' + esc(line) + '</div>').join('') + '</div>'
                         : Array.isArray(adaptRaw)
                           ? '<div class="flex-col gap-xs">' +
                               adaptRaw.map(function (ad, adIdx) {
@@ -3562,7 +3766,7 @@
                                 return (
                                   '<div class="upgrade-card" id="sp-adapt-item-' + adIdx + '">' +
                                     '<div class="font-bold text-sm" style="color:var(--navy);">当抽到题卡：' + esc(targetTopic) + '</div>' +
-                                    (howTo ? '<div class="text-xs text-secondary mt-xs">嫁接思路：' + esc(howTo) + '</div>' : '') +
+                                    (howTo ? '<div class="text-xs text-secondary mt-xs">调整重点：' + esc(howTo) + '</div>' : '') +
                                     (sampleLine ? '<div class="font-serif text-sm mt-xs" style="color:var(--emerald);">扣题点睛句："' + esc(sampleLine) + '"</div>' : '') +
                                   '</div>'
                                 );
@@ -3583,7 +3787,7 @@
               '</div>' +
             '</div>';
         }
-      } else if (state.spSubTab === 'simulator') {
+      } else if (state.spSubTab === 'simulator' || state.spSubTab === 'transfer') {
         bodyHtml = topicSets.length ? renderOralStudio() : '<div class="empty-state">口语题库暂时不可用，请稍后重试。</div>';
       } else {
         /* Sub-tab 3: GitHub Open-Source Examiner Samples */
@@ -3689,6 +3893,7 @@
           '<button type="button" class="tab-btn' + (state.spSubTab === 'simulator' ? ' active' : '') + '" data-sp-subtab="simulator">' +
             '限时口语练习 (' + topicSets.length + '套)' +
           '</button>' +
+          '<button type="button" class="tab-btn' + (state.spSubTab === 'transfer' ? ' active' : '') + '" data-sp-subtab="transfer">跨题短练</button>' +
           '<button type="button" class="tab-btn' + (state.spSubTab === 'samples' ? ' active' : '') + '" data-sp-subtab="samples">' +
             '样本分析 (' + examinerSamples.length + ')' +
           '</button>' +
@@ -3704,7 +3909,7 @@
         '<div class="productive"><div class="page-header">' +
           '<div>' +
             '<h1 class="page-title">写作与口语练习</h1>' +
-            '<p class="page-subtitle">' + (state.mainTab === 'writing' ? '先独立成文，再对照原句修改第二稿。' : '限时开口，找出一个具体问题，再回答同一题。') + '</p>' +
+            '<p class="page-subtitle">' + (state.mainTab === 'writing' ? (state.rewrite ? '先写两三句，再看注释和改写示例。' : '先独立成文，再对照原句修改第二稿。') : (state.spSubTab === 'transfer' ? '同一个细节，可以回答另一个问题吗？' : '限时开口，找出一个具体问题，再回答同一题。')) + '</p>' +
           '</div>' +
           '<div class="pill-group no-lookup" style="padding:5px;">' +
             '<button type="button" class="pill-btn' + (state.mainTab === 'writing' ? ' active' : '') + '" style="padding:8px 18px;font-size:14px;" data-ws-maintab="writing">' +
@@ -3769,6 +3974,19 @@
 
       const chBtn = document.getElementById('wr-open-chinglish-btn');
       if (chBtn) chBtn.addEventListener('click', openChinglishHandbookModal);
+      container.querySelectorAll('[data-wr-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rewrite = btn.dataset.wrMode === 'rewrite';
+          if (state.rewrite === rewrite) return;
+          App.stopSpeaking();
+          clearWritingTimers();
+          state.analyzing = false;
+          state.wrTimerRunning = false;
+          state.rewrite = rewrite;
+          renderStudioFull();
+        });
+      });
+      if (state.rewrite && curPrompt && curPrompt.revisionExercise) return bindRewrite(curPrompt);
 
       container.querySelectorAll('[data-wr-col-tts]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -3805,7 +4023,7 @@
       const modelCopyBtn = document.getElementById('wr-model-copy-btn');
       if (modelCopyBtn && activeModel) {
         modelCopyBtn.addEventListener('click', function () {
-          copyTextToClipboard(activeModel.text, '已复制高分范文');
+          copyTextToClipboard(activeModel.text, '已复制教学范文');
         });
       }
 
@@ -4068,8 +4286,10 @@
     }
 
     function changeOralTask(topicIdx, key) {
-      const tasks = oralTasks(topicSets[topicIdx]);
+      const topic = topicSets[topicIdx];
+      const tasks = oralTasks(topic);
       const task = tasks.find(item => item.key === key) || tasks[0];
+      const transferring = state.spSubTab === 'transfer';
       if (!task) return;
       if (oral && oral.task.key === task.key && topicIdx === state.selectedTopicIdx) {
         container.querySelector('.prod-oral').scrollIntoView({ block: 'start' });
@@ -4077,13 +4297,13 @@
       }
       if (!allowOralSwitch()) {
         container.querySelector('#sp-topic-select').value = state.selectedTopicIdx;
-        container.querySelector('#sp-item-select').value = oral.task.key;
+        if (!transferring) container.querySelector('#sp-item-select').value = oral.task.key;
         return;
       }
       App.stopSpeaking();
       discardOral();
       state.selectedTopicIdx = topicIdx;
-      oral = newOral(task);
+      oral = transferring ? newTransfer(topic) : newOral(task);
       renderStudioFull();
       container.querySelector('.prod-oral').scrollIntoView({ block: 'start' });
     }
@@ -4219,20 +4439,29 @@
       const retry = oral.rounds.length === 2;
       if (take.seconds < 3) return;
       if (take.url && !take.listened && !take.failed) return App.toast('请先播放这一遍的录音，再做自评。', 'info');
-      if (!ORAL_FOCUS[oral.focus] || (retry && !RATINGS[oral.rating])) return App.toast('请选择一项自评。', 'info');
+      const ratings = oral.pair ? TRANSFER_RATINGS : RATINGS;
+      if ((!oral.pair && !ORAL_FOCUS[oral.focus]) || (retry && !ratings[oral.rating])) return App.toast('请选择一项自评。', 'info');
       const note = retry ? oral.change : oral.observation;
       if (note.trim().length < 2) return App.toast('记下一个能回想起来的具体片段。', 'info');
-      const focus = ORAL_FOCUS[oral.focus];
+      if (oral.pair && retry && oral.observation.trim() === note.trim()) {
+        return App.toast('写一个和第一题不同的细节，或指出还需要补什么。', 'info');
+      }
+      const focus = oral.pair ? { title: '跨题练习', action: oral.pair.goal } : ORAL_FOCUS[oral.focus];
       const topic = topicSets[state.selectedTopicIdx];
+      if (oral.pair && !retry) {
+        oral.task = oral.cards[1];
+        oral.notes = '';
+      }
       oral.stage = retry ? 'done' : 'ready';
       oral.notice = '';
       if (App.recordPractice) App.recordPractice({
-        skill: 'speaking', unitId: topic.id, tag: oral.task.label,
+        skill: 'speaking', unitId: topic.id, tag: oral.pair ? 'Part 2 · 迁移' : oral.task.label,
         seconds: take.seconds, retry,
-        focus: (focus.title + ' · ' + (retry ? RATINGS[oral.rating] : focus.action)).slice(0, 50)
+        focus: (focus.title + ' · ' + (retry ? ratings[oral.rating] : focus.action)).slice(0, 50)
       });
       renderStudioFull();
-      container.querySelector('#sp-round').scrollIntoView({ block: 'nearest' });
+      if (oral.pair && !retry) container.querySelector('.prod-oral').scrollIntoView({ block: 'start' });
+      else container.querySelector('#sp-round').scrollIntoView({ block: 'nearest' });
     }
 
     function bindOralEvents() {
@@ -4304,6 +4533,7 @@
         cancelOralStart();
       });
       click('sp-next', () => {
+        if (practice.pair) return changeOralTask((state.selectedTopicIdx + 1) % topicSets.length, '2-0');
         const tasks = oralTasks(topic);
         const idx = tasks.findIndex(task => task.key === practice.task.key);
         const next = tasks[(idx + 1) % tasks.length];
@@ -4312,7 +4542,7 @@
       click('sp-reset', () => {
         if (!allowOralSwitch()) return;
         discardOral();
-        oral = newOral(practice.task);
+        oral = practice.pair ? newTransfer(topic) : newOral(practice.task);
         renderStudioFull();
       });
     }
@@ -4390,7 +4620,7 @@
             }
           });
         });
-      } else if (state.spSubTab === 'simulator') {
+      } else if (state.spSubTab === 'simulator' || state.spSubTab === 'transfer') {
         bindOralEvents();
       } else {
         /* Examiner Samples Filters */
