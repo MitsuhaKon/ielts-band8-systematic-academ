@@ -86,7 +86,7 @@
   function buildAuthHeaders(baseHeaders) {
     const headers = Object.assign({}, baseHeaders || {});
     headers['X-IELTS-Guest-Id'] = browserGuestId;
-    const tok = (window.App && window.App.state && window.App.state.authToken) || savedAuthToken || '';
+    const tok = window.App?.state ? window.App.state.authToken : savedAuthToken;
     if (tok) {
       headers['X-IELTS-Token'] = tok;
     }
@@ -1545,8 +1545,9 @@
         '<div class="empty-state">' +
           '<h3>模块正在就绪 (' + escapeHtml(resolved.navId) + ')</h3>' +
           '<p class="mt-xs">视图渲染组件 <code>Views.' + escapeHtml(resolved.renderName) + '</code> 尚未加载，请刷新页面重试。</p>' +
-          '<button type="button" class="btn btn-primary mt-md" onclick="window.location.reload()">刷新重试</button>' +
+          '<button type="button" class="btn btn-primary mt-md" id="reload-missing-view">刷新重试</button>' +
         '</div>';
+      document.getElementById('reload-missing-view').onclick = () => window.location.reload();
       return;
     }
 
@@ -1765,26 +1766,26 @@
           '<div class="flex-between flex-wrap gap-sm">' +
             '<div>' +
               '<div class="callout-title">当前已登录专属空间：' + escapeHtml(cur.displayName) + '</div>' +
-              '<p class="text-xs text-secondary">您的背词记忆曲线（' + mastered + ' 词）、完课记录（' + doneLessons + ' 课）、生词错词本与作文草稿均已独立加密隔离保存。在手机、Mac mini 或其他电脑输入相同昵称和口令即可实时同步。</p>' +
+              '<p class="text-xs text-secondary">您的背词记忆曲线（' + mastered + ' 词）、完课记录（' + doneLessons + ' 课）、生词错词本与作文草稿会按账号分开保存。在手机、Mac mini 或其他电脑输入相同昵称和口令即可实时同步。</p>' +
             '</div>' +
             '<button type="button" id="auth-logout-btn" class="btn btn-rose btn-sm">退出当前账号</button>' +
           '</div>' +
         '</div>'
       : '<div class="callout mb-md">' +
           '<div class="callout-title">一人一档 · 多用户进度隔离与多端同步</div>' +
-          '<p class="text-sm text-secondary">多人共用本平台时，输入您的<strong>学习昵称 + 4位以上简易口令</strong>即可进入独立空间，互不干扰。<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案，并继承当前浏览器的临时进度。<br/>• <strong>跨端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可接续学习。</p>' +
+          '<p class="text-sm text-secondary">多人共用本平台时，输入您的<strong>学习昵称和口令（新账号至少 8 位）</strong>即可进入独立空间，互不干扰。<br/>• <strong>新学习者</strong>：首次输入未注册昵称将自动创建专属档案，并继承当前浏览器的临时进度。<br/>• <strong>跨端同步</strong>：在 Windows、Mac mini M4、iPad 或手机输入相同昵称与口令即可接续学习。</p>' +
         '</div>';
 
     const formHtml =
       currentCardHtml +
-      '<form id="auth-login-form" autocomplete="off">' +
+      '<form id="auth-login-form">' +
         '<div class="mb-sm">' +
           '<label class="font-bold text-sm" for="auth-nickname-input">' + (cur ? '切换其他学习昵称' : '学习昵称') + '</label>' +
-          '<input id="auth-nickname-input" type="text" class="input mt-xs" maxlength="24" placeholder="例如：小明 / Leon / 王姐（支持中英文与数字）" required />' +
+          '<input id="auth-nickname-input" autocomplete="username" type="text" class="input mt-xs" maxlength="24" placeholder="例如：小明 / Leon / 王姐（支持中英文与数字）" required />' +
         '</div>' +
         '<div class="mb-md">' +
-          '<label class="font-bold text-sm" for="auth-passcode-input">简易专属口令（4～32 位）</label>' +
-          '<input id="auth-passcode-input" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入至少 4 位口令（防止他人误入您的进度）" required />' +
+          '<label class="font-bold text-sm" for="auth-passcode-input">口令（新账号 8～32 位，老账号可沿用原口令）</label>' +
+          '<input id="auth-passcode-input" autocomplete="current-password" type="password" class="input mt-xs" minlength="4" maxlength="32" placeholder="输入专属口令" required />' +
         '</div>' +
         '<div id="auth-error-msg" class="callout callout-rose mb-md hidden" style="padding:10px 14px;font-size:13.5px;"></div>' +
         '<div class="flex gap-sm" style="justify-content:flex-end;">' +
@@ -1835,7 +1836,7 @@
         const passcode = passInput ? passInput.value.trim() : '';
         if (!nickname || passcode.length < 4) {
           if (errBox) {
-            errBox.textContent = '请输入昵称，并设置至少 4 位口令。';
+            errBox.textContent = '请检查昵称和口令，新账号至少需要 8 位口令。';
             errBox.classList.remove('hidden');
           }
           return;

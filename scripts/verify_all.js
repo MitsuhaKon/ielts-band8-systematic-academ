@@ -14,7 +14,35 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const ROOT = path.resolve(__dirname, '..');
+const os = require('os');
+const { execFileSync } = require('child_process');
+const SOURCE = path.resolve(__dirname, '..');
+let ROOT;
+
+// Exercise the current working files, including uncommitted changes. Never import
+// the application's live storage or remove directories from the source tree.
+function prepareFixture() {
+  for (const rel of ['public', 'server', 'scripts', 'data/vocab', 'data/curriculum', 'data/labs']) {
+    fs.cpSync(path.join(SOURCE, rel), path.join(ROOT, rel), {
+      recursive: true,
+      filter: src => !fs.lstatSync(src).isSymbolicLink()
+    });
+  }
+  for (const file of ['github_sources.json', 'vocab_catalog.json', 'synonyms_master.json', 'vocab_contexts.json', 'practice_sets.json']) {
+    if (!fs.existsSync(path.join(SOURCE, 'data', file))) continue;
+    fs.copyFileSync(path.join(SOURCE, 'data', file), path.join(ROOT, 'data', file));
+  }
+  for (const rel of ['public/js', 'server']) {
+    for (const file of fs.readdirSync(path.join(ROOT, rel)).filter(f => f.endsWith('.js'))) {
+      execFileSync(process.execPath, ['--check', path.join(ROOT, rel, file)]);
+    }
+  }
+  const html = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+  const assets = [...html.matchAll(/(?:href|src)="(\/(?:js|css)\/[^"?]+)(?:\?v=([\w.-]+))?"/g)];
+  assert(assets.length >= 6 && assets.every(([,file,v]) => v && fs.existsSync(path.join(ROOT, 'public', file))), 'All local CSS and JS must exist and be versioned');
+  assert(new Set(assets.map(match => match[2])).size === 1, 'Asset versions must match');
+}
+
 
 function assert(cond, msg) {
   if (!cond) {
@@ -68,7 +96,7 @@ function httpRequest(port, method, urlPath, bodyObj = null, extraHeaders = {}) {
 }
 
 async function main() {
-  console.log('=== [1/4] Verifying GitHub Open-Source Vocabulary & Synonym Datasets ===');
+  console.log('=== [1/5] Verifying GitHub Open-Source Vocabulary & Synonym Datasets ===');
   const sources = loadJson('data/github_sources.json');
   assert(Array.isArray(sources.repositories) && sources.repositories.length >= 6, 'github_sources.json repositories >= 6');
 
@@ -85,7 +113,7 @@ async function main() {
   assert(Array.isArray(synonyms.groups) && synonyms.groups.length >= 100, 'synonyms_master.json >= 100 groups');
   console.log(`  OK: 13 Wordbooks (${totalWords} total entries) + ${synonyms.groups.length} Synonym Chains verified.`);
 
-  console.log('=== [2/4] Verifying 6-Stage Systematic Curriculum (Stage 0 -> Stage 5) ===');
+  console.log('=== [2/5] Verifying 6-Stage Systematic Curriculum (Stage 0 -> Stage 5) ===');
   const roadmap = loadJson('data/curriculum/roadmap.json');
   assert(Array.isArray(roadmap.stages) && roadmap.stages.length === 6, 'roadmap.json must have 6 stages');
   assert(Array.isArray(roadmap.studyPlans) && roadmap.studyPlans.length >= 3, 'roadmap.json must have >= 3 studyPlans');
@@ -107,7 +135,7 @@ async function main() {
   }
   console.log(`  OK: 6 Curriculum Stages (${totalLessons} deep lessons, ${totalQuizzes} checkpoint quiz items) verified.`);
 
-  console.log('=== [3/4] Verifying Interactive Labs & Exam Simulators ===');
+  console.log('=== [3/5] Verifying Interactive Labs & Exam Simulators ===');
   const diag = loadJson('data/labs/diagnostic_test.json');
   assert(Array.isArray(diag.questions) && diag.questions.length >= 25, 'diagnostic_test >= 25 questions');
   const surgery = loadJson('data/labs/sentence_surgery.json');
@@ -125,15 +153,17 @@ async function main() {
   assert(Array.isArray(speaking.topicSets) && speaking.topicSets.length >= 12, 'speaking_bank >= 12 topicSets');
   console.log('  OK: All 6 Labs (Diagnostic, Sentence Surgery, Reading, Listening, Writing, Speaking) verified.');
 
-  console.log('=== [4/4] Live HTTP Server & REST API Smoke Tests ===');
-  const { startServer, server } = require('../server/index.js');
-  await startServer(0);
+  console.log('=== [4/5] Live HTTP Server & REST API Smoke Tests ===');
+  const { startServer, server } = require(path.join(ROOT, 'server/index.js'));
+  await startServer(0, '127.0.0.1');
   const testPort = server.address().port;
 
   try {
     const htmlRes = await httpRequest(testPort, 'GET', '/');
     assert(htmlRes.status === 200 && htmlRes.text.includes('IELTS 8.0'), 'GET / failed');
 
+    assert(htmlRes.headers['x-content-type-options'] === 'nosniff', 'Static page response headers');
+    assert(htmlRes.headers['content-security-policy'].includes("script-src 'self'"), 'Script policy');
     const endpoints = [
       '/api/overview',
       '/api/sources',
@@ -201,17 +231,52 @@ async function main() {
 
     assert(ovA.json.stats.completedLessonsCount === 1 && ovA.json.stats.notebookCount === 1, 'User A isolated progress not saved');
     assert(ovB.json.stats.completedLessonsCount === 0 && ovB.json.stats.notebookCount === 0, 'User B leaked User A progress!');
+    const guest = { 'X-IELTS-Guest-Id': 'guest_52c9300c4830e4d1dd22f39a' };
+    const save = await httpRequest(testPort, 'POST', '/api/user/progress',
+      { action: 'saveEssayDraft', promptId: 't2_01', text: 'my draft', firstDraft: 'first' }, guest);
+    assert(save.status === 200, 'Guest draft');
+    const demo = await httpRequest(testPort, 'POST', '/api/writing/analyze', {
+      taskType: 'task2', promptId: 't2_01', text: writing.task2Prompts[0].modelEssays.band85.text, preview: true
+    }, guest);
+    const stored = await httpRequest(testPort, 'GET', '/api/user/state', null, guest);
+    assert(demo.status === 200 && stored.json.essayDrafts.t2_01.text === 'my draft' &&
+      stored.json.essayDrafts.t2_01.firstDraft === 'first', 'Model previews must leave drafts intact');
+    const empty = await httpRequest(testPort, 'GET', '/api/user/state');
+    assert(!empty.json.essayDrafts.t2_01 && !empty.json.completedLessons.length, 'Public reads have no profile');
+    assert(empty.headers['cache-control'] === 'no-store', 'Private response cache policy');
+    const auth = { 'X-IELTS-Token': userA.json.token };
+    const loggedOut = await httpRequest(testPort, 'POST', '/api/auth/logout', {}, auth);
+    assert(loggedOut.status === 200, 'Logout');
+    const me = await httpRequest(testPort, 'GET', '/api/auth/me', null, auth);
+    assert(!me.json.authenticated, 'Logout ends session');
     console.log('  OK: Multi-user scrypt passcode auth & 100% isolated user profiles verified!');
   } finally {
     await new Promise(resolve => server.close(resolve));
-    fs.rmSync(path.join(ROOT, 'data', 'users'), { recursive: true, force: true });
-    fs.rmSync(path.join(ROOT, 'data', 'user_state.json'), { force: true });
+  }
+
+  const checks = fs.readdirSync(path.join(ROOT, 'scripts')).filter(file => /^test_[a-z_]+\.js$/.test(file)).sort();
+  for (const file of checks) {
+    console.log('=== ' + file + ' ===');
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts', file)], { cwd: ROOT, stdio: 'inherit', timeout: 90000 });
   }
 
   console.log('\n🎉 ALL VERIFICATION CHECKS PASSED 100%!');
 }
 
-main().catch(err => {
-  console.error('\n❌ VERIFICATION ERROR:', err.message);
-  process.exit(1);
+async function verify() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Run verification in a local development copy only.');
+  }
+  ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'ielts-check-'));
+  try {
+    prepareFixture();
+    await main();
+  } finally {
+    fs.rmSync(ROOT, { recursive: true, force: true, maxRetries: 3 });
+  }
+}
+
+verify().catch(err => {
+  console.error('Verification error:', err.message);
+  process.exitCode = 1;
 });
