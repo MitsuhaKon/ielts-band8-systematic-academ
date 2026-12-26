@@ -173,6 +173,60 @@
   padding: 6px 10px;
   text-align: left;
 }
+
+.contrast-quiz [hidden] { display: none; }
+.contrast-quiz mark {
+  background: var(--navy-soft);
+  color: var(--navy);
+  border-bottom: 1px solid var(--navy);
+  padding: 0 2px;
+}
+.contrast-quiz .recall-sentence {
+  margin: 20px 0;
+}
+.contrast-choice {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.contrast-letter {
+  width: 26px;
+  line-height: 26px;
+  font-weight: 650;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--bg-surface-alt);
+}
+.contrast-choice:hover:not(:disabled) { border-color: var(--navy); background: var(--navy-soft); }
+.contrast-choice:disabled { cursor: default; opacity: 1; }
+.contrast-choice.selected { border-color: var(--rose-border); background: var(--rose-soft); }
+.contrast-choice.correct { border-color: var(--emerald-border); background: var(--emerald-soft); }
+.contrast-choice.selected .contrast-letter { color: var(--rose); background: var(--bg-surface); }
+.contrast-choice.correct .contrast-letter { color: var(--emerald); background: var(--bg-surface); }
+.contrast-quiz .recall-note p { margin: 6px 0; }
+.contrast-example { font: 18px/1.5 var(--font-serif); }
+.contrast-more summary, .contrast-quiz summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--navy);
+  font-weight: 550;
+}
+.contrast-more .flex { min-width: 0; overflow-wrap: anywhere; }
+.contrast-more .syn-chip { max-width: 100%; overflow-wrap: anywhere; }
+.contrast-more .cambridge-pair-box { overflow-wrap: anywhere; }
 @media (max-width: 700px) {
   .recall-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
   .recall-controls #fsrs-book-select { grid-row: 2; grid-column: 1 / -1; }
@@ -187,4 +241,11 @@
   #recall-answer { padding: 6px 10px; }
   .recall-form .recall-actions { justify-content: space-between; }
   .recall-help { font-size: 12px; }
+  .contrast-choice { gap: 8px; padding: 10px; }
+  #syn-mode-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  #syn-mode-switcher .pill-btn { padding: 7px 1px; font-size: 12px; }
 }

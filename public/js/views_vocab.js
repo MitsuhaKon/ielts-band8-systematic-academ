@@ -706,6 +706,44 @@
     }
   }
 
+  function shuffled(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function synonymTopic(category) {
+    return String(category || '词义辨析').replace('剑桥阅读', '阅读').replace('升格', '');
+  }
+
+  // Mix topics within a set, then draw further examples before repeating any.
+  function makeContrastPool(questions) {
+    const topics = new Map();
+    for (const q of shuffled(questions)) {
+      if (!topics.has(q.tag)) topics.set(q.tag, []);
+      topics.get(q.tag).push(q);
+    }
+    const result = [];
+    while (result.length < questions.length) {
+      for (const items of topics.values()) {
+        if (items.length) result.push(items.pop());
+      }
+    }
+    return result;
+  }
+
+  function shuffleOptions(question) {
+    const order = shuffled(question.options.map((_, i) => i));
+    return {
+      ...question,
+      options: order.map(i => question.options[i]),
+      answerIndex: order.indexOf(question.answerIndex)
+    };
+  }
+
   /**
    * Character-level Levenshtein / LCS alignment diff between user typed spelling and target word.
    * Highlights matching chars (.diff-ok), wrong/extra chars (.diff-err), and missing chars (.diff-miss).
@@ -784,7 +822,10 @@
      MAIN EXPORT: window.Views.renderVocab(container, params = {})
      ======================================================================== */
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { normalizeBookStats, makeRecallPrompt, checkSpelling, answerForms, enqueueRetry, buildCharDiffHtml };
+    module.exports = {
+      normalizeBookStats, makeRecallPrompt, checkSpelling, answerForms,
+      enqueueRetry, buildCharDiffHtml, makeContrastPool, shuffleOptions
+    };
     return;
   }
   window.Views = window.Views || {};
@@ -836,8 +877,11 @@
       dictShowHint: false,
       // Sub-tab 4: Synonyms Arena
       synGroups: [],
+      contrastSets: [],
+      wordPairs: [],
+      pools: {},
       synLoaded: false,
-      synMode: params.mode === 'quiz' ? 'quiz' : 'atlas',
+      synMode: ['quiz', 'pairs', 'atlas'].includes(params.mode) ? params.mode : 'quiz',
       synSearch: '',
       synCategory: 'all',
       synPage: 1,
@@ -2800,16 +2844,22 @@
     }
 
     /* ======================================================================
-       SUB-TAB 4: 同义替换竞技场 (Band 6.0 → 7.5 → 8.5 + Speed Quiz)
+       SUB-TAB 4: Sentence paraphrases, lexical substitutions and the reference atlas
        ====================================================================== */
     async function renderSynonymsSubTab() {
+      const currentTab = tabVersion;
       if (!state.synLoaded) {
         subviewEl.innerHTML = `<div class="card"><div class="card-body flex-center" style="padding:48px;"><div class="loading-spinner"></div></div></div>`;
         try {
           const res = await App.apiGet('/api/synonyms');
+          if (currentTab !== tabVersion) return;
           state.synGroups = Array.isArray(res) ? res : (res && Array.isArray(res.groups) ? res.groups : []);
+          state.contrastSets = res.contrastSets || [];
+          const topics = new Map(state.synGroups.map(g => [g.id, synonymTopic(g.category)]));
+          state.wordPairs = (res.wordPairs || []).map(q => ({ ...q, tag: topics.get(q.id) || '词义辨析' }));
           state.synLoaded = true;
         } catch (err) {
+          if (currentTab !== tabVersion) return;
           subviewEl.innerHTML = `<div class="callout callout-rose">加载同义替换库失败：${esc(err.message || err)}</div>`;
           return;
         }
@@ -2817,24 +2867,18 @@
 
       const groups = state.synGroups;
       const categories = ['all', ...Array.from(new Set(groups.map((g) => g.category).filter(Boolean)))];
+      const modes = [
+        ['quiz', '句意辨析', state.contrastSets.length],
+        ['pairs', '词语替换', state.wordPairs.length],
+        ['atlas', '表达库', groups.length]
+      ].filter(([, , count]) => count);
+      if (!modes.some(([mode]) => mode === state.synMode)) state.synMode = 'atlas';
 
       subviewEl.innerHTML = `
-        <div class="card mb-md no-lookup">
-          <div class="card-body flex-between flex-wrap gap-sm">
-            <div>
-              <h3 style="font-size:17px;margin-bottom:2px;">剑桥雅思同义替换竞技场（共 ${groups.length} 组核心升格链）</h3>
-              <p style="margin:0;font-size:13px;color:var(--text-secondary);">
-                雅思听力/阅读的本质是“题干与原文的同义改写识别”，写作/口语上 7.5+ 的关键是把基础词精准升格为 C1/C2 学术词伙！
-              </p>
-            </div>
-            <div class="pill-group" id="syn-mode-switcher">
-              <button type="button" class="pill-btn ${state.synMode === 'atlas' ? 'active' : ''}" data-syn-mode="atlas">
-                120+ 同义替换升格图谱
-              </button>
-              <button type="button" class="pill-btn ${state.synMode === 'quiz' ? 'active' : ''}" data-syn-mode="quiz">
-                极速同义替换闯关赛 (10题)
-              </button>
-            </div>
+        <div class="flex-center no-lookup mb-md">
+          <div class="pill-group" id="syn-mode-switcher" role="group" aria-label="同义替换练习类型">
+            ${modes.map(([mode, label, count]) => `<button type="button" class="pill-btn ${state.synMode === mode ? 'active' : ''}"
+              aria-pressed="${state.synMode === mode}" data-syn-mode="${mode}">${label} · ${count}</button>`).join('')}
           </div>
         </div>
 
@@ -2845,19 +2889,21 @@
 
       subviewEl.querySelector('#syn-mode-switcher')?.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-syn-mode]');
-        if (!btn) return;
+        if (!btn || btn.dataset.synMode === state.synMode) return;
+        App.stopSpeaking?.();
         state.synMode = btn.dataset.synMode;
         renderSynonymsSubTab();
       });
 
-      if (state.synMode === 'quiz') {
-        renderSynonymSpeedQuiz(bodyArea, groups);
-      } else {
+      if (state.synMode === 'atlas') {
         renderSynonymAtlas(bodyArea, groups, categories);
+      } else {
+        renderContrastQuiz(bodyArea, state.synMode);
       }
     }
 
     function renderSynonymAtlas(bodyArea, groups, categories) {
+      const pairsById = new Map(state.wordPairs.map(pair => [pair.id, pair]));
       const ql = state.synSearch.trim().toLowerCase();
       const filtered = groups.filter((g) => {
         if (state.synCategory !== 'all' && g.category !== state.synCategory) return false;
@@ -2866,7 +2912,9 @@
         const b75 = (g.band75 || g.band7_5 || []).join(' ');
         const b85 = (g.band85 || g.band8_5 || []).join(' ');
         const cp = g.cambridgeParaphrase || {};
-        const hay = `${g.basicWord || ''} ${g.meaning || ''} ${b6} ${b75} ${b85} ${cp.questionText || ''} ${cp.passageText || ''}`.toLowerCase();
+        const pair = pairsById.get(g.id);
+        const hay = `${g.basicWord || ''} ${g.meaning || ''} ${b6} ${b75} ${b85} ${cp.questionText || ''} ${cp.passageText || ''}
+          ${pair?.frame || ''} ${pair?.options[pair.answerIndex] || ''} ${pair?.note || ''}`.toLowerCase();
         return hay.includes(ql);
       });
 
@@ -2877,6 +2925,8 @@
 
       const cardsHtml = slice
         .map((g) => {
+          const pair = pairsById.get(g.id);
+          const replacement = pair && pair.frame.replace('___', pair.options[pair.answerIndex]);
           const b6 = g.band6 || [];
           const b75 = g.band75 || g.band7_5 || [];
           const b85 = g.band85 || g.band8_5 || [];
@@ -2893,24 +2943,29 @@
                     <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(g.basicWord)}" title="朗读基础词">朗读</button>
                     <span style="font-size:14px;color:var(--text-secondary);font-weight:600;">${esc(g.meaning)}</span>
                   </div>
-                  ${g.category ? `<span class="badge badge-outline">${esc(g.category)}</span>` : ''}
+                  ${g.category ? `<span class="badge badge-outline">${esc(synonymTopic(g.category))}</span>` : ''}
                 </div>
 
+                ${pair ? `<p class="contrast-example" lang="en">${esc(replacement)}</p>
+                  <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(replacement)}">听例句</button>
+                  <p class="recall-note">${esc(pair.note)}</p>` : ''}
+                <details class="contrast-more">
+                <summary>相关表达与例句</summary>
                 <div class="mb-sm no-lookup">
                   <div class="syn-ladder-row">
-                    <span class="syn-band-tag" style="background:var(--navy-soft);color:var(--navy);">Band 6.0</span>
+                    <span class="syn-band-tag" style="background:var(--navy-soft);color:var(--navy);">表达 A</span>
                     <div class="flex gap-xs flex-wrap">
                       ${b6.map((w) => `<button type="button" class="syn-chip" data-syn-speak="${esc(w)}">${esc(w)}</button>`).join('')}
                     </div>
                   </div>
                   <div class="syn-ladder-row">
-                    <span class="syn-band-tag" style="background:var(--emerald-soft);color:var(--emerald);">Band 7.5</span>
+                    <span class="syn-band-tag" style="background:var(--emerald-soft);color:var(--emerald);">表达 B</span>
                     <div class="flex gap-xs flex-wrap">
                       ${b75.map((w) => `<button type="button" class="syn-chip" data-syn-speak="${esc(w)}">${esc(w)}</button>`).join('')}
                     </div>
                   </div>
                   <div class="syn-ladder-row">
-                    <span class="syn-band-tag" style="background:var(--gold-soft);color:var(--gold);">Band 8.5 考官</span>
+                    <span class="syn-band-tag" style="background:var(--gold-soft);color:var(--gold);">表达 C</span>
                     <div class="flex gap-xs flex-wrap">
                       ${b85.map((w) => `<button type="button" class="syn-chip band85" data-syn-speak="${esc(w)}">${esc(w)}</button>`).join('')}
                     </div>
@@ -2921,13 +2976,13 @@
                   qText || pText
                     ? `
                       <div class="cambridge-pair-box mb-sm">
-                        <div style="font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:4px;">剑桥真题同义改写实录</div>
+                        <div style="font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:4px;">对比例句 · 留意语气和范围是否变化</div>
                         <div class="flex-between gap-xs">
-                          <span><span class="badge badge-navy">题干</span> <strong>${esc(qText)}</strong></span>
+                          <span><span class="badge badge-navy">例句 A</span> <strong>${esc(qText)}</strong></span>
                           <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(qText)}">朗读</button>
                         </div>
                         <div class="flex-between gap-xs mt-xs">
-                          <span><span class="badge badge-emerald">原文</span> <strong>${esc(pText)}</strong></span>
+                          <span><span class="badge badge-emerald">例句 B</span> <strong>${esc(pText)}</strong></span>
                           <button type="button" class="tts-btn no-lookup" data-syn-speak="${esc(pText)}">朗读</button>
                         </div>
                       </div>
@@ -2935,11 +2990,7 @@
                     : ''
                 }
 
-                ${
-                  g.usageNote
-                    ? `<div style="font-size:12.8px;color:var(--text-secondary);background:var(--gold-soft);padding:7px 10px;border-radius:7px;"><strong>考官提示：</strong>${esc(g.usageNote)}</div>`
-                    : ''
-                }
+                </details>
               </div>
             </div>
           `;
@@ -2950,7 +3001,7 @@
         <div class="card mb-md no-lookup">
           <div class="card-body flex-between flex-wrap gap-sm">
             <form id="syn-search-form" class="flex gap-xs" style="flex:1 1 230px;min-width:0;max-width:440px;">
-              <input type="text" id="syn-search-inp" class="input" value="${esc(state.synSearch)}" placeholder="搜索基础词、8.5高分替换词、中文或真题短语..." />
+              <input type="text" id="syn-search-inp" class="input" value="${esc(state.synSearch)}" placeholder="搜索英语表达、中文或例句" aria-label="搜索表达库" />
               <button type="submit" class="btn btn-primary">检索</button>
               ${state.synSearch ? '<button type="button" class="btn btn-ghost" id="syn-clear-btn">清除</button>' : ''}
             </form>
@@ -2958,15 +3009,15 @@
               ${categories
                 .map(
                   (c) =>
-                    `<button type="button" class="pill-btn ${state.synCategory === c ? 'active' : ''}" data-cat="${esc(c)}">${c === 'all' ? '全部类别' : esc(c)}</button>`
+                    `<button type="button" class="pill-btn ${state.synCategory === c ? 'active' : ''}" data-cat="${esc(c)}">${c === 'all' ? '全部类别' : esc(synonymTopic(c))}</button>`
                 )
                 .join('')}
             </div>
           </div>
         </div>
 
-        <div class="flex-between mb-sm" style="font-size:13px;color:var(--text-secondary);">
-          <span>共匹配 <strong>${filtered.length}</strong> 组同义替换链 · 点击任意词条芯片即可听取发音</span>
+        <div class="flex-between flex-wrap gap-sm mb-sm" style="font-size:13px;color:var(--text-secondary);">
+          <span>匹配 <strong>${filtered.length}</strong> 组。词义相近时，也要检查语法搭配、语气和适用场景。</span>
           <span>第 ${state.synPage} / ${totalPages} 页</span>
         </div>
 
@@ -3025,221 +3076,156 @@
       });
     }
 
-    function renderSynonymSpeedQuiz(bodyArea, groups) {
-      if (!groups || groups.length < 4) {
-        bodyArea.innerHTML = `<div class="callout callout-gold">同义替换词组数量不足 4 组，暂无法开启闯关赛。</div>`;
-        return;
-      }
+    function renderContrastQuiz(bodyArea, mode) {
+      const pairs = mode === 'pairs';
+      const source = pairs ? state.wordPairs : state.contrastSets;
+      const unitId = pairs ? 'word-pairs' : 'paraphrases';
+      const letters = ['A', 'B', 'C'];
 
-      const TOTAL_Q = Math.min(10, groups.length);
-      let questions = [];
-      let qIndex = 0;
-      let score = 0;
-      let selectedIdx = null;
+      function startSet(set, retry = false) {
+        const questions = set.map(shuffleOptions);
+        const answers = [];
+        let cursor = 0;
 
-      function buildQuizRound() {
-        const shuffled = groups.slice();
-        for (let i = shuffled.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-        const picked = shuffled.slice(0, TOTAL_Q);
-
-        questions = picked.map((target, idx) => {
-          const cp = target.cambridgeParaphrase || {};
-          const hasCambridge = Boolean(cp.questionText && cp.passageText);
-          const useCambridgeMode = hasCambridge && idx % 2 === 0;
-
-          const distractorsPool = groups.filter((g) => g.id !== target.id && g.basicWord !== target.basicWord);
-          for (let i = distractorsPool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [distractorsPool[i], distractorsPool[j]] = [distractorsPool[j], distractorsPool[i]];
-          }
-
-          let promptLabel = '';
-          let stemEn = '';
-          let stemSub = '';
-          let rightOption = '';
-          let wrongOptions = [];
-
-          if (useCambridgeMode) {
-            promptLabel = '剑桥真题题干 ⇄ 原文同义改写识别';
-            stemEn = cp.questionText;
-            stemSub = `核心概念：${target.basicWord}（${target.meaning}）—— 请选出原文中最匹配的同义替换表达：`;
-            rightOption = cp.passageText;
-            wrongOptions = distractorsPool
-              .map((d) => (d.cambridgeParaphrase && d.cambridgeParaphrase.passageText) || (d.band85 && d.band85[0]) || d.basicWord)
-              .filter((txt) => txt && txt !== rightOption)
-              .slice(0, 3);
-          } else {
-            promptLabel = '写作与口语 Band 6.0 → Band 8.0+ 学术升格挑战';
-            stemEn = target.basicWord;
-            stemSub = `中文含义：「${target.meaning}」—— 请选出最精准的考官级高分同义升格词伙：`;
-            const b85 = target.band85 || target.band8_5 || [];
-            const b75 = target.band75 || target.band7_5 || [];
-            rightOption = b85[0] || b75[0] || (target.band6 && target.band6[0]) || target.basicWord;
-            wrongOptions = distractorsPool
-              .map((d) => ((d.band85 || d.band8_5 || [])[0]) || ((d.band75 || d.band7_5 || [])[0]) || d.basicWord)
-              .filter((txt) => txt && txt !== rightOption)
-              .slice(0, 3);
-          }
-
-          const allOpts = [rightOption, ...wrongOptions];
-          for (let i = allOpts.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [allOpts[i], allOpts[j]] = [allOpts[j], allOpts[i]];
-          }
-
-          return {
-            group: target,
-            promptLabel,
-            stemEn,
-            stemSub,
-            options: allOpts,
-            answerIndex: allOpts.indexOf(rightOption)
-          };
-        });
-
-        qIndex = 0;
-        score = 0;
-        selectedIdx = null;
-        renderQuizStep();
-      }
-
-      function renderQuizStep() {
-        if (qIndex >= questions.length) {
-          const pct = Math.round((score / questions.length) * 100);
-          const rank =
-            pct >= 90
-              ? 'Band 8.5 同义替换宗师'
-              : pct >= 70
-                ? 'Band 7.5 敏锐猎手'
-                : 'Band 6.5 进阶潜力股';
-
-          if (window.App && typeof App.saveProgress === 'function') {
-            App.saveProgress('savePracticeResult', {
-              module: 'synonym-quiz',
-              itemId: 'synonym_arena_10q',
-              score,
-              total: questions.length
-            });
-          }
+        function renderQuestion(hideChoices = false) {
+          const q = questions[cursor];
+          const [before, after] = pairs ? q.frame.split('___') : [];
+          const stem = pairs ? q.frame.replace('___', q.word) : q.stem;
+          const prompt = pairs ? '哪个选项最接近标出词语在本句中的意思？' : '哪一句保留了原意？';
+          const options = pairs ? q.options : q.options.map(option => option.text);
+          const right = options[q.answerIndex];
+          const replacement = pairs ? q.frame.replace('___', right) : right;
+          const feedback = pairs ? q.note : q.options[q.answerIndex].why;
+          const points = answers.filter(a => a.independent).length;
 
           bodyArea.innerHTML = `
-            <div class="card" style="max-width:680px;margin:0 auto;text-align:center;">
-              <div class="card-body" style="padding:36px 24px;">
-                <div style="font-size:44px;margin-bottom:8px;"></div>
-                <span class="badge badge-gold mb-sm">${rank}</span>
-                <h2 style="font-size:24px;margin:6px 0;">闯关得分：${score} / ${questions.length} (${pct}%)</h2>
-                <p style="color:var(--text-secondary);margin-bottom:20px;">
-                  同义替换反应速度直接决定了雅思阅读能否在 55 分钟内做完、听力 Part 3/4 能否避开原词陷阱！
-                </p>
-                <div class="flex-center gap-sm no-lookup">
-                  <button type="button" class="btn btn-primary" id="syn-quiz-again">再战一局（随机新题）</button>
-                  <button type="button" class="btn btn-secondary" id="syn-quiz-back-atlas">返回升格图谱复习</button>
-                </div>
+            <section class="recall-shell recall-paper no-lookup contrast-quiz">
+              <div class="recall-meta">
+                <span>${retry ? '错题重练' : '原创练习'} · 第 ${cursor + 1} / ${questions.length} 题</span>
+                <span>答对 ${points} 题</span>
               </div>
-            </div>
-          `;
-          bodyArea.querySelector('#syn-quiz-again')?.addEventListener('click', () => buildQuizRound());
-          bodyArea.querySelector('#syn-quiz-back-atlas')?.addEventListener('click', () => {
-            state.synMode = 'atlas';
-            renderSynonymsSubTab();
+              <progress class="recall-progress" value="${cursor}" max="${questions.length}" aria-label="本组进度"></progress>
+              <p class="recall-sentence" tabindex="-1" lang="en">${pairs
+                ? `${esc(before)}<mark>${esc(q.word)}</mark>${esc(after)}`
+                : esc(q.stem)}</p>
+              <div class="flex-between flex-wrap gap-sm">
+                <strong>${prompt}</strong>
+                <button type="button" class="btn btn-sm btn-secondary" id="syn-q-speak">听原句</button>
+              </div>
+              ${hideChoices ? `<div class="recall-actions">
+                <button type="button" class="btn btn-primary" id="contrast-show">先自己改写一遍，再看选项</button>
+              </div>` : ''}
+              <div id="contrast-options" ${hideChoices ? 'hidden' : ''}>
+                ${options.map((text, i) => `
+                  <button type="button" class="contrast-choice" data-opt-idx="${i}">
+                    <span class="contrast-letter">${letters[i]}</span>
+                    <span lang="en">${esc(text)}</span>
+                  </button>`).join('')}
+                <button class="btn btn-sm btn-ghost" id="contrast-skip" type="button">还不会，先看解析</button>
+              </div>
+              <div id="contrast-feedback" aria-live="polite"></div>
+            </section>`;
+
+          bodyArea.querySelector('#syn-q-speak').onclick = () => speakText(stem);
+          const choices = [...bodyArea.querySelectorAll('[data-opt-idx]')];
+          const skip = bodyArea.querySelector('#contrast-skip');
+          const box = bodyArea.querySelector('#contrast-feedback');
+          bodyArea.querySelector('#contrast-show')?.addEventListener('click', e => {
+            e.target.hidden = true;
+            bodyArea.querySelector('#contrast-options').hidden = false;
+            choices[0].focus();
           });
-          return;
+          choices.forEach((button, idx) => { button.onclick = () => choose(idx); });
+          skip.onclick = () => choose(-1);
+          if (cursor > 0 || retry) bodyArea.querySelector('.recall-sentence').focus();
+
+          function choose(choice) {
+            if (answers.length !== cursor) return;
+            if (!retry) state.pools[mode] = state.pools[mode].filter(item => item.id !== q.id);
+            const correct = choice === q.answerIndex;
+            answers.push({ card: q, independent: correct, retry, tag: q.tag });
+            const final = cursor + 1 === questions.length;
+            if (final) {
+              if (App.recordPractice) reportWordRound(unitId, answers);
+              else App.saveProgress?.('savePracticeResult', {
+                module: 'synonym-quiz', itemId: unitId, score: points + Number(correct), total: questions.length
+              }).catch(() => App.toast('本组成绩未保存', 'warning'));
+            }
+            bodyArea.querySelector('.recall-meta span:last-child').textContent = `答对 ${points + Number(correct)} 题`;
+            bodyArea.querySelector('progress').value = cursor + 1;
+            skip.hidden = true;
+            choices.forEach((button, idx) => {
+              button.disabled = true;
+              if (idx === choice) button.classList.add('selected');
+              if (idx === q.answerIndex) button.classList.add('correct');
+            });
+            const missed = choice >= 0 && !correct;
+            box.innerHTML = `
+              <div class="recall-note">
+                <strong>${correct ? '答对了' : choice === -1 ? '已跳过' : `你选了 ${letters[choice]}`} · 正确答案 ${letters[q.answerIndex]} · ${esc(q.tag)}</strong>
+                ${missed && !pairs ? `<p>${esc(q.options[choice].why)}</p>` : ''}
+                ${pairs ? `<p class="contrast-example" lang="en">${esc(replacement)}</p>` : ''}
+                <p>${esc(feedback)}</p>
+                ${!pairs ? `<details>
+                  <summary>其余选项的差别</summary>
+                  ${q.options.map((o, i) => i === choice || i === q.answerIndex ? '' : `<p>${letters[i]} · ${esc(o.why)}</p>`).join('')}
+                </details>` : ''}
+              </div>
+              <div class="recall-actions">
+                <button type="button" class="btn btn-primary" id="syn-next-q-btn">${final ? '查看本组回顾' : '下一题'}</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="syn-ans-speak">听改写句</button>
+              </div>`;
+            box.querySelector('#syn-ans-speak').onclick = () => speakText(replacement);
+            const next = box.querySelector('#syn-next-q-btn');
+            next.onclick = () => {
+              App.stopSpeaking?.();
+              cursor++;
+              if (final) showSummary();
+              else renderQuestion(retry);
+            };
+            next.focus();
+          }
         }
 
-        const q = questions[qIndex];
-        const letters = ['A', 'B', 'C', 'D'];
-        const answered = selectedIdx !== null;
-
-        bodyArea.innerHTML = `
-          <div class="card" style="max-width:740px;margin:0 auto;">
-            <div class="card-body">
-              <div class="flex-between flex-wrap gap-xs mb-sm no-lookup">
-                <span class="badge badge-indigo">${esc(q.promptLabel)}</span>
-                <span class="badge badge-gold">第 ${qIndex + 1} / ${questions.length} 题 · 当前得分 ${score}</span>
+        function showSummary() {
+          const missed = answers.filter(r => !r.independent).map(r => r.card);
+          const missesByTag = new Set(missed.map(q => q.tag));
+          const focus = state.pools[mode].filter(q => missesByTag.has(q.tag)).slice(0, 5);
+          const score = questions.length - missed.length;
+          bodyArea.innerHTML = `
+            <section class="recall-shell recall-paper">
+              <div class="recall-meta">${pairs ? '词语替换' : '句意辨析'} · ${retry ? '重练' : '首答'}</div>
+              <h2 tabindex="-1">答对 ${score} / ${questions.length} 题</h2>
+              <p class="recall-note">${missed.length ?
+                `再练一遍，重点核对${[...missesByTag].map(esc).join('、')}。${focus.length ? '也可以换一批同类新题，检验自己能不能举一反三。' : ''}` :
+                '合上选项，用自己的话复述刚才的最后一句。再检查范围、时间和语气是否改变。'}</p>
+              <div class="recall-actions">
+                ${focus.length ? `<button type="button" class="btn btn-primary" id="contrast-focus">同类新题 · ${focus.length} 题</button>` : ''}
+                ${missed.length ? `<button type="button" class="btn btn-secondary" id="contrast-retry">重练错题 · ${missed.length} 题</button>` : ''}
+                <button type="button" class="btn btn-secondary" id="syn-quiz-again">${state.pools[mode].length ? '下一组' : '题库已练完，再练一轮'}</button>
+                <button type="button" class="btn btn-ghost" id="syn-quiz-back-atlas">查阅表达库</button>
               </div>
-
-              <div class="progress-track mb-md">
-                <div class="progress-fill" style="width:${Math.round((qIndex / questions.length) * 100)}%;"></div>
-              </div>
-
-              <div style="background:var(--bg-surface-alt);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:16px 18px;margin-bottom:16px;">
-                <div class="flex-between gap-xs">
-                  <span style="font-size:22px;font-weight:800;color:var(--navy);">${esc(q.stemEn)}</span>
-                  <button type="button" class="tts-btn no-lookup" id="syn-q-speak">朗读</button>
-                </div>
-                <div style="font-size:14px;color:var(--text-secondary);margin-top:4px;">${esc(q.stemSub)}</div>
-              </div>
-
-              <div class="option-list no-lookup">
-                ${q.options
-                  .map((opt, i) => {
-                    let cls = 'option-card no-lookup';
-                    if (answered) {
-                      if (i === q.answerIndex) cls += ' correct';
-                      else if (i === selectedIdx) cls += ' wrong';
-                    }
-                    return `
-                      <button type="button" class="${cls}" data-opt-idx="${i}" ${answered ? 'disabled' : ''}>
-                        <span class="option-letter">${letters[i] || i + 1}</span>
-                        <span style="font-size:15px;font-weight:600;color:var(--text-primary);">${esc(opt)}</span>
-                      </button>
-                    `;
-                  })
-                  .join('')}
-              </div>
-
-              ${
-                answered
-                  ? `
-                    <div class="callout ${selectedIdx === q.answerIndex ? 'callout-emerald' : 'callout-rose'} mt-md">
-                      <div style="font-weight:800;margin-bottom:4px;">
-                        ${selectedIdx === q.answerIndex ? '精准命中同义替换！' : `选错啦！正确替换应为：${esc(q.options[q.answerIndex])}`}
-                      </div>
-                      <div style="font-size:13.5px;">
-                        完整升格链：<strong>${esc(q.group.basicWord)}</strong> (${esc(q.group.meaning)})
-                        ➔ Band 6.0: <code>${esc((q.group.band6 || []).join(', '))}</code>
-                        ➔ Band 7.5: <code>${esc((q.group.band75 || []).join(', '))}</code>
-                        ➔ Band 8.5: <code>${esc((q.group.band85 || []).join(', '))}</code>
-                      </div>
-                      ${q.group.usageNote ? `<div style="font-size:13px;margin-top:4px;">${esc(q.group.usageNote)}</div>` : ''}
-                    </div>
-                    <div class="flex-between mt-md no-lookup">
-                      <button type="button" class="btn btn-sm btn-ghost" id="syn-ans-speak">朗读高分替换表达</button>
-                      <button type="button" class="btn btn-primary" id="syn-next-q-btn">
-                        ${qIndex + 1 >= questions.length ? '查看闯关成绩单 ' : '下一题 →'}
-                      </button>
-                    </div>
-                  `
-                  : ''
-              }
-            </div>
-          </div>
-        `;
-
-        bodyArea.querySelector('#syn-q-speak')?.addEventListener('click', () => speakText(q.stemEn));
-        bodyArea.querySelector('#syn-ans-speak')?.addEventListener('click', () => speakText(q.options[q.answerIndex]));
-
-        bodyArea.querySelectorAll('[data-opt-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (selectedIdx !== null) return;
-            selectedIdx = Number(btn.dataset.optIdx);
-            if (selectedIdx === q.answerIndex) score++;
-            speakText(q.options[q.answerIndex]);
-            renderQuizStep();
+            </section>`;
+          bodyArea.querySelector('#contrast-focus')?.addEventListener('click', () => {
+            startSet(focus);
           });
-        });
+          bodyArea.querySelector('#contrast-retry')?.addEventListener('click', () => startSet(shuffled(missed), true));
+          bodyArea.querySelector('#syn-quiz-again').onclick = nextSet;
+          bodyArea.querySelector('#syn-quiz-back-atlas').onclick = () => {
+            state.synMode = 'atlas';
+            renderSynonymsSubTab();
+          };
+          bodyArea.querySelector('h2').focus();
+        }
 
-        bodyArea.querySelector('#syn-next-q-btn')?.addEventListener('click', () => {
-          qIndex++;
-          selectedIdx = null;
-          renderQuizStep();
-        });
+        renderQuestion(retry);
       }
 
-      buildQuizRound();
+      function nextSet() {
+        if (!state.pools[mode]?.length) state.pools[mode] = makeContrastPool(source);
+        startSet(state.pools[mode].slice(0, 10));
+      }
+      nextSet();
     }
 
     /* ======================================================================
