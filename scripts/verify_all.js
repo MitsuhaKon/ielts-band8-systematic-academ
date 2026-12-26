@@ -28,7 +28,7 @@ function prepareFixture() {
       filter: src => !fs.lstatSync(src).isSymbolicLink()
     });
   }
-  for (const file of ['github_sources.json', 'vocab_catalog.json', 'synonyms_master.json', 'vocab_contexts.json', 'practice_sets.json', 'paraphrase_drills.json']) {
+  for (const file of ['github_sources.json', 'vocab_catalog.json', 'synonyms_master.json', 'vocab_contexts.json', 'practice_sets.json', 'paraphrase_drills.json', 'checkpoints.json']) {
     if (!fs.existsSync(path.join(SOURCE, 'data', file))) continue;
     fs.copyFileSync(path.join(SOURCE, 'data', file), path.join(ROOT, 'data', file));
   }

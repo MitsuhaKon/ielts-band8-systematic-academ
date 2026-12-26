@@ -2,7 +2,7 @@
 
 const { httpError } = require('./http_policy');
 
-const OBJECTIVE = new Set(['reading', 'listening', 'sentence', 'lesson', 'diagnostic', 'drill']);
+const OBJECTIVE = new Set(['reading', 'listening', 'sentence', 'lesson', 'diagnostic', 'drill', 'checkpoint']);
 const OUTPUT = new Set(['writing', 'speaking', 'application']);
 const INTERVALS = [1, 3, 7];
 const MAX_HISTORY = 400;

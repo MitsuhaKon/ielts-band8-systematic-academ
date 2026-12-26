@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const { URL } = require('url');
 
 const httpPolicy = require('./http_policy');
+const checkpoints = require('./checkpoints');
 const { normalizeLearning, recordPractice } = require('./learning');
 const { httpError } = httpPolicy;
 const scrypt = require('node:util').promisify(crypto.scrypt);
@@ -676,6 +677,7 @@ function createDefaultUserState() {
     selectedPlanId: 'plan_9m_steady',
     diagnosticResult: null,
     diagnosticDraft: null,
+    checkpoints: {},
     completedLessons: [],
     lessonQuizScores: {},
     vocabProgress: {},
@@ -702,6 +704,7 @@ function normalizeUserState(raw) {
     selectedPlanId: typeof raw.selectedPlanId === 'string' ? raw.selectedPlanId : base.selectedPlanId,
     diagnosticResult: raw.diagnosticResult || null,
     diagnosticDraft: raw.diagnosticDraft || null,
+    checkpoints: raw.checkpoints || {},
     completedLessons: Array.isArray(raw.completedLessons) ? Array.from(new Set(raw.completedLessons)) : [],
     lessonQuizScores: (raw.lessonQuizScores && typeof raw.lessonQuizScores === 'object') ? raw.lessonQuizScores : {},
     vocabProgress: (raw.vocabProgress && typeof raw.vocabProgress === 'object') ? raw.vocabProgress : {},
@@ -1913,7 +1916,27 @@ async function handleApiRequest(req, res, parsedUrl) {
     return;
   }
 
+  if (pathname === '/api/user/checkpoints') {
+    if (method === 'GET') {
+      sendJson(res, 200, checkpoints.getCheckpoint(state, query.get('id')));
+      return;
+    }
+    if (method === 'POST') {
+      const { result, changed } = checkpoints.submitCheckpoint(state, requestBody, today);
+      if (changed) {
+        markStudiedToday(state);
+        saveUserState(state);
+      }
+      sendJson(res, 200, result);
+      return;
+    }
+  }
+
   if (method === 'POST' && pathname === '/api/user/practice') {
+    if (requestBody.skill === 'checkpoint' &&
+        (!requestBody.retry || !Object.hasOwn(state.checkpoints, requestBody.unitId))) {
+      throw httpError(400, '请先完成初次测试。');
+    }
     if (requestBody.action === 'diagnosticDraft') {
       const answers = requestBody.answers;
       if (!answers || Array.isArray(answers) || typeof answers !== 'object' ||

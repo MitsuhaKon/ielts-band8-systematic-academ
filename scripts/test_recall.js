@@ -161,7 +161,7 @@ async function testApi() {
   let server;
   try {
     for (const rel of [
-      'server', 'data/vocab', 'data/vocab_catalog.json', 'data/vocab_contexts.json',
+      'server', 'data/checkpoints.json', 'data/vocab', 'data/vocab_catalog.json', 'data/vocab_contexts.json',
       'data/synonyms_master.json', 'data/paraphrase_drills.json'
     ]) {
       fs.cpSync(path.join(root, rel), path.join(dir, rel), { recursive: true });

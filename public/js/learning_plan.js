@@ -8,7 +8,7 @@
   };
   const skills = {
     reading: '阅读', listening: '听力', sentence: '长难句', lesson: '随堂题',
-    diagnostic: '摸底题', drill: '短练', application: '课堂表达', writing: '写作', speaking: '口语', vocab: '词汇'
+    diagnostic: '摸底题', checkpoint: '周测', drill: '短练', application: '课堂表达', writing: '写作', speaking: '口语', vocab: '词汇'
   };
   const names = ['日', '一', '二', '三', '四', '五', '六'];
   const total = (rows, field) => rows.reduce((sum, row) => sum + (Number(row[field]) || 0), 0);

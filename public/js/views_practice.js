@@ -164,7 +164,7 @@
       box.innerHTML = rows.slice(0,limit).map((row, i) => {
         const late = row.due <= date;
         const unit = row.unitId.match(/_(\d+)$/)?.[1];
-        const label = Plan.skills[row.skill] + (unit ? ' ' + unit : '') + ' · ' + (names[row.tag] || row.tag || '练习');
+        const label = Plan.skills[row.skill] + (row.skill === 'checkpoint' ? ' ' + row.unitId : unit ? ' ' + unit : '') + ' · ' + (names[row.tag] || row.tag || '练习');
         const nth = row.id.match(/(?:_q|_)(\d+)$/)?.[1];
         return `<div class="learn-history-row">
           <strong class="${late ? 'learn-now' : ''}">${late ? '已到期' : esc(row.due.slice(5))}</strong>
@@ -196,10 +196,20 @@
   }
 
   async function singleTask(params) {
-    if (!['lesson','diagnostic','drill'].includes(params.skill)) return null;
+    if (!['lesson','diagnostic','drill','checkpoint'].includes(params.skill)) return null;
     const item = logNow().attempts.find(r => r.skill === params.skill &&
       r.unitId === params.unitId && r.id === params.reviewId);
     if (!item) return null;
+    if (params.skill === 'checkpoint') {
+      const paper = await App.apiGet('/api/user/checkpoints?id=' + encodeURIComponent(item.unitId));
+      const raw = paper.tasks.find(q => q.id === item.id);
+      if (!raw?.answer) return null;
+      return {
+        ...item, prompt: paper.passage, cue: raw.prompt,
+        options: raw.options, answers: [raw.answer, ...(raw.accept || [])],
+        why: raw.why, stage: '周测复习', rule: raw.evidence
+      };
+    }
     if (params.skill === 'drill') {
       const { sets } = await App.apiGet('/api/labs/practice-sets');
       const set = sets.find(s => s.tasks.some(t => t.id === item.id));

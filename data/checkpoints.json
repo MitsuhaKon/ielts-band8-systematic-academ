@@ -1,0 +1,583 @@
+{
+  "forms": [
+    {
+      "id": "A",
+      "title": "The repair desk",
+      "topic": "社区维修服务",
+      "passage": "A new repair desk at Westford Library opened in April. On Saturdays, volunteers initially helped visitors fix small electrical items. Demand was strong, and in June the library added an evening session on Wednesdays. Unlike the Saturday service, the evening session must be booked in advance. Between April and September, visitors brought in 240 items. Volunteers fixed three quarters of them on site. The remainder required parts that the desk did not stock. The library is now considering a tool loan scheme, but no decision has been made about when to introduce it.",
+      "tasks": [
+        {
+          "id": "A1",
+          "tag": "阅读判断",
+          "prompt": "Visitors could use the repair desk on Wednesday evenings from April.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidence": "in June the library added an evening session on Wednesdays",
+          "why": "周三晚间服务到六月才增加，四月只有周六开放。"
+        },
+        {
+          "id": "A2",
+          "tag": "阅读判断",
+          "prompt": "The library plans to charge a fee for borrowing tools.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "Not Given",
+          "evidence": "considering a tool loan scheme",
+          "why": "仍在讨论工具借用计划，文中没有提借用费用。"
+        },
+        {
+          "id": "A3",
+          "tag": "定位填空",
+          "prompt": "Items that could not be fixed needed ___ which were unavailable at the desk.",
+          "answer": "parts",
+          "evidence": "The remainder required parts that the desk did not stock.",
+          "why": "题干的 unavailable 对应 did not stock。needed 的宾语是复数名词 parts。"
+        },
+        {
+          "id": "A4",
+          "tag": "同义改写",
+          "prompt": "Which sentence preserves the meaning of the repair figures?",
+          "options": [
+            "Volunteers repaired 240 items on site.",
+            "Volunteers repaired 180 items at the desk.",
+            "The desk received 180 items in all.",
+            "A quarter of the items were beyond repair."
+          ],
+          "answer": "Volunteers repaired 180 items at the desk.",
+          "evidence": "Volunteers fixed three quarters of them on site.",
+          "why": "240 的四分之三是 180。没有说剩下的物品都无法在别处修好。"
+        },
+        {
+          "id": "A5",
+          "tag": "语法结构",
+          "prompt": "The team ___ (buy) two more toolkits last June.",
+          "answer": "bought",
+          "evidence": "in June the library added an evening session",
+          "why": "last June 指已经结束的时间。buy 的过去式是不规则形式 bought。"
+        },
+        {
+          "id": "A6",
+          "tag": "词汇搭配",
+          "prompt": "A ticket must be paid for ___ advance. 填一个介词。",
+          "answer": "in",
+          "evidence": "booked in advance",
+          "why": "in advance 表示事先，常和 book、pay、prepare 搭配。"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "A quieter delivery round",
+      "topic": "共享货运自行车",
+      "passage": "For eight weeks, three shops on Mill Street shared an electric cargo bike. Before the trial, each shop had sent out its own van, even for a single parcel. By pooling small orders, the shops reduced the total number of van journeys by a fifth. Deliveries to customers outside the town continued to be made by van. A survey found that most residents noticed less traffic noise in the early morning. The organisers did not measure air quality, so they could not say whether local pollution had also fallen. All three shops agreed to keep using the bike.",
+      "tasks": [
+        {
+          "id": "B1",
+          "tag": "阅读判断",
+          "prompt": "Every participating shop decided to continue using the cargo bike.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidence": "All three shops agreed to keep using the bike.",
+          "why": "every 对应 all three，continue 对应 keep using。"
+        },
+        {
+          "id": "B2",
+          "tag": "阅读判断",
+          "prompt": "The organisers recorded a fall in local air pollution.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidence": "The organisers did not measure air quality",
+          "why": "题干说组织者已测得污染下降，材料明确说明没有测量。污染本身是否下降仍未知。"
+        },
+        {
+          "id": "B3",
+          "tag": "定位填空",
+          "prompt": "For customers beyond the town, deliveries were still made by ___.",
+          "answer": "van",
+          "evidence": "Deliveries to customers outside the town continued to be made by van.",
+          "why": "beyond 对应 outside。by 后面直接用交通方式。"
+        },
+        {
+          "id": "B4",
+          "tag": "同义改写",
+          "prompt": "Which change took place during the trial?",
+          "options": [
+            "The shops sold a fifth of their vans.",
+            "Only a fifth of van journeys remained.",
+            "Parcel orders dropped by 20%.",
+            "The shops made 20% fewer van trips."
+          ],
+          "answer": "The shops made 20% fewer van trips.",
+          "evidence": "reduced the total number of van journeys by a fifth",
+          "why": "减少五分之一表示下降 20%，剩下 80%。比较的是车次而非包裹数量。"
+        },
+        {
+          "id": "B5",
+          "tag": "语法结构",
+          "prompt": "By ___ (combine) small orders, the shops cut the number of trips.",
+          "answer": "combining",
+          "evidence": "By pooling small orders",
+          "why": "表示方式的介词 by 后接动名词。combine 去掉末尾 e 后加 ing。"
+        },
+        {
+          "id": "B6",
+          "tag": "词汇搭配",
+          "prompt": "The number of journeys fell ___ a fifth. 填表示减少幅度的介词。",
+          "answer": "by",
+          "evidence": "reduced the total number of van journeys by a fifth",
+          "why": "fall by 说明变化量，fall to 说明最终值。"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "The seed exchange",
+      "topic": "社区换种计划",
+      "passage": "When the North Hill seed exchange began, members borrowed seeds in spring and were asked to return seeds from their own harvest in autumn. Returning seeds was encouraged rather than required. During the first year, almost half of the members returned some. In the second year, the organisers held a series of workshops on collecting and drying seeds. The return rate then rose to 65 per cent. The organisers pointed out that the second summer had been unusually warm, which may also have affected the harvest. They were therefore reluctant to attribute the entire rise to the workshops.",
+      "tasks": [
+        {
+          "id": "C1",
+          "tag": "阅读判断",
+          "prompt": "The workshops were attended mainly by first-time gardeners.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "Not Given",
+          "evidence": "a series of workshops on collecting and drying seeds",
+          "why": "材料只说明课程内容，没有说参加者的经验。"
+        },
+        {
+          "id": "C2",
+          "tag": "阅读判断",
+          "prompt": "Members were free to decide whether to return seeds.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidence": "Returning seeds was encouraged rather than required.",
+          "why": "鼓励归还并不等于强制。free to decide 保留了自愿这一条件。"
+        },
+        {
+          "id": "C3",
+          "tag": "定位填空",
+          "prompt": "Members were asked to bring back seeds from their own ___.",
+          "answer": "harvest",
+          "evidence": "return seeds from their own harvest in autumn",
+          "why": "own 后的名词是 harvest，autumn 指季节。"
+        },
+        {
+          "id": "C4",
+          "tag": "同义改写",
+          "prompt": "How did the organisers interpret the higher return rate?",
+          "options": [
+            "Factors other than the workshops may have played a part.",
+            "The workshops had no effect on members.",
+            "The heat alone explained the change.",
+            "The workshops were proved to be the only cause."
+          ],
+          "answer": "Factors other than the workshops may have played a part.",
+          "evidence": "reluctant to attribute the entire rise to the workshops",
+          "why": "reluctant 与 entire 都重要。组织者没有排除课程的影响，只是拒绝把所有变化归给课程。"
+        },
+        {
+          "id": "C5",
+          "tag": "语法结构",
+          "prompt": "In the second year, each gardener ___ (bring) a bag of seeds. 用一般过去时。",
+          "answer": "brought",
+          "evidence": "The return rate then rose to 65 per cent.",
+          "why": "时间落在已经结束的第二年。bring 的过去式是 brought。"
+        },
+        {
+          "id": "C6",
+          "tag": "词汇搭配",
+          "prompt": "The organisers did not attribute the whole increase ___ the workshops. 填介词。",
+          "answer": "to",
+          "evidence": "attribute the entire rise to the workshops",
+          "why": "attribute A to B 表示把 A 归因于 B。"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "An extra hour at the pool",
+      "topic": "游泳池开放时间",
+      "passage": "In September, a municipal pool began opening an hour earlier on weekdays. The change was requested by commuters who wanted to swim before work. The pool manager expected the extra hour to draw about 30 swimmers a day. In the first month the actual daily average for that hour was 24. By December it had reached 42. Weekend opening times remained unchanged throughout the trial. A plan to extend the evening timetable was postponed because the pool could not recruit enough lifeguards. The council will review this proposal in March.",
+      "tasks": [
+        {
+          "id": "D1",
+          "tag": "阅读判断",
+          "prompt": "The early session attracted more swimmers than expected in September.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidence": "the actual daily average for that hour was 24",
+          "why": "首月实际日均 24 人，少于预期的 30 人，不能用十二月的数据替代。"
+        },
+        {
+          "id": "D2",
+          "tag": "阅读判断",
+          "prompt": "A staffing problem delayed the proposed change to evening hours.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidence": "postponed because the pool could not recruit enough lifeguards",
+          "why": "人手不足是延期原因。delayed 对应 postponed。"
+        },
+        {
+          "id": "D3",
+          "tag": "定位填空",
+          "prompt": "The pool was unable to hire enough ___.",
+          "answer": "lifeguards",
+          "evidence": "could not recruit enough lifeguards",
+          "why": "hire 对应 recruit。答案保留复数。"
+        },
+        {
+          "id": "D4",
+          "tag": "同义改写",
+          "prompt": "Which statement describes the change introduced in September?",
+          "options": [
+            "The pool closed an hour later every day.",
+            "Weekend sessions started an hour earlier.",
+            "The pool opened earlier from Monday to Friday.",
+            "All sessions became an hour longer."
+          ],
+          "answer": "The pool opened earlier from Monday to Friday.",
+          "evidence": "opening an hour earlier on weekdays",
+          "why": "调整的只有工作日的开门时间。晚间只是计划。"
+        },
+        {
+          "id": "D5",
+          "tag": "语法结构",
+          "prompt": "A swimming course ___ (cancel) yesterday because of a staff shortage. 使用一般过去时被动式。",
+          "answer": "was cancelled",
+          "evidence": "A plan to extend the evening timetable was postponed",
+          "why": "course 是单数，由工作人员取消。cancelled 和 canceled 分别是常见的英美拼法。",
+          "accept": [
+            "was canceled"
+          ]
+        },
+        {
+          "id": "D6",
+          "tag": "词汇搭配",
+          "prompt": "The council put ___ the evening extension until it could find more staff. 填一个与 put 搭配、意为推迟的词。",
+          "answer": "off",
+          "evidence": "A plan to extend the evening timetable was postponed",
+          "why": "put off 对应 postpone，表示推迟一件事。"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Notes in the margins",
+      "topic": "阅读笔记方法",
+      "passage": "A college compared two ways of reviewing a short article. One group of students wrote a question beside each paragraph. The other group simply reread the text for the same amount of time. Both groups performed equally well on a quiz given immediately afterwards. A week later, however, the students who had written questions recalled more supporting details. There was no difference in how accurately the groups identified the main idea. Because all participants came from one course, the researchers suggested repeating the study with students from other subjects before drawing broader conclusions.",
+      "tasks": [
+        {
+          "id": "E1",
+          "tag": "阅读判断",
+          "prompt": "Creating questions helped students remember more details on the later test.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidence": "the students who had written questions recalled more supporting details",
+          "why": "题干限定了 later test 和 details，均与一周后的结果一致。"
+        },
+        {
+          "id": "E2",
+          "tag": "阅读判断",
+          "prompt": "The article was chosen by the students themselves.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "Not Given",
+          "evidence": "A college compared two ways of reviewing a short article.",
+          "why": "没有说明由谁选定文章。"
+        },
+        {
+          "id": "E3",
+          "tag": "定位填空",
+          "prompt": "All participants were studying on the same ___.",
+          "answer": "course",
+          "evidence": "all participants came from one course",
+          "why": "one 对应 the same。subjects 是未来研究计划的一部分。"
+        },
+        {
+          "id": "E4",
+          "tag": "同义改写",
+          "prompt": "What did the two groups do equally well a week later?",
+          "options": [
+            "Remembering supporting details",
+            "Recognising the main point",
+            "Writing questions in the margins",
+            "Recalling the title of the article"
+          ],
+          "answer": "Recognising the main point",
+          "evidence": "There was no difference in how accurately the groups identified the main idea.",
+          "why": "找主旨时两组表现一样，记忆细节时表现不同。"
+        },
+        {
+          "id": "E5",
+          "tag": "语法结构",
+          "prompt": "Students who ___ (take) notes remembered more details. 用过去完成时表示回忆前已经记过笔记。",
+          "answer": "had taken",
+          "evidence": "the students who had written questions",
+          "why": "过去完成时用 had 加过去分词。take 的过去分词是 taken。"
+        },
+        {
+          "id": "E6",
+          "tag": "词汇搭配",
+          "prompt": "The researchers wanted more evidence before ___ broader conclusions. 用 draw 的适当形式。",
+          "answer": "drawing",
+          "evidence": "before drawing broader conclusions",
+          "why": "before 后接动名词短语。draw conclusions 表示得出结论。"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "A temporary footbridge",
+      "topic": "临时人行桥",
+      "passage": "Engineers installed a temporary footbridge while the main crossing over the river was being repaired. The temporary structure was designed for pedestrians only. Cyclists were permitted to cross provided they got off their bicycles and pushed them. In the first fortnight, the average time pedestrians spent waiting to cross the river fell from ten minutes to six. Shopkeepers welcomed the shorter queues but asked for clearer signs at the southern entrance. The main crossing reopened in August. The temporary bridge was removed in September, a month later than originally planned.",
+      "tasks": [
+        {
+          "id": "F1",
+          "tag": "阅读判断",
+          "prompt": "The temporary bridge was more expensive to remove than to install.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "Not Given",
+          "evidence": "The temporary bridge was removed in September",
+          "why": "文章交代了拆除时间，未比较费用。"
+        },
+        {
+          "id": "F2",
+          "tag": "阅读判断",
+          "prompt": "Cyclists could use the temporary bridge without getting off their bikes.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidence": "provided they got off their bicycles and pushed them",
+          "why": "provided 引出必要条件。骑车人必须下车推行。"
+        },
+        {
+          "id": "F3",
+          "tag": "定位填空",
+          "prompt": "Local shopkeepers asked for better ___ at one entrance.",
+          "answer": "signs",
+          "evidence": "asked for clearer signs at the southern entrance",
+          "why": "better 在这里对应 clearer，要求改善的是标识。"
+        },
+        {
+          "id": "F4",
+          "tag": "同义改写",
+          "prompt": "What happened to the temporary crossing?",
+          "options": [
+            "It opened a month ahead of schedule.",
+            "It reopened to traffic in August.",
+            "It was removed as soon as the main bridge reopened.",
+            "It stayed in place a month longer than planned."
+          ],
+          "answer": "It stayed in place a month longer than planned.",
+          "evidence": "removed in September, a month later than originally planned",
+          "why": "比原定时间晚了一个月才拆除，而主桥八月恢复通行。"
+        },
+        {
+          "id": "F5",
+          "tag": "语法结构",
+          "prompt": "A sign was being ___ (put) up when we arrived.",
+          "answer": "put",
+          "evidence": "the main crossing over the river was being repaired",
+          "why": "was being 加过去分词。put 的过去分词仍然是 put。"
+        },
+        {
+          "id": "F6",
+          "tag": "词汇搭配",
+          "prompt": "Waiting times fell from ten minutes ___ six. 填介词。",
+          "answer": "to",
+          "evidence": "fell from ten minutes to six",
+          "why": "from A to B 的第二个数字表示变化后的数值。"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "title": "The reusable crate trial",
+      "topic": "周转箱试用",
+      "passage": "For a year, a bakery offered reusable crates to its wholesale customers. Each customer paid a deposit for every crate and received the full amount back when the crate was returned undamaged. At first, drivers collected empty crates once a week. Some cafés had little storage space, so the bakery increased collections to three times a week. Within two months of this change, the proportion of crates returned rose from 70 to 90 per cent. Although the bakery bought less disposable packaging, its overall delivery costs went up because drivers spent longer on the road.",
+      "tasks": [
+        {
+          "id": "G1",
+          "tag": "阅读判断",
+          "prompt": "The bakery reduced its total delivery costs during the trial.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidence": "its overall delivery costs went up",
+          "why": "购买一次性包装的支出与总体配送成本是不同指标。配送成本上升。"
+        },
+        {
+          "id": "G2",
+          "tag": "阅读判断",
+          "prompt": "The deposit varied according to the size of the crate.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "Not Given",
+          "evidence": "Each customer paid a deposit for every crate",
+          "why": "每箱收取押金，金额与箱子大小的关系未提及。"
+        },
+        {
+          "id": "G3",
+          "tag": "定位填空",
+          "prompt": "Some cafés needed more frequent collections because they lacked storage ___.",
+          "answer": "space",
+          "evidence": "Some cafés had little storage space",
+          "why": "storage 已在题干中，只需填 space。"
+        },
+        {
+          "id": "G4",
+          "tag": "同义改写",
+          "prompt": "What changed after collections became more frequent?",
+          "options": [
+            "The deposit doubled.",
+            "The return rate fell by 20 percentage points.",
+            "The return rate increased by 20 percentage points.",
+            "All crates were returned within two months."
+          ],
+          "answer": "The return rate increased by 20 percentage points.",
+          "evidence": "the proportion of crates returned rose from 70 to 90 per cent",
+          "why": "比例从 70% 增加到 90%，相差 20 个百分点。"
+        },
+        {
+          "id": "G5",
+          "tag": "语法结构",
+          "prompt": "The bakery used ___ (few) paper bags than before. 填比较级。",
+          "answer": "fewer",
+          "evidence": "the bakery bought less disposable packaging",
+          "why": "bags 是可数名词复数，用 fewer。原文的 packaging 不可数，搭配 less。"
+        },
+        {
+          "id": "G6",
+          "tag": "词汇搭配",
+          "prompt": "Customers received a refund when the crate was returned ___ damage. 填介词，表示没有损坏。",
+          "answer": "without",
+          "evidence": "when the crate was returned undamaged",
+          "why": "without damage 对应 undamaged。"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "title": "Moving a community archive",
+      "topic": "社区档案数字化",
+      "passage": "A neighbourhood archive contained letters, photographs and recordings of interviews. When its building closed for renovation, the team decided to digitise the photographs first because these were the items most frequently requested by teachers. A local firm provided scanners at no cost, while volunteers wrote descriptions for the images. The archive published the descriptions online, but the images themselves could initially be viewed only in the temporary reading room. Six months later the team began releasing images online as permission was obtained from the owners. The letters were still awaiting digitisation at that point.",
+      "tasks": [
+        {
+          "id": "H1",
+          "tag": "阅读判断",
+          "prompt": "Teachers requested photographs more frequently than the other materials.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "True",
+          "evidence": "these were the items most frequently requested by teachers",
+          "why": "these 指前面的 photographs。most frequently 表明请求频率最高。"
+        },
+        {
+          "id": "H2",
+          "tag": "阅读判断",
+          "prompt": "All of the letters had been digitised when the first images went online.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": "False",
+          "evidence": "The letters were still awaiting digitisation at that point.",
+          "why": "还在等待数字化与已全部完成相矛盾。"
+        },
+        {
+          "id": "H3",
+          "tag": "定位填空",
+          "prompt": "The equipment supplied free of charge consisted of ___.",
+          "answer": "scanners",
+          "evidence": "A local firm provided scanners at no cost",
+          "why": "free of charge 对应 at no cost。题干问的是设备。"
+        },
+        {
+          "id": "H4",
+          "tag": "同义改写",
+          "prompt": "What was available on the website at first?",
+          "options": [
+            "Written accounts of what the images showed",
+            "All the original photographs",
+            "Scans of letters and photographs",
+            "Recordings of teachers discussing the archive"
+          ],
+          "answer": "Written accounts of what the images showed",
+          "evidence": "The archive published the descriptions online, but the images themselves could initially be viewed only in the temporary reading room.",
+          "why": "描述可以在线阅读，当时图片只能到临时阅览室查看。"
+        },
+        {
+          "id": "H5",
+          "tag": "语法结构",
+          "prompt": "The recordings ___ (make) by local volunteers. 用一般过去时被动式。",
+          "answer": "were made",
+          "evidence": "most frequently requested by teachers",
+          "why": "录音由志愿者制作。复数主语搭配 were，make 的过去分词是 made。"
+        },
+        {
+          "id": "H6",
+          "tag": "词汇搭配",
+          "prompt": "The team needed permission ___ the owners before putting images online. 填介词。",
+          "answer": "from",
+          "evidence": "permission was obtained from the owners",
+          "why": "permission from someone 表明由谁给出许可。"
+        }
+      ]
+    }
+  ]
+}

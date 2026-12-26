@@ -1497,6 +1497,8 @@
     switch (viewId) {
       case 'dashboard':
         return { navId: 'dashboard', renderName: 'renderDashboard', params: p };
+      case 'checkpoints':
+        return { navId: 'checkpoints', renderName: 'renderCheckpoints', params: p };
       case 'practice':
         return { navId: 'practice', renderName: 'renderPractice', params: p };
       case 'diagnostic':
