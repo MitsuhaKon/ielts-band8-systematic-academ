@@ -86,13 +86,13 @@
       "tasks": [
         {
           "id": "set_04a",
-          "prompt": "Commuters avoid ___ during rush hour.",
+          "prompt": "Commuters avoid ___ alone during rush hour.",
           "cue": "填 travel 的适当形式。",
           "answers": [
             "travelling",
             "traveling"
           ],
-          "why": "通勤者避开高峰时段出行。两种拼写都成立。"
+          "why": "通勤者避免在高峰时段独自出行。这里要用动名词，英美两种拼写都成立。"
         },
         {
           "id": "set_04b",
@@ -202,7 +202,7 @@
         {
           "id": "set_08b",
           "prompt": "If buses ran later, more people ___ them after work.",
-          "cue": "用 would 和 take 完成句子。",
+          "cue": "用 take，按 I would go 的结构表达“会搭乘”，限两个词。",
           "answers": [
             "would take"
           ],
@@ -227,7 +227,7 @@
         },
         {
           "id": "set_09b",
-          "prompt": "Safer crossings could contribute to ___ accidents.",
+          "prompt": "Safer crossings could contribute to ___ the number of accidents.",
           "cue": "填 reduce 的适当形式。",
           "answers": [
             "reducing"
@@ -306,7 +306,7 @@
         {
           "id": "set_12b",
           "prompt": "It is too early to ___ a firm conclusion.",
-          "cue": "用 draw 的适当形式。",
+          "cue": "从 draw、do 和 make 中选一词，组成常用搭配。",
           "answers": [
             "draw"
           ],
@@ -331,12 +331,12 @@
         },
         {
           "id": "set_13b",
-          "prompt": "Students can ___ the archive from home.",
-          "cue": "用 access 的适当形式，不补介词。",
+          "prompt": "A student ___ the archive from home every week.",
+          "cue": "用 access 的一般现在时。",
           "answers": [
-            "access"
+            "accesses"
           ],
-          "why": "学生在家就能查阅档案。can 后用动词原形。"
+          "why": "一名学生每周在家查阅档案。主语为第三人称单数，access 直接接宾语。"
         }
       ]
     },
@@ -349,7 +349,7 @@
         {
           "id": "set_14a",
           "prompt": "There was a ___ increase in demand.",
-          "cue": "用 significant 的适当形式。",
+          "cue": "填 significance 对应的形容词。",
           "answers": [
             "significant"
           ],
@@ -539,7 +539,7 @@
         },
         {
           "id": "set_21b",
-          "prompt": "Each seed was placed in a tray until it began to germinate.",
+          "prompt": "Each seed was kept in a tray until it began to germinate.",
           "cue": "抄写 it 指代的中心名词，限一个词。",
           "answers": [
             "seed"
@@ -687,7 +687,7 @@
         {
           "id": "set_27a",
           "prompt": "Although it rained, the match went ahead. → Despite the ___, the match went ahead.",
-          "cue": "用 rain 的正确形式。",
+          "cue": "填 rainy 对应的名词。",
           "answers": [
             "rain"
           ],
@@ -765,7 +765,7 @@
         {
           "id": "set_30a",
           "prompt": "Inspectors checked the lifts. → The lifts ___ by inspectors.",
-          "cue": "用 check 的被动式。",
+          "cue": "用 be 动词和 check 的过去分词完成被动式。",
           "answers": [
             "were checked"
           ],
@@ -894,12 +894,12 @@
       "tasks": [
         {
           "id": "set_35a",
-          "prompt": "Attendance rose after the café opened. The report did not investigate why attendance changed.",
+          "prompt": "Attendance rose after the café opened. The report said the reason for the rise remained unknown.",
           "cue": "The report identified the café as the cause of the increase.",
           "answers": [
             "False"
           ],
-          "why": "报告明确没有调查原因，与已经查明原因相反。"
+          "why": "报告说原因仍然未知，与题干说的已经找到原因相矛盾。"
         },
         {
           "id": "set_35b",

@@ -41,7 +41,7 @@
   }
 
   function label(q, i) {
-    const hint = q.tag === '定位填空' ? ' · 从原文抄一个词' : '';
+    const hint = q.tag === '定位填空' ? ' · 从原文抄一个词' : i >= 4 ? ' · 独立应用' : '';
     return `<span class="exam-label">${i + 1}　${esc(q.tag)}${hint}</span>
             <span class="exam-question">${esc(q.prompt)}</span>`;
   }
@@ -70,7 +70,7 @@
           ${label(q,i)}
           <p><strong>${q.correct ? '答对' : '待复习'}</strong>　你的答案　${esc(q.response === '?' ? '暂时不会' : q.response)}</p>
           ${q.correct ? '' : '<p>参考答案　<strong>' + esc([q.answer,...(q.accept || [])].join(' / ')) + '</strong></p>'}
-          <blockquote lang="en">${esc(q.evidence)}</blockquote>
+          ${i < 4 ? '<blockquote lang="en">' + esc(q.evidence) + '</blockquote>' : ''}
           <p>${esc(q.why)}</p>
         </section>`).join('')}`;
     container.querySelector('[data-next]').onclick = () => focus ? App.navigate('practice', { dimension: focus }) : App.navigate('dashboard');

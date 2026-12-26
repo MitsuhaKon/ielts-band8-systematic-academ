@@ -35,7 +35,7 @@
         {
           "id": "A3",
           "tag": "定位填空",
-          "prompt": "Items that could not be fixed needed ___ which were unavailable at the desk.",
+          "prompt": "Items that could not be fixed on site needed ___ which were unavailable at the desk.",
           "answer": "parts",
           "evidence": "The remainder required parts that the desk did not stock.",
           "why": "题干的 unavailable 对应 did not stock。needed 的宾语是复数名词 parts。"
@@ -137,10 +137,10 @@
         {
           "id": "B6",
           "tag": "词汇搭配",
-          "prompt": "The number of journeys fell ___ a fifth. 填表示减少幅度的介词。",
-          "answer": "by",
+          "prompt": "The number of van journeys fell ___ 80% of its original level. 填表示终值的介词。",
+          "answer": "to",
           "evidence": "reduced the total number of van journeys by a fifth",
-          "why": "fall by 说明变化量，fall to 说明最终值。"
+          "why": "降幅为五分之一，即降至原数的 80%。fall to 指降至某个水平。"
         }
       ]
     },
@@ -201,7 +201,7 @@
         {
           "id": "C5",
           "tag": "语法结构",
-          "prompt": "In the second year, each gardener ___ (bring) a bag of seeds. 用一般过去时。",
+          "prompt": "In year two, a higher proportion of members ___ (bring) seeds back. 用一般过去时。",
           "answer": "brought",
           "evidence": "The return rate then rose to 65 per cent.",
           "why": "时间落在已经结束的第二年。bring 的过去式是 brought。"
@@ -209,10 +209,10 @@
         {
           "id": "C6",
           "tag": "词汇搭配",
-          "prompt": "The organisers did not attribute the whole increase ___ the workshops. 填介词。",
+          "prompt": "The workshops may have contributed ___ the rise. 填介词。",
           "answer": "to",
           "evidence": "attribute the entire rise to the workshops",
-          "why": "attribute A to B 表示把 A 归因于 B。"
+          "why": "contribute to 表示促成。用 may have 保留不确定性。"
         }
       ]
     },
@@ -273,13 +273,10 @@
         {
           "id": "D5",
           "tag": "语法结构",
-          "prompt": "A swimming course ___ (cancel) yesterday because of a staff shortage. 使用一般过去时被动式。",
-          "answer": "was cancelled",
+          "prompt": "The evening extension ___ (delay) because of a staff shortage. 使用一般过去时被动式。",
+          "answer": "was delayed",
           "evidence": "A plan to extend the evening timetable was postponed",
-          "why": "course 是单数，由工作人员取消。cancelled 和 canceled 分别是常见的英美拼法。",
-          "accept": [
-            "was canceled"
-          ]
+          "why": "extension 是单数，延期是被动的，结构为 was 加过去分词 delayed。"
         },
         {
           "id": "D6",
@@ -287,7 +284,10 @@
           "prompt": "The council put ___ the evening extension until it could find more staff. 填一个与 put 搭配、意为推迟的词。",
           "answer": "off",
           "evidence": "A plan to extend the evening timetable was postponed",
-          "why": "put off 对应 postpone，表示推迟一件事。"
+          "why": "put off 表示推迟。英式英语里 put back 也可以表示推迟。",
+          "accept": [
+            "back"
+          ]
         }
       ]
     },
@@ -300,7 +300,7 @@
         {
           "id": "E1",
           "tag": "阅读判断",
-          "prompt": "Creating questions helped students remember more details on the later test.",
+          "prompt": "Students who wrote questions recalled more supporting details a week later.",
           "options": [
             "True",
             "False",
@@ -356,10 +356,10 @@
         {
           "id": "E6",
           "tag": "词汇搭配",
-          "prompt": "The researchers wanted more evidence before ___ broader conclusions. 用 draw 的适当形式。",
-          "answer": "drawing",
+          "prompt": "No broad conclusions should be ___ yet. 用 draw 的适当形式。",
+          "answer": "drawn",
           "evidence": "before drawing broader conclusions",
-          "why": "before 后接动名词短语。draw conclusions 表示得出结论。"
+          "why": "draw conclusions 是常见搭配。被动式 should be 后要用过去分词 drawn。"
         }
       ]
     },
@@ -393,7 +393,7 @@
           ],
           "answer": "False",
           "evidence": "provided they got off their bicycles and pushed them",
-          "why": "provided 引出必要条件。骑车人必须下车推行。"
+          "why": "临时桥仅供行人使用，骑车人须下车推行。因此不下车就可以过桥的说法与原文矛盾。"
         },
         {
           "id": "F3",
@@ -420,18 +420,18 @@
         {
           "id": "F5",
           "tag": "语法结构",
-          "prompt": "A sign was being ___ (put) up when we arrived.",
-          "answer": "put",
+          "prompt": "Engineers ___ (build) a temporary bridge during the repairs. 用一般过去时。",
+          "answer": "built",
           "evidence": "the main crossing over the river was being repaired",
-          "why": "was being 加过去分词。put 的过去分词仍然是 put。"
+          "why": "用一般过去时描述修桥期间发生的事。build 的过去式是 built。"
         },
         {
           "id": "F6",
           "tag": "词汇搭配",
-          "prompt": "Waiting times fell from ten minutes ___ six. 填介词。",
-          "answer": "to",
+          "prompt": "The average wait fell ___ four minutes. 填表示减少幅度的介词。",
+          "answer": "by",
           "evidence": "fell from ten minutes to six",
-          "why": "from A to B 的第二个数字表示变化后的数值。"
+          "why": "从十分钟减至六分钟，减少量是四分钟。fall by 描述变化幅度。"
         }
       ]
     },
@@ -452,7 +452,7 @@
           ],
           "answer": "False",
           "evidence": "its overall delivery costs went up",
-          "why": "购买一次性包装的支出与总体配送成本是不同指标。配送成本上升。"
+          "why": "面包店买的一次性包装更少，但总体配送成本上升。两者不是同一个指标。"
         },
         {
           "id": "G2",
@@ -492,10 +492,10 @@
         {
           "id": "G5",
           "tag": "语法结构",
-          "prompt": "The bakery used ___ (few) paper bags than before. 填比较级。",
+          "prompt": "Drivers made ___ (few) collections per week at first than they did later. 填比较级。",
           "answer": "fewer",
-          "evidence": "the bakery bought less disposable packaging",
-          "why": "bags 是可数名词复数，用 fewer。原文的 packaging 不可数，搭配 less。"
+          "evidence": "the bakery increased collections to three times a week",
+          "why": "collections 是可数名词复数，表示次数更少要用 fewer。"
         },
         {
           "id": "G6",
@@ -564,18 +564,18 @@
         {
           "id": "H5",
           "tag": "语法结构",
-          "prompt": "The recordings ___ (make) by local volunteers. 用一般过去时被动式。",
-          "answer": "were made",
-          "evidence": "most frequently requested by teachers",
-          "why": "录音由志愿者制作。复数主语搭配 were，make 的过去分词是 made。"
+          "prompt": "The image descriptions ___ (write) by volunteers. 用一般过去时被动式。",
+          "answer": "were written",
+          "evidence": "volunteers wrote descriptions for the images.",
+          "why": "被写的是图片描述，复数。用 were 加 write 的过去分词 written。"
         },
         {
           "id": "H6",
           "tag": "词汇搭配",
-          "prompt": "The team needed permission ___ the owners before putting images online. 填介词。",
-          "answer": "from",
+          "prompt": "The team had to ask the owners ___ permission. 填介词。",
+          "answer": "for",
           "evidence": "permission was obtained from the owners",
-          "why": "permission from someone 表明由谁给出许可。"
+          "why": "ask someone for permission 表示向某人请求许可。原文的 permission from 表明许可来自谁。"
         }
       ]
     }

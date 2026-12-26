@@ -1781,7 +1781,7 @@
   async function finishPendingWork() {
     await practiceQueue;
     if (App.beforeProfileChange && !await App.beforeProfileChange()) {
-      throw new Error('草稿尚未保存。请先返回写作页保存草稿。');
+      throw new Error('请先保存当前练习后再切换。');
     }
   }
 

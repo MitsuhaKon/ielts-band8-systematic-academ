@@ -198,3 +198,7 @@
  .desk-more button {padding:14px 16px}
  .desk-more button+button {border-left:0;border-top:1px solid var(--border-color)}
 }
+
+.example-card [hidden] {display:none!important}
+[data-mask-examples][aria-pressed=true] {color:var(--navy);background:var(--navy-soft)}
+#lesson-reader-top,#lesson-quiz-section {scroll-margin-top:120px}

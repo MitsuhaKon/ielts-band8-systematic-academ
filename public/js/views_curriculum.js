@@ -184,6 +184,7 @@
 
     // Keep working text inside this view. Only the completion summary leaves the page.
     const exercises = new Map();
+    let listenFirst = false;
     function bindApplication(lesson) {
       const task = lesson?.application;
       const root = container.querySelector('#lesson-application');
@@ -396,7 +397,7 @@
               '</div>' +
               (recBooks.length
                 ? '<div class="no-lookup">' +
-                    '<div class="text-xs font-bold text-muted mb-xs">本阶段配套必刷开源词书（点击直达）：</div>' +
+                    '<div class="text-xs font-bold text-muted mb-xs">本阶段配套词书</div>' +
                     '<div class="flex flex-wrap gap-xs">' +
                       recBooks.map(function (bid) {
                         return (
@@ -487,7 +488,8 @@
               '<div class="example-card">' +
                 '<div class="flex-between flex-wrap gap-sm mb-xs">' +
                   '<div class="example-en">' + esc(ex.en || '') + '</div>' +
-                  '<div class="flex items-center gap-xs no-lookup">' +
+                  '<div class="flex flex-wrap items-center gap-xs no-lookup">' +
+                    '<button class="btn btn-ghost btn-sm" type="button" data-reveal-example>显示例句</button>' +
                     '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="1">UK 英音朗读</button>' +
                     '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-US" data-rate="1">US 美音朗读</button>' +
                     '<button type="button" class="tts-btn" data-ex-tts="' + speakIdx + '" data-accent="en-GB" data-rate="0.75" title="0.75倍慢速清晰跟读">慢速</button>' +
@@ -601,7 +603,7 @@
                         }).join('') +
                       '</div>' +
                       (quizSubmitted && q.explanation
-                        ? '<div class="callout callout-info text-sm mt-sm"><strong>名师精析：</strong>' + esc(q.explanation) + '</div>'
+                        ? '<div class="callout callout-info text-sm mt-sm"><strong>解析　</strong>' + esc(q.explanation) + '</div>'
                         : '') +
                     '</div>' +
                   '</div>'
@@ -633,6 +635,7 @@
                   '<span class="badge badge-navy">' + sk.icon + ' ' + esc(sk.label) + '</span>' +
                   '<span class="badge badge-outline">建议学时 ' + esc(currentLesson.durationMinutes || 35) + ' 分钟</span>' +
                   (quizList.length ? '<span class="badge badge-gold">' + quizList.length + ' 道随堂检测</span>' : '') +
+                  (ttsPayloadList.length ? '<button type="button" class="btn btn-secondary btn-sm" data-mask-examples>先听后看</button>' : '') +
                   (currentLesson.application ? '<button class="learn-link" type="button" data-jump-application>直接练表达 →</button>' : '') +
                 '</div>' +
               '</div>' +
@@ -666,8 +669,8 @@
                 ? '<button type="button" class="btn btn-primary" id="next-lesson-btn">进入下一课：' +
                     esc((nextEntry.lesson.title || '').slice(0, 22)) + (nextEntry.lesson.title?.length > 22 ? '...' : '') + ' →</button>'
                 : (activeStageId < 5
-                    ? '<button type="button" class="btn btn-gold" id="next-stage-btn">本阶学完！进阶至 Stage ' + (activeStageId + 1) + ' →</button>'
-                    : '<button type="button" class="btn btn-emerald" id="go-reading-mock-btn">六阶全通关！前往机考模考舱 →</button>')) +
+                    ? '<button type="button" class="btn btn-gold" id="next-stage-btn">前往 Stage ' + (activeStageId + 1) + ' →</button>'
+                    : '<button type="button" class="btn btn-emerald" id="go-reading-mock-btn">前往阅读练习 →</button>')) +
             '</div>' +
           '</article>';
 
@@ -729,6 +732,32 @@
         });
       });
 
+      const mask = container.querySelector('[data-mask-examples]');
+      if (mask) {
+        const buttons = [...container.querySelectorAll('[data-reveal-example]')];
+        function reveal(button, show) {
+          const card = button.closest('.example-card');
+          card.querySelectorAll('.example-en, .example-zh').forEach(text => { text.hidden = !show; });
+          button.textContent = show ? '再听一次前隐藏' : '显示例句';
+          button.setAttribute('aria-expanded', String(show));
+          button.hidden = !listenFirst;
+        }
+        function syncExamples() {
+          mask.textContent = listenFirst ? '显示全部例句' : '先听后看';
+          mask.setAttribute('aria-pressed', String(listenFirst));
+          buttons.forEach(button => reveal(button, !listenFirst));
+        }
+        mask.onclick = () => {
+          listenFirst = !listenFirst;
+          syncExamples();
+          if (listenFirst) App.toast('例句已隐藏。先听一遍，试着复述，再展开核对。', 'info');
+        };
+        buttons.forEach(button => {
+          button.onclick = () => reveal(button, button.getAttribute('aria-expanded') !== 'true');
+        });
+        syncExamples();
+      }
+
       // Bilingual Example TTS Buttons
       container.querySelectorAll('[data-ex-tts]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -766,6 +795,8 @@
               App.toast('已打卡完成《' + (currentLesson.title || currentLid) + '》！', 'success');
             }
           } catch (err) {
+            if (alreadyDone) completedSet.add(String(currentLid));
+            else completedSet.delete(String(currentLid));
             App.toast(err.message || '保存课时进度失败', 'error');
           } finally {
             renderFullCurriculum(stageDetail, flatLessons);
