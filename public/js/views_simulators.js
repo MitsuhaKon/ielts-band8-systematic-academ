@@ -1041,20 +1041,34 @@
         aria-label="第 ${number(q)} 题答案" placeholder="${reading ? '填写原文中的词' : '按题干要求填写'}"${disabled}>`;
     }
     const judgement = q.type === 'TFNG';
+    function optionButton(option, i, planCell = false) {
+      const selected = value === option;
+      const match = option.match(/^([A-F]|[ivx]+)\.\s+(.+)$/);
+      const label = match ? match[1] : String.fromCharCode(65 + i);
+      const body = match ? match[2] : option;
+      const style = state.submitted
+        ? (checkQuestionAnswer(q, option) ? ' correct' : selected ? ' wrong' : '')
+        : (selected ? ' selected' : '');
+      return `<button type="button" class="${judgement ? 'tfng-pill' : 'option-card'}${style}"${disabled}
+        ${reading ? 'data-cd-choice' : 'data-ls-mcq'}="${esc(q.id)}" data-${prefix}-val="${esc(option)}" aria-pressed="${selected}">
+        ${judgement || planCell ? esc(option) : `<span class="option-letter">${esc(label)}</span><span>${esc(body)}</span>`}
+      </button>`;
+    }
+    if (q.usesPlan && model.unit.plan) {
+      const plan = model.unit.plan;
+      return `<figure class="rx-plan no-lookup">
+        <figcaption><strong>${esc(plan.title)}</strong><span>上北下南，左西右东</span></figcaption>
+        <div class="rx-plan-grid">
+          ${plan.rows.flat().map(cell => {
+            const index = q.options.indexOf('Site ' + cell);
+            return index < 0 ? `<span>${esc(cell)}</span>` : optionButton(q.options[index], index, true);
+          }).join('')}
+        </div>
+        <p class="text-xs text-muted">${state.submitted ? '按方位对照原文路线。' : '在示意图上选择一个地点。'}</p>
+      </figure>`;
+    }
     return `<div class="${judgement ? 'tfng-group' : 'option-list mt-sm'} no-lookup">
-      ${q.options.map((option, i) => {
-        const selected = value === option;
-        const match = option.match(/^([A-F]|[ivx]+)\.\s+(.+)$/);
-        const label = match ? match[1] : String.fromCharCode(65 + i);
-        const body = match ? match[2] : option;
-        const style = state.submitted
-          ? (checkQuestionAnswer(q, option) ? ' correct' : selected ? ' wrong' : '')
-          : (selected ? ' selected' : '');
-        return `<button type="button" class="${judgement ? 'tfng-pill' : 'option-card'}${style}"${disabled}
-          ${reading ? 'data-cd-choice' : 'data-ls-mcq'}="${esc(q.id)}" data-${prefix}-val="${esc(option)}" aria-pressed="${selected}">
-          ${judgement ? esc(option) : `<span class="option-letter">${esc(label)}</span><span>${esc(body)}</span>`}
-        </button>`;
-      }).join('')}
+      ${q.options.map((option, i) => optionButton(option, i)).join('')}
     </div>`;
   }
 

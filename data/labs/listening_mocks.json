@@ -1900,6 +1900,1440 @@
           "evidenceQuote": "eliminates the traditional post-purchase cooling-off window"
         }
       ]
+    },
+    {
+      "id": "list_07",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 1,
+      "setSize": 4,
+      "part": 1,
+      "title": "周末工作坊报名 (A Weekend at Mill Lane Studios)",
+      "scenario": "一位学员打电话为自己和妹妹预订体验课，确认到场安排、材料和余款。",
+      "targetBand": 6,
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "transcript": [
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "Good morning, Mill Lane Studios. This is Joel. How can I help?",
+          "zh": "早上好，这里是米尔巷工作室。我是乔尔，有什么可以帮您？",
+          "keySignal": "听机构名，确定这是工作室的电话。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Hi, Joel. My sister's coming to stay next month, and I thought we might do one of your Saturday workshops together. Are there any places left?",
+          "zh": "你好，乔尔。我妹妹下个月要来住一阵。我想我们可以一起参加周六工作坊。还有名额吗？",
+          "keySignal": "两个人参加，后面注意区分每人和两人合计的金额。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "There are, on a couple of them. I'll bring up a booking form. Could I take your name first? We only need one name for the two of you.",
+          "zh": "有几门课还有名额。我调一下预订表。能先告诉我您的名字吗？两个人只要登记一个名字就行。",
+          "keySignal": "询问登记人姓名。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Of course. It's Maya Kerridge. That's K-E-R-R-I-D-G-E. People sometimes put an A after the K, but it's an E.",
+          "zh": "当然。我叫玛雅·凯里奇。拼作 K-E-R-R-I-D-G-E。有人会在 K 后面写 A，实际是 E。",
+          "keySignal": "第一个元音是 E，中间的 R 出现两次。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "Lovely. Now, the leaflet you might have seen in the library is slightly out of date. We've just filled the last two places on the pottery course.",
+          "zh": "好的。您可能在图书馆看过传单，信息有点过时了。陶艺课最后两个名额刚刚也满了。",
+          "keySignal": "filled the last two places 表示最后两个位置已经有人预订。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Oh, that's a pity. That was my sister's first choice. What else have you got? We'd like to come away with something we've actually made.",
+          "zh": "真可惜。那是妹妹最想上的。还有什么别的课？我们希望能带一件亲手做的东西回去。",
+          "keySignal": "first choice 表明最初偏好，还要听实际选择。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "There's a drawing class. Or you could try printmaking. You design a little picture, then use it on a set of cards to take home.",
+          "zh": "有绘画课。也可以试试版画。你们设计一幅小图，再印到一组卡片上带回家。",
+          "keySignal": "这里介绍两门仍可选的课程。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "She draws all the time anyway. Let's go for printmaking. I can already think of someone I'd send a card to.",
+          "zh": "她平常就经常画画。我们选版画吧。我已经想好卡片要寄给谁了。",
+          "keySignal": "Let's go for 后面是决定报名的课程。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "All right. I could offer you the ninth of May, though on that day we run the class in the afternoon rather than the morning.",
+          "zh": "好的。5月9日可以，不过那天我们下午上课，上午没有。",
+          "keySignal": "先提出一个可选日期，还没确认。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "She's only arriving that evening. Could we do the following Saturday, the sixteenth of May?",
+          "zh": "她那天晚上才到。我们能来下一个周六，也就是5月16日吗？",
+          "keySignal": "that evening 否定了第一个提议。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "Yes, 16 May is fine. You're both on the list. Doors open at ten, and we like people to be here ten minutes before we start.",
+          "zh": "可以，5月16日没问题。已经把两位登记好了。十点开门，希望大家在开课前十分钟到。",
+          "keySignal": "确认第二个日期。随后提到的十分钟是提前到场时间。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "How long will we actually spend making the cards? The website says the session's two hours. I assume some of that's taken up with a demonstration.",
+          "zh": "我们实际能花多久动手做卡片？网站上写的是两小时。我猜其中有一段时间用来示范。",
+          "keySignal": "问题聚焦动手操作时长，需从整个课时里分出来。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "Yes, and there's a short break. You'll get 75 minutes at the bench. If you finish early you can make a second set, provided there's still time to clean up.",
+          "zh": "对，还会休息一会儿。你们有75分钟在工作台前操作。如果提前完成，时间够清理的话还能再做一组。",
+          "keySignal": "at the bench 指在工作台前实际操作。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Great. I'll be coming by bike. Last time I was in Mill Lane there were racks just outside the main entrance. Are they still there?",
+          "zh": "好极了。我骑车过来。上次经过米尔巷时，正门外面有自行车架。现在还在吗？",
+          "keySignal": "来访者记得旧位置。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "We've moved them. Go round the side of the building and you'll see a loading bay. The racks are immediately opposite it, under a little roof.",
+          "zh": "已经移走了。沿楼侧绕过去能看到一个装卸区。车架就在它正对面的小雨棚下。",
+          "keySignal": "opposite it 中 it 指紧前面提到的装卸区。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Thanks. And are we still meeting upstairs? My sister remembers a room up there with big windows looking out over the canal.",
+          "zh": "谢谢。我们还是在楼上集合吗？我妹妹记得那里有间大窗户朝向运河的房间。",
+          "keySignal": "楼上的房间属于过去的安排。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "We'll be downstairs this time. The light's actually better upstairs, but we couldn't get the new tables round the bend in the stairs. They're too long. So we swapped rooms with the photography group.",
+          "zh": "这次在楼下。其实楼上采光更好，但新桌子太长，没法搬过楼梯转角，所以我们和摄影组换了房间。",
+          "keySignal": "but 引出换教室的实际原因，位置与采光不要混为一谈。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "That makes sense. I was wondering about lunch, too. It'd be nice to stay on for a bit afterwards. Can we order something from the café?",
+          "zh": "明白了。我还想问午饭的事。课后我们想再待一会儿。能在咖啡馆点东西吃吗？",
+          "keySignal": "听清来访者问的是课后午餐。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "It's closed at weekends now. You're welcome to bring sandwiches and sit in the courtyard, though. We'll put some tea out, and there's a tap for filling water bottles.",
+          "zh": "现在咖啡馆周末不开。不过欢迎自带三明治，在院子里吃。我们会准备些茶，也有水龙头可以给水壶接水。",
+          "keySignal": "饮料有人准备，午餐可以自己带。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "We'll do that. Is there anything else we should bring? I could pick up some coloured card on the way if that would help.",
+          "zh": "那我们就这么办。还要带什么吗？如果有用，我可以路上买些彩色卡纸。",
+          "keySignal": "could pick up 是主动提议，并非老师布置的要求。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "We've got card and ink. If you have an old newspaper, bring that along. It's useful for protecting the surface of the table while you're working.",
+          "zh": "卡纸和油墨都有了。如果家里有旧报纸就带一份，操作时用来保护桌面很有用。",
+          "keySignal": "用来保护桌面的物品是需要听写的名词。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "I can do that. Now, if I've read the price list correctly, it's forty pounds for the pair of us. Do I pay the lot today?",
+          "zh": "可以。再问下，如果价目表没看错的话，两个人一共40英镑。今天要全付吗？",
+          "keySignal": "the pair of us 表示两人的总价。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "Just a deposit of six pounds each. That's twelve in total, leaving 28 pounds to pay when you arrive. We can take that by card or in cash.",
+          "zh": "每人只需付6英镑订金，共12英镑，剩下28英镑到场再付。余款刷卡或现金都行。",
+          "keySignal": "leaving 引出扣除订金后到场应付的余款。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Right. I'll pay the deposit online. Will I need a reference for that?",
+          "zh": "好的。我在网上付订金。需要一个编号吗？",
+          "keySignal": "reference 指预约编号。"
+        },
+        {
+          "speaker": "Receptionist",
+          "accent": "en-GB",
+          "en": "Yes. Your reference is L-P-6-0-4. That's L for London, P for Peter, then six, zero, four.",
+          "zh": "需要。您的编号是 L-P-6-0-4。伦敦的 L，彼得的 P，然后是六、零、四。",
+          "keySignal": "两个字母后接三位数字，中间是零。"
+        },
+        {
+          "speaker": "Maya",
+          "accent": "en-AU",
+          "en": "Got it. I'll do that as soon as I get home. Thanks very much for your help, Joel.",
+          "zh": "记下了。回家我就付。非常感谢你的帮助，乔尔。",
+          "keySignal": "对话结束，没有更改之前的决定。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "list_07_q1",
+          "type": "GAP",
+          "prompt": "Name for the booking: Maya ________ (ONE WORD ONLY)",
+          "options": [],
+          "answer": "Kerridge",
+          "acceptedAnswers": [
+            "kerridge"
+          ],
+          "evidenceTurns": [
+            3,
+            4
+          ],
+          "trapNote": "来电者说别人常写 A，随后亲自纠正了这一点。",
+          "evidenceQuote": "Maya Kerridge. That's K-E-R-R-I-D-G-E.",
+          "explanationZh": "先听完整姓氏，再按逐字母复述核对。K 后面是 E，紧跟两个 R。"
+        },
+        {
+          "id": "list_07_q2",
+          "type": "GAP",
+          "prompt": "Subject of the workshop chosen: ________ (ONE WORD ONLY)",
+          "options": [],
+          "answer": "printmaking",
+          "acceptedAnswers": [
+            "printmaking"
+          ],
+          "evidenceTurns": [
+            7,
+            8
+          ],
+          "trapNote": "陶艺已经满员。绘画是妹妹平时常做的事情，并非最终选择。",
+          "evidenceQuote": "Let's go for printmaking.",
+          "explanationZh": "Let’s go for 表示作出选择。她想把自己印的卡片寄给朋友。"
+        },
+        {
+          "id": "list_07_q3",
+          "type": "GAP",
+          "prompt": "Confirmed date: ________ (ONE WORD AND A NUMBER)",
+          "options": [],
+          "answer": "16 May",
+          "acceptedAnswers": [
+            "16 may",
+            "16th may",
+            "may 16",
+            "may 16th"
+          ],
+          "evidenceTurns": [
+            9,
+            10,
+            11
+          ],
+          "trapNote": "9日当晚妹妹才到，赶不上那天下午的课。",
+          "evidenceQuote": "16 May is fine",
+          "explanationZh": "接待员在来电者提出第二个日期后确认两人都已登记。可写 16 May 或 May 16th。"
+        },
+        {
+          "id": "list_07_q4",
+          "type": "GAP",
+          "prompt": "Time available for practical work: ________ minutes (ONE NUMBER ONLY)",
+          "options": [],
+          "answer": "75",
+          "acceptedAnswers": [
+            "75"
+          ],
+          "evidenceTurns": [
+            12,
+            13
+          ],
+          "trapNote": "两小时包含示范和休息。题目只问动手时间。",
+          "evidenceQuote": "75 minutes at the bench",
+          "explanationZh": "practical work 对应 at the bench。把听到的 seventy-five 写成数字。"
+        },
+        {
+          "id": "list_07_q5",
+          "type": "GAP",
+          "prompt": "The cycle racks now face the ________. (TWO WORDS ONLY)",
+          "options": [],
+          "answer": "loading bay",
+          "acceptedAnswers": [
+            "loading bay"
+          ],
+          "evidenceTurns": [
+            14,
+            15
+          ],
+          "trapNote": "正门外是原来的停车位置，听见 moved 后要更新定位。",
+          "evidenceQuote": "you'll see a loading bay. The racks are immediately opposite it",
+          "explanationZh": "face 与 opposite 表达相对的位置。代词 it 指上句最近的地点 loading bay。"
+        },
+        {
+          "id": "list_07_q6",
+          "type": "MCQ",
+          "prompt": "Why has the workshop been moved to the ground floor?",
+          "options": [
+            "Some equipment would not fit up the stairs",
+            "The upstairs windows are being replaced",
+            "The room below has more natural light",
+            "The photography group asked for canal views"
+          ],
+          "answer": "Some equipment would not fit up the stairs",
+          "acceptedAnswers": [
+            "some equipment would not fit up the stairs"
+          ],
+          "evidenceTurns": [
+            16,
+            17
+          ],
+          "trapNote": "大窗户和运河是楼上的特点。接待员明确说 upstairs 的光线更好。",
+          "evidenceQuote": "we couldn't get the new tables round the bend in the stairs",
+          "explanationZh": "get the new tables round the bend 表示把新桌子搬过转角。桌子太长，所以搬不上楼。"
+        },
+        {
+          "id": "list_07_q7",
+          "type": "MCQ",
+          "prompt": "What has Maya decided to do about lunch?",
+          "options": [
+            "Pay for a meal when she arrives",
+            "Order food from a nearby café",
+            "Collect a meal provided by the studio",
+            "Eat food she brings from home"
+          ],
+          "answer": "Eat food she brings from home",
+          "acceptedAnswers": [
+            "eat food she brings from home"
+          ],
+          "evidenceTurns": [
+            19,
+            20
+          ],
+          "trapNote": "咖啡馆周末关闭。工作室会提供茶，但没有提供午餐。",
+          "evidenceQuote": "We'll do that. Is there anything else we should bring?",
+          "explanationZh": "Maya 用 We’ll do that 接受了自带午餐在庭院用餐的安排。"
+        },
+        {
+          "id": "list_07_q8",
+          "type": "GAP",
+          "prompt": "To cover the work surface, bring an old ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "newspaper",
+          "acceptedAnswers": [
+            "newspaper"
+          ],
+          "evidenceTurns": [
+            21
+          ],
+          "trapNote": "彩色卡纸由 Maya 提议带，但工作室已有库存。",
+          "evidenceQuote": "an old newspaper, bring that along. It's useful for protecting the surface of the table",
+          "explanationZh": "cover the work surface 对应 protecting the surface of the table。空格前已经给了 old。"
+        },
+        {
+          "id": "list_07_q9",
+          "type": "GAP",
+          "prompt": "Balance due for both people on arrival: £________ (ONE NUMBER ONLY)",
+          "options": [],
+          "answer": "28",
+          "acceptedAnswers": [
+            "28"
+          ],
+          "evidenceTurns": [
+            22,
+            23
+          ],
+          "trapNote": "每人6英镑和总共12英镑都是订金。balance 指余款。",
+          "evidenceQuote": "leaving 28 pounds to pay when you arrive",
+          "explanationZh": "总价40英镑，先付两人订金12英镑，剩下28英镑到场付。"
+        },
+        {
+          "id": "list_07_q10",
+          "type": "GAP",
+          "prompt": "Payment reference: ________ (TWO LETTERS AND THREE DIGITS)",
+          "options": [],
+          "answer": "LP604",
+          "acceptedAnswers": [
+            "lp604",
+            "l-p-6-0-4"
+          ],
+          "evidenceTurns": [
+            24,
+            25
+          ],
+          "trapNote": "London 和 Peter 用于核实首字母，中间的 zero 要写数字0。",
+          "evidenceQuote": "Your reference is L-P-6-0-4.",
+          "explanationZh": "先听 L 和 P 的例词，再核对数字 six, zero, four。"
+        }
+      ]
+    },
+    {
+      "id": "list_08",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 2,
+      "setSize": 4,
+      "part": 2,
+      "title": "信号场开放日 (An Open Day at Signal Yard)",
+      "scenario": "导览员向首批参观者说明园区的用途、四个活动点的位置和下午的安排。",
+      "targetBand": 6.5,
+      "plan": {
+        "title": "Signal Yard",
+        "rows": [
+          [
+            "A",
+            "River steps",
+            "B"
+          ],
+          [
+            "Fruit trees",
+            "Clock tower",
+            "Old wall"
+          ],
+          [
+            "C",
+            "Main gate",
+            "D"
+          ]
+        ]
+      },
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "transcript": [
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "Hello, everyone. Before you set off on your own, let me give you a few pointers about Signal Yard. If you're wondering where the rest of our group is, this is it. We keep the first tour of the day small.",
+          "zh": "大家好。在各位自行参观之前，我先给大家介绍一下信号场。如果你们好奇其他团员在哪儿，人已经全到齐了。我们每天第一场导览都控制人数。",
+          "keySignal": "开场介绍团体规模，留意接着解释原因的句子。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "It's nothing to do with the size of the buildings. The main hall alone will take a hundred people. And we've plenty of guides. It's simply that people on earlier visits said they wanted more time to ask questions. Fewer people means everybody gets a chance.",
+          "zh": "这和建筑的大小无关。光是大厅就能容纳一百人，我们导览员也够。只是以前的来访者说想多些时间提问。团体小一些，每个人都有机会。",
+          "keySignal": "先排除空间与人手，再给出来访者的反馈。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "The railway used this yard for more than fifty years. There were plans to turn it into apartments when the railway left. Instead, a group of local residents persuaded the council to let them try something rather different.",
+          "zh": "铁路公司使用这个场地超过五十年。铁路公司撤离时，有人计划在这里建住宅。后来一群居民说服市议会，让他们试一种不同的做法。",
+          "keySignal": "there were plans 表示设想，instead 引出实际发展。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "We now rent out most of the old workshops to small businesses. That brings in enough money to keep the gates open. Twice a month, though, we hold a public event like today's, when the emphasis is on sharing skills.",
+          "zh": "我们现在把大多数老车间租给小企业，租金足够维持开放。每月两次，我们也举办像今天这样的公众活动，重点在于分享技能。",
+          "keySignal": "留意两个不同概念，日常收入来源和活动当天的目的。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "If you'd like to take part in any of the practical sessions, there's no need to sign up in advance. Just collect a wristband at the information stand. It's free, and you can use it for as many sessions as you like.",
+          "zh": "如果想参加动手实践活动，不必提前报名，只需到问讯处领取腕带。腕带免费，可用于参加任意多场活动。",
+          "keySignal": "collect 的宾语表示入场需要领取的物品。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "Now, about finding your way round. Have a look at the little plan you've been given. North is at the top. We're at the main gate, right in the middle of the southern boundary, facing the clock tower. You can see the river steps beyond it.",
+          "zh": "现在说说怎么走。请看手中的小平面图，上面是北方。我们位于南边界正中的大门，面向钟楼。再往前可以看到通向河边的台阶。",
+          "keySignal": "先在图中找到南门和中央钟楼，面向钟楼时左西右东。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "The first place some of you will want is the luggage store. It used to be on our left, but the room there gets rather damp. Turn right as soon as you come through this gate. Follow the fence to the corner and you'll find the store there, before the old wall begins.",
+          "zh": "有些人首先会想找行李寄存处。它以前在我们左边，但那个房间有些潮。刚进大门就右转，沿围栏走到角落，老墙开始之前就是寄存处。",
+          "keySignal": "used to 表明旧址。现在入园后右转，沿南边界走到底。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "For the repair clinic, start again at the gate. Go straight past the clock tower towards the river. When you get to the steps, don't go down them. Turn right and carry on until you reach the building at the far end. That's where the volunteers can help you mend things.",
+          "zh": "去维修服务点要重新从大门出发。直行经过钟楼，向河边走。到台阶不要下去，右转继续走到尽头的建筑。志愿者会在那里帮你们修东西。",
+          "keySignal": "穿过中央后到达最北端。面朝北右转就是向东。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "Directly across the yard from the clinic, on the other side of the steps, we're running a costume exchange. It's in the corner nearest the river, just north of the fruit trees. You can try things on there, too.",
+          "zh": "维修服务点对面的场地、台阶的另一侧，正在举办戏服交换活动。它位于靠近河流的角落，在果树正北边。你们也可以在那里试穿。",
+          "keySignal": "other side of the steps 表示隔着台阶，north of the fruit trees 是第二条定位依据。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "The remaining corner, between the fruit trees and the main gate, is where our regular tenants have put out samples of their work. You can look around, but please don't take anything away without checking with the maker.",
+          "zh": "余下那个角落在果树和大门之间，常驻租户在那里展示作品样品。大家可以参观，但拿走任何东西前请先问制作者。",
+          "keySignal": "最后一个角落展示作品，不承担前面三个服务点的功能。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "A few details about this afternoon. At one o'clock there's a short session on keeping household items in good order. Please bring a small torch. Some of the numbers we'll be looking for are tucked away on the underside of things, and the print can be very faint.",
+          "zh": "再讲讲下午的安排。一点钟有场简短的家居物品保养课，请带小手电筒。我们要找的一些编号藏在物品底部，字迹可能很淡。",
+          "keySignal": "underside 和 faint 解释了为什么需要补充照明。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "The next session takes place in the main hall. We've usually got rows of seats in there. Today, the chairs are arranged in circles so that everyone can see what the person opposite is doing. You'll be following one another's movements.",
+          "zh": "下一场在大厅里举行。平常那里座位成排摆放，今天椅子摆成了几个圈，方便大家看见对面的人在做什么。你们要模仿彼此的动作。",
+          "keySignal": "通常布置和今天的布置不同，听 today 后面的信息。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "If you need a quiet spot between activities, you're very welcome to use the reading room. The door looks as if it's locked. Give it a firm push. It's the only door in the building that sticks.",
+          "zh": "如果活动间隙想找个安静地方，欢迎使用阅览室。门看起来像锁了，稍微用力推一下就行。楼里只有这扇门会卡住。",
+          "keySignal": "looks as if 表示表面印象，门实际可以推开。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "For anyone joining the walk along the river later, we've had to change the meeting point. There'll be a delivery outside the main gate. Please wait by the fountain, which is just outside the yard, across the road from the entrance.",
+          "zh": "稍后参加沿河步行的各位请注意，集合地点有变。大门外有货物送达，请到场地外面、入口马路对面的喷泉旁等候。",
+          "keySignal": "旧点位有送货安排，要听 please wait by 给出的新地点。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "One last thing. When you leave, do tell us how you got on. We put a survey on our website last year but hardly anyone filled it in. We tried a comments book too, and it kept disappearing under piles of leaflets.",
+          "zh": "最后还有一件事。离开前请告诉我们今天体验如何。去年我们在网站做过调查，几乎没人填写；也试过留言簿，却老被一堆传单盖住。",
+          "keySignal": "两个过去效果不佳的方式都可能成为干扰。"
+        },
+        {
+          "speaker": "Host (Sam)",
+          "accent": "en-GB",
+          "en": "This time, take one of the coloured cards beside the exit. Write down just one thing you'd change and drop it in the box on your way out. We read every one of them at our Monday meeting. Enjoy your visit.",
+          "zh": "这次请拿一张出口旁的彩色卡片，写下一件你想改进的事情，离开时投入箱内。周一开会时我们会逐张阅读。祝大家参观愉快。",
+          "keySignal": "this time 指向现在真正采用的反馈方式。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "list_08_q1",
+          "type": "MCQ",
+          "prompt": "Why is the first tour limited to a small group?",
+          "options": [
+            "Only one guide is available early in the day",
+            "The main building has a low capacity",
+            "Visitors asked for more opportunity to raise questions",
+            "The organisers want to finish the tour sooner"
+          ],
+          "answer": "Visitors asked for more opportunity to raise questions",
+          "acceptedAnswers": [
+            "visitors asked for more opportunity to raise questions"
+          ],
+          "evidenceTurns": [
+            1,
+            2
+          ],
+          "trapNote": "讲者明确排除了空间和人手因素，不能因为听见 guides 和 buildings 就选择它们。",
+          "evidenceQuote": "people on earlier visits said they wanted more time to ask questions",
+          "explanationZh": "主办方根据早期来访者的反馈调整人数，让每个人都有提问机会。"
+        },
+        {
+          "id": "list_08_q2",
+          "type": "GAP",
+          "prompt": "Day-to-day running costs are met by letting former ________ to small firms. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "workshops",
+          "acceptedAnswers": [
+            "workshops"
+          ],
+          "evidenceTurns": [
+            3,
+            4
+          ],
+          "trapNote": "apartments 是铁路撤离后的设想，并没有实施。",
+          "evidenceQuote": "We now rent out most of the old workshops to small businesses.",
+          "explanationZh": "letting 在这里指出租，对应 rent out。租给小企业的是原来的车间，注意复数。"
+        },
+        {
+          "id": "list_08_q3",
+          "type": "GAP",
+          "prompt": "For access to practical sessions, visitors collect a free ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "wristband",
+          "acceptedAnswers": [
+            "wristband"
+          ],
+          "evidenceTurns": [
+            5
+          ],
+          "trapNote": "不必提前登记。不要把问讯处误作入场凭证。",
+          "evidenceQuote": "Just collect a wristband at the information stand.",
+          "explanationZh": "collect 后面的单数名词是领取物，information stand 则是领取地点。"
+        },
+        {
+          "id": "list_08_q4",
+          "type": "MCQ",
+          "prompt": "On the plan, which site is now used for luggage storage?",
+          "options": [
+            "Site A",
+            "Site B",
+            "Site C",
+            "Site D"
+          ],
+          "answer": "Site D",
+          "acceptedAnswers": [
+            "site d"
+          ],
+          "evidenceTurns": [
+            6,
+            7
+          ],
+          "trapNote": "左边是旧址。若沿中轴走到河边才右转，就会误到东北角。",
+          "evidenceQuote": "Turn right as soon as you come through this gate. Follow the fence to the corner",
+          "explanationZh": "从正南门面朝钟楼，进门立即向右就是向东。沿南边界到尽头是东南角 D。",
+          "usesPlan": true
+        },
+        {
+          "id": "list_08_q5",
+          "type": "MCQ",
+          "prompt": "On the plan, where is the repair clinic?",
+          "options": [
+            "Site A",
+            "Site B",
+            "Site C",
+            "Site D"
+          ],
+          "answer": "Site B",
+          "acceptedAnswers": [
+            "site b"
+          ],
+          "evidenceTurns": [
+            8
+          ],
+          "trapNote": "两条路线都说 turn right，转弯前身在南门还是北侧台阶才是区别。",
+          "evidenceQuote": "Go straight past the clock tower towards the river. When you get to the steps, don't go down them. Turn right",
+          "explanationZh": "从门口过钟楼走到河边台阶，面朝北向右转，走到东北角 B。",
+          "usesPlan": true
+        },
+        {
+          "id": "list_08_q6",
+          "type": "MCQ",
+          "prompt": "On the plan, where is the costume exchange?",
+          "options": [
+            "Site A",
+            "Site B",
+            "Site C",
+            "Site D"
+          ],
+          "answer": "Site A",
+          "acceptedAnswers": [
+            "site a"
+          ],
+          "evidenceTurns": [
+            9
+          ],
+          "trapNote": "在台阶另一侧意味着离开维修点所在的东北角。树的南侧则离河更远。",
+          "evidenceQuote": "It's in the corner nearest the river, just north of the fruit trees.",
+          "explanationZh": "河流在北边，果树在西边，两条线索交会于西北角 A。",
+          "usesPlan": true
+        },
+        {
+          "id": "list_08_q7",
+          "type": "GAP",
+          "prompt": "Participants need a small ________ to help them read faint markings. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "torch",
+          "acceptedAnswers": [
+            "torch"
+          ],
+          "evidenceTurns": [
+            11
+          ],
+          "trapNote": "numbers 是要辨认的内容，空格问的是参与者要带的东西。",
+          "evidenceQuote": "Please bring a small torch.",
+          "explanationZh": "手电筒用来照亮物品底部。在英式英语中 torch 常表示手电筒。"
+        },
+        {
+          "id": "list_08_q8",
+          "type": "GAP",
+          "prompt": "For today’s group activity in the hall, chairs have been set out in ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "circles",
+          "acceptedAnswers": [
+            "circles"
+          ],
+          "evidenceTurns": [
+            12
+          ],
+          "trapNote": "rows 是平常的排法，注意 usually 和 today 的对比。",
+          "evidenceQuote": "Today, the chairs are arranged in circles",
+          "explanationZh": "set out 对应 arranged。为了看清对面的人，椅子今天摆成几个圈。"
+        },
+        {
+          "id": "list_08_q9",
+          "type": "GAP",
+          "prompt": "Walkers should gather by the ________ on the far side of the road. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "fountain",
+          "acceptedAnswers": [
+            "fountain"
+          ],
+          "evidenceTurns": [
+            14
+          ],
+          "trapNote": "货物会送到大门外，因此原集合点已改。新地点不在园内平面图中。",
+          "evidenceQuote": "Please wait by the fountain, which is just outside the yard, across the road from the entrance.",
+          "explanationZh": "on the far side of the road 对应 across the road。新集合点是园区外的喷泉。"
+        },
+        {
+          "id": "list_08_q10",
+          "type": "MCQ",
+          "prompt": "How are visitors asked to provide feedback today?",
+          "options": [
+            "By completing an online form",
+            "By signing the visitors’ book",
+            "By posting a written suggestion in a box",
+            "By attending a discussion with staff"
+          ],
+          "answer": "By posting a written suggestion in a box",
+          "acceptedAnswers": [
+            "by posting a written suggestion in a box"
+          ],
+          "evidenceTurns": [
+            15,
+            16
+          ],
+          "trapNote": "网站和留言簿是以往的办法，周一开会读意见的是工作人员。",
+          "evidenceQuote": "Write down just one thing you'd change and drop it in the box",
+          "explanationZh": "写下一个建议后把卡片投入箱内。posting 在这里指投递。"
+        }
+      ]
+    },
+    {
+      "id": "list_09",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 3,
+      "setSize": 4,
+      "part": 3,
+      "title": "食堂排队时间调查 (A Study of Campus Queues)",
+      "scenario": "两位学生与导师讨论一项校园服务研究，核对观察方法，评估干预方案，再确定报告的论证重点。",
+      "targetBand": 7.5,
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "transcript": [
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "Iris, Ben, I've read the outline of your project on queues in the college canteen. Can we start with how you came to choose it? I know the student union's been asking for longer opening hours.",
+          "zh": "艾丽斯、本，我读过你们关于学院食堂排队问题的项目提纲了。先说说你们怎么选中这个题目吧。我知道学生会一直在要求延长营业时间。",
+          "keySignal": "导师提到学生会的诉求，接下来听学生自己的动机。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "Yes, but that came later. What got us interested was the little screen outside the canteen. It would say the wait was four minutes, and then I'd be ten minutes getting my lunch.",
+          "zh": "是的，不过那是后来的事。引起我们兴趣的是食堂外的小屏幕。它显示要等四分钟，我却要花十分钟才能拿到午饭。",
+          "keySignal": "What got us interested 引出研究起点。区分屏幕显示和亲身经历。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "And it happened to me too. At first I thought the screen was faulty. Then we began to wonder whether we were all measuring the same thing.",
+          "zh": "我也遇到过。起初我以为屏幕有故障，后来我们开始怀疑大家衡量的是否是同一件事。",
+          "keySignal": "从设备故障的猜测转向计时口径的问题。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "You tried a survey first. I see you decided against using those results. Was the response rate too low?",
+          "zh": "你们先做了问卷。我看到你们决定不用那些结果。是回复率太低吗？",
+          "keySignal": "疑问句中提出一种可能原因，要等学生回应。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "We actually got more replies than we expected. The problem was where we stood. We handed out forms just inside the exit, so we only reached people who'd stayed long enough to buy something.",
+          "zh": "我们收到的回复比预期更多。问题出在站的位置。我们在出口内侧发问卷，所以只接触到了坚持到买到东西的人。",
+          "keySignal": "actually 纠正回复率的猜测。听清 only reached 限定的人群。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "We'd missed everybody who'd looked at the line and walked away. So for the next stage we decided to watch what people did from the moment they joined it.",
+          "zh": "那些看了一眼队伍就离开的人都被我们漏掉了。所以下个阶段我们决定从大家加入队伍时开始观察。",
+          "keySignal": "留意调查对象遗漏的是哪些人。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "How did you agree on a starting point? The back of the line must move about quite a bit.",
+          "zh": "你们如何确定统一的起点？队尾应该经常移动吧。",
+          "keySignal": "提出测量边界问题。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "It does. In the end we only timed the section that was always busy. There's a staircase halfway along the hall. We started the clock as each person passed the foot of it.",
+          "zh": "确实会移动。最后我们只测了总是繁忙的那一段。大厅中段有段楼梯。每个人经过楼梯底部的时候，我们就开始计时。",
+          "keySignal": "it 指前一句中的楼梯。开始计时的标记在它底部。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "And we stopped when they picked up a tray. We'd considered using the time printed on the receipt, but that would have made it difficult to include people who paid in advance.",
+          "zh": "他们拿起餐盘时我们就结束计时。我们考虑过用小票上打印的时间，但这样很难把提前付款的人包括在内。",
+          "keySignal": "stopped 后面的动作才是采用的结束点。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "Does that explain why the figure on the screen was so much lower than your own estimate?",
+          "zh": "这能解释屏幕上的数字为什么比你们自己的估计低那么多吗？",
+          "keySignal": "研究从方法转回最初的问题。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "Partly. The manager told us the screen uses the time between placing an order at the till and collecting the food. It doesn't include getting to the till in the first place.",
+          "zh": "部分能解释。经理说屏幕记录的是从收银台下单到取餐的时间。一开始排队走到收银台的过程没有算进去。",
+          "keySignal": "时间区间从下单开始，因此之前的等待没有被记录。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "So the equipment's doing exactly what it was designed to do. It's the word 'wait' above the figure that gives the wrong impression.",
+          "zh": "所以设备的运行完全符合设计。让人误解的是数字上面的“等候”这个词。",
+          "keySignal": "设备能正常运转，误会来自标签的表达范围。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "You then tested a small change to the layout. Did you both want to move the menu board to the entrance?",
+          "zh": "后来你们测试了一个布局上的小改动。你们一开始都想把菜单牌移到入口吗？",
+          "keySignal": "注意问题问的是两人的最初态度。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "I did. People were getting to the front and only then deciding what to order. I thought that if they could see the choices earlier they'd be ready when their turn came.",
+          "zh": "我想这么做。大家到了队首才开始决定点什么。我觉得如果能更早看到选项，轮到自己时就能准备好。",
+          "keySignal": "本支持提前展示，他关注点餐时的犹豫。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "I wasn't so sure. I could see people standing just inside the door to read it, getting in the way of everybody coming in. In fact nobody did, as far as we could tell.",
+          "zh": "我不太确定。我担心人们会站在门内看菜单，挡住后面进来的人。不过据我们观察，实际上没有这种情况。",
+          "keySignal": "艾丽斯先说担忧，再交代结果。要区分预想与实际观察。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "Tell me about the comparison you made. I remember suggesting that you test it on consecutive days.",
+          "zh": "说说你们怎么作比较。我记得建议过你们在连续两天测试。",
+          "keySignal": "导师回忆的是最初建议。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "We nearly did. Then we found out the timetable varies so much from day to day that we settled on two Thursdays a week apart. The first was our usual layout, the second had the board by the entrance.",
+          "zh": "我们差点照做。后来发现每天课表的差异很大，于是选定了相隔一周的两个星期四。第一次是通常的布局，第二次把菜单牌移到入口。",
+          "keySignal": "settled on 表示最后商定，两次都选在星期四。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "The cooks agreed to serve the same main dishes both times. We checked the numbers of students coming through, too. They were almost identical.",
+          "zh": "厨师同意这两天供应相同的主菜。我们还核对了进来的学生人数，几乎一致。",
+          "keySignal": "核对两次观察中保持相近的条件。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "There was one difference we couldn't control. On the second visit there were no special offers. On the first, you got a free drink with any hot meal.",
+          "zh": "有个差异我们控制不了。第二次没有优惠活动。第一次买任何热餐都能免费获得一杯饮料。",
+          "keySignal": "one difference 引出两次活动中没有保持一致的条件。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "That's worth mentioning. Now, your graph shows the average time for each day. What do we lose by presenting the results like that?",
+          "zh": "这值得写出来。你们的图表显示了每天的平均时间。这样展示会遗漏什么？",
+          "keySignal": "导师把焦点转到图表没有呈现的信息。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "The change looks fairly modest overall. But people at the back of the lunchtime rush used to face some exceptionally long delays. Almost all of those disappeared on our second visit.",
+          "zh": "整体看变化不大。但午餐高峰后段的人以前有时会等特别久。第二次观察时，这样的情况几乎消失了。",
+          "keySignal": "overall 与 exceptionally long 指两个层次。平均数会掩盖最极端的等待。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "We could add a chart showing how many people waited less than a minute, how many waited between one and two minutes, and so on. You'd see the change at the upper end straight away.",
+          "zh": "我们可以加张图，显示等候不到一分钟的人数、一到两分钟的人数，依此类推。这样一眼就能看出最长等待区间的变化。",
+          "keySignal": "按时间区间列人数，是为了呈现分布。"
+        },
+        {
+          "speaker": "Tutor (Dr Bell)",
+          "accent": "en-GB",
+          "en": "Good. And how far are you going to take the recommendations? You mentioned recruiting another member of staff in your first draft.",
+          "zh": "很好。建议部分准备写到什么程度？你们在初稿中提到再招聘一名员工。",
+          "keySignal": "区分初稿建议和最后决定。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "We've dropped that. We never varied staffing levels, so we've no idea what effect it would have. We could suggest keeping the board where it is permanently.",
+          "zh": "我们删掉了。研究期间我们一直没有改变员工数量，因此不知道它有什么效果。也许可建议把菜单牌永久留在那里。",
+          "keySignal": "先否定增员，再试探性提出长期保留菜单牌。"
+        },
+        {
+          "speaker": "Ben",
+          "accent": "en-US",
+          "en": "I'd rather see the trial repeated over several weeks before we go that far. We could alternate the two layouts and make sure the promotions were the same.",
+          "zh": "在做到那一步之前，我更想让试验持续重复几周。可以交替使用两种布局，并保证优惠活动一致。",
+          "keySignal": "would rather 表明本更倾向于扩大测试。"
+        },
+        {
+          "speaker": "Iris",
+          "accent": "en-AU",
+          "en": "Fair point. Let's put that in as our next step and leave the permanent decision to the manager.",
+          "zh": "有道理。我们就把这写成下一步，永久性决定交给经理。",
+          "keySignal": "Fair point 表示她接受了本刚提出的方案。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "list_09_q1",
+          "type": "MCQ",
+          "prompt": "What originally attracted the students to this topic?",
+          "options": [
+            "A request to extend the canteen’s opening hours",
+            "A gap between displayed and experienced waiting times",
+            "A series of complaints submitted to the manager",
+            "A chance to evaluate a newly installed till"
+          ],
+          "answer": "A gap between displayed and experienced waiting times",
+          "acceptedAnswers": [
+            "a gap between displayed and experienced waiting times"
+          ],
+          "evidenceTurns": [
+            1,
+            2,
+            3
+          ],
+          "trapNote": "学生会的诉求出现得更晚，设备故障只是最初猜测。",
+          "evidenceQuote": "It would say the wait was four minutes, and then I'd be ten minutes getting my lunch.",
+          "explanationZh": "屏幕显示四分钟，实际上十分钟才拿到午餐。两位学生都注意到了这项差距。"
+        },
+        {
+          "id": "list_09_q2",
+          "type": "MCQ",
+          "prompt": "What made the students set aside their first survey?",
+          "options": [
+            "Too few students returned the questionnaire",
+            "Some participants completed the form twice",
+            "Most customers had already paid online",
+            "One group of potential customers was left out"
+          ],
+          "answer": "One group of potential customers was left out",
+          "acceptedAnswers": [
+            "one group of potential customers was left out"
+          ],
+          "evidenceTurns": [
+            4,
+            5,
+            6
+          ],
+          "trapNote": "导师问到回复率，但 Ben 明确说回复数高于预期。",
+          "evidenceQuote": "We'd missed everybody who'd looked at the line and walked away.",
+          "explanationZh": "出口处问卷漏掉了看见队伍就离开的人。数量即使足够，覆盖对象仍然不完整。"
+        },
+        {
+          "id": "list_09_q3",
+          "type": "GAP",
+          "prompt": "Start timing when a customer passes the bottom of the ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "staircase",
+          "acceptedAnswers": [
+            "staircase"
+          ],
+          "evidenceTurns": [
+            7,
+            8
+          ],
+          "trapNote": "队尾不断移动，因此团队选择了一个固定的建筑标记。",
+          "evidenceQuote": "There's a staircase halfway along the hall. We started the clock as each person passed the foot of it.",
+          "explanationZh": "foot of it 与 bottom of the 指同一位置，把 it 还原为上一句的 staircase。"
+        },
+        {
+          "id": "list_09_q4",
+          "type": "GAP",
+          "prompt": "Stop timing when the customer takes a ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "tray",
+          "acceptedAnswers": [
+            "tray"
+          ],
+          "evidenceTurns": [
+            9
+          ],
+          "trapNote": "receipt 出现在考虑过却未采用的做法中。",
+          "evidenceQuote": "we stopped when they picked up a tray",
+          "explanationZh": "takes 对应 picked up。结束计时的动作是拿起餐盘。"
+        },
+        {
+          "id": "list_09_q5",
+          "type": "MCQ",
+          "prompt": "What did the manager explain about the screen?",
+          "options": [
+            "It measures only the part of the wait after ordering",
+            "It takes longer to update when the canteen is busy",
+            "It includes people who decide against buying lunch",
+            "It displays an average calculated over several days"
+          ],
+          "answer": "It measures only the part of the wait after ordering",
+          "acceptedAnswers": [
+            "it measures only the part of the wait after ordering"
+          ],
+          "evidenceTurns": [
+            10,
+            11,
+            12
+          ],
+          "trapNote": "题目问设备衡量什么，并没有证据说明设备故障或更新太慢。",
+          "evidenceQuote": "the screen uses the time between placing an order at the till and collecting the food",
+          "explanationZh": "屏幕只统计下单之后到取餐的间隔。走到收银台之前的排队时间未包括在内。"
+        },
+        {
+          "id": "list_09_q6",
+          "type": "MCQ",
+          "prompt": "What was Iris initially concerned about when the menu board was moved?",
+          "options": [
+            "The choices might be harder to read at a distance",
+            "Customers might block the doorway while deciding",
+            "Staff would need extra time to update the board",
+            "People would still change their minds at the till"
+          ],
+          "answer": "Customers might block the doorway while deciding",
+          "acceptedAnswers": [
+            "customers might block the doorway while deciding"
+          ],
+          "evidenceTurns": [
+            13,
+            14,
+            15
+          ],
+          "trapNote": "后来没有观察到拥堵，但这不改变她原先的顾虑。Ben 反而赞成把菜单牌往前移。",
+          "evidenceQuote": "standing just inside the door to read it, getting in the way of everybody coming in",
+          "explanationZh": "getting in the way 对应 block the doorway。题目问最初的担忧，所以要听 Iris 描述自己预想的情形。"
+        },
+        {
+          "id": "list_09_q7",
+          "type": "GAP",
+          "prompt": "Observations took place on two consecutive ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "Thursdays",
+          "acceptedAnswers": [
+            "thursdays"
+          ],
+          "evidenceTurns": [
+            16,
+            17
+          ],
+          "trapNote": "最初提议连续两天观察，后来因课表不同而改动。",
+          "evidenceQuote": "we settled on two Thursdays a week apart",
+          "explanationZh": "相隔一周的两个星期四是连续两个星期四。空格前有 two，要保留复数词尾。"
+        },
+        {
+          "id": "list_09_q8",
+          "type": "GAP",
+          "prompt": "Only the first observation day featured ________, such as a complimentary drink. (TWO WORDS ONLY)",
+          "options": [],
+          "answer": "special offers",
+          "acceptedAnswers": [
+            "special offers"
+          ],
+          "evidenceTurns": [
+            18,
+            19
+          ],
+          "trapNote": "不要填 free drink，题干中的 such as 表明赠饮只是该类别的例子。",
+          "evidenceQuote": "On the second visit there were no special offers. On the first, you got a free drink with any hot meal.",
+          "explanationZh": "第二次没有促销，第一次有赠饮。题干把否定形式换成 Only the first，填写讲者所用的两词类别名。"
+        },
+        {
+          "id": "list_09_q9",
+          "type": "MCQ",
+          "prompt": "What improvement to their graph do the students propose?",
+          "options": [
+            "Comparing the totals for different meals",
+            "Showing the staffing level at regular intervals",
+            "Grouping customers by how long they waited",
+            "Separating customers according to how they paid"
+          ],
+          "answer": "Grouping customers by how long they waited",
+          "acceptedAnswers": [
+            "grouping customers by how long they waited"
+          ],
+          "evidenceTurns": [
+            20,
+            21,
+            22
+          ],
+          "trapNote": "regular intervals 容易和时长区间混淆。要统计的对象是顾客，员工人数没有变化。",
+          "evidenceQuote": "how many people waited less than a minute, how many waited between one and two minutes",
+          "explanationZh": "按等待时长划分区间，再统计每个区间的人数，可以呈现平均数掩盖的变化。"
+        },
+        {
+          "id": "list_09_q10",
+          "type": "MCQ",
+          "prompt": "What do both students finally agree to recommend?",
+          "options": [
+            "Employing someone to help during the rush",
+            "Keeping the new layout indefinitely",
+            "Letting customers vote on the position of the board",
+            "Running a longer comparison under more consistent conditions"
+          ],
+          "answer": "Running a longer comparison under more consistent conditions",
+          "acceptedAnswers": [
+            "running a longer comparison under more consistent conditions"
+          ],
+          "evidenceTurns": [
+            24,
+            25,
+            26
+          ],
+          "trapNote": "增员建议已经删掉，永久保留新布局的决定留给经理。",
+          "evidenceQuote": "Fair point. Let's put that in as our next step and leave the permanent decision to the manager.",
+          "explanationZh": "Ben 建议用几周交替试验，并控制促销条件。Iris 随后说 Fair point，双方达成一致。"
+        }
+      ]
+    },
+    {
+      "id": "list_10",
+      "setId": "northbank-a",
+      "setTitle": "北岸练习 A",
+      "setPart": 4,
+      "setSize": 4,
+      "part": 4,
+      "title": "把无字绘本改编成广播剧 (From Picture Book to Radio Play)",
+      "scenario": "一位编剧回顾改编实验，说明如何用声音表现人物、地点与时间，以及试听意见怎样改变了最终剪辑。",
+      "targetBand": 8,
+      "sourceAttribution": "北岸练习 A · 原创模拟。人物、机构和项目均为虚构，供英语学习使用。",
+      "transcript": [
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "Last term, my students were asked to make a twelve-minute radio play from a picture book with no words in it. The book was called The Return. If you've read it, you'll know that the pictures give away very little at first.",
+          "zh": "上学期，我让学生把一本没有文字的绘本改编成十二分钟的广播剧。这本书叫《归来》。读过的人会知道，开头的画面透露的信息很少。",
+          "keySignal": "先确定任务的方向，从静态图像转换成听觉叙事。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "We see a woman step off a train in a small seaside town. She wears a coat much like everybody else's. What makes it possible to pick her out, even in a crowd, is the blue suitcase she carries throughout the story.",
+          "zh": "我们看见一名女子在一个海滨小镇下了火车。她的外套跟大家穿的差不多。即使在人群中也能认出她，靠的是她在整个故事里一直提着的蓝色手提箱。",
+          "keySignal": "先排除外套，再听能辨认人物的物件及其颜色。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "A second visual clue tells us where she is heading. Right on the horizon is a lighthouse. With each turn of the page it gets a little bigger. By the time she reaches the harbour, it fills almost half the picture.",
+          "zh": "第二个视觉线索告诉我们她走向哪里。地平线上有座灯塔。每翻过一页，它就大一点。她到达港口时，灯塔已占了将近半幅画。",
+          "keySignal": "it gets a little bigger 的主语是地平线上的建筑物。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "The obvious solution, you might think, was to have a narrator tell us all this. We tried it. A student wrote a beautifully economical description of each picture. Even so, there was a cost.",
+          "zh": "也许你会觉得，请一位讲述者把这些都说出来最简单。我们试过了。一名学生很精练地描述了每一幅画。即便如此，这样做还是有代价的。",
+          "keySignal": "economical 在这里表示简洁。接着听 even so 后的代价。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "When an unseen voice told listeners what to notice, it took away the pleasure of working things out for themselves. That was precisely what had drawn us to the book. So we decided to do without a narrator, though we did keep a few lines of dialogue.",
+          "zh": "画外音告诉听众该注意什么，听众就失去了自己推断的乐趣，而那正是这本书吸引我们的地方。因此我们决定不用旁白，不过保留了少量对白。",
+          "keySignal": "旁白削弱了推理空间。最后的让步说明对白仍然存在。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "Consider the problem of identifying the woman. We couldn't reproduce the colour of her luggage, but we could give it a distinctive sound. The obvious candidate was the rattle of its wheels. Unfortunately, in the station scene, half the passengers seemed to have bags on wheels.",
+          "zh": "先看怎样辨认这名女子。我们没法表现行李的颜色，却可以赋予它独特的声音。最容易想到的是轮子的咔嗒声。可惜在车站那场戏里，似乎有一半的乘客都拖着带轮子的箱包。",
+          "keySignal": "车轮声常见，难以区分不同乘客。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "What we eventually used was a loose buckle. Each time she put the case down, the metal struck the side twice in quick succession. We established that pattern early on, then used it only at points where the audience might lose track of her.",
+          "zh": "最后我们用的是一只松动的搭扣。每次她放下箱子，金属搭扣都会迅速敲击箱侧两次。我们在开头就建立这种模式，以后只在听众可能跟丢人物的地方使用。",
+          "keySignal": "eventually 提示最后采用的办法。注意发声部件与发声动作。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "Location was a different matter. We made several recordings at a working harbour. The temptation was to lay them all on top of one another, so that the audience would hear everything a person standing on the quay might hear.",
+          "zh": "地点的处理则不同。我们在一个正在运营的港口录了几段声音。很容易想到把它们叠在一起，让听众听到站在码头上的人可能听到的一切。",
+          "keySignal": "temptation 表示一开始很想尝试的做法。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "That produced a perfectly convincing harbour, but nobody could tell whether the woman was getting any closer to it. We stripped the recording back to a single bell on a buoy. It was almost inaudible at the station and grew clearer at each stop on her walk.",
+          "zh": "那样的港口听起来很真实，但没人能判断这名女子是否正在靠近。我们精简到只保留浮标上的一口钟。在车站时钟声几乎听不见，之后她每停一次，声音就清晰一些。",
+          "keySignal": "地点真实感和移动方向是两个问题。逐步增强的钟声表现后者。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "We also needed a way of suggesting a change in the surface under her feet. The station platform was paved. The old pier at the end of her walk was made of timber. In the studio, we built a short section of the pier out of spare floorboards.",
+          "zh": "还得表现她脚下地面的变化。站台铺了石板，步行终点的老栈桥由木材建成。我们在录音室用剩下的地板木条搭了一小段栈桥。",
+          "keySignal": "题目若问录音室实际使用的材料，要听最后一句。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "For a flashback to the woman's childhood, we first tried making all the voices sound distant. Listeners simply thought the people speaking had walked away from the microphone. It was the language that finally gave us a way into the past.",
+          "zh": "为了闪回女子的童年，我们起初让所有人的声音都显得遥远。听众只以为说话的人走离了麦克风。最后帮我们引入过去的是语言。",
+          "keySignal": "distant 产生了空间上的误读。接下来听语言如何提供时间线索。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "A child asks her father where to buy a ticket, and he replies, 'At the ticket office, where else?' Earlier in the play, we'd heard an announcement that the ticket office had closed for good and all sales had moved online.",
+          "zh": "一个孩子问父亲去哪里买票，父亲回答：“当然是去售票处，还能去哪儿？”而在剧中更早的时候，听众已经从广播得知售票处永久关闭，所有售票都改到网上。",
+          "keySignal": "同一个地点在现在已经关闭，在童年回忆中仍可使用。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "Would this be enough? For our first test, we invited people who knew the book well. They followed the play without difficulty and could even identify the exact page on which the flashback began. The students were delighted. I was less confident.",
+          "zh": "这就够了吗？第一次试听时，我们请来了很熟悉原书的人。他们毫不费力地跟上了剧情，甚至能指出闪回开始于书中的哪一页。学生很高兴，我却没那么有把握。",
+          "keySignal": "讲者和学生对同一结果看法不同。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "The more familiar you are with a story, the harder it is to say what you learnt from a recording and what you supplied from memory. So we played it to a second group who'd never seen the pictures. Several of them missed the shift in time altogether.",
+          "zh": "越熟悉故事，越难分清什么是从录音中听到的，什么是靠记忆补上的。于是我们又请一组从未看过图画的人试听，其中几人完全没察觉时间变化。",
+          "keySignal": "第二组用于排除对原书的熟悉程度这一因素。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "For the final version, we gave the woman a reason to recall the earlier journey. She opens her case on the pier and takes out a bundle of postcards. We hear her read a message on the back of one of them, including the date, before the child's voice comes in.",
+          "zh": "在最终版本里，我们给了女子一个回忆往日旅途的理由。她在栈桥上打开箱子，取出一捆明信片。听众先听到她读出其中一张背面的留言和日期，随后才听见孩子的声音。",
+          "keySignal": "先听容器中的物品，再听提供时间坐标的日期。"
+        },
+        {
+          "speaker": "Lecturer (Ruth Keane)",
+          "accent": "en-GB",
+          "en": "One final alteration involved taking something out. We'd originally filled every second of the transition with the sounds of the harbour. In the finished play, just before the child speaks, there are three seconds of silence. That brief absence of sound did as much to separate the two scenes as anything we'd put in.",
+          "zh": "最后一处修改反而需要删掉一些东西。起初我们用港口声填满了整个过渡段。成片中，孩子开口之前有三秒钟的寂静。短暂的无声对分隔两个场景的作用不亚于我们添加的任何声音。",
+          "keySignal": "taking something out 引出删减，absence of sound 复述了关键词。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "list_10_q1",
+          "type": "GAP",
+          "prompt": "Readers recognise the traveller by the ________ she is carrying. Include the colour. (TWO WORDS ONLY)",
+          "options": [],
+          "answer": "blue suitcase",
+          "acceptedAnswers": [
+            "blue suitcase"
+          ],
+          "evidenceTurns": [
+            1,
+            2
+          ],
+          "trapNote": "外套和其他人的相似，不能单靠外套辨认人物。",
+          "evidenceQuote": "the blue suitcase she carries throughout the story",
+          "explanationZh": "the 后接颜色和物品名。pick her out 表示在人群中辨认出她。"
+        },
+        {
+          "id": "list_10_q2",
+          "type": "GAP",
+          "prompt": "A distant ________ occupies more of the page as the woman approaches her destination. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "lighthouse",
+          "acceptedAnswers": [
+            "lighthouse"
+          ],
+          "evidenceTurns": [
+            3
+          ],
+          "trapNote": "harbour 是她抵达的区域，题目问的是画面中越来越大的物体。",
+          "evidenceQuote": "Right on the horizon is a lighthouse. With each turn of the page it gets a little bigger.",
+          "explanationZh": "on the horizon 表示在远处。随后 it 指代灯塔，位置不变，图中比例却逐渐增加。"
+        },
+        {
+          "id": "list_10_q3",
+          "type": "MCQ",
+          "prompt": "Why did the group reject the idea of a narrator?",
+          "options": [
+            "It reduced the opportunity for listeners to make discoveries",
+            "The descriptions made the production too long",
+            "The students wanted to eliminate all spoken words",
+            "A suitable voice was not available"
+          ],
+          "answer": "It reduced the opportunity for listeners to make discoveries",
+          "acceptedAnswers": [
+            "it reduced the opportunity for listeners to make discoveries"
+          ],
+          "evidenceTurns": [
+            4,
+            5
+          ],
+          "trapNote": "描述本身很简洁，而且最终仍保留了对白，不能选时长或完全无声的说法。",
+          "evidenceQuote": "it took away the pleasure of working things out for themselves",
+          "explanationZh": "working things out for themselves 对应 make discoveries。听众自己推断是重要的体验。"
+        },
+        {
+          "id": "list_10_q4",
+          "type": "GAP",
+          "prompt": "Two rapid knocks were produced by a ________ on the luggage. (TWO WORDS ONLY)",
+          "options": [],
+          "answer": "loose buckle",
+          "acceptedAnswers": [
+            "loose buckle"
+          ],
+          "evidenceTurns": [
+            6,
+            7
+          ],
+          "trapNote": "车轮声是最先想到的方案，但其他乘客的行李也会发出同样的声音。",
+          "evidenceQuote": "What we eventually used was a loose buckle.",
+          "explanationZh": "two rapid knocks 对应 struck the side twice in quick succession。题目要求两个词，保留说明搭扣状态的形容词。"
+        },
+        {
+          "id": "list_10_q5",
+          "type": "MCQ",
+          "prompt": "Why did the students simplify the harbour recording?",
+          "options": [
+            "They had recorded the wrong kind of vessel",
+            "They wanted the listener to sense movement towards the harbour",
+            "They needed to make the opening dialogue louder",
+            "They hoped to conceal the location until the final scene"
+          ],
+          "answer": "They wanted the listener to sense movement towards the harbour",
+          "acceptedAnswers": [
+            "they wanted the listener to sense movement towards the harbour"
+          ],
+          "evidenceTurns": [
+            8,
+            9
+          ],
+          "trapNote": "perfectly convincing 说明原来已经很像真实港口，问题出在运动感。",
+          "evidenceQuote": "nobody could tell whether the woman was getting any closer to it",
+          "explanationZh": "听众能识别地点，却听不出人物与它的距离变化。保留逐渐变清晰的钟声是为了解决这一问题。"
+        },
+        {
+          "id": "list_10_q6",
+          "type": "GAP",
+          "prompt": "A studio version of part of the pier was constructed using spare ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "floorboards",
+          "acceptedAnswers": [
+            "floorboards"
+          ],
+          "evidenceTurns": [
+            10
+          ],
+          "trapNote": "timber 是真实栈桥的材料类别。问题限定录音室里实际取用的物件。",
+          "evidenceQuote": "we built a short section of the pier out of spare floorboards",
+          "explanationZh": "constructed using 对应 built ... out of。保留材料名称的复数形式。"
+        },
+        {
+          "id": "list_10_q7",
+          "type": "GAP",
+          "prompt": "The father refers to the ________, a facility that has permanently closed by the time of the woman’s return. (TWO WORDS ONLY)",
+          "options": [],
+          "answer": "ticket office",
+          "acceptedAnswers": [
+            "ticket office"
+          ],
+          "evidenceTurns": [
+            11,
+            12
+          ],
+          "trapNote": "online 表示当下的购票方式，题目要填父亲提到的实体设施。",
+          "evidenceQuote": "the ticket office had closed for good",
+          "explanationZh": "for good 在此表示永久。父亲给出的买票地点在当下已关闭，由此提示时间的变化。"
+        },
+        {
+          "id": "list_10_q8",
+          "type": "MCQ",
+          "prompt": "What worried the lecturer about the first audience test?",
+          "options": [
+            "The audience was too young to recognise the setting",
+            "The book had been illustrated in several different ways",
+            "Prior knowledge could have concealed weaknesses in the adaptation",
+            "The listeners disagreed about the order of the scenes"
+          ],
+          "answer": "Prior knowledge could have concealed weaknesses in the adaptation",
+          "acceptedAnswers": [
+            "prior knowledge could have concealed weaknesses in the adaptation"
+          ],
+          "evidenceTurns": [
+            13,
+            14
+          ],
+          "trapNote": "第一组实际上都听懂了。讲者担心的是这份成功能否归因于改编本身。",
+          "evidenceQuote": "what you learnt from a recording and what you supplied from memory",
+          "explanationZh": "听众可能借助读过的故事补足录音未表达清楚的部分。换用不熟悉绘本的听众，才能看到这种风险。"
+        },
+        {
+          "id": "list_10_q9",
+          "type": "GAP",
+          "prompt": "In the revised scene, the woman finds a bundle of ________ in her case. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "postcards",
+          "acceptedAnswers": [
+            "postcards"
+          ],
+          "evidenceTurns": [
+            15
+          ],
+          "trapNote": "message 和 date 是其中一件物品背面的内容，题目问整捆物品是什么。",
+          "evidenceQuote": "She opens her case on the pier and takes out a bundle of postcards.",
+          "explanationZh": "a bundle of 后是成捆物件，按原话填写复数 postcards。"
+        },
+        {
+          "id": "list_10_q10",
+          "type": "GAP",
+          "prompt": "The child’s entrance is immediately preceded by three seconds of ________. (ONE WORD ONLY)",
+          "options": [],
+          "answer": "silence",
+          "acceptedAnswers": [
+            "silence"
+          ],
+          "evidenceTurns": [
+            16
+          ],
+          "trapNote": "港口的环境声填满了早期版本，最后剪辑时特意删掉了这几秒。",
+          "evidenceQuote": "just before the child speaks, there are three seconds of silence",
+          "explanationZh": "is preceded by 表示之前有，等同于原文的 just before。这里用一段寂静分开两个场景。"
+        }
+      ]
     }
   ]
 }
