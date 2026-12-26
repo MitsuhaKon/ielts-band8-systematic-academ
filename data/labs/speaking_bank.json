@@ -1,6 +1,6 @@
 {
-  "title": "雅思 8.0 口语真题弹药库与万能串题舱",
-  "description": "深度融合 adrianfacerr/ielts-speaking-ai-accuracy (CC BY 4.0) 考官定级基准与 learning-zone/ielts-materials 十年真题库，专为高中基础重拾英语的成年学习者打造 8 大接地气万能串题母题与 15 套 Part 1/2/3（6.5分实用版 vs 8.0分地道高分版）全景口语训练体系。",
+  "title": "口语练习与素材库",
+  "description": "15 套口语练习、跨题短答和 8 篇生活故事。题库示范回答的数字供比较写法，不能据文字推断发音或考试成绩。独立样本保留原始材料中的分档与来源。",
   "sourceAttribution": "Adapted and enriched from adrianfacerr/ielts-speaking-ai-accuracy (CC BY 4.0, Kahoyo / IELTS official published scoring samples), learning-zone/ielts-materials (2015-2025 IELTS Speaking Bank), and RealKai42/qwerty-learner (IELTS-oral-900)",
   "examinerSamples": [
     {
@@ -695,8 +695,8 @@
   "storyAnchors": [
     {
       "id": "anchor_01",
-      "title": "母题 01：清晨通勤的死磕逆袭 — 工作多年后用科学方法重拾英语 (Rebuilding English from Scratch as a Working Adult)",
-      "corePersonaZh": "专为高中毕业工作多年、英语一度忘光的成年学习者量身定制。不编造“攀登珠峰”或“学生时代奥数夺冠”的虚假套路，而是坦诚讲述自己下定决心利用每天清晨 45 分钟地铁与早起时光，从音标和真题语块一点点啃下英语硬骨头的真实经历——这种成年人的克制与韧性最能瞬间打动雅思考官，100% 免疫“背模板”嫌疑。",
+      "title": "通勤时重新学英语",
+      "corePersonaZh": "从一个具体早晨说起。以前把学习放在深夜，后来把练习换到通勤路上。借鉴的是时间安排，学习多久和学会了什么要换成自己的经历。",
       "applicableCueCards": [
         "Describe a difficult challenge you overcame (克服困难的挑战)",
         "Describe a positive change you made in your daily routine (日常作息的积极改变)",
@@ -738,12 +738,12 @@
           "zh": "让我激动得起鸡皮疙瘩"
         }
       ],
-      "adaptationGuide": "【一鱼七吃·只改首尾两句精准切题指南】\n中间 200 词核心故事（大脑空白 → 深夜死背失败 → 早起45分钟+咖啡+跟读拆句+地铁闪卡 → 90天听懂无字幕播客）一字不改，仅替换开头定性句与结尾点题句：\n1. 切【克服困难的挑战 Challenge】：保留原故事首尾即可，直击 steepest mountain 与 overcame self-doubt。\n2. 切【日常作息积极改变 Positive Routine Change】：\n   - 开头改为：\"One of the most rewarding changes I've ever made to my daily routine was reclaiming forty-five quiet minutes every morning before work to rebuild my English from scratch.\"\n   - 结尾改为：\"Shifting from late-night phone scrolling to focused morning study hasn't just transformed my English; it's brought a calm sense of structure to my entire day.\"\n3. 切【努力实现的目标 Hard-earned Goal】：\n   - 开头改为：\"A personal milestone I've been working tirelessly toward over the past year is achieving real fluency in English after leaving school years ago.\"\n   - 结尾改为：\"Reaching that first milestone showed me that ambitious adult goals aren't achieved through sudden bursts of passion, but through showing up every morning.\"\n4. 切【需要极大耐心的事 Patience】：\n   - 开头改为：\"If there's one experience that truly tested and stretched my patience as an adult, it was rebuilding my forgotten high-school English step by step.\"\n   - 结尾改为：\"That experience taught me that language learning refuses to be rushed — patience is the bridge between frustrating plateaus and real breakthroughs.\"\n5. 切【为自己骄傲的时刻 Proud Moment】：\n   - 开头改为：\"I'm not someone who brags easily, but a quiet moment when I felt deeply proud of myself happened three months into my journey of relearning English.\"\n   - 结尾改为：\"Standing in that noisy subway car, I felt an immense wave of quiet pride because nobody forced me to do it — I kept a promise to myself.\"\n6. 切【高效学习方法 Effective Learning Method】：\n   - 开头改为：\"An incredibly effective learning method I stumbled upon recently is combining morning audio shadowing with spaced-repetition flashcards during my commute.\"\n   - 结尾改为：\"Compared with passive rote memorisation, this active micro-learning system works wonders for busy working adults with limited free time.\"\n7. 切【忙碌却充实的时期 Busy & Fulfilled Period】：\n   - 开头改为：\"Last autumn was hands down the busiest period of my adult life, because I was juggling a full-time job while squeezing in every spare minute to rebuild my English.\"\n   - 结尾改为：\"Even though my schedule was packed from dawn till night, I never felt drained — working toward a clear personal upgrade left me deeply fulfilled.\""
+      "adaptationGuide": "1. 克服困难的挑战。说一次卡在哪里，后来具体改了哪一步。\n2. 日常作息的积极改变。对照以前的晚上和现在的早晨。\n3. 努力实现的目标。给目标一个可检查的结果，再说进度怎样。\n4. 需要极大耐心的事。选一个练了很多次才听懂的词，解释怎样坚持下来。\n5. 为自己感到骄傲的时刻。聚焦第一次听懂一句话的时刻，少讲准备过程。\n6. 发现的高效学习方法。现场演示一小步，例如先盲听一句再核对原文。\n7. 忙碌却充实的时期。列出当时冲突的两件事，解释为什么仍觉得值得。"
     },
     {
       "id": "anchor_02",
-      "title": "母题 02：沉稳智慧的职场匠人前辈 — 教会我把小事做到极致的陈师傅 (A Calm & Wise Senior Craftsman Mentor)",
-      "corePersonaZh": "告别中国考生千篇一律背诵“马云、乔布斯、爱迪生”的重灾区！塑造一位你刚步入职场时带教你的老前辈（陈师傅/老主管）：头发花白、话不多但极度沉稳，在突发危机中不甩锅不慌乱，手把手教你按流程排查问题。考官每天听十几个名人传记早就审美疲劳，这样一个有体温、有细节的身边长辈故事一出，真实感与人情味直接拉满。",
+      "title": "教我解决问题的前辈",
+      "corePersonaZh": "想一位你见过他做事的人。记住一个能体现他怎样处理问题的动作，以及你后来有没有学着做。",
       "applicableCueCards": [
         "Describe a person who has had a great influence on you (对你影响深远的人)",
         "Describe an older person you respect and admire (尊敬钦佩的长辈)",
@@ -784,12 +784,12 @@
           "zh": "沉静内敛的匠人精神"
         }
       ],
-      "adaptationGuide": "【一鱼六吃·人物与职场事件跨界串题指南】\n核心画面（毛躁新人我 vs 揣着旧皮本子的陈师傅 → 周五傍晚危机泡乌龙茶逐行排查 → “慢就是没有返工的快”箴言）完全通用：\n1. 切【对你影响深远的人 Person of Great Influence】与【尊敬的长辈 Older Person You Respect】：原版首尾直接通用。\n2. 切【业务精湛的职场高手 Person Good at Their Job】：\n   - 开头改为：\"Hands down the most competent professional I've ever seen in action is Master Chen, a veteran technical supervisor at my former company.\"\n   - 结尾改为：\"True expertise isn't about showing off flashy jargon; Master Chen proved that real mastery lies in staying rock-solid when everything else is falling apart.\"\n3. 切【喜欢共事的人 Someone You Enjoy Working With】：\n   - 开头改为：\"If I could pick anyone to collaborate with on a high-pressure project, it would definitely be my former mentor, Master Chen.\"\n   - 结尾改为：\"Working alongside someone so composed created intense psychological safety — you never feared making honest mistakes because he focused purely on solutions.\"\n4. 切【受益匪浅的好建议 Good Advice Received】：\n   - 开头改为：\"The single best piece of life advice I've ever received didn't come from a self-help book, but from a veteran supervisor named Master Chen during a workplace crisis.\"\n   - 结尾改为：\"That simple line — 'Fast is just slow without interruptions' — has saved me countless hours of anxiety both in my career and in my adult studies.\"\n5. 切【高效团队协作经历 Working Effectively in a Team】：\n   - 开头改为：\"A memorable occasion when teamwork truly saved the day happened at my first company under the steady leadership of our senior supervisor, Master Chen.\"\n   - 结尾改为：\"Pulling through that Friday evening crisis together taught me that a great team doesn't avoid problems; it rallies calmly around clear leadership instead of pointing fingers.\""
+      "adaptationGuide": "1. 对你影响深远的人。从自己后来改变的习惯讲起，回到前辈当时的做法。\n2. 尊敬钦佩的长辈。说明你如何认识这位长辈，用一个例子解释尊敬的原因。\n3. 喜欢共事的人。讲一次两人明确的分工和沟通。\n4. 业务精湛的职场高手。还原他怎样找到问题、做了什么、结果如何。\n5. 受益匪浅的建议。选一句真实听过的建议，补上后来采用它的场景。\n6. 高效团队协作经历。多讲团队如何协调，避免整段只赞美一个人。"
     },
     {
       "id": "anchor_03",
-      "title": "母题 03：老厂房微更新的河畔口袋书屋 — 成年人下班放空的治愈角落 (A Renovated Riverside Pocket Bookshop & Café)",
-      "corePersonaZh": "地点题在 Part 2 占比高达 25%！与其背诵千篇一律的“三亚海滩”或“市图书馆”，不如讲一个中国城市近几年极具代表性的“老旧红砖厂房/老船厂微更新改造而成的河畔独立口袋书屋兼咖啡角落”。既有城市变迁的历史肌理，又有下班后独自喝杯热饮翻几页书的成年人松弛感，视觉、听觉、嗅觉细节一应俱全。",
+      "title": "河边旧仓库改成的书屋",
+      "corePersonaZh": "同一个地方可以讨论使用体验和公共价值。答地点题时从座位、光线、声音里挑一个细节，答改造题时重点说过去和现在。",
       "applicableCueCards": [
         "Describe your favourite place in your city to relax (城市里最爱放松的地方)",
         "Describe a quiet place you like to spend time in (喜欢待的安静角落)",
@@ -831,12 +831,12 @@
           "zh": "不受打扰地连读四十页书"
         }
       ],
-      "adaptationGuide": "【一鱼七吃·地点建筑商业全覆盖串题指南】\n核心场景（70年代红砖仓库微更新 → 钢梁红砖+暖灯绿植通顶书架 → 临水木桌+飞行模式+肉桂拿铁+河面船影）原封不动：\n1. 切【最爱放松的地方 Favourite Place to Relax】与【安静角落 Quiet Place】：原版首尾完美契合。\n2. 切【家乡积极新变化 Positive Development in Hometown】：\n   - 开头改为：\"One of the most refreshing urban developments in my hometown over the past few years is the adaptive renovation of an old canal-side warehouse into a public pocket bookshop called 'The Paper Mill'.\"\n   - 结尾改为：\"Instead of building yet another generic luxury mall, turning industrial heritage into accessible cultural space has dramatically upgraded local residents' quality of life.\"\n3. 切【有趣的建筑空间 Interesting Building】：\n   - 开头改为：\"An architectural space that really left an impression on me isn't a towering skyscraper, but 'The Paper Mill', a 1970s red-brick warehouse cleverly repurposed into a riverside bookshop.\"\n   - 结尾改为：\"What makes this building brilliant is how respectfully it bridges the city's industrial past with the quiet cultural needs of modern citizens.\"\n4. 切【常去的宝藏小店 Small Local Business You Like】：\n   - 开头改为：\"A small independent business I genuinely love supporting in my city is 'The Paper Mill', a neighbourhood bookshop-café run by a retired editor along the old canal.\"\n   - 结尾改为：\"Unlike chain coffee shops that rush customers out for table turnover, this thoughtful little business thrives by offering genuine warmth and curated taste.\"\n5. 切【喜欢阅读学习的场所 Place to Read or Study】：\n   - 开头改为：\"Whenever I really need to immerse myself in English reading or deep study away from household distractions, I head to 'The Paper Mill' by the canal.\"\n   - 结尾改为：\"Surrounded by other quietly focused readers and gentle natural light off the water, my concentration triples compared to studying on my bedroom sofa.\"\n6. 切【临水好去处 Place Near Water】：\n   - 开头改为：\"A wonderful waterside spot I never get tired of visiting is a converted red-brick bookshop perched right on the bank of my city's old grand canal.\"\n   - 结尾改为：\"There's something deeply soothing about being right beside flowing water — it effortlessly washes away a week's worth of urban restlessness.\""
+      "adaptationGuide": "1. 城市里最爱放松的地方。讲清忙了一天之后，在这里通常先做什么。\n2. 喜欢待的安静角落。对比街外的噪声与店内的声音。\n3. 家乡的积极新建设。比较改造前与现在，指出哪类人受益。\n4. 有趣的建筑空间。聚焦一项仍能看出旧用途的建筑细节。\n5. 常去的宝藏小店/咖啡馆。说一次具体消费或和店员的谈话。\n6. 喜欢阅读或学习的场所。讲一个在这里完成的阅读任务，以及为什么更容易集中。\n7. 临水的好去处。交代河与书屋的位置，补一个与水有关的感官细节。"
     },
     {
       "id": "anchor_04",
-      "title": "母题 04：重塑时间观的非虚构好书 — 治好三分钟热度的《原子习惯》 (A Mindset-Shifting Non-Fiction Book on Micro-Habits)",
-      "corePersonaZh": "媒体与文化类题卡（一本书、一部纪录片/播客、改变看法的事、解决拖延焦虑的方法）如果去复述长篇小说情节，成年考生极易陷入过去时态混乱和角色名绕晕的泥潭。聚焦一本通俗实用的行为心理学非虚构好书《Atomic Habits（掌控习惯/原子习惯）》，直接和自己职场下班后的自律成长挂钩，不仅逻辑清爽，还能和母题01无缝联动！",
+      "title": "一本改变日常习惯的书",
+      "corePersonaZh": "挑自己读过的书或看过的节目。只选一个想法，对比以前怎样做、后来哪里变了。",
       "applicableCueCards": [
         "Describe a book that had a major impact on you (对你影响深远的一本书)",
         "Describe something you read or watched that changed your opinion (改变你认知的读物/节目)",
@@ -877,12 +877,12 @@
           "zh": "顺滑无阻力的日常执行系统"
         }
       ],
-      "adaptationGuide": "【一鱼六吃·书籍观念效率礼物串题指南】\n核心论证（三分钟热度痛点 → 目标vs系统核心金句 → 1%复利+烧水壶旁摊开笔记本的两分钟法则 → 摆脱内疚完美主义）稳如磐石：\n1. 切【影响深远的书 Book with Major Impact】：直接使用原版首尾。\n2. 切【改变看法的读物 Something That Changed Your Opinion】：\n   - 开头改为：\"For the longest time, I firmly believed that successful people simply possessed superhuman willpower, until reading 'Atomic Habits' completely overturned that assumption.\"\n   - 结尾改为：\"Shifting my view from 'blaming personal laziness' to 'redesigning daily friction' has completely transformed how I tackle every adult challenge.\"\n3. 切【网上/播客学到的实用理念 Useful Concept Learned from Media】：\n   - 开头改为：\"One remarkably practical concept I picked up from an educational podcast and its companion book 'Atomic Habits' is the behavioral principle of the 'two-minute rule'.\"\n   - 结尾改为：\"In an internet flooded with shallow motivational slogans, this actionable behavioral science concept actually delivered lasting results in my daily life.\"\n4. 切【想送给朋友的礼物 Gift to Give a Friend】：\n   - 开头改为：\"If I were to pick a meaningful gift for my close colleague who's been feeling overwhelmed by career anxiety lately, I'd definitely give him a hardcover copy of 'Atomic Habits'.\"\n   - 结尾改为：\"Gadgets go out of date within a year, whereas gifting a friend a mindset that frees them from perfectionism and burnout can benefit them for decades.\"\n5. 切【提升专注效率的方法 Something That Improved Productivity】与【关于自律的启发 Idea About Self-Discipline】：\n   - 开头改为：\"What genuinely rescued my focus and daily productivity over the past two years wasn't an expensive app, but the habit-stacking system I learned from 'Atomic Habits'.\"\n   - 结尾改为：\"Real productivity isn't about squeezing every drop of energy out of yourself; it's about making good habits so easy to start that you barely need willpower.\""
+      "adaptationGuide": "1. 对你影响深远的一本书。点出书名、一个观点和它对你现在生活的影响。\n2. 改变你认知的读物/节目。先说过去怎么想，再说哪段内容让你改了看法。\n3. 学到的实用理念。用自己的话解释一个概念，再给出生活中的例子。\n4. 想送给朋友的礼物。先介绍朋友的需要，再说明为什么选这个礼物。\n5. 提升专注与效率的事物。比较尝试前后完成同一件事的过程。\n6. 关于自律的启发。说一次不想继续时如何调整安排，避免只复述金句。"
     },
     {
       "id": "anchor_05",
-      "title": "母题 05：雨后皖南山径与古村慢徒步 — 关掉工作群通知重获秩序感 (A Slow Post-Rain Hike Through Southern Anhui Mountain Villages)",
-      "corePersonaZh": "旅行、户外运动、季节天气、难忘周末、无网络的一天——全都能收拢进这一次“周末乘高铁去皖南山野雨后竹林古道徒步”的慢旅行。避开热门景区人挤人的俗套抱怨，重点刻画雨后青石板、竹林雾气、农家热笋汤以及关掉手机工作群后的内心宁静，画面美感极具东方韵味，外国考官百听不厌。",
+      "title": "雨后的一次短途徒步",
+      "corePersonaZh": "旅程不必远。找一个能回忆起声音、气味或温度的片段，问问自己为什么这个细节现在还记得。",
       "applicableCueCards": [
         "Describe a memorable journey or short trip you took (难忘的旅程/短途旅行)",
         "Describe an outdoor activity you enjoy doing (喜欢的户外活动)",
@@ -924,12 +924,12 @@
           "zh": "重新找回的内心秩序感"
         }
       ],
-      "adaptationGuide": "【一鱼七吃·旅行自然季节断网低成本快乐全通指南】\n核心意境（项目结束疲惫 → 高铁轻装进皖南 → 秋雨初霁白雾竹海青石板 → 关掉工作群 → 老农小院柿子树下柴火笋汤 → 花不到300元重获秩序感）百搭无敌：\n1. 切【难忘旅程 Memorable Journey】与【印象深刻的周末 Vivid Weekend】：直接使用原版首尾。\n2. 切【喜欢的户外活动 Outdoor Activity】：\n   - 开头改为：\"My absolute favourite way to stay active outdoors isn't lifting weights in a stuffy gym, but going on unhurried mountain trail hikes, like a memorable autumn trek I took in southern Anhui.\"\n   - 结尾改为：\"Hiking through real mountain terrain works your legs without feeling like a chore, while giving your overworked brain a complete breather.\"\n3. 切【远离手机网络的经历 Time Without Internet/Phone】：\n   - 开头改为：\"A rare and wonderful day when I completely unplugged from the internet happened last autumn during a solo mountain hike in southern Anhui.\"\n   - 结尾改为：\"Twenty-four hours offline made me realise the world doesn't collapse when you stop checking work messages — in fact, real life comes back into sharp focus.\"\n4. 切【喜欢的乡村自然风光 Countryside Area Visited】：\n   - 开头改为：\"A breathtaking slice of the Chinese countryside that stole my heart is a cluster of secluded mountain villages tucked away in southern Anhui.\"\n   - 结尾改为：\"Unlike over-commercialised tourist towns loud with loudspeakers, that quiet countryside preserved genuine rural tranquility and hospitality.\"\n5. 切【最喜欢的季节或天气 Favourite Season / Weather】：\n   - 开头改为：\"Hands down my favourite season of the year is crisp mid-autumn, especially right after a light mountain rain — let me tell you about one autumn hike that captures why.\"\n   - 结尾改为：\"Neither scorching hot nor freezing cold, crisp post-rain autumn weather turns ordinary hillsides into a traditional ink painting.\"\n6. 切【低成本却极快乐的活动 Inexpensive Happy Activity】：\n   - 开头改为：\"People often assume recharging requires pricey resorts, yet one of the happiest weekends of my adult life cost under three hundred yuan on a mountain trail in southern Anhui.\"\n   - 结尾改为：\"It reminded me that the richest luxuries in adult life — fresh pine air, unhurried silence, and warm home-cooked soup — barely cost anything at all.\""
+      "adaptationGuide": "1. 难忘的旅程/短途旅行。选一个转折点说明为什么这趟旅程难忘。\n2. 喜欢的户外活动。讲实际怎么开始、多久做一次、为什么还想继续。\n3. 远离手机网络的经历。解释为何少用手机，以及没看手机时注意到了什么。\n4. 喜欢的乡村或自然风光。从一处自然景观讲起，交代它在什么地方。\n5. 最喜欢的季节或天气。说明这种天气如何改变你的活动安排。\n6. 低成本却极快乐的活动。列出一项主要花费和一项不花钱的乐趣。\n7. 印象深刻的周末。按顺序讲一个早晨和一个夜晚，最后点出与平常的不同。"
     },
     {
       "id": "anchor_06",
-      "title": "母题 06：父亲送的旧海鸥机械表 — 陪伴十年的时间刻度与家风传承 (An Old Mechanical Watch Gifted by My Father)",
-      "corePersonaZh": "物品题（珍贵家庭旧物、收到的难忘礼物、坏了又修好的东西、穿戴配饰、不用电的传统物品）最怕说智能手机或平板电脑——太干瘪、缺乏情感纵深。一块高中毕业步入社会那天父亲从自己手腕上摘下相赠的老机械表（或曾停摆后找老表匠修好继续戴），承载着父辈寡言深沉的期许与时间质感，情感层次瞬间直达 Band 8.0+。",
+      "title": "父亲送的旧机械表",
+      "corePersonaZh": "若你没有类似物品，可以换成常用的小物件。区分物品的来历、维修过程和它让你想起的人。",
       "applicableCueCards": [
         "Describe an old object that your family has kept for a long time (家里珍藏多年的老物件)",
         "Describe a special gift you received that meant a lot to you (意义非凡的礼物)",
@@ -970,12 +970,12 @@
           "zh": "我最钟爱的静心踏实小仪式"
         }
       ],
-      "adaptationGuide": "【一鱼六吃·物品礼物传承维修配饰全覆盖指南】\n核心细节（智能表对比 → 父亲九十年代首笔奖金购买+童年贴耳听滴答声 → 首日上班换皮表带赠言“守时守信” → 发条故障找老巷表匠修好 → 每天清晨拧20圈发条仪式）极富感染力：\n1. 切【家里珍藏的老物件 Old Family Object】与【唤起家庭记忆之物 Reminds You of Family】：原版首尾直接适用。\n2. 切【意义非凡的礼物 Special Gift Received】：\n   - 开头改为：\"Hands down the most meaningful gift I've ever received wasn't wrapped in fancy ribbons, but passed straight from my father's wrist onto mine on my first day of work.\"\n   - 结尾改为：\"Luxury gifts lose their novelty fast, whereas wearing my father's watch carries his unspoken encouragement with me through every challenge.\"\n3. 切【坏了修好舍不得扔的东西 Something Broken and Repaired】：\n   - 开头改为：\"In today's throwaway consumer culture, something I refused to replace when it broke was my twenty-five-year-old mechanical watch passed down from my dad.\"\n   - 结尾改为：\"Hearing it tick smoothly again after the watchmaker's repair felt infinitely more satisfying than unboxing any disposable modern gadget.\"\n4. 切【喜欢佩戴的配饰 Accessory You Like Wearing】：\n   - 开头改为：\"I don't wear jewellery or flashy designer gear, so the one everyday accessory I feel incomplete without is a vintage stainless-steel mechanical watch.\"\n   - 结尾改为：\"It goes effortlessly with both office shirts and weekend sweaters, adding understated character without ever screaming for attention.\"\n5. 切【不用电的实用物品 Useful Non-Electric Object】：\n   - 开头改为：\"An ingenious everyday item I rely on that never needs a charging cable or battery replacement is my traditional hand-wound mechanical watch.\"\n   - 结尾改为：\"Never having to worry about dead batteries or distracting screen pop-ups makes pure mechanical engineering feel refreshingly timeless.\""
+      "adaptationGuide": "1. 家里珍藏多年的老物件。解释家人何时得到它，后来一直怎么保存。\n2. 意义非凡的礼物。讲收到礼物时的场景和自己当时的反应。\n3. 坏了修好舍不得扔的东西。说出故障、修理过程和保留它的理由。\n4. 喜欢佩戴的衣物或配饰。描述外观或佩戴习惯，说明为什么喜欢。\n5. 不用电却很实用的物品。具体说明它怎样运作，以及什么时候派上用场。\n6. 唤起童年或家庭记忆的物品。用一个细节连接物品和一段家庭记忆。"
     },
     {
       "id": "anchor_07",
-      "title": "母题 07：业余自学备餐与高效家常料理 — 掌控烟火气的生活幸福感 (Mastering Healthy Meal-Prepping & Home Cooking)",
-      "corePersonaZh": "技能与健康生活类题卡（自学的实用技能、省钱好习惯、保持健康的方式、为家人朋友做饭聚会、下班后的放松爱好）全部可以用“工作后戒掉高油重盐外卖，周末采购备菜、二十分钟搞定营养美味家常菜”一网打尽。烟火气十足，每个细节都能信手拈来，绝不会卡壳词穷。",
+      "title": "周末备菜，工作日做饭",
+      "corePersonaZh": "同一个厨房里能发生许多不同的事。先决定这道题要你讲技能、习惯还是某一顿饭。",
       "applicableCueCards": [
         "Describe a practical skill you learned outside school (校外学到的实用技能)",
         "Describe something you do regularly to stay healthy (保持健康的日常习惯)",
@@ -1016,12 +1016,12 @@
           "zh": "如冥想般治愈心灵的动手疗法"
         }
       ],
-      "adaptationGuide": "【一鱼六吃·技能健康省钱聚餐全能串题指南】\n核心脉络（外卖度日昏沉 → 体检敲警钟 → 周日早市买鲜鱼时蔬+玻璃盒备菜法 → 蒜末滋滋响20分钟出锅三菜一饭 → 省一半钱且治愈身心）极具烟火魅力：\n1. 切【校外实用技能 Practical Skill】与【成年优质爱好 Adult Hobby】：直接套用原版首尾。\n2. 切【保持健康的日常习惯 Routine to Stay Healthy】：\n   - 开头改为：\"Rather than buying pricey health supplements, the most sustainable habit I've built to stay fit and energetic is prepping and cooking clean, low-oil meals at home.\"\n   - 结尾改为：\"Ever since I took full control of the ingredients going onto my plate, my energy levels and sleep quality have improved dramatically.\"\n3. 切【亲测有效的省钱方法 Good Way to Save Money】：\n   - 开头改为：\"A surprisingly painless strategy I discovered to save a substantial amount of money every month is Sunday meal-prepping instead of relying on food delivery apps.\"\n   - 结尾改为：\"Cutting out delivery fees and restaurant markups saves me over fifteen hundred yuan a month without sacrificing a shred of quality or nutrition.\"\n4. 切【为亲友做的一顿特别饭菜 Special Meal Cooked for Friends/Family】：\n   - 开头改为：\"One of my warmest memories from last month was cooking a full four-course healthy dinner from scratch in my own kitchen for two exhausted colleagues.\"\n   - 结尾改为：\"Seeing my friends wipe every plate clean around my small dining table made all those months of practising my cooking skills truly worthwhile.\"\n5. 切【想教给别人的本领 Something You Could Teach Someone】：\n   - 开头改为：\"If a younger cousin moving into their first rented flat asked me to teach them one survival skill, I'd show them my twenty-minute meal-prepping system.\"\n   - 结尾改为：\"Teaching someone how to feed themselves well on a busy schedule is giving them lifelong independence and health.\""
+      "adaptationGuide": "1. 校外学到的实用技能。追溯第一次尝试与后来改进的方法。\n2. 保持健康的日常习惯。说自己已经坚持了多久，举一次具体感受。\n3. 亲测有效的省钱好方法。对比自己做饭和买外卖的开支，说明省下了什么。\n4. 为亲友烹制的一顿饭。介绍那天请了谁，哪道菜最特别。\n5. 成年后培养的优质爱好。交代成年后怎样开始，为什么愿意继续。\n6. 想教给别人的一项本领。挑一个初学者容易做错的步骤，解释你会怎么教。"
     },
     {
       "id": "anchor_08",
-      "title": "母题 08：暴雨地铁站的冷静援手 — 用磕绊英语帮迷路外籍老夫妇平安脱困 (Helping Stranded Elderly Foreign Travellers During a Downpour)",
-      "corePersonaZh": "人际互动与突发事件类题卡（帮陌生人的经历、用外语交流的时刻、突发状况下的冷静应对、计划被打乱的傍晚、让你开心的善举）全部可以在这个故事里闭环！特别巧妙的是：故事主角不把自己吹嘘成英语大神，而是坦诚用“自己重拾不久的实用英语 + 手机离线地图”帮手机没电迷路的老夫妇联系上酒店并安全送上车，与考生本人真实口语水平完美自洽，考官听了会心一笑！",
+      "title": "在车站帮助迷路的旅客",
+      "corePersonaZh": "想一次你遇到小麻烦或帮助别人的时刻。不同题目会问到沟通、决策、天气或感受，保留相关的部分即可。",
       "applicableCueCards": [
         "Describe a time when you helped a stranger (帮助陌生人的经历)",
         "Describe an occasion when you used a foreign language in real life (在现实中使用外语的经历)",
@@ -1062,7 +1062,7 @@
           "zh": "勇气与善意远比完美的语法重要得多"
         }
       ],
-      "adaptationGuide": "【一鱼六吃·助人外语突发天气难题全搞定指南】\n核心情节（暴雨地铁换乘站 → 70岁外籍老夫妇手机没电攥湿打印单无法扫码 → 克服开口恐惧上前帮忙+借充电宝+电联酒店+地下叫车写双语条 → 雨窗挥手晚归却暖心）真实感爆棚：\n1. 切【帮助陌生人 Helped a Stranger】与【温暖快乐的善举 Kind Act That Made You Happy】：直接采用原版首尾。\n2. 切【现实中使用外语 Used a Foreign Language】：\n   - 开头改为：\"A truly memorable moment when my rebuilt English skills were put to a real-world test happened last summer at a flooded metro interchange.\"\n   - 结尾改为：\"That rainy evening cured my fear of speaking imperfectly forever — after all, language isn't an exam subject; it's a human lifeline.\"\n3. 切【打乱当天计划的突发小插曲 Unexpected Event Changed Plans】：\n   - 开头改为：\"I'm usually someone who sticks strictly to my evening schedule, yet an unexpected encounter during a summer storm completely derailed my plans in the best possible way.\"\n   - 结尾改为：\"Even though my study schedule went out the window and I got home an hour late, that unplanned detour became the highlight of my entire summer.\"\n4. 切【冷静解决实际难题 Solved a Practical Problem Calmly】：\n   - 开头改为：\"A situation where staying methodical helped me untangle a messy practical problem occurred one stormy rush-hour evening underground.\"\n   - 结尾改为：\"Breaking their predicament into three small steps — power, verification, and dry transport — turned a chaotic emergency into a smooth rescue.\"\n5. 切【恶劣天气或交通困境 Bad Weather / Transport Situation】：\n   - 开头改为：\"The most chaotic weather disruption I've experienced on public transport struck last July when a sudden cloudburst paralysed our downtown subway hub.\"\n   - 结尾改为：\"Bad weather often brings out commuter impatience, yet sharing a little warmth during that transit meltdown made the storm memorable for all the right reasons.\""
+      "adaptationGuide": "1. 帮助陌生人的经历。明确对方遇到的难处，以及你做的哪件事真正有用。\n2. 在现实中使用外语的经历。复述一句自己当时用过的外语，解释对方怎样回应。\n3. 打乱当天计划的突发小插曲。说原计划是什么，后来为什么改变。\n4. 冷静解决棘手难题。讲你怎样判断先解决哪个问题。\n5. 令你感到温暖快乐的善举。回忆对方一个具体的反应，解释为什么让你开心。\n6. 恶劣天气或交通中的困境。用天气或交通变化说明困境怎样出现，补上最后的解决办法。"
     }
   ],
   "topicSets": [
@@ -1179,7 +1179,7 @@
           "And explain why you think they are so good at their job"
         ],
         "prepNotesBand8": [
-          "人物锚点：Master Chen（前公司带教老主管，银发、揣旧皮笔记本）→ 直接复用母题 anchor_02！",
+          "选一位你观察过工作过程的人。先讲清他遇到了什么难题。",
           "日常反差：我年轻急躁图快 cut corners vs 他沉稳敏锐 soft-spoken & observant",
           "高光危机：周五傍晚大单卡壳系统故障，众人慌乱甩锅，他泡乌龙茶逐行查日志揪出微小配置错位",
           "升华金句：'Fast is just slow without interruptions' — 真高手不是炫技，而是泰山崩于前而色不变"
@@ -1191,7 +1191,7 @@
         "pronunciationTips": [
           "【意群停顿与重音】'Hands down / the most COMpetent proFESsional / I've ever seen in ACtion / is Master Chen' —— 开篇 Hands down 干脆重读后微停 0.2 秒，立刻立住地道母语节奏。",
           "【连读弱读技巧】'walked me through' 中 walked 的尾音 /t/ 失去爆破（只做舌位不送气），'know his craft inside out' 中 craft inside /t_ɪ/ 与 inside out /d_aʊ/ 自然辅元连读。",
-          "【直接引语语调变换】念陈师傅的金句 'Fast / is just SLOW / without interRUPtions' 时，刻意放慢语速、压低半个声调，用沉稳降调模仿长辈口吻，考官会瞬间被带入情境。"
+          "【直接引语语调变换】念陈师傅的金句 'Fast / is just SLOW / without interRUPtions' 时，刻意放慢语速、压低半个声调，用沉稳降调模仿长辈口吻。"
         ]
       },
       "part3": [
@@ -1276,7 +1276,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_10",
+        "goal": "把注意力从同事怎样做好工作，转到一位长辈怎样影响了你。如果同事并非长辈，换一个合适的人。",
+        "first": "When the machine stopped, my supervisor found the loose wire in minutes.",
+        "second": "My uncle always let me try a repair before stepping in. I still do that when I teach new staff.",
+        "why": "A 用修理的动作说明业务熟练。B 关注长辈如何教人，以及你后来怎样做。"
+      }
     },
     {
       "id": "ts_02",
@@ -1361,7 +1368,7 @@
           "And explain why you think it is a positive change for your hometown"
         ],
         "prepNotesBand8": [
-          "地点锚点：老运河边70年代红砖纺织仓库微更新成的河畔公共文化空间与口袋书屋 'The Paper Mill' → 直接串联母题 anchor_03！",
+          "说明这个地方以前是什么样，设施开放后谁开始使用它。",
           "昔日痛点：rusty warehouses & overgrown weeds（铁锈斑斑、杂草丛生的城市死角）",
           "改造巧思：保留钢梁红砖（raw industrial character），植入暖灯绿植、临水步道与免费阅读长桌",
           "民生价值：不搞千篇一律奢侈商场，给老人遛弯、上班族下班放空读书留出精神栖息地"
@@ -1458,7 +1465,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_03",
+        "goal": "第一题关心设施给家乡带来的变化。第二题请讲一个安静角落和你在那里会做的事。",
+        "first": "Our new library stays open late, so students have somewhere to study after dinner.",
+        "second": "I like the upstairs window seat. All I hear there is the sound of pages turning.",
+        "why": "图书馆可以保留，但开放时间是公共价值，窗边的声音才是个人体验。"
+      }
     },
     {
       "id": "ts_03",
@@ -1565,7 +1579,7 @@
           "And explain why you enjoy spending time in this quiet place"
         ],
         "prepNotesBand8": [
-          "完美命中母题 anchor_03：老运河畔红砖仓库改造成的口袋书屋 'The Paper Mill'",
+          "选一处熟悉的地方。想想你坐在哪里，能听到什么。",
           "感官层次：推开厚木门隔绝车流 → 暖黄灯光+蕨类植物+咖啡香混合旧书香",
           "固定习惯：周三下班与周日下午，靠水落地窗雪松木长桌，手机飞行模式读40页书",
           "心理意义：远离开放式工位与微信轰炸的“精神重启站（mental reset button）”"
@@ -1662,7 +1676,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_04",
+        "goal": "从阅读地点换到一本真正影响过你的书。说出一个观点和你随后改变的一件事。",
+        "first": "I often read in a small park where no one interrupts me.",
+        "second": "A book I read there made me question how I spend my mornings. I now leave my phone outside the bedroom.",
+        "why": "B 的主角是书对日常行为的影响，地点只需要几个词。"
+      }
     },
     {
       "id": "ts_04",
@@ -1747,7 +1768,7 @@
           "And explain how this book has impacted your daily life since then"
         ],
         "prepNotesBand8": [
-          "无缝对接母题 anchor_04：行为习惯经典非虚构《Atomic Habits》（詹姆斯·克利尔著）",
+          "选一本读过的书和一个后来真正影响你生活的想法。",
           "阅读契机：两年前深陷“立大志拼十天就躺平（burst-and-burnout）”焦虑，自责缺乏意志力",
           "核心顿悟：人不升至目标高度，而跌至系统水准 + 1%每日复利 + 烧水壶旁摊开英语本的“两分钟法则”",
           "现实蜕变：彻底告别完美主义内耗，靠低阻力微习惯坚持重拾英语至今"
@@ -1757,7 +1778,7 @@
         "band80En": "As someone who gravitates far more toward practical non-fiction than novels, the book that genuinely rewired my adult life is 'Atomic Habits' by James Clear. I picked it up roughly two years ago during a phase when I felt stuck in an exhausting loop of burst-and-burnout: I'd set ambitious goals to get in shape or rebuild my forgotten high-school English, push myself relentlessly for ten days, and then crash back into old habits feeling guilty for lacking iron willpower. What hit home immediately was Clear's core insight: we don't rise to the level of our goals; we fall to the level of our systems. Rather than chasing dramatic overnight transformations, he demonstrates how tiny one-percent daily improvements compound like financial interest over a year. The most actionable takeaway for me was combining 'environment design' with the 'two-minute rule' to eliminate starting friction. Instead of intimidating myself with a two-hour study target after a tiring workday, I simply laid my English notebook open beside my electric kettle every night, promising myself I only had to read two sentences the next morning. Nine mornings out of ten, once I crossed that painless threshold, natural momentum carried me through forty focused minutes. Honestly, that book lifted a massive weight of perfectionism off my shoulders and gave me the exact blueprint I'm using right now to prepare for IELTS.",
         "band80Zh": "作为一个比起小说远更偏爱实用非虚构读物的人，真正重塑我成年生活的书是詹姆斯·克利尔的《掌控习惯》。大约两年前我拿起这本书时，正深陷于“猛冲一阵就倦怠崩盘”的疲惫怪圈里：立下塑形或重拾高中英语的雄心壮志，咬牙硬撑十天，然后瘫回老习惯里，为自己缺乏钢铁意志而内疚。书中一句话瞬间击中了我：我们不会上升到目标的高度，而是会跌落到系统的水平。他没有鼓吹一夜之间脱胎换骨，而是展示了每天百分之一的微小进步如何在一年后像金融复利般产生惊人回报。对我最具实操价值的收获是将“环境设计”与“两分钟法则”结合以消除启动阻力。结束疲惫的工作日后，我不再拿两小时学习目标吓唬自己，只是每晚把英语笔记本摊开在电水壶旁，答应自己明早只读两句话就行。十个清晨里有九次，只要跨过那个毫无痛苦的门槛，自然惯性就会推着我专注学满四十分钟。坦白说，这本书卸下了压在我肩头沉重的完美主义包袱，给了我如今备战雅思正在践行的精确蓝图。",
         "pronunciationTips": [
-          "【排比对仗重音】金句 'We DON'T RISE / to the level of our GOALS; / we FALL / to the level of our SYStems' —— Rise 与 Fall、Goals 与 Systems 两两强对比重读，考官耳朵一亮！",
+          "【排比对仗重音】金句 'We DON'T RISE / to the level of our GOALS; / we FALL / to the level of our SYStems' —— Rise 与 Fall、Goals 与 Systems 两两强对比重读。",
           "【爆破音吞音】'picked it up' 读作 /pɪkt_ɪt_ʌp/ 快速连读；'stuck in an exhausting loop' 中 in an exhausting /ɪn_ən_ɪɡˈzɔːstɪŋ/ 鼻音丝滑过渡。",
           "【真实感叹收尾】倒数第二句开头 'Honestly,' 略带松一口气的轻叹降调，体现成年人卸下焦虑后的松弛真诚。"
         ]
@@ -1844,7 +1865,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_11",
+        "goal": "从书里的想法换到你亲手练会的技能。说一次失败、调整和现在的用途。",
+        "first": "A cookery book changed how I think about leftovers.",
+        "second": "I taught myself to make soup from leftover vegetables. The first batch was watery, so now I roast the vegetables first.",
+        "why": "从读到什么转向实际练习的过程。不要把第二遍也说成书评。"
+      }
     },
     {
       "id": "ts_05",
@@ -1929,7 +1957,7 @@
           "And explain why it is much more useful to you than a smartphone for that purpose"
         ],
         "prepNotesBand8": [
-          "绝佳选品：6英寸墨水屏电子书阅读器（E-ink e-reader / Kindle）—— 完美避开“不能说手机”限制，还能联动母题01和04！",
+          "排除手机。想一种这件设备做起来更方便的具体任务。",
           "入手缘由：两年前重拾英语长文阅读，盯手机屏幕眼睛干涩且总被微信红点弹窗勾走魂",
           "核心使用场景：早晚地铁通勤单手握持 + 点按即查英英/中英释义自动进生词本 + 睡前暖光护眼",
           "吊打手机的核心优势：单一功能带来极致专注（single-purpose distraction-free design），续航数周"
@@ -1939,7 +1967,7 @@
         "band80En": "Excluding my smartphone, the gadget that has quietly earned an indispensable spot in my backpack is a pocket-sized e-ink reader I picked up two years ago. At the time, I was determined to rebuild my English reading stamina from high-school level up to authentic long-form articles, yet trying to read on my phone was a losing battle — harsh blue light strained my eyes after a full day staring at office spreadsheets, and worse still, one flashing work notification would derail my focus for half an hour. Switching to this matte, paper-like e-ink device solved both headaches overnight. Weighing barely as much as an apple, it slips effortlessly into my coat pocket for my forty-minute metro commute. Its killer feature for an adult language learner is the seamless tap-to-lookup dictionary and automatic vocabulary builder: whenever I stumble across an idiomatic phrase, a quick press shows its pronunciation and contextual meaning without breaking my reading flow, then syncs those words for evening flashcard review. Paradoxically, what makes this piece of technology infinitely superior to a flagship tablet or phone is its intentional limitation. It doesn't ping, vibrate, or tempt me with video feeds, and a single battery charge lasts nearly a month. In an era of Swiss-Army-knife devices screaming for our attention, having a calm, single-purpose tool dedicated purely to deep reading feels genuinely liberating.",
         "band80Zh": "把智能手机排除在外，悄然在我背包里占据不可或缺位置的一件科技产品，是我两年前入手的一台巴掌大的电子墨水屏阅读器。当时我下定决心要把英语阅读耐力从高中水平一步步拉升到能啃原版长文，但在手机上阅读简直是一场必败之战——在办公室盯了一整天电子表格后，刺眼的蓝光让眼睛酸胀不堪；更糟的是，一条闪烁的工作弹窗就能把我的注意力带偏半个小时。换上这台雾面、质感如真纸般的墨水屏设备后，两大痛点一夜解决。它轻得跟一颗苹果差不多，能毫不费力地塞进大衣口袋陪我度过四十分钟地铁通勤。对成年语言学习者来说，它的杀手锏功能是无缝点按查词与自动生词本：每当我撞见地道短语，手指轻按就能显示音标与语境释义，丝毫不打断阅读心流，随后还能同步到晚间闪卡复习中。看似矛盾的是，让这件科技产品远胜旗舰平板或手机的，恰恰是它“克制的局限性”。它不会叮咚响、不会震动，也不会用视频流诱惑我，充一次电就能续航近一个月。在这个多功能设备拼命抢夺我们注意力的时代，拥有一件纯粹服务于深度阅读的安静单一工具，真的让人身心解脱。",
         "pronunciationTips": [
-          "【转折悬念重音】'Paradoxically, / what makes this piece of technology INfinitely suPErior... / is its inTENtional limiTAtion' —— Paradoxically 单独成调微停，吊足考官胃口后再抛出“克制的局限性”巧思。",
+          "【转折悬念重音】'Paradoxically, / what makes this piece of technology INfinitely suPErior... / is its inTENtional limiTAtion' —— Paradoxically 单独成调微停，接着说明“克制的局限性”巧思。",
           "【明快短语连读】'tap-to-lookup dictionary' 与 'Swiss-Army-knife devices' 紧凑连读，展现对地道复合修饰语的纯熟掌控。",
           "【三连排比语调】'It doesn't PING, / VIbrate, / or TEMPT me with video feeds' —— 三个动词分别赋予清脆重音，生动勾勒无打扰体验。"
         ]
@@ -2026,7 +2054,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_06",
+        "goal": "从一件设备转向一段忙碌的生活。补出冲突的两件事和忙完后的感受。",
+        "first": "I use a second monitor to check two documents at once.",
+        "second": "During our move I was packing every evening and still working full days. The first quiet weekend felt almost strange.",
+        "why": "设备可以不出现。忙碌题需要交代时间段、任务和事后的感受。"
+      }
     },
     {
       "id": "ts_06",
@@ -2111,7 +2146,7 @@
           "And explain how you felt once that busy period was over or stabilised"
         ],
         "prepNotesBand8": [
-          "直接套用母题 anchor_01（清晨通勤重拾英语 + 白天年终旺季业务双线作战）！",
+          "想两件挤在同一时间发生的事，解释为什么当时很忙。",
           "双线高压背景：去年秋天物流旺季白天连轴转 + 下班/清晨死磕重塑高中毕业后荒废的英语",
           "时间管理破局：砍掉深夜刷短视频，把闹钟调早45分钟（早起跟读拆句 + 地铁闪卡 + 午休15分钟复盘）",
           "情感升华：虽然日程塞满，但“主动掌控人生的充实忙碌”完全不同于“被动瞎忙的疲惫”"
@@ -2208,7 +2243,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_15",
+        "goal": "第二题讲你主动定下的目标。说清下一步的计划和达成后会有什么不同。",
+        "first": "During exam season I worked all day and studied on the bus.",
+        "second": "I decided to qualify as a translator. If I pass, I can apply for the bilingual post in my office.",
+        "why": "忙碌说明过去的负担，目标题还要解释未来的转折。"
+      }
     },
     {
       "id": "ts_07",
@@ -2293,7 +2335,7 @@
           "And explain why this trip felt so memorable and refreshing"
         ],
         "prepNotesBand8": [
-          "100% 完美调用母题 anchor_05：皖南雨后竹海古道单人周末慢徒步！",
+          "先选一段真实的短途旅程，再找一个让你放松的画面。",
           "出行交通：周六清早高铁轻装出发（light daypack + waterproof boots），避开跟团嘈杂",
           "感官画卷：秋雨初停白雾缠绕山谷 + 关掉手机工作群 + 青苔石板路、竹海松针香与粉墙黛瓦炊烟",
           "温暖细节：半山老夫妇石院柿子树下喝一碗柴火热野笋汤，不到三百元洗去三个月项目疲惫"
@@ -2390,7 +2432,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_13",
+        "goal": "从旅程转向家庭习俗。若那次出行没有家庭活动，就换到另一次团聚，比较小时候和现在的感受。",
+        "first": "I remember taking a slow train back to my village for the holidays.",
+        "second": "We still make dumplings together. As a child I just wanted to eat them, but now I go for the long conversation.",
+        "why": "同一个节日可以引出两题，B 需要讲一个反复出现的习俗和感受的变化。"
+      }
     },
     {
       "id": "ts_08",
@@ -2475,7 +2524,7 @@
           "And explain how you felt after helping them"
         ],
         "prepNotesBand8": [
-          "直接祭出王牌母题 anchor_08：暴雨夜地铁换乘站帮手机没电迷路的七旬欧洲老夫妇！",
+          "说清你怎样发现那个人需要帮助，以及你实际做了什么。",
           "困境细节：瓢泼大雨地面淹水 + 老两口攥着淋湿模糊的纸质酒店单 + 手机没电关机且无法扫码买票",
           "三步冷静救援：① 克服怕英语说错的心理上前搭话并插上充电宝；② 电联酒店前台核实坐反了地铁；③ 在地下干燥上客区代叫专车并写双语路线条给司机",
           "心境升华：晚回家一小时却无比温暖——语言不是考卷语法，而是连接人与人的善意生命线"
@@ -2487,7 +2536,7 @@
         "pronunciationTips": [
           "【紧张到坚定的语气切换】读 'Taking a steadying breath, though, / I stepped over' 时，真的轻轻吸一口气再沉稳读出 stepped over，现场临场感拉满！",
           "【复合形容词重音】'stone-DEAD'（彻底没电黑屏）与 'rain-STREAKED window'（雨痕斑驳的车窗）重音落在后半词核上，地道传神。",
-          "【结尾点睛慢读】最后半句 'proving KINDness / matters INfinitely more / than FLAWless GRAMmar' 放慢并坚定重读，雅思考官听到这句真诚感悟定会动容。"
+          "【结尾点睛慢读】最后半句 'proving KINDness / matters INfinitely more / than FLAWless GRAMmar' 放慢并坚定重读。"
         ]
       },
       "part3": [
@@ -2572,7 +2621,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_07",
+        "goal": "离开帮助他人的情节，讲一次离开城市喧闹的短途旅行。选一个声音或画面解释你为什么记得它。",
+        "first": "I walked a visitor to the right platform because the signs were confusing.",
+        "second": "That weekend I took a train to the coast. I still remember how loud the waves sounded after the traffic stopped.",
+        "why": "车站是可能的共同背景。没有合适联系时重新选材更自然。"
+      }
     },
     {
       "id": "ts_09",
@@ -2657,7 +2713,7 @@
           "And explain what physical and mental benefits it has brought you"
         ],
         "prepNotesBand8": [
-          "精准对接母题 anchor_07：戒掉重油外卖、周日集中采购备菜+工作日20分钟自制少油健康晚餐！",
+          "从最近一次实践说起，交代成年后如何养成习惯。",
           "觉醒契机：前些年顿顿重油夜宵外卖导致体检亮黄灯 + 下午严重犯困脑雾（sluggish and foggy）",
           "落地系统：周日早市挑鲜鲈鱼时蔬 → 玻璃盒清洗分装腌制（Sunday meal-prepping）→ 工作日回家20分钟出锅",
           "身心双丰收：体脂精力显著改善、省下一半伙食费，且烟火气切菜声成了最好的下班冥想疗法"
@@ -2754,7 +2810,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_05",
+        "goal": "从习惯转向一件有用的非手机设备。用同一个动作比较它和手机的使用体验。",
+        "first": "I walk for half an hour after dinner to clear my head.",
+        "second": "I take a small music player on those walks. Unlike my phone, it never interrupts a song with work messages.",
+        "why": "保留散步场景，新信息是设备具体有何好处以及与手机的区别。"
+      }
     },
     {
       "id": "ts_10",
@@ -2839,7 +2902,7 @@
           "And explain why you respect them so deeply today"
         ],
         "prepNotesBand8": [
-          "无缝复用母题 anchor_02：第一份工作带教我的银发老主管陈师傅（Master Chen）！",
+          "回忆一位真正认识的长辈和他教会你的一件小事。",
           "性格白描：说话温和、观察入微，随身揣磨旧皮笔记本画满排障图，从不慌张大嗓门",
           "关键叙事：周五傍晚发货前系统瘫痪众人慌乱甩锅 → 淡定泡乌龙茶陪我逐行查日志定位微小配置错位",
           "传承箴言：'Fast is just slow without interruptions' —— 治好了我年轻毛躁的性子，至今备考雅思仍受用"
@@ -2936,7 +2999,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_01",
+        "goal": "第一遍谈敬佩的长辈，第二遍要用一次工作难题说明某个人的专业能力。没有亲眼观察过就换人。",
+        "first": "I respect my aunt because she always makes time to listen.",
+        "second": "When two guests were given the same room, the receptionist found a free room nearby and arranged a taxi.",
+        "why": "B 需要一个能体现能力的行动与结果。只说人很善良容易答偏。"
+      }
     },
     {
       "id": "ts_11",
@@ -3021,7 +3091,7 @@
           "And explain how it has improved your work or daily life"
         ],
         "prepNotesBand8": [
-          "职场成年人高共鸣选题：自学自动化电子表格与数据透视公式（Excel automation & lookup formulas；注：也可直接套用母题 anchor_07 家常备餐！）",
+          "讲一个在课堂外练会的技能，用第一次尝试和现在作对比。",
           "痛点起因：每周五下午人工核对三千行货运对账表，熬到晚上八点眼睛发花还容易对错行",
           "自学路径：不买厚砖头书，利用下班半小时看免费实战教程，拿真实脱敏表格边拆边试错",
           "惊艳回报：3小时苦力活压缩成10分钟一键生成零差错，准点下班且赢得主管刮目相看"
@@ -3118,7 +3188,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_08",
+        "goal": "第二题问的是怎样帮助陌生人。技能可以作为工具，重点是对方遇到什么困难和结果如何。",
+        "first": "I learned to repair punctures by practising on an old bicycle.",
+        "second": "A cyclist outside the station had a flat tyre. I lent her my pump and helped her get back on the road.",
+        "why": "修车技能只是背景，B 要落到具体的人和你实际做过的事。"
+      }
     },
     {
       "id": "ts_12",
@@ -3203,7 +3280,7 @@
           "And explain why repairing and keeping it meant far more to you than buying a new one"
         ],
         "prepNotesBand8": [
-          "一箭双雕调用母题 anchor_06：父亲在我第一天上班时赠予的25年海鸥老机械表！",
+          "描述损坏的地方。为什么你会选择修理这件东西？",
           "损坏经过：前年冬天意外磕碰导致发条卡死停摆，朋友劝“修表钱够买新智能手环了，别折腾”",
           "修复画面：穿街走巷寻访老巷钟表匠，放大镜下逐颗拆解齿轮、洗油校准，重新听见清脆滴答声",
           "环保与情怀双升华：反抗当代快消“坏了就扔（throwaway culture）”，修旧如旧既是可持续生活，更是守护父辈家风"
@@ -3300,7 +3377,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_14",
+        "goal": "从修好某件物品，转向反复使用的省钱办法。解释它怎样节省开销又不降低生活质量。",
+        "first": "I had the zip on my favourite coat replaced instead of buying a new one.",
+        "second": "Before shopping for clothes, I check whether a small repair will do. I spend less and keep wearing things that fit me well.",
+        "why": "一次经历可以引出习惯。B 还需要一个能重复使用的做法。"
+      }
     },
     {
       "id": "ts_13",
@@ -3385,7 +3469,7 @@
           "And explain why you cherish this tradition more deeply now as an adult than when you were a child"
         ],
         "prepNotesBand8": [
-          "温情成年视角选题：冬至夜（Winter Solstice / Dongzhi，“冬至大如年”）全家人关掉电视手机围桌手工擀皮包饺子/汤圆、温黄酒话家常！",
+          "挑一项家人会一起做的事情，比较童年和现在的体验。",
           "童年vs成年心境反差：小时候只盼吃肉和压岁钱嫌搓面团慢；工作离家独居后才懂父母鬓角白发与一年见一面少一面的珍贵",
           "感官特写：窗外寒风起雾玻璃 vs 厨房面粉飞扬、姜丝温黄酒香气、爸擀皮妈调馅我捏褶子",
           "情感落点：传统习俗不是繁文缛节，而是把奔波四散的家人每年准时拽回同一张圆桌的情感船锚"
@@ -3397,7 +3481,7 @@
         "pronunciationTips": [
           "【温暖画面意群】'warm, / steam-fogged kitchen'（温暖、水汽蒙蒙起雾的厨房）与 'flour-dusted wrappers'（沾着薄面粉的饺子皮），两个复合修饰词放缓轻柔读出，烟火温情瞬间拉满。",
           "【动作节奏感】'my dad methodically ROLLS out..., / my mum SEAsons..., / and I PLEAT the crescents...' 三个核心动词构成三拍子家庭交响曲。",
-          "【哲理收尾降调】'they're eMOtional ANchors / that pull busy adults BACK / to the people who MAtter MOST' 句尾深沉平稳收束，极易引发外国考官对圣诞家庭团聚的跨文化共鸣！"
+          "【哲理收尾降调】'they're eMOtional ANchors / that pull busy adults BACK / to the people who MAtter MOST' 句尾深沉平稳收束。"
         ]
       },
       "part3": [
@@ -3482,7 +3566,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_02",
+        "goal": "从家庭习俗换到家乡新增的公共设施。选一类使用者，说明以前与现在有什么不同。",
+        "first": "My family gathers for a long meal every autumn.",
+        "second": "Our town opened a community kitchen last year. Families without a large dining room can now hold celebrations there.",
+        "why": "B 要说明公共设施让谁的生活变得更方便。家庭活动只是说明用途的例子。"
+      }
     },
     {
       "id": "ts_14",
@@ -3567,7 +3658,7 @@
           "And explain why this method saves money without lowering your quality of life"
         ],
         "prepNotesBand8": [
-          "丝滑串联母题 anchor_07（周日集中备餐戒外卖 + 自动发薪日先存后花）！",
+          "举一次最近的消费决定，说明省钱后生活是否受影响。",
           "觉醒账单：两年前年底拉年度支付账单吓一跳——每天两顿外卖加下午奶茶，一年竟悄悄烧掉两万多元还吃出一身疲惫",
           "无痛省钱法：周日早市新鲜采购+玻璃盒分装（Sunday meal-prepping），工作日自带便当与手冲挂耳咖啡",
           "反直觉爽点：省钱≠抠门吃苦！每月净省1500+元投入雅思书课，吃的食材比外卖干净新鲜十倍！"
@@ -3664,7 +3755,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_12",
+        "goal": "从省钱方法换到一件修过的实物。讲清哪里坏了、怎么修、为什么舍不得换。",
+        "first": "I try to spend less by repairing things before I replace them.",
+        "second": "When my grandfather’s watch stopped, a local shop fitted a new spring. A cheaper new watch would never remind me of him.",
+        "why": "把抽象方法缩小到一次具体维修，并交代价格之外的意义。"
+      }
     },
     {
       "id": "ts_15",
@@ -3749,7 +3847,7 @@
           "And explain why achieving this goal will be a major turning point in your life"
         ],
         "prepNotesBand8": [
-          "终极闭环回归母题 anchor_01：工作多年、英语忘回高中起点后，毅然决定系统重塑英语冲击雅思高分！",
+          "想一个做过的决定和正在努力的目标，解释预期的转折。",
           "觉醒时刻：在供应链岗位看到跨境项目机会因语言门槛与自己擦肩而过，不甘心三十岁前一眼望到头",
           "硬核执行：戒掉深夜短视频娱乐，每天早起45分钟黑咖啡+跟读纠音+长难句手术+地铁闪卡，雷打不动坚持数月",
           "人生意义：不仅是一张高分成绩单，更是向自己证明“成年人任何时候重启人生都不晚”的底气勋章"
@@ -3761,7 +3859,7 @@
         "pronunciationTips": [
           "【破釜沉舟习语】'drawing a LINE in the SAND'（划下底线/破釜沉舟下定决心）在 Line 与 Sand 上果断重读，立住成年人觉醒的强大的气场。",
           "【恐惧对比高潮】'scared me FAR MORE / than hard study EVER could' —— far more 与 ever 拉开音高跨度，情感真挚动人。",
-          "【收官自信宣言】最后半句 'and LIving PROOF / that it's NEver too late / for a working adult / to reinVENT themselves' 字字铿锵，给整场雅思口语面试画上最具感染力的满分句号！"
+          "【收官自信宣言】最后半句 'and LIving PROOF / that it's NEver too late / for a working adult / to reinVENT themselves' 字字铿锵，听听结尾的关键词是否清楚。"
         ]
       },
       "part3": [
@@ -3846,7 +3944,14 @@
             }
           ]
         }
-      ]
+      ],
+      "transfer": {
+        "targetId": "ts_09",
+        "goal": "从未来目标转向已经坚持的习惯。用最近一次活动交代身体和心情上的体验。",
+        "first": "I set myself the goal of finishing a long charity walk next year.",
+        "second": "I take the stairs at work every morning now. I feel less out of breath, and it gives me a quiet minute before work.",
+        "why": "目标可以尚未实现，习惯题则需要已经反复做过的行为和自己的感受。"
+      }
     }
   ]
 }
